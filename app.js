@@ -333,6 +333,10 @@ function historySteps(id){
  }
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
+function previewTitle(id,at){
+ const name=featureName(id,at)
+ return data[id].mdn?ext(data[id].mdn,name):name
+}
 function setupHistory(id,initialEvent){
  const steps=historySteps(id)
  const box=preview.querySelector('.quickHistory')
@@ -344,7 +348,7 @@ function setupHistory(id,initialEvent){
  const visible=Math.min(7,dots.length)
  function update(){
   const {main:e,events}=steps[pos]
-  if(initialEvent)preview.querySelector('#previewName').innerHTML=featureName(id,e.d)
+  if(initialEvent)preview.querySelector('#previewName').innerHTML=previewTitle(id,e.d)
   const chips=releaseChips(events)
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
@@ -394,8 +398,8 @@ function showPreview(el,id){
   const label=name+' '+(v||'지원 버전 미확인')
   return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
  }).join('')
- const links=[f.mdn&&ext(f.mdn,'MDN'),f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
- preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${featureName(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
+ const links=[f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
+ preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수">개발자 관심도 <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
@@ -408,7 +412,7 @@ function showPreview(el,id){
  setupHistory(id,all[el.dataset.event])
  preview.hidden=false
  positionPreview()
- preview.querySelector('a').focus({preventScroll:true})
+ preview.querySelector('.quickTitle button').focus({preventScroll:true})
 }
 preview.onclick=e=>{if(e.target.closest('.quickTitle button'))hidePreview(true)}
 document.addEventListener('pointerdown',e=>{

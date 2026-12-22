@@ -271,3 +271,4 @@ header{padding-block:10px}
 .interest a{color:var(--blue);margin-left:auto}
 .interest a:hover{text-decoration:underline}
 .interest small{flex-basis:100%;font-size:11px}
+.quickTitle h2 a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
