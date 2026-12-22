@@ -267,8 +267,7 @@ header{padding-block:10px}
 [data-preview]:hover{background:var(--soft)}
 .flame{vertical-align:-2px;margin-right:3px}
 .interest{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:12px;color:var(--muted);font-size:12px}
-.interest b{color:var(--ink)}
-.interest a{color:var(--blue);margin-left:auto}
+.interest a{color:var(--blue);font-weight:650}
 .interest a:hover{text-decoration:underline}
 .interest small{flex-basis:100%;font-size:11px}
 .quickTitle h2 a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:3px}

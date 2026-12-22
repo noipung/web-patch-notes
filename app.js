@@ -273,7 +273,7 @@ function keyTable(keys){
 function about(){
  return `<article><h1>자동 수집 현황</h1><p>${date} 기준 · web-features ${summary.versions[0]} · MDN BCD ${summary.versions[1]}</p>
  <p>기술 필터는 MDN 호환성 키 기준입니다. JS는 자바스크립트 언어 기능, Web API는 브라우저 API입니다. 기타에는 별도 필터가 없는 기술과 미분류 기능이 포함됩니다. 여러 기술을 선택하면 하나라도 해당하는 기능을 표시합니다.</p>
- <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a href="#/compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
+ <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a href="?page=compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>표준화 경로별 자동 수집</h2>
  <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. CSS 세부 문법과 TC39 제안은 MDN에 연결된 하위 기능의 기록을 포함합니다. Git 날짜는 기본 브랜치에서 처음 확인한 커밋 시점이며 공식 승인일과 다를 수 있습니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
@@ -287,12 +287,31 @@ function updateKeys(){
  const hits=keyIndex.filter(k=>(!$('#unlinked').checked||!detail[k][4])&&k.toLowerCase().includes(qtext($('#keyQuery').value)))
  $('#dictionary').innerHTML='<p>'+hits.length+'개 · 처음 150개 표시</p>'+keyTable(hits.slice(0,150))
 }
-function render(){
+function pageQuery(page){
+ const query=new URLSearchParams({page})
+ if(page==='patchnotes'){
+  query.set('month',month)
+  for(const key of selected)query.append('tech',key)
+ }
+ return '?'+query
+}
+function restorePage(){
+ const query=new URLSearchParams(location.search)
+ const route=location.hash.startsWith('#/')?location.hash.slice(2):query.get('page')
+ const page=['about','compat'].includes(route)?route:'patchnotes'
+ month=months.includes(query.get('month'))?query.get('month'):months[0]
+ selected.clear()
+ for(const key of query.getAll('tech'))if(key!=='all'&&Object.hasOwn(technologies,key))selected.add(key)
+ toggleMenu(false)
+ render(page,true)
+}
+function render(page='patchnotes',replace=false){
  hidePreview()
- const page=location.hash.split('/')[1]
- if(page&&!['about','compat'].includes(page))history.replaceState(null,'','#/')
+ const url=pageQuery(page)
+ if(location.search!==url||location.hash)history[replace?'replaceState':'pushState'](null,'',url)
+ for(const link of document.querySelectorAll('.brand,.primary'))link.href=pageQuery('patchnotes')
  for(const a of document.querySelectorAll('nav a')){
-  if(a.hash===(location.hash||'#/'))a.setAttribute('aria-current','page')
+  if(a.search===url)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
  $('main').innerHTML=page==='about'?about():page==='compat'?`<article><h1>웹 호환성 사전</h1><p>MDN 세부 문법별 지원 버전입니다. — 표시는 지원 버전 정보가 없는 경우입니다.</p><input type="search" id="keyQuery" placeholder="API, 요소, 속성 검색"><label><input type="checkbox" id="unlinked">그룹 미연결 항목만</label><div id="dictionary"></div></article>`:feed()
@@ -382,7 +401,6 @@ function setupHistory(id,initialEvent){
   month=e.d.slice(0,7)
   if(selected.size&&!techIndex.get(id).some(k=>selected.has(k)))selected.clear()
   const row=monthlyRows().find(r=>r.events.includes(e))
-  history.replaceState(null,'','#/')
   render()
   const target=$(`[data-event="${row.main.index}"]`)
   target.scrollIntoView({block:'center'})
@@ -404,7 +422,7 @@ function showPreview(el,id){
  const links=[f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
- ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
+ ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
@@ -492,5 +510,14 @@ function theme(dark){
 }
 theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
-onhashchange=()=>{toggleMenu(false);render();scrollTo(0,0)}
-render()
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="?page="]')
+ if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ toggleMenu(false)
+ render(new URLSearchParams(link.search).get('page'))
+ scrollTo(0,0)
+ markSection()
+})
+window.addEventListener('popstate',restorePage)
+restorePage()
