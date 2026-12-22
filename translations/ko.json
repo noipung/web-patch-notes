@@ -2798,5 +2798,405 @@
   "numeric-factory-functions": {
     "source": "The numeric factory functions, such as CSS.px() or CSS.kHz(), return a CSSUnitValue representing a CSS number value (as in 12px or 440kHz).",
     "ko": "CSS.px()나 CSS.kHz() 같은 숫자 팩터리 함수는 12px나 440kHz 같은 CSS 수치 값을 나타내는 CSSUnitValue를 반환합니다."
+  },
+  "numeric-separators": {
+    "source": "To improve readability for numeric literals, underscores (_) can be used as separators. For example, 1_050.95 is equivalent to 1050.95.",
+    "ko": "숫자 리터럴은 밑줄(_)로 자릿수를 구분해 읽기 쉽게 만들 수 있습니다. 예를 들어 1_050.95는 1050.95와 같은 값입니다."
+  },
+  "object": {
+    "source": "The <object> element represents an external resource such as a PDF or SVG document. It was historically used for plugins such as Shockwave Flash.",
+    "ko": "<object> 요소는 PDF나 SVG 문서 같은 외부 리소스를 나타냅니다. 과거에는 Shockwave Flash 같은 플러그인에 사용됐습니다."
+  },
+  "object-fit": {
+    "source": "The object-fit CSS property sets how images, videos, and other replaced elements are scaled within their container.",
+    "ko": "object-fit CSS 속성은 이미지, 동영상 등 대체 요소의 크기를 컨테이너 안에서 조절하는 방식을 지정합니다."
+  },
+  "object-hasown": {
+    "source": "The Object.hasOwn() static method checks whether an object has a given property. It's a more robust alternative to the Object.prototype.hasOwnProperty() method.",
+    "ko": "Object.hasOwn() 정적 메서드는 객체가 지정한 속성을 직접 갖고 있는지 확인합니다. Object.prototype.hasOwnProperty()보다 다양한 객체에서 안정적으로 사용할 수 있습니다."
+  },
+  "object-object": {
+    "source": "Objects in JavaScript are collections of key-value pairs.",
+    "ko": "JavaScript 객체는 키-값 쌍의 모음입니다."
+  },
+  "object-position": {
+    "source": "The object-position CSS property places images, videos, and other replaced elements within their boxes.",
+    "ko": "object-position CSS 속성은 이미지, 동영상 등 대체 요소를 해당 상자 안에 배치합니다."
+  },
+  "object-view-box": {
+    "source": "The object-view-box CSS property crops and zooms to an inset area of an image.",
+    "ko": "object-view-box CSS 속성은 이미지를 안쪽의 지정 영역으로 잘라 확대합니다."
+  },
+  "observable": {
+    "source": "The when() method on a event target returns an Observable object, which provides a declarative API for subscribing to and operating on events. It's an alternative to addEventListener() callbacks.",
+    "ko": "이벤트 대상의 when() 메서드는 이벤트를 구독하고 처리하는 선언적 API를 제공하는 Observable 객체를 반환합니다. addEventListener() 콜백을 대신할 수 있습니다."
+  },
+  "oes-element-index-uint": {
+    "source": "The OES_element_index_uint extension for WebGL 1.0 contexts adds support for gl.UNSIGNED_INT types to WebGLRenderingContext.drawElements().",
+    "ko": "WebGL 1.0 컨텍스트의 OES_element_index_uint 확장은 WebGLRenderingContext.drawElements()에 gl.UNSIGNED_INT 타입 지원을 추가합니다."
+  },
+  "oes-fbo-render-mipmap": {
+    "source": "The OES_fbo_render_mipmap extension for WebGL 1.0 contexts attaches any level of a texture to a framebuffer object.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_fbo_render_mipmap 확장은 텍스처의 임의 레벨을 프레임버퍼 객체에 연결할 수 있게 합니다."
+  },
+  "oes-standard-derivatives": {
+    "source": "The OES_standard_derivatives extension for WebGL 1.0 contexts adds the GLSL derivative functions dFdx, dFdy, and fwidth.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_standard_derivatives 확장은 GLSL 미분 함수 dFdx, dFdy, fwidth를 추가합니다."
+  },
+  "oes-texture-float": {
+    "source": "The OES_texture_float extension for WebGL 1.0 contexts adds floating-point pixel types for textures.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_texture_float 확장은 텍스처에 부동 소수점 픽셀 타입을 추가합니다."
+  },
+  "oes-texture-float-linear": {
+    "source": "The OES_texture_float_linear extension for WebGL 1.0 and 2.0 contexts adds linear filtering with floating-point pixel types for textures.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 OES_texture_float_linear 확장은 부동 소수점 픽셀 타입의 텍스처에 선형 필터링을 추가합니다."
+  },
+  "oes-texture-half-float": {
+    "source": "The OES_texture_half_float extension for WebGL 1.0 contexts adds texture formats with 16-bit (also known as half float) and 32-bit floating-point components.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_texture_half_float 확장은 16비트(반정밀도) 및 32비트 부동 소수점 성분을 사용하는 텍스처 형식을 추가합니다."
+  },
+  "oes-texture-half-float-linear": {
+    "source": "The OES_texture_half_float_linear extension for WebGL 1.0 contexts adds linear filtering with half floating-point pixel types for textures.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_texture_half_float_linear 확장은 반정밀도 부동 소수점 픽셀 타입의 텍스처에 선형 필터링을 추가합니다."
+  },
+  "oes-vertex-array-object": {
+    "source": "The OES_vertex_array_object extension for WebGL 1.0 contexts adds vertex array objects (VAOs) which encapsulate vertex array states. These objects keep pointers to vertex data and names for different sets of vertex data.",
+    "ko": "WebGL 1.0 컨텍스트의 OES_vertex_array_object 확장은 정점 배열 상태를 캡슐화하는 정점 배열 객체(VAO)를 추가합니다. 이 객체는 정점 데이터의 포인터와 여러 정점 데이터 집합의 이름을 보관합니다."
+  },
+  "offline-audio-context": {
+    "source": "The OfflineAudioContext API represents an audio processing graph that writes to an AudioBuffer instead of an output device.",
+    "ko": "OfflineAudioContext API는 출력 기기 대신 AudioBuffer에 기록하는 오디오 처리 그래프를 나타냅니다."
+  },
+  "offline-audio-context-incremental-rendering": {
+    "source": "The startRendering() method of the OfflineAudioContext API accepts an optional chunk size argument, which sets the number of sample frames to render in an AudioBuffer. You can use this to process audio incrementally, reducing the memory required to process high amounts of data.",
+    "ko": "OfflineAudioContext API의 startRendering() 메서드는 AudioBuffer에 렌더링할 샘플 프레임 수를 나타내는 청크 크기를 선택적 인수로 받습니다. 오디오를 나눠 처리해 대량의 데이터를 처리할 때 필요한 메모리를 줄일 수 있습니다."
+  },
+  "offscreen-canvas": {
+    "source": "The OffscreenCanvas API provides a canvas that can be drawn to off screen, with no dependencies on the DOM, which can be used to run heavy rendering operations inside a worker context.",
+    "ko": "OffscreenCanvas API는 DOM에 의존하지 않고 화면 밖에 그릴 수 있는 캔버스를 제공합니다. 작업량이 많은 렌더링을 워커 컨텍스트에서 실행할 수 있습니다."
+  },
+  "oklab": {
+    "source": "The Oklab color space expresses colors in terms of lightness and how red/green and blue/yellow a color is, aiming to match how humans perceive colors. OkLCh is a variant of Oklab with polar coordinates. These color spaces can be used with the CSS oklab() and oklch() functions.",
+    "ko": "Oklab 색 공간은 사람이 색을 지각하는 방식에 맞춰 명도, 적색·녹색 및 청색·황색 성분으로 색을 표현합니다. OkLCh는 Oklab을 극좌표로 표현한 형태이며, CSS의 oklab() 및 oklch() 함수에서 이 색 공간을 사용할 수 있습니다."
+  },
+  "online": {
+    "source": "The navigator.onLine property is a boolean for whether the browser is connected to some network (though not necessarily the internet). The online and offline events fire when the connection state changes.",
+    "ko": "navigator.onLine 속성은 브라우저가 어떤 네트워크에 연결됐는지 나타내는 불리언 값이며, 인터넷 연결까지 보장하지는 않습니다. 연결 상태가 바뀌면 online 또는 offline 이벤트가 발생합니다."
+  },
+  "opacity": {
+    "source": "The opacity CSS property sets the transparency of an element.",
+    "ko": "opacity CSS 속성은 요소의 투명도를 지정합니다."
+  },
+  "opacity-svg": {
+    "source": "The fill-opacity, and stroke-opacity SVG attributes and CSS properties control the transparency of a stroke or fill of an SVG element.",
+    "ko": "fill-opacity와 stroke-opacity SVG 속성 및 CSS 속성은 SVG 요소의 채우기와 윤곽선의 투명도를 각각 제어합니다."
+  },
+  "opaquerange": {
+    "source": "The createValueRange() for form elements, such as <textarea> or <input type=\"text\">, gets an OpaqueRange object that represents a live span of text. You can use this for range-based operations on the input text, such as setting custom highlights or placing autocomplete popovers.",
+    "ko": "<textarea>나 <input type=\"text\"> 같은 폼 요소의 createValueRange()는 텍스트 범위의 변경을 추적하는 OpaqueRange 객체를 반환합니다. 사용자 정의 강조 표시나 자동 완성 팝오버 배치처럼 입력 텍스트 범위를 기준으로 하는 작업에 사용할 수 있습니다."
+  },
+  "open-pseudo": {
+    "source": "The :open CSS pseudo-class matches elements that have open states, like <details>, <dialog>, or <select>, based on their state.",
+    "ko": ":open CSS 의사 클래스는 <details>, <dialog>, <select>처럼 열림 상태가 있는 요소가 열려 있을 때 일치합니다."
+  },
+  "optional-catch-binding": {
+    "source": "Omit the binding parameter of a catch clause when you don't need information about the exception in a try ... catch statement.",
+    "ko": "try ... catch 문에서 예외에 관한 정보가 필요 없으면 catch 절의 바인딩 매개변수를 생략할 수 있습니다."
+  },
+  "orientation-sensor": {
+    "source": "The AbsoluteOrientationSensor and RelativeOrientationSensor APIs describe the physical orientation of a device in three-dimensional space, either in relation to the Earth's coordinate system or in relation to the device's own orientation, respectively.",
+    "ko": "AbsoluteOrientationSensor와 RelativeOrientationSensor API는 3차원 공간에서 기기의 물리적 방향을 나타냅니다. 각각 지구의 좌표계와 기기 자체의 방향을 기준으로 사용합니다."
+  },
+  "origin": {
+    "source": "An Origin object represents an origin, as in a scheme, hostname, and port. You can use it to make same-site and same-origin comparisons.",
+    "ko": "Origin 객체는 스킴, 호스트 이름, 포트로 구성되는 출처를 나타냅니다. 동일 사이트 여부와 동일 출처 여부를 비교하는 데 사용할 수 있습니다."
+  },
+  "origin-private-file-system": {
+    "source": "The navigator.storage.getDirectory() method returns a FileSystemDirectoryHandle that is restricted to a specific origin and invisible to the user's actual file system for faster file-based applications, such as SQLite databases.",
+    "ko": "navigator.storage.getDirectory() 메서드는 특정 출처에서만 접근할 수 있고 사용자의 실제 파일 시스템에는 표시되지 않는 FileSystemDirectoryHandle을 반환합니다. SQLite 데이터베이스처럼 파일을 사용하는 앱의 성능을 높일 수 있습니다."
+  },
+  "outline": {
+    "source": "The outline CSS shorthand sets the color, style, and width of a line around an element, outside of the border.",
+    "ko": "outline CSS 단축 속성은 요소의 테두리 바깥에 그리는 선의 색상, 스타일, 너비를 지정합니다."
+  },
+  "outlines": {
+    "source": "The outline-color, outline-style, and outline-width and outline-offset CSS properties style a line around an element, outside of the border.",
+    "ko": "outline-color, outline-style, outline-width, outline-offset CSS 속성은 요소의 테두리 바깥에 그리는 선에 스타일을 적용합니다."
+  },
+  "output": {
+    "source": "The <output> element represents the result of a calculation, user action, or form entry.",
+    "ko": "<output> 요소는 계산, 사용자 동작 또는 폼 입력의 결과를 나타냅니다."
+  },
+  "overflow": {
+    "source": "The overflow-block and overflow-inline CSS media queries set styles based on the way a device displays content that's larger than the viewport or page area. For example, a laptop lets users scroll to reveal content, while a printer displays overflowing content on additional pages.",
+    "ko": "overflow-block과 overflow-inline CSS 미디어 쿼리는 뷰포트나 페이지 영역을 벗어나는 콘텐츠를 기기가 표시하는 방식에 따라 스타일을 적용합니다. 예를 들어 노트북은 스크롤로 나머지 콘텐츠를 보여 주고, 프린터는 추가 페이지에 출력합니다."
+  },
+  "overflow-anchor": {
+    "source": "The overflow-anchor CSS property sets an element as a possible scroll anchor, reducing unintended scrolling when document changes occur above the current scrollport. This is enabled by default where supported.",
+    "ko": "overflow-anchor CSS 속성은 요소를 스크롤 앵커 후보로 지정해 현재 스크롤포트 위에서 문서가 바뀔 때 의도치 않게 스크롤되는 현상을 줄입니다. 지원되는 환경에서는 기본적으로 활성화됩니다."
+  },
+  "overflow-clip": {
+    "source": "The overflow: clip CSS declaration clips an element's overflowing content to the box that's defined by the overflow-clip-margin property. Unlike overflow: hidden, it allows you to hide overflow on one axis while keeping overflow on the other axis visible.",
+    "ko": "overflow: clip CSS 선언은 요소 밖으로 넘치는 콘텐츠를 overflow-clip-margin 속성이 정의한 상자에 맞춰 자릅니다. overflow: hidden과 달리 한 축에서만 넘친 콘텐츠를 숨기고 다른 축에서는 보이게 할 수 있습니다."
+  },
+  "overflow-clip-margin": {
+    "source": "The overflow-clip-margin CSS property sets how far overflow content may appear outside the bounds of an element before it's clipped by effects such as overflow: clip.",
+    "ko": "overflow-clip-margin CSS 속성은 overflow: clip 등의 효과로 잘리기 전에 넘치는 콘텐츠가 요소 경계 바깥으로 얼마나 표시될 수 있는지 지정합니다."
+  },
+  "overflow-overlay": {
+    "source": "The overflow: overlay CSS declaration is an alias to overflow: auto. Historically, it caused non-standard behavior, allowing scrollbars to overlay content without taking up layout space.",
+    "ko": "overflow: overlay CSS 선언은 overflow: auto의 별칭입니다. 과거에는 스크롤바가 레이아웃 공간을 차지하지 않고 콘텐츠 위에 표시되는 비표준 동작을 적용했습니다."
+  },
+  "overflow-shorthand": {
+    "source": "The overflow CSS property sets the behavior for when content doesn't fit in an element.",
+    "ko": "overflow CSS 속성은 콘텐츠가 요소에 들어가지 않고 넘칠 때의 동작을 지정합니다."
+  },
+  "overflow-wrap": {
+    "source": "The overflow-wrap CSS property breaks a line of text onto multiple lines inside the targeted element in an otherwise unbreakable place to prevent overflow. The legacy property is word-wrap.",
+    "ko": "overflow-wrap CSS 속성은 텍스트가 요소 밖으로 넘치지 않도록 일반적으로 줄을 나눌 수 없는 위치에서도 줄을 나눕니다. 이전 이름은 word-wrap입니다."
+  },
+  "overlay": {
+    "source": "The overlay CSS property, used as an allow-discrete CSS transition, prevents a top layer element, such as a popover or a <dialog>, from being removed from the top layer before it has finished animating. You can't set the value of the overlay property; only use it as transition property.",
+    "ko": "overlay CSS 속성을 allow-discrete CSS 전환으로 지정하면 팝오버나 <dialog> 같은 요소가 애니메이션을 마칠 때까지 최상위 레이어에 남습니다. overlay는 전환 속성으로만 사용할 수 있고 값을 직접 지정할 수는 없습니다."
+  },
+  "overscroll-behavior": {
+    "source": "The overscroll-behavior CSS property disables default scrolling behaviors when the edges of a scrolling area are reached.",
+    "ko": "overscroll-behavior CSS 속성은 스크롤 영역의 끝에 도달했을 때 기본 스크롤 동작을 비활성화합니다."
+  },
+  "ovr-multiview2": {
+    "source": "The OVR_multiview2 extension for WebGL 2.0 contexts renders into multiple views simultaneously. This especially useful for virtual reality (VR) and WebXR.",
+    "ko": "WebGL 2.0 컨텍스트의 OVR_multiview2 확장은 여러 뷰를 동시에 렌더링합니다. 특히 가상 현실(VR)과 WebXR에 유용합니다."
+  },
+  "p": {
+    "source": "The <p> element represents a paragraph of text.",
+    "ko": "<p> 요소는 텍스트 문단을 나타냅니다."
+  },
+  "padding": {
+    "source": "The padding CSS property sets space between an element's edge and its contents. It is a shorthand for padding-top, padding-right, padding-bottom, and padding-left.",
+    "ko": "padding CSS 속성은 요소의 가장자리와 콘텐츠 사이의 안쪽 여백을 지정합니다. padding-top, padding-right, padding-bottom, padding-left를 묶은 단축 속성입니다."
+  },
+  "page-break-aliases": {
+    "source": "The page-break-before, page-break-inside, and page-break-after CSS properties are aliases to the break-before, break-inside, and break-after properties.",
+    "ko": "page-break-before, page-break-inside, page-break-after CSS 속성은 각각 break-before, break-inside, break-after의 별칭입니다."
+  },
+  "page-breaks": {
+    "source": "In printed page layouts, the break-after, break-before, break-inside CSS properties control where printed pages start and end. Also known as pagination or page breaking.",
+    "ko": "인쇄 레이아웃에서 break-after, break-before, break-inside CSS 속성은 인쇄 페이지가 시작하거나 끝나는 위치를 제어합니다. 페이지 매김 또는 페이지 나누기라고도 합니다."
+  },
+  "page-lifecycle": {
+    "source": "The page lifecycle API helps you safely handle page suspensions or discards from memory. The freeze and resume events fire when the browser suspends or resumes a page from memory while the document.wasDiscarded property reports whether the page was reloaded after being dropped.",
+    "ko": "페이지 수명 주기 API는 페이지가 메모리에서 일시 중지되거나 폐기되는 상황을 안전하게 처리할 수 있게 합니다. 브라우저가 페이지를 일시 중지하거나 다시 실행하면 각각 freeze와 resume 이벤트가 발생하며, document.wasDiscarded 속성은 폐기 후 다시 로드됐는지 나타냅니다."
+  },
+  "page-orientation": {
+    "source": "The page-orientation CSS property sets the rotation of a page after pagination. This allows pages with the same size declaration to display with different orientations.",
+    "ko": "page-orientation CSS 속성은 페이지를 나눈 뒤 페이지의 회전을 지정합니다. 크기 선언이 같은 페이지를 서로 다른 방향으로 표시할 수 있습니다."
+  },
+  "page-selectors": {
+    "source": "The :first, :left, and :right pseudo-classes select pages based on their position in sequence after pagination.",
+    "ko": ":first, :left, :right 의사 클래스는 페이지를 나눈 뒤 페이지 순서에서의 위치를 기준으로 페이지를 선택합니다."
+  },
+  "page-setup": {
+    "source": "The @page CSS at-rule sets the page-specific dimensions and margins for content such as printed documents, ebooks, or slides.",
+    "ko": "@page CSS 앳 규칙은 인쇄 문서, 전자책, 슬라이드 같은 콘텐츠의 페이지별 크기와 여백을 지정합니다."
+  },
+  "page-transition-events": {
+    "source": "The pageshow and pagehide transition events fire when a document loads or unloads due to a navigation, such as clicking on a link on a page or the back button in a browser.",
+    "ko": "pageshow 및 pagehide 전환 이벤트는 링크를 클릭하거나 브라우저의 뒤로 버튼을 누르는 등 탐색으로 문서가 로드되거나 언로드될 때 발생합니다."
+  },
+  "page-visibility": {
+    "source": "The document.visibilityState and document.hidden properties tell you whether the page is visible to the user (for example, it's not minimized or in a background tab).",
+    "ko": "document.visibilityState와 document.hidden 속성은 페이지가 사용자에게 보이는지 알려 줍니다. 최소화됐거나 백그라운드 탭에 있으면 보이지 않는 상태입니다."
+  },
+  "page-visibility-state": {
+    "source": "A visibility-state performance entry measures the timing of page visibility state changes, such as when a tab is no longer visible or the user has switched to another app.",
+    "ko": "visibility-state 성능 항목은 탭이 보이지 않게 되거나 사용자가 다른 앱으로 전환하는 등 페이지의 표시 상태가 바뀐 시점을 측정합니다."
+  },
+  "paint": {
+    "source": "The paint() CSS function creates a custom image, drawn using a paint worklet, for an element's background or border.",
+    "ko": "paint() CSS 함수는 페인트 워크릿으로 요소의 배경이나 테두리에 사용할 사용자 정의 이미지를 그립니다."
+  },
+  "paint-order": {
+    "source": "The paint-order CSS property sets the z-order of strokes, fills, and (in SVG content) markers. For example, paint-order: markers stroke fill; draws the markers, then stroke on top of markers, then fill on top of both markers and stroke.",
+    "ko": "paint-order CSS 속성은 윤곽선, 채우기, SVG 표지를 그리는 순서를 지정합니다. 예를 들어 paint-order: markers stroke fill;은 표지, 그 위에 윤곽선, 마지막으로 둘 위에 채우기를 그립니다."
+  },
+  "paint-timing": {
+    "source": "A paint performance entry measures the duration of \"paint\" (also called \"render\") operations as a page loads. It measures the time to First Paint (FP) and First Contentful Paint (FCP), common metrics for perceived loading times.",
+    "ko": "paint 성능 항목은 페이지 로드 중의 페인트 또는 렌더링 작업 시간을 측정합니다. 체감 로딩 시간의 지표인 최초 페인트(FP)와 최초 콘텐츠 페인트(FCP)까지의 시간을 측정합니다."
+  },
+  "parse-html-unsafe": {
+    "source": "The Document.parseHTMLUnsafe() static method parses HTML into a DOM tree, much like the setHTMLUnsafe() DOM method inserts HTML into an existing tree. No sanitization applies, so never call it with user-provided strings.",
+    "ko": "Document.parseHTMLUnsafe() 정적 메서드는 HTML을 파싱해 DOM 트리를 만듭니다. 기존 트리에 HTML을 삽입하는 setHTMLUnsafe() DOM 메서드와 마찬가지로 입력을 정제하지 않으므로 사용자가 제공한 문자열로 호출하면 안 됩니다."
+  },
+  "partitioned-cookies": {
+    "source": "Partitioned cookies allow you to opt a cookie into partitioned storage, with a separate cookie jar per top-level site. Also known as Cookies Having Independent Partitioned State or CHIPS.",
+    "ko": "분할 쿠키는 최상위 사이트마다 별도의 쿠키 저장소를 사용하는 분할 저장을 쿠키에 적용할 수 있게 합니다. Cookies Having Independent Partitioned State(CHIPS)라고도 합니다."
+  },
+  "password-credentials": {
+    "source": "The PasswordCredential API represents a username and password.",
+    "ko": "PasswordCredential API는 사용자 이름과 비밀번호를 나타냅니다."
+  },
+  "path-shape": {
+    "source": "The path() CSS shape function creates a shape for clip-path, shape-outside, and the SVG attribute d.",
+    "ko": "path() CSS 도형 함수는 clip-path, shape-outside, SVG의 d 속성에서 사용할 도형을 만듭니다."
+  },
+  "payment-handler": {
+    "source": "The payment handler API registers a web application as a payment handler and responds to payment requests in the browser's user interface, rather than redirecting users to a separate site to complete a payment.",
+    "ko": "결제 처리기 API는 웹 앱을 결제 처리기로 등록하고 브라우저 사용자 인터페이스에서 결제 요청을 처리합니다. 사용자는 결제를 완료하기 위해 별도 사이트로 이동할 필요가 없습니다."
+  },
+  "payment-request": {
+    "source": "The PaymentRequest API prompts the user to make a payment through the browser's user interface.",
+    "ko": "PaymentRequest API는 브라우저 사용자 인터페이스에서 사용자에게 결제를 요청합니다."
+  },
+  "pdf-viewer": {
+    "source": "The navigator.pdfViewerEnabled property is a boolean for whether the browser navigates to and shows a PDF in the browser window or downloads the PDF.",
+    "ko": "navigator.pdfViewerEnabled 속성은 브라우저가 PDF를 브라우저 창에서 열어 표시할지 다운로드할지 나타내는 불리언 값입니다."
+  },
+  "performance": {
+    "source": "The performance global object and the PerformanceObserver API provide access to performance-related information for the current execution context.",
+    "ko": "performance 전역 객체와 PerformanceObserver API는 현재 실행 컨텍스트의 성능 정보에 접근할 수 있게 합니다."
+  },
+  "performancetiming": {
+    "source": "The window.performance.timing and window.performance.navigation APIs report performance timing information for events that occur during the loading and use of the current page.",
+    "ko": "window.performance.timing 및 window.performance.navigation API는 현재 페이지를 불러오고 사용하는 동안 발생한 이벤트의 성능 시간 정보를 보고합니다."
+  },
+  "periodic-background-sync": {
+    "source": "The periodic background synchronization API fires a recurring periodicsync event in a service worker. You can use this to update data in the background at regular intervals.",
+    "ko": "주기적 백그라운드 동기화 API는 서비스 워커에서 periodicsync 이벤트를 반복적으로 발생시킵니다. 백그라운드에서 일정한 간격으로 데이터를 갱신할 수 있습니다."
+  },
+  "permissions": {
+    "source": "The navigator.permissions API checks whether a permission, such as access to geolocation data, has been granted.",
+    "ko": "navigator.permissions API는 위치 정보 접근 같은 권한이 허용됐는지 확인합니다."
+  },
+  "permissions-policy": {
+    "source": "The Permissions-Policy HTTP response header and the allow attribute for <iframe> elements sets whether a policy-controlled feature, such as an API, may be used in a document.",
+    "ko": "Permissions-Policy HTTP 응답 헤더와 <iframe> 요소의 allow 속성은 API처럼 정책으로 제어하는 기능을 문서에서 사용할 수 있는지 지정합니다."
+  },
+  "physical-properties": {
+    "source": "The physical CSS properties, top, right, bottom, and left, set the inset position of an element relative to the corresponding side of a container determined by the element's position property.",
+    "ko": "top, right, bottom, left CSS 물리 속성은 요소의 position 속성이 정하는 컨테이너에서 해당하는 변을 기준으로 요소의 오프셋을 지정합니다."
+  },
+  "picture": {
+    "source": "The <picture> element is used for art direction in responsive images, where a different image is displayed based on the <source> element.",
+    "ko": "<picture> 요소는 반응형 이미지의 시각적 구성을 제어하며, <source> 요소에 따라 다른 이미지를 표시합니다."
+  },
+  "picture-in-picture": {
+    "source": "The picture-in-picture API allow websites to create a floating, always-on-top video window. Also known as PiP or pop-out video.",
+    "ko": "화면 속 화면 API는 웹사이트가 항상 위에 떠 있는 동영상 창을 만들 수 있게 합니다. PiP 또는 팝아웃 동영상이라고도 합니다."
+  },
+  "ping": {
+    "source": "The ping attribute for <a> elements sets a URL to send a POST request to when the <a> is clicked. This is typically used for outbound link reporting.",
+    "ko": "<a> 요소의 ping 속성은 사용자가 <a> 요소를 클릭할 때 POST 요청을 보낼 URL을 지정합니다. 주로 외부 링크 클릭을 기록하는 데 사용합니다."
+  },
+  "placeholder": {
+    "source": "The ::placeholder CSS pseudo-element selects help text in <input> and <textarea> elements when no value is set.",
+    "ko": "::placeholder CSS 의사 요소는 값이 없는 <input> 및 <textarea> 요소에 표시되는 안내 텍스트를 선택합니다."
+  },
+  "placeholder-shown": {
+    "source": "The :placeholder-shown CSS pseudo-element selects <input> and <textarea> elements when no value is set and the element's placeholder attribute is not empty. Not to be confused with ::placeholder, which selects the placeholder text itself.",
+    "ko": ":placeholder-shown CSS 의사 클래스는 값이 없고 placeholder 속성이 비어 있지 않은 <input> 및 <textarea> 요소를 선택합니다. ::placeholder는 안내 텍스트 자체를 선택합니다."
+  },
+  "png": {
+    "source": "The PNG (Portable Network Graphics) image format is a raster graphics file format with animation, alpha transparency, and lossless compression.",
+    "ko": "PNG(Portable Network Graphics)는 애니메이션, 알파 투명도, 무손실 압축을 지원하는 래스터 그래픽 파일 형식입니다."
+  },
+  "pointer-events": {
+    "source": "The pointer-events CSS property sets whether a user can interact with an element using a mouse, touch, or other pointing input device.",
+    "ko": "pointer-events CSS 속성은 마우스, 터치 또는 다른 포인팅 입력 기기로 요소와 상호작용할 수 있는지 지정합니다."
+  },
+  "pointer-events-api": {
+    "source": "Pointer events, such as pointerdown, and the PointerEvent API, represent general pointing inputs, from a wide range of devices, such as a mouse, pen or stylus, or touch with one or more fingers. Not to be confused with the pointer-events CSS property.",
+    "ko": "pointerdown 같은 포인터 이벤트와 PointerEvent API는 마우스, 펜이나 스타일러스, 한 손가락 또는 여러 손가락 터치 등 다양한 포인팅 입력을 나타냅니다. pointer-events CSS 속성과는 별개의 기능입니다."
+  },
+  "pointer-lock": {
+    "source": "Provides access to raw mouse movement by locking the target of mouse events to a single element and hiding the mouse cursor.",
+    "ko": "포인터 잠금은 마우스 이벤트의 대상을 한 요소로 고정하고 마우스 커서를 숨겨 마우스의 원시 이동 데이터를 읽을 수 있게 합니다."
+  },
+  "popover": {
+    "source": "The popover HTML attribute creates an overlay to display content on top of other page content. Popovers can be shown declaratively using HTML, or using the showPopover() method.",
+    "ko": "popover HTML 속성은 다른 페이지 콘텐츠 위에 내용을 표시할 오버레이를 만듭니다. HTML로 선언적으로 표시하거나 showPopover() 메서드로 열 수 있습니다."
+  },
+  "popover-hint": {
+    "source": "The popover=\"hint\" global HTML attribute creates a popover that is subordinate to popovers with a popover=\"auto\" attribute. You can use this to create tooltips that don't dismiss auto popovers.",
+    "ko": "popover=\"hint\" HTML 전역 속성은 popover=\"auto\" 속성을 가진 팝오버에 종속되는 팝오버를 만듭니다. 자동 팝오버를 닫지 않는 도구 설명을 만들 수 있습니다."
+  },
+  "portal": {
+    "source": "The <portal> HTML element embeds another page into the current page as a non-interactive preview.",
+    "ko": "<portal> HTML 요소는 현재 페이지에 다른 페이지를 상호작용할 수 없는 미리 보기로 삽입합니다."
+  },
+  "position": {
+    "source": "The position CSS property sets the origin position of an element to an element, the element's scrollport, or the viewport.",
+    "ko": "position CSS 속성은 요소의 배치 기준을 요소, 요소의 스크롤포트 또는 뷰포트로 지정합니다."
+  },
+  "postmessage": {
+    "source": "The postMessage() global method sends cross-origin messages to windows and workers, including popups and iframes. Also known as cross-document messaging.",
+    "ko": "postMessage() 전역 메서드는 팝업이나 iframe을 포함한 창과 워커에 출처가 다른 메시지를 보낼 수 있게 합니다. 문서 간 메시징이라고도 합니다."
+  },
+  "pre": {
+    "source": "The <pre> element represents a block element of preformatted text that is presented exactly as written, including all white space.",
+    "ko": "<pre> 요소는 공백을 포함해 작성한 그대로 표시하는 서식 지정 텍스트 블록을 나타냅니다."
+  },
+  "prefers-color-scheme": {
+    "source": "The prefers-color-scheme CSS media query sets styles based on the requested color scheme, light or dark.",
+    "ko": "prefers-color-scheme CSS 미디어 쿼리는 사용자가 요청한 밝은 색 또는 어두운 색 구성표에 따라 스타일을 적용합니다."
+  },
+  "prefers-contrast": {
+    "source": "The prefers-contrast CSS media query sets styles based on whether the user prefers more or less contrast, the difference between foreground and background colors.",
+    "ko": "prefers-contrast CSS 미디어 쿼리는 사용자가 전경색과 배경색의 대비를 높이거나 낮추길 원하는지에 따라 스타일을 적용합니다."
+  },
+  "prefers-reduced-data": {
+    "source": "The prefers-reduced-data CSS media query detects whether the user has a preference for using less network traffic. For example, you can use this media query to avoid loading large font files and use a system font instead.",
+    "ko": "prefers-reduced-data CSS 미디어 쿼리는 사용자가 네트워크 사용량을 줄이려는 설정을 선택했는지 확인합니다. 예를 들어 큰 글꼴 파일을 불러오는 대신 시스템 글꼴을 사용할 수 있습니다."
+  },
+  "prefers-reduced-motion": {
+    "source": "The prefers-reduced-motion CSS media query sets styles based on whether the user prefers to minimize the amount of non-essential animations on the device, such as scrolling, panning, zooming, and strobing.",
+    "ko": "prefers-reduced-motion CSS 미디어 쿼리는 사용자가 스크롤, 화면 이동, 확대·축소, 깜박임 등 필수적이지 않은 애니메이션을 줄이려는 설정을 선택했는지에 따라 스타일을 적용합니다."
+  },
+  "prefers-reduced-transparency": {
+    "source": "The prefers-reduced-transparency CSS media query sets styles based on whether the user prefers to reduce the amount of transparent effects on their device, for example to improve contrast and legibility.",
+    "ko": "prefers-reduced-transparency CSS 미디어 쿼리는 대비와 가독성 개선 등을 위해 사용자가 기기의 투명 효과를 줄이려는 설정을 선택했는지에 따라 스타일을 적용합니다."
+  },
+  "preloading-responsive-images": {
+    "source": "The imagesrcset and imagesizes attributes with the rel=\"preload\" attribute for the <link> HTML element starts fetching responsive images before they're found in the body of the document.",
+    "ko": "<link> HTML 요소에 rel=\"preload\"와 imagesrcset 및 imagesizes 속성을 지정하면 문서 본문에서 반응형 이미지가 발견되기 전에 가져오기를 시작합니다."
+  },
+  "presentation-api": {
+    "source": "The Presentation API shows or controls content on another display, such as a network-connected TV or projector.",
+    "ko": "Presentation API는 네트워크에 연결된 TV나 프로젝터 등 다른 디스플레이에서 콘텐츠를 표시하거나 제어합니다."
+  },
+  "preserves-pitch": {
+    "source": "The preservesPitch property for <audio> or <video> adjusts the pitch of audio to sound more natural when the playback rate is faster or slower than the default.",
+    "ko": "<audio> 또는 <video> 요소의 preservesPitch 속성은 재생 속도가 기본 속도보다 빠르거나 느릴 때 오디오가 자연스럽게 들리도록 음높이를 조정합니다."
+  },
+  "print": {
+    "source": "The window.print() method opens the browser's print dialog.",
+    "ko": "window.print() 메서드는 브라우저의 인쇄 대화상자를 엽니다."
+  },
+  "print-color-adjust": {
+    "source": "The print-color-adjust CSS property sets whether styles of printed pages should be adjusted to use less ink, in cases such as light text on a dark background.",
+    "ko": "print-color-adjust CSS 속성은 어두운 배경 위에 밝은 텍스트를 인쇄할 때처럼 잉크를 아끼기 위해 인쇄 페이지의 스타일을 조정할지 지정합니다."
+  },
+  "print-events": {
+    "source": "An alternative to @media print queries, the beforeprint and afterprint events allow you to change the page for printing and restore the page after printing.",
+    "ko": "beforeprint와 afterprint 이벤트는 @media print 쿼리를 대신해 인쇄 전에 페이지를 변경하고 인쇄가 끝나면 복원할 수 있게 합니다."
+  },
+  "private-click-measurement": {
+    "source": "The attributionsourceid and attributiondestination attributes for <a> elements measure clicks across websites without associating a click to a specific session. Not to be confused with attribution reporting. Also known as PCM.",
+    "ko": "<a> 요소의 attributionsourceid 및 attributiondestination 속성은 클릭을 개별 세션과 연결하지 않고 웹사이트 간 클릭을 측정합니다. 어트리뷰션 보고와는 별개의 기능이며 PCM이라고도 합니다."
+  },
+  "private-network-access": {
+    "source": "The Access-Control-Request-Private-Network: true and Access-Control-Allow-Private-Network: true HTTP request and response headers establish permission for websites to make requests to internal networks, such as to routers.",
+    "ko": "Access-Control-Request-Private-Network: true HTTP 요청 헤더와 Access-Control-Allow-Private-Network: true HTTP 응답 헤더는 웹사이트가 라우터 등 내부 네트워크 장치에 요청을 보낼 권한을 설정합니다."
+  },
+  "profiler": {
+    "source": "The Profiler API records data about the execution of a page, which you can send to a server for later analysis. Also known as self-profiling.",
+    "ko": "Profiler API는 페이지 실행에 관한 데이터를 기록하며, 나중에 분석할 수 있도록 서버로 보낼 수 있습니다. 자체 프로파일링이라고도 합니다."
+  },
+  "progress": {
+    "source": "The <progress> element displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+    "ko": "<progress> 요소는 작업 진행률을 나타내며, 대개 진행률 표시줄로 표시합니다."
+  },
+  "progress-function": {
+    "source": "The progress() CSS function returns a ratio for the relative position of one value between two other values, clamped between 0 and 1. You can use it to interpolate a value for other calculations.",
+    "ko": "progress() CSS 함수는 한 값이 두 값 사이에서 어느 위치에 있는지를 0과 1 사이로 제한된 비율로 반환합니다. 다른 계산에 필요한 값을 보간하는 데 사용할 수 있습니다."
   }
 }
