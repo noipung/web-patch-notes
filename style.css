@@ -250,5 +250,4 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .positions i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.32}
 .positions .current{opacity:1;background:var(--blue);transform:scale(1.35)}
 [data-event]:focus{outline:2px solid var(--blue);outline-offset:2px}
-.quickMore{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:14px;padding:9px 0;border-radius:8px;background:var(--bg);color:var(--blue);font-size:13px;font-weight:600}
-.quickMore:hover,.quickMore:focus-visible,[data-preview]:hover{background:var(--soft);color:var(--blue)}
+[data-preview]:hover{background:var(--soft)}

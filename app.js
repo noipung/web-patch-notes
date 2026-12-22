@@ -258,14 +258,12 @@ function render(){
  document.title=$('h1').textContent+' | Web Patch Notes'
 }
 const preview=$('#preview')
-let anchor=null,pinned=false,timer
+let anchor=null
 function hidePreview(restore=false){
- clearTimeout(timer)
  preview.hidden=true
  anchor?.setAttribute('aria-expanded','false')
  if(restore)anchor?.focus({preventScroll:true})
  anchor=null
- pinned=false
 }
 function positionPreview(){
  if(preview.hidden)return
@@ -308,8 +306,6 @@ function setupHistory(id,start){
   positionPreview()
  }
  function move(delta){
-  clearTimeout(timer)
-  pinned=true
   pos+=delta
   update()
   if(delta<0?prev.disabled:next.disabled)jump.focus({preventScroll:true})
@@ -329,16 +325,7 @@ function setupHistory(id,start){
  }
  update()
 }
-function expandPreview(){
- clearTimeout(timer)
- pinned=true
- preview.querySelector('.quickMore').remove()
- preview.querySelector('.quickDetails').hidden=false
- positionPreview()
- preview.querySelector('a').focus({preventScroll:true})
-}
-function showPreview(el,id,pin=false){
- if(pin&&anchor===el&&!pinned){expandPreview();return}
+function showPreview(el,id){
  hidePreview()
  anchor=el
  anchor.setAttribute('aria-expanded','true')
@@ -348,51 +335,31 @@ function showPreview(el,id,pin=false){
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${f.name}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
- <button class="quickMore">${histories.has(id)?'변경 이력 · 문서':'관련 문서'} ${icon('m6 9 6 6 6-6',16)}</button>
- <div class="quickDetails" hidden>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
  <button class="jump" aria-live="polite"></button>
  <button aria-label="다음 이력">${icon('m9 6 6 6-6 6',18)}</button>
  <div class="positions" aria-hidden="true"></div></div>
- <div class="quickLinks">${links.join('')}</div></div>`
- preview.querySelector('.quickMore').onclick=expandPreview
+ <div class="quickLinks">${links.join('')}</div>`
  setupHistory(id,all[el.dataset.event])
  preview.hidden=false
- if(pin)expandPreview()
- else positionPreview()
+ positionPreview()
+ preview.querySelector('a').focus({preventScroll:true})
 }
-function deferHide(){
- clearTimeout(timer)
- if(!pinned)timer=setTimeout(hidePreview,250)
-}
-$('main').addEventListener('pointerover',e=>{
- const el=e.target.closest('[data-preview]')
- if(pinned||!el||el.contains(e.relatedTarget)||e.pointerType!=='mouse')return
- clearTimeout(timer)
- if(el!==anchor)timer=setTimeout(()=>showPreview(el,el.dataset.preview),120)
-})
-$('main').addEventListener('pointerout',e=>{
- const el=e.target.closest('[data-preview]')
- if(el&&!el.contains(e.relatedTarget))deferHide()
-})
-preview.onpointerenter=()=>clearTimeout(timer)
-preview.onpointerleave=deferHide
 preview.onclick=e=>{if(e.target.closest('.quickTitle button'))hidePreview(true)}
 document.addEventListener('pointerdown',e=>{
  if(!preview.contains(e.target)&&!anchor?.contains(e.target))hidePreview()
 })
 document.addEventListener('focusin',e=>{
- if(pinned&&!preview.contains(e.target)&&!anchor?.contains(e.target))hidePreview()
+ if(anchor&&!preview.contains(e.target)&&!anchor?.contains(e.target))hidePreview()
 })
-window.addEventListener('scroll',()=>{if(!pinned)hidePreview()})
 window.addEventListener('resize',positionPreview)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!preview.hidden)hidePreview(pinned)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!preview.hidden)hidePreview(true)})
 $('main').onclick=e=>{
  const el=e.target.closest('[data-preview]')
  if(el){
-  if(el===anchor&&pinned)hidePreview()
-  else showPreview(el,el.dataset.preview,true)
+  if(el===anchor)hidePreview()
+  else showPreview(el,el.dataset.preview)
   return
  }
  const change=e.target.closest('[data-month]')
@@ -424,7 +391,7 @@ dlg.onclick=e=>{
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
-  showPreview($('#search'),result.dataset.result,true)
+  showPreview($('#search'),result.dataset.result)
  }else if(e.target===dlg)dlg.close()
 }
 document.onkeydown=e=>{if(e.key==='Escape')toggleMenu(false);if(!dlg.open&&e.target.tagName!=='INPUT'&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}
