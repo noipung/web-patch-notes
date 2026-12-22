@@ -83,17 +83,18 @@ function calendar(){
  const options=years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}년</option>`).join('')
  const cells=Array.from({length:12},(_,i)=>{
   const key=year+'-'+String(i+1).padStart(2,'0')
-  return `<button data-month="${key}" aria-pressed="${key===month}" ${months.includes(key)?'':'disabled'}>${i+1}월</button>`
+  const count=months.includes(key)?monthlyRows(key).length:null
+  return `<button data-month="${key}" aria-pressed="${key===month}" ${months.includes(key)?'':'disabled'}>${i+1}월<small>${count??""}</small></button>`
  }).join('')
  return `<div class="calendar"><label><select aria-label="연도 선택">${options}</select>${icon('m6 9 6 6 6-6',15)}</label>
  <div class="months">${cells}</div><div class="steps">${step(months[pos+1],'이전 기록 월','m15 6-6 6 6 6')}${step(months[pos-1],'다음 기록 월','m9 6 6 6-6 6')}</div>
  <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
 }
 const sections=['Baseline','브라우저 지원','부분 지원','실험 지원','개발','표준화','제안과 논의']
-function monthlyRows(){
+function monthlyRows(period=month){
  const merged=new Map()
  for(const e of all){
-  if(!e.d.startsWith(month)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
+  if(!e.d.startsWith(period)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
   const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
   const key=priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
@@ -196,15 +197,15 @@ function releaseRows(items){
   if(!stagesByNode.has(row.e.node))stagesByNode.set(row.e.node,[])
   stagesByNode.get(row.e.node).push(row)
  }
- return [...stagesByNode.values()].map(group=>`<div class="stageBlock"><div class="stageLabel">${stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
+ return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].e.node}"><div class="stageLabel">${stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
 }
 function feed(){
  const rows=monthlyRows()
  const html=sections.map((label,i)=>{
   const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
+  return items.length?`<section class="bucket" id="section-${i}"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
  }).join('')
- return `<h1>웹 패치노트</h1>${calendar()}<div class="filters">${techFilters()}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div><a class="scopeNote" href="#/about">웹 기능 ${ids.length}개 수록 · 분류 기준 ↗</a>
+ return `<h1 class="period">${month.slice(0,4)}년 ${+month.slice(5)}월 <small>${rows.length}건</small></h1>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
 }
 const ext=(url,label)=>!/^https?:\/\/[^\s"<>]+$/.test(url)?label:`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
@@ -225,6 +226,24 @@ for(const [k,names] of Object.entries(summary.audit.paths)){
  stages[k]=k==='W3C'?stages.spec:names.map(name=>[k==='TC39'&&name!=='연도판'?'Stage '+name:k==='Wasm'&&name!=='완료'?'Phase '+name:name,'공식 자료에 직접 연결되는 기록만 표시합니다.'])
  milestones[k]=names.map((_,i)=>milestones.spec[Math.min(i,3)])
 }
+function sidebar(){
+ const rows=monthlyRows()
+ const link=(id,name,count,path)=>count?`<button data-section="${id}">${icon(path,16)}${name}<small>${count}</small></button>`:''
+ const list=[1,2].map(n=>link('baseline-'+n,stages.baseline[n][0],rows.filter(r=>r.priority===0&&r.main.node===n).length,milestones.baseline[n])).join('')+
+ sections.slice(1).map((name,i)=>link('section-'+(i+1),name,rows.filter(r=>r.priority===i+1).length,[...milestones.browser].reverse().concat(milestones.spec[1],milestones.plan[0])[i])).join('')
+ return calendar()+'<div class="filters"><strong>기술</strong>'+techFilters()+'</div>'+(list?'<div class="outline"><strong>'+ +month.slice(5)+'월 소식</strong>'+list+'</div>':'')
+}
+let sectionJump
+function markSection(){
+ const buttons=[...document.querySelectorAll('[data-section]')]
+ if(!buttons.length)return
+ const atEnd=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1
+ if(sectionJump?.y!==scrollY||!sectionJump.button.isConnected)sectionJump=null
+ const current=sectionJump?.button||(atEnd?buttons.at(-1):null)||buttons.filter(b=>document.getElementById(b.dataset.section).getBoundingClientRect().top<=90).at(-1)||buttons[0]
+ for(const b of buttons)b.toggleAttribute('data-current',b===current)
+}
+window.addEventListener('scroll',markSection,{passive:true})
+window.addEventListener('resize',markSection)
 const menu=$('#menu')
 function toggleMenu(open){
  menu.setAttribute('aria-expanded',String(open))
@@ -232,7 +251,7 @@ function toggleMenu(open){
  menu.textContent=open?'✕':'☰'
 }
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
-$('nav').onclick=()=>toggleMenu(false)
+$('nav').onclick=e=>{if(e.target.closest('a'))toggleMenu(false)}
 function keyTable(keys){
  return `<table class="compat"><thead><tr><th>웹 호환성 키</th><th>Chrome</th><th>Firefox</th><th>Safari</th></tr></thead><tbody>${keys.map(k=>{
   const row=detail[k]||[]
@@ -265,6 +284,8 @@ function render(){
   else a.removeAttribute('aria-current')
  }
  $('main').innerHTML=page==='about'?about():page==='compat'?`<article><h1>웹 호환성 사전</h1><p>MDN 세부 문법별 지원 버전입니다. — 표시는 지원 버전 정보가 없는 경우입니다.</p><input type="search" id="keyQuery" placeholder="API, 요소, 속성 검색"><label><input type="checkbox" id="unlinked">그룹 미연결 항목만</label><div id="dictionary"></div></article>`:feed()
+ $('#explore').innerHTML=$('.period')?sidebar():''
+ markSection()
  if(page==='compat'){
   $('#keyQuery').oninput=updateKeys
   $('#unlinked').onchange=updateKeys
@@ -368,6 +389,7 @@ function showPreview(el,id){
 }
 preview.onclick=e=>{if(e.target.closest('.quickTitle button'))hidePreview(true)}
 document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('header')&&menu.getAttribute('aria-expanded')==='true')toggleMenu(false)
  if(!preview.contains(e.target)&&!anchor?.contains(e.target))hidePreview()
 })
 document.addEventListener('focusin',e=>{
@@ -382,18 +404,33 @@ $('main').onclick=e=>{
   else showPreview(el,el.dataset.preview)
   return
  }
- const change=e.target.closest('[data-month]')
- if(change&&change.dataset.month){month=change.dataset.month;render();return}
- const btn=e.target.closest('[data-tab]')
  if(e.target.hasAttribute('data-reset')){selected.clear();render()}
+}
+function refreshFeed(){
+ render()
+ scrollTo(0,0)
+ markSection()
+}
+$('#explore').onclick=e=>{
+ const section=e.target.closest('[data-section]')
+ if(section){
+  toggleMenu(false)
+  document.getElementById(section.dataset.section).scrollIntoView()
+  sectionJump={button:section,y:scrollY}
+  markSection()
+  return
+ }
+ const change=e.target.closest('[data-month]')
+ if(change&&change.dataset.month){month=change.dataset.month;toggleMenu(false);refreshFeed();return}
+ const btn=e.target.closest('[data-tab]')
  if(!btn)return
  const k=btn.dataset.tab
   if(k==='all')selected.clear()
   else if(!selected.delete(k))selected.add(k)
-  render()
+  refreshFeed()
   $(`[data-tab="${k}"]`).focus({preventScroll:true})
 }
-$('main').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];render()}}
+$('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
 const dlg=$('dialog'), input=$('dialog input')
 function search(){
  const q=qtext(input.value)
