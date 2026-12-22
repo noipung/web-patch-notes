@@ -1,0 +1,272 @@
+{
+  "anchor-positioning": {
+    "name": "CSS Anchor Positioning",
+    "description": "다른 요소를 기준으로 툴팁이나 팝오버의 위치를 지정할 수 있어요.",
+    "category": "레이아웃",
+    "trials": {
+      "Chrome": [
+        "Chrome 110",
+        "Chromium 110 소스에서 실험 플래그를 확인했습니다.",
+        "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      ],
+      "Firefox": [
+        "Nightly · 145",
+        "Firefox 145 소스에 Nightly 전용 활성화 조건이 있습니다.",
+        "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_145_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      ],
+      "Safari": [
+        "STP 플래그",
+        "Safari Technology Preview에서 확인된 기록입니다.",
+        "https://webkit.org/blog/16458/announcing-interop-2025/"
+      ]
+    },
+    "history": [
+      [
+        "2021-02-08",
+        "다른 요소를 기준으로 배치하는 방법 논의",
+        "https://github.com/w3c/csswg-drafts/issues/5952",
+        "plan",
+        0
+      ],
+      [
+        "2022-05-17",
+        "CSS Anchor Positioning 제안 소개",
+        "https://github.com/w3c/csswg-drafts/issues/7282",
+        "plan",
+        1
+      ],
+      [
+        "2022-09-16",
+        "편집 초안 작성 의결 기록",
+        "https://github.com/w3c/csswg-drafts/issues/7282#issuecomment-1249591201",
+        "plan",
+        2
+      ],
+      [
+        "2023-06-29",
+        "조사한 발행본에서 문법 확인",
+        "https://www.w3.org/TR/2023/WD-css-anchor-position-1-20230629/",
+        "spec",
+        1
+      ],
+      [
+        "2022-05-13",
+        "CSS Anchor Positioning · ChromeStatus 등록",
+        "https://chromestatus.com/feature/5124922471874560",
+        "dev",
+        0
+      ]
+    ]
+  },
+  "text-wrap-balance": {
+    "name": "text-wrap: balance",
+    "description": "여러 줄로 나뉜 제목의 줄 길이를 고르게 맞출 수 있어요.",
+    "category": "타이포그래피",
+    "trials": {
+      "Chrome": [
+        "Chrome 113",
+        "Chromium 113 소스에서 실험 플래그를 확인했습니다.",
+        "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      ],
+      "Firefox": [
+        "Nightly · 120",
+        "Firefox 120 소스에 Nightly 전용 활성화 조건이 있습니다.",
+        "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_120_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      ],
+      "Safari": null
+    },
+    "history": [
+      [
+        "2013-01-30",
+        "Adobe의 Balance Text 제안",
+        "https://lists.w3.org/Archives/Public/www-style/2013Jan/0597.html",
+        "plan",
+        1
+      ],
+      [
+        "2015-09-22",
+        "조사한 발행본에서 문법 확인",
+        "https://www.w3.org/TR/2015/WD-css-text-4-20150922/",
+        "spec",
+        1
+      ]
+    ]
+  },
+  "sibling-count": {
+    "name": "sibling-index()",
+    "description": "형제 요소 중 현재 요소가 몇 번째인지 CSS에서 읽을 수 있어요.",
+    "category": "함수",
+    "trials": {
+      "Chrome": [
+        "Chrome 137",
+        "Chromium 137 소스에서 실험 플래그를 확인했습니다.",
+        "https://raw.githubusercontent.com/chromium/chromium/137.0.7151.55/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      ],
+      "Firefox": [
+        "Nightly · 153",
+        "Firefox 153 소스에 Nightly 전용 활성화 조건이 있습니다.",
+        "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      ],
+      "Safari": [
+        "STP 플래그",
+        "Safari Technology Preview에서 확인된 기록입니다.",
+        "https://bugs.webkit.org/show_bug.cgi?id=294895"
+      ]
+    },
+    "history": [
+      [
+        "2017-10-13",
+        "형제 요소의 순서를 구하는 함수 논의",
+        "https://github.com/w3c/csswg-drafts/issues/1869",
+        "plan",
+        0
+      ],
+      [
+        "2019-12-04",
+        "sibling-count()와 sibling-index() 제안",
+        "https://github.com/w3c/csswg-drafts/issues/4559",
+        "plan",
+        1
+      ],
+      [
+        "2023-07-19",
+        "CSS Values 5에 추가하기로 의결한 기록",
+        "https://github.com/w3c/csswg-drafts/issues/4559#issuecomment-1642880894",
+        "plan",
+        2
+      ],
+      [
+        "2024-09-03",
+        "조사한 발행본에서 문법 확인",
+        "https://www.w3.org/TR/2024/WD-css-values-5-20240903/",
+        "spec",
+        1
+      ],
+      [
+        "2025-02-27",
+        "CSS sibling-index() and sibling-count() · ChromeStatus 등록",
+        "https://chromestatus.com/feature/6225478530367488",
+        "dev",
+        0
+      ]
+    ]
+  },
+  "has": {
+    "name": ":has()",
+    "description": "특정 자식이나 형제 요소가 있는 요소를 선택할 수 있어요.",
+    "category": "선택자",
+    "trials": {
+      "Chrome": [
+        "Chrome 101",
+        "Chromium 101 소스에서 실험 플래그를 확인했습니다.",
+        "https://raw.githubusercontent.com/chromium/chromium/101.0.4951.41/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      ],
+      "Firefox": [
+        "Firefox 103",
+        "Firefox 103의 설정 플래그가 과거 호환성 기록에 남아 있습니다.",
+        "https://github.com/mdn/browser-compat-data/commit/bbd7f7616a622c0326b65bac15ca2e301c46765e"
+      ],
+      "Safari": [
+        "STP 137",
+        "Safari Technology Preview에서 확인된 기록입니다.",
+        "https://webkit.org/blog/13096/css-has-pseudo-class/"
+      ]
+    },
+    "history": [
+      [
+        "1999-11-30",
+        "부모 선택자에 대한 선행 논의",
+        "https://lists.w3.org/Archives/Public/www-style/1999Nov/0241.html",
+        "plan",
+        0
+      ],
+      [
+        "2014-01-27",
+        ":has() 문법 논의",
+        "https://lists.w3.org/Archives/Public/www-style/2014Jan/0607.html",
+        "plan",
+        1
+      ],
+      [
+        "2014-02-19",
+        ":has() 채택 의결",
+        "https://lists.w3.org/Archives/Public/www-style/2014Feb/0617.html",
+        "plan",
+        2
+      ],
+      [
+        "2018-02-01",
+        "조사한 발행본에서 문법 확인",
+        "https://www.w3.org/TR/2018/WD-selectors-4-20180201/",
+        "spec",
+        1
+      ],
+      [
+        "2021-05-11",
+        ":has() pseudo class · ChromeStatus 등록",
+        "https://chromestatus.com/feature/5794378545102848",
+        "dev",
+        0
+      ]
+    ]
+  },
+  "nesting": {
+    "name": "CSS Nesting",
+    "description": "스타일 규칙 안에 다른 규칙을 중첩해 선택자의 반복을 줄일 수 있어요.",
+    "category": "문법",
+    "trials": {
+      "Chrome": [
+        "Chrome 110",
+        "Chromium 110 소스에서 실험 플래그를 확인했습니다.",
+        "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      ],
+      "Firefox": [
+        "Nightly · 115",
+        "Firefox 115 소스에 Nightly 전용 활성화 조건이 있습니다.",
+        "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_115_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      ],
+      "Safari": [
+        "STP 162",
+        "Safari Technology Preview에서 확인된 기록입니다.",
+        "https://webkit.org/blog/13813/try-css-nesting-today-in-safari-technology-preview/"
+      ]
+    },
+    "history": [
+      [
+        "2012-01-09",
+        "선택자 중첩에 대한 선행 논의",
+        "https://lists.w3.org/Archives/Public/www-style/2012Jan/0382.html",
+        "plan",
+        0
+      ],
+      [
+        "2018-07-05",
+        "편집 초안 작성 의결 기록",
+        "https://github.com/w3c/csswg-drafts/issues/998#issuecomment-402672406",
+        "plan",
+        2
+      ],
+      [
+        "2021-08-31",
+        "조사한 발행본에서 문법 확인",
+        "https://www.w3.org/TR/2021/WD-css-nesting-1-20210831/",
+        "spec",
+        1
+      ],
+      [
+        "2023-10-02",
+        "Relaxed CSS Nesting · ChromeStatus 등록",
+        "https://chromestatus.com/feature/5070369895743488",
+        "dev",
+        0
+      ],
+      [
+        "2022-10-03",
+        "CSS Nesting · ChromeStatus 등록",
+        "https://chromestatus.com/feature/5800613594529792",
+        "dev",
+        0
+      ]
+    ]
+  }
+}
