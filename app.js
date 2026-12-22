@@ -164,10 +164,13 @@ const techMark=k=>`<small class="techMark tech-${k}" title="${techNames[k]||'미
 function marksFor(id){
  return data[id].technologies.length?data[id].technologies:['other']
 }
-function featureName(id,at=date){
- const {name,signals}=data[id]
- if(!signals?.threshold||signals.threshold.slice(0,10)>at)return name
- return `<svg class="flame" width="15" height="16" viewBox="0 0 20 22" role="img" aria-label="개발자 관심도 50표 이상"><title>50표 달성 · ${signals.threshold.slice(0,10)}</title><path fill="#f36522" d="M9 1c1 6-7 8-7 13a8 8 0 0 0 16 0c0-3-1-5-3-7 0 2-1 3-2 4 1-4-1-8-4-10Z"/><path fill="#ffcc59" d="M10 11c0 3-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7Z"/></svg>${name}`
+function featureName(id,at){
+ return flame(id,at)+data[id].name
+}
+function flame(id,at=date){
+ const {signals}=data[id]
+ if(!signals?.threshold||signals.threshold.slice(0,10)>at)return ''
+ return `<svg class="flame" width="15" height="16" viewBox="0 0 20 22" role="img" aria-label="개발자 관심도 50표 이상"><title>50표 달성 · ${signals.threshold.slice(0,10)}</title><path fill="#f36522" d="M9 1c1 6-7 8-7 13a8 8 0 0 0 16 0c0-3-1-5-3-7 0 2-1 3-2 4 1-4-1-8-4-10Z"/><path fill="#ffcc59" d="M10 11c0 3-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7Z"/></svg>`
 }
 function feedLink(main,body,cls='eventName',group){
  const {id,index}=main
@@ -333,8 +336,8 @@ function historySteps(id){
  }
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
-function previewTitle(id,at){
- const name=featureName(id,at)
+function previewTitle(id){
+ const name=data[id].name
  return data[id].mdn?ext(data[id].mdn,name):name
 }
 function setupHistory(id,initialEvent){
@@ -348,7 +351,7 @@ function setupHistory(id,initialEvent){
  const visible=Math.min(7,dots.length)
  function update(){
   const {main:e,events}=steps[pos]
-  if(initialEvent)preview.querySelector('#previewName').innerHTML=previewTitle(id,e.d)
+  if(initialEvent&&data[id].signals)preview.querySelector('.interestLabel').innerHTML=flame(id,e.d)+'개발자 관심도'
   const chips=releaseChips(events)
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
@@ -401,7 +404,7 @@ function showPreview(el,id){
  const links=[f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
- ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수">개발자 관심도 <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
+ ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
