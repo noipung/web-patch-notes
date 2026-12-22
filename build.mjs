@@ -5,6 +5,7 @@ const {features,keys,releases,versions,time}=load('catalog')
 const date=time.slice(0,10)
 const metrics=load('metrics'),pub=load('publications'),anchors=load('anchors')
 const {drafts}=load('platform'), {matches}=load('chromium')
+const engine=load('engine-flags')
 const issues=load('proposals')
 const archived=load('bcd-samples'),legacy=load('legacy')
 const desktop={chrome:'Chrome',firefox:'Firefox',safari:'Safari'}
@@ -61,6 +62,7 @@ for(const [id,f] of Object.entries(features)){
  const status=f.baseline||'limited'
  const events=[],notes=[],trials={},history=[...standards]
  const support=[],positions=(m.vendor_positions||[]).filter(v=>safe(v.url))
+ const chromium=engine.evidence.filter(r=>r.id===id).sort((a,b)=>parseInt(a.version)-parseInt(b.version))
  const article=matches.filter(r=>r.official&&r.feature===id)
  const proposals=[...new Set(article.map(r=>r.proposal).filter(safe))]
  for(const r of article)if(exact(r.created?.slice(0,10)))history.push([r.created.slice(0,10),r.name+' · ChromeStatus 등록','https://chromestatus.com/feature/'+r.id,'dev',0])
@@ -84,18 +86,32 @@ for(const [id,f] of Object.entries(features)){
     const desc=[msg,r.stop&&r.stop+'부터 이 기록 종료',r.flags?.map(x=>x.name).join(', '),r.notes].filter(Boolean).join(' · ')
     const at=releases[b][r.start]
     notes.push({name,node,key:r.key,version:r.start,desc,source})
-    if(exact(at))events.push([at,msg,source,'browser',node])
+    if(exact(at)){
+     const prior=events.find(r=>r[0]===at&&r[4]===node&&r[1].startsWith(name+' '))
+     if(!prior)events.push([at,msg,source,'browser',node])
+     else prior[1]=name+' '+r.start+' · 세부 문법 '+notes.filter(n=>n.name===name&&n.node===node&&releases[b][n.version]===at).length+'개 '+title
+    }
     if(node===1&&!trials[name])trials[name]=[String(r.start),desc,source]
    }
   }
   check('지원 버전 표기',pair,version)
   check('정확한 버전 출시일',pair,exact(d))
   check('버전 표기 중 정확한 출시일',pair,exact(d),!!version)
-  check('실험 플래그 기록',pair,flags.length)
+  if(b==='chrome'){
+   const seen=new Set()
+   for(const r of chromium){
+    if(seen.has(r.name))continue
+    seen.add(r.name)
+    const desc=r.title+' · '+r.name+' 실험 설정 확인 (Chromium '+r.version+' 소스 표본)'
+    notes.push({name,node:1,key:r.name,version:r.version,desc,source:r.source})
+    trials[name]??=['Chrome '+parseInt(r.version),desc,r.source]
+   }
+  }
+  check('실험 플래그 기록',pair,!!trials[name])
   check('부분 지원 기록',pair,partial.length)
   check('안정판 WPT',pair,wpt!=null)
   check('실험판 WPT',pair,Number.isFinite(m.wpt?.experimental?.[b]?.score))
-  pairs.push({id,b,version,date:d,flags:flags.length,partial:partial.length,wpt})
+  pairs.push({id,b,version,date:d,flags:notes.filter(r=>r.name===name&&r.node===1).length,partial:partial.length,wpt})
  }
 
  for(const link of proposals){
@@ -114,7 +130,7 @@ for(const [id,f] of Object.entries(features)){
  'ChromeStatus 공식 연결':article.length,'ChromeStatus 등록일':history.some(r=>r[3]==='dev'),
  '최초 공개 제안 링크':proposals.length,'CSSWG 이슈 등록일':history.some(r=>r[3]==='plan'),
  'CSSWG 의결 댓글':history.some(r=>r[3]==='plan'&&r[4]===2),
- '브라우저 개발사 입장':positions.length,'Chrome 일일 사용 지표':ratio!=null,
+ '개발사 입장 논의 링크':positions.length,'개발사 입장 표기':positions.some(p=>p.position),'Chromium 실험 설정 일치':chromium.length,'Chrome 일일 사용 지표':ratio!=null,
  '안정판 WPT 1종 이상':support.some(r=>r[2]!=null),'안정판 WPT 3종':support.every(r=>r[2]!=null),
  '실험 플래그 1종 이상':notes.some(r=>r.node===1),'부분 지원 1종 이상':notes.some(r=>r.node===2)
  }
@@ -122,6 +138,7 @@ for(const [id,f] of Object.entries(features)){
  check('Newly 정확한 날짜',id,exact(f.baseline_low_date),!!f.baseline)
  check('Widely 정확한 날짜',id,exact(f.baseline_high_date),status==='high')
  // Only use pre-existing editorial material after measuring the automated results.
+ const autoCount=history.length+events.length
  const old=legacy[id]
  if(old){
   for(const r of old.history)if(!history.some(e=>e[2]===r[2]||e[0]===r[0]&&e[3]===r[3]))history.push(r)
@@ -129,7 +146,7 @@ for(const [id,f] of Object.entries(features)){
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:old?.description||f.description,category:old?.category||f.group?.join(', ')||'CSS',status,
-  history,events,trials,support,usage:ratio,notes,css,spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
+  autoCount,history,events,trials,support,usage:ratio,notes,css,spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date,legacy:!!old}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
@@ -141,9 +158,7 @@ for(const [k,obj] of Object.entries(keys)){
 const allEvents=Object.values(data).flatMap(f=>[...f.events,...f.history]).filter(r=>exact(r[0]))
 const summary={failed:Object.values(anchors).filter(r=>r.error).length,date,versions,features:Object.keys(features).length,keys:Object.keys(keys).length,linked:Object.keys(keys).filter(k=>allKeys.has(k)).length,
  counts:Object.fromEntries(['limited','low','high'].map(t=>[t,Object.values(data).filter(f=>f.status===t).length])),
- events:allEvents.length,days:new Set(allEvents.map(r=>r[0])).size,stats}
+ autoEvents:Object.values(data).reduce((n,f)=>n+f.autoCount,0),events:allEvents.length,days:new Set(allEvents.map(r=>r[0])).size,stats}
 writeFileSync('coverage.json',JSON.stringify({summary,missing,pairs},null,2)+'\n')
 writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail})+'\n')
 console.log(summary)
-
-

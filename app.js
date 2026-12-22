@@ -48,7 +48,7 @@ const stages={
  plan:[['선행 논의','같은 문제를 다룬 이른 기록입니다.'],['구체안 논의','구체적인 문법이나 동작을 제안하고 검토합니다.'],['CSSWG 의결','CSS 작업반이 문법을 채택하거나 초안 작업에 합의합니다.']],
  spec:[['ED','Editor’s Draft · 편집자가 수시로 갱신하는 초안입니다.'],['WD','Working Draft · W3C가 공개한 작업 초안입니다. 날짜는 조사한 발행본에서 문법을 확인한 시점입니다.'],['CR','Candidate Recommendation · 구현과 테스트로 명세를 검증하는 후보 권고안입니다.'],['REC','Recommendation · W3C가 공식 표준으로 채택한 권고안입니다.']],
  baseline:[['Limited','Limited availability · Baseline 대상 브라우저 중 지원하지 않는 곳이 있습니다.'],['Newly','Newly available · 대상 브라우저 모두에서 사용할 수 있습니다.'],['Widely','Widely available · 공통 지원 후 30개월이 지났습니다.']],
- browser:[['개발 진행','개발이 진행된 단계입니다. 표시한 날짜는 개발 기록 등록일입니다. 실제 구현 시작일과 다를 수 있습니다.'],['실험 지원','실험 채널 또는 플래그 기록입니다. 표시한 버전은 확인한 표본이며 최초 지원 버전과 다를 수 있습니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','기능 그룹을 기본 설정에서 지원하는 버전의 출시일입니다.']]
+ browser:[['개발 진행','개발이 진행된 단계입니다. 표시한 날짜는 개발 기록 등록일입니다. 실제 구현 시작일과 다를 수 있습니다.'],['실험 지원','실험 채널 또는 플래그 기록입니다. 해당 그룹의 일부 문법일 수 있으며 최초 지원 버전과 다를 수 있습니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','기능 그룹을 기본 설정에서 지원하는 버전의 출시일입니다.']]
 }
 const milestones={
  plan:['M3 4h18v12H9l-6 5zM7 8h10M7 12h6','M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0v1H8z','M3 12l5 5L21 4M12 17l2 2 8-9'],
@@ -84,12 +84,12 @@ function feature(id){
  const browsers=f.support.map(([b,v])=>{
   const list=events.filter(e=>e[3]==='browser'&&e[1].startsWith(b+' '))
   const release=list.find(e=>e[4]===3)||(v?[v,'지원 버전 표기 · 정확한 출시일 미확인',f.url]:null)
-  const dev=b==='Chrome'?history.find(e=>e[3]==='dev'):null
-  const partial=f.notes.find(r=>r.name===b&&r.node===2)
+  const dev=b==='Chrome'?history.filter(e=>e[3]==='dev').sort((a,b)=>a[0].localeCompare(b[0]))[0]:null
+  const partial=f.notes.filter(r=>r.name===b&&r.node===2).sort((a,b)=>parseFloat(a.version)-parseFloat(b.version))[0]
   const rows=[dev,f.trials[b],partial?[partial.version,partial.desc,partial.source]:null,release]
   return track(b,'browser',rows,latest(rows))
  }).join('')
- const scope='데스크톱 기능 그룹 기준 · ≤는 해당 버전 이전부터 지원했을 수 있습니다.'
+ const scope='데스크톱 그룹 기준 · ≤는 해당 버전까지 지원 확인, —는 지원 버전 또는 측정값 미확인'
  return `<section class="feature">
  <div class="heading"><h1>${f.name}</h1>${badge(f.status)}</div>
  <p>${f.description}</p>
@@ -136,7 +136,7 @@ function sources(f){
  const references=[
  ...f.specs.map((u,i)=>ext(u,'명세 '+(i+1))),...f.modules.map(m=>ext('https://www.w3.org/standards/history/'+m+'/',m+' 발행 이력')),
  ...f.mdn.map(u=>ext(u,'MDN '+u.split('/').at(-1))),
- ...f.proposals.map((u,i)=>ext(u,'관련 제안 '+(i+1))),...f.positions.map(p=>ext(p.url,p.vendor+' · '+p.position))]
+ ...f.proposals.map((u,i)=>ext(u,'관련 제안 '+(i+1))),...f.positions.map(p=>ext(p.url,p.vendor+' · '+(p.position||'관련 논의')))]
  return `<details><summary>추가 브라우저와 실험판 WPT</summary><p>${f.misc.map(([b,v,d])=>b+' '+v+(d?' ('+d+')':'')).join(' · ')||'추가 기록 없음'}</p><p>${f.support.map(([b,,,v])=>b+' '+(v==null?'—':v+'%')).join(' · ')}</p></details>
  <details><summary>세부 문법별 지원 · ${f.css.length}</summary>${keyTable(f.css)}</details>
  ${f.notes.length?`<details><summary>실험·부분 지원 기록 · ${f.notes.length}</summary>${f.notes.map(n=>'<p>'+ext(n.source,n.desc)+'</p>').join('')}</details>`:''}
@@ -148,7 +148,7 @@ function about(){
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>집계 방법</h2><p>기능별 비율과 데스크톱 브라우저 3종 조합별 비율을 구분했습니다. 실험·부분 지원 수치는 근거가 있는 비율입니다. 기록이 없다고 단계를 건너뛰었다는 뜻은 아닙니다. 실험판 WPT는 테스트 채널의 점수입니다.</p>
  <p>명세는 발행본의 동일한 문서 식별자가 확인된 경우만 단계에 표시합니다. 과거 발행본 ${summary.failed}건은 요청 제한 등으로 확인하지 못했습니다. 의결은 관련 이슈의 의결 댓글 게시일이며 기능 전체의 채택일과 다를 수 있습니다.</p>
- <p>기존 5개 기능의 별도 조사 기록은 자동 집계에서 제외했습니다. 패치노트는 정확한 날짜가 있는 소식만 표시합니다. 사용 지표는 Chrome 관측값입니다.</p>
+ <p>전체 ${summary.events}건 가운데 자동으로 연결한 소식은 ${summary.autoEvents}건입니다. 기존 5개 기능의 별도 조사 기록은 자동 집계에서 제외했습니다. 패치노트는 정확한 날짜가 있는 소식만 표시합니다. 사용 지표는 Chrome 관측값입니다.</p>
  <div class="refs">${ext('https://github.com/web-platform-dx/web-features','web-features')}${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}${ext('https://webstatus.dev/','WebStatus')}${ext('https://chromestatus.com/','ChromeStatus')}${ext('https://www.w3.org/TR/','W3C')}</div></article>`
 }
 function updateKeys(){
@@ -198,7 +198,10 @@ $('main').onclick=e=>{
 $('main').onchange=e=>{if(e.target.tagName==='SELECT'){limit=60;year=e.target.value;render()}}
 const dlg=$('dialog'), input=$('dialog input')
 function search(){
- const hits=ids.filter(i=>[data[i].name,data[i].category,data[i].description,i,...data[i].css].join(' ').toLowerCase().includes(qtext(input.value)))
+ const q=qtext(input.value)
+ const hits=ids.filter(i=>[data[i].name,data[i].category,data[i].description,i,...data[i].css].join(' ').toLowerCase().includes(q))
+ const rank=i=>[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
+ hits.sort((a,b)=>rank(a)-rank(b))
  $('#matches').innerHTML=hits.map(i=>link(i,data[i].name+arrow)).join('')||'<p>일치하는 기능이 없습니다.</p>'
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
