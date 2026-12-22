@@ -164,10 +164,10 @@ const techMark=k=>`<small class="techMark tech-${k}" title="${techNames[k]||'미
 function marksFor(id){
  return data[id].technologies.length?data[id].technologies:['other']
 }
-function featureName(id){
+function featureName(id,at=date){
  const {name,signals}=data[id]
- if(!signals||signals.upvotes<50)return name
- return `<svg class="flame" width="15" height="16" viewBox="0 0 20 22" role="img" aria-label="개발자 관심도 50표 이상"><title>개발자 관심도 ${signals.upvotes}표</title><path fill="#f36522" d="M9 1c1 6-7 8-7 13a8 8 0 0 0 16 0c0-3-1-5-3-7 0 2-1 3-2 4 1-4-1-8-4-10Z"/><path fill="#ffcc59" d="M10 11c0 3-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7Z"/></svg>${name}`
+ if(!signals?.threshold||signals.threshold.slice(0,10)>at)return name
+ return `<svg class="flame" width="15" height="16" viewBox="0 0 20 22" role="img" aria-label="개발자 관심도 50표 이상"><title>50표 달성 · ${signals.threshold.slice(0,10)}</title><path fill="#f36522" d="M9 1c1 6-7 8-7 13a8 8 0 0 0 16 0c0-3-1-5-3-7 0 2-1 3-2 4 1-4-1-8-4-10Z"/><path fill="#ffcc59" d="M10 11c0 3-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7Z"/></svg>${name}`
 }
 function feedLink(main,body,cls='eventName',group){
  const {id,index}=main
@@ -175,7 +175,7 @@ function feedLink(main,body,cls='eventName',group){
  return `<button class="${cls}" data-preview="${id}" data-event="${index}" aria-haspopup="dialog" aria-expanded="false">${marks}${body}</button>`
 }
 function featureList(items){
- const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
@@ -191,7 +191,7 @@ const eventTitle=e=>e.t==='dev'&&e.url.includes('chromestatus.com')?'Chrome · '
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
   const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
-  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
+  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id,e.d))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }
 function releaseRows(items){
@@ -277,7 +277,7 @@ function about(){
  <table><thead><tr><th>경로</th><th>근거 / 대상</th><th>시점 확인</th></tr></thead><tbody>${Object.entries(summary.audit.groups).map(([k,g])=>`<tr><th>${pathLabels[k]||k}</th><td>${g.any} / ${g.total} · ${(100*g.any/g.total).toFixed(1)}%</td><td>${g.dated}</td></tr><tr><td colspan="3">${summary.audit.paths[k].map((n,i)=>n+' '+g.steps[i]+'건').join(' · ')}</td></tr>`).join('')}</tbody></table>
  <p>${summary.audit.full?`표준화 추가 조회 오류 ${summary.audit.errors.length}건`:"공식 목록 및 저장된 문서 표본 기준 · 추가 원문 조회 미완료"} · TC39 대조 연도판 ${summary.audit.years}개</p><h2>요청 실패 기록</h2><p>${Object.entries(summary.errors||{}).map(([k,n])=>k+' '+n+'건').join(' · ')}</p><h2>집계 방법</h2><p>기능별 또는 기능과 데스크톱 브라우저 3종의 조합별로 계산했습니다. Newly와 Widely 날짜는 각각 해당 단계에 도달한 기능 기준입니다. W3C 발행본과 CSSWG 의결 등은 해당 절차가 없는 기술도 전체 분모에 포함합니다. 실험·부분 지원 수치는 근거가 있는 비율입니다. 기록이 없다고 단계를 건너뛰었다는 뜻은 아닙니다. MDN 분기별 표본 ${summary.samples}개와 Chromium 소스 표본 ${summary.chromiumSamples}개를 대조했습니다. 실험판 WPT는 테스트 채널의 점수입니다.</p>
  <p>W3C 발행 단계는 발행본의 동일한 문서 식별자가 확인된 경우만 단계에 표시합니다. 과거 발행본 ${summary.failed}건은 요청 오류로 확인하지 못했습니다. 의결은 관련 이슈의 의결 댓글 게시일이며 기능 전체의 채택일과 다를 수 있습니다.</p>
- <p>전체 ${summary.events}건 가운데 자동으로 연결한 소식은 ${summary.autoEvents}건입니다. 기존 5개 기능의 별도 조사 기록은 자동 집계에서 제외했습니다. 패치노트는 정확한 날짜가 있는 소식만 표시합니다. 사용 지표는 Chrome 관측값입니다.</p>
+ <p>전체 ${summary.events}건 가운데 자동으로 연결한 소식은 ${summary.autoEvents}건입니다. 기존 5개 기능의 별도 조사 기록은 자동 집계에서 제외했습니다. 패치노트는 정확한 날짜가 있는 소식만 표시합니다. 불꽃은 Developer Signals의 종료 이슈를 포함해 한 이슈에서 50번째 추천이 확인된 날(UTC)부터 표시합니다. 툴팁의 표 수는 수집 시점의 누적값입니다. 사용 지표는 Chrome 관측값입니다.</p>
  <div class="refs">${ext('https://github.com/web-platform-dx/web-features','web-features')}${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}${ext('https://webstatus.dev/','WebStatus')}${ext('https://chromestatus.com/','ChromeStatus')}${ext('https://www.w3.org/TR/','W3C')}</div></article>`
 }
 function updateKeys(){
@@ -333,17 +333,18 @@ function historySteps(id){
  }
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
-function setupHistory(id,start){
+function setupHistory(id,initialEvent){
  const steps=historySteps(id)
  const box=preview.querySelector('.quickHistory')
  if(!steps.length){box.remove();return}
- let pos=start?steps.findIndex(s=>s.events.includes(start)):steps.length-1
+ let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
  const track=box.querySelector('.positions')
  const dots=steps.map(()=>track.appendChild(document.createElement('i')))
  const visible=Math.min(7,dots.length)
  function update(){
   const {main:e,events}=steps[pos]
+  if(initialEvent)preview.querySelector('#previewName').innerHTML=featureName(id,e.d)
   const chips=releaseChips(events)
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
@@ -396,7 +397,7 @@ function showPreview(el,id){
  const links=[f.mdn&&ext(f.mdn,'MDN'),f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${featureName(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
- ${f.signals?`<div class="interest" title="${date} 수집 기준">개발자 관심도 <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}</div>`:''}
+ ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수">개발자 관심도 <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>

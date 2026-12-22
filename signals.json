@@ -1,0 +1,2325 @@
+{
+  "abs-sign": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/165",
+    "upvotes": 0,
+    "closed": true
+  },
+  "accent-color": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/146",
+    "upvotes": 32,
+    "closed": false
+  },
+  "active-view-transition": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/243",
+    "upvotes": 1,
+    "closed": true
+  },
+  "alignment-baseline": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/15",
+    "upvotes": 6,
+    "closed": true
+  },
+  "alpha": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/909",
+    "upvotes": 5,
+    "closed": true
+  },
+  "alternative-style-sheets": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/13",
+    "upvotes": 9,
+    "closed": false
+  },
+  "ambient-light": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/292",
+    "upvotes": 5,
+    "closed": false
+  },
+  "anchor-positioning": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/245",
+    "upvotes": 285,
+    "closed": true,
+    "threshold": "2025-12-12T15:30:21Z"
+  },
+  "anchor-positioning-animations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/905",
+    "upvotes": 4,
+    "closed": false
+  },
+  "anchor-positioning-transforms": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/860",
+    "upvotes": 28,
+    "closed": false
+  },
+  "app-file-handlers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/173",
+    "upvotes": 18,
+    "closed": false
+  },
+  "app-launch-handler": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/190",
+    "upvotes": 28,
+    "closed": false
+  },
+  "app-migration": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/563",
+    "upvotes": 1,
+    "closed": false
+  },
+  "app-protocol-handlers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/157",
+    "upvotes": 7,
+    "closed": false
+  },
+  "app-share-targets": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/107",
+    "upvotes": 17,
+    "closed": false
+  },
+  "app-shortcuts": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/124",
+    "upvotes": 5,
+    "closed": false
+  },
+  "arianotify": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/423",
+    "upvotes": 22,
+    "closed": true
+  },
+  "async-iterable-streams": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/191",
+    "upvotes": 8,
+    "closed": true
+  },
+  "atomics-wait-async": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/136",
+    "upvotes": 0,
+    "closed": true
+  },
+  "attr": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/293",
+    "upvotes": 135,
+    "closed": true,
+    "threshold": "2026-01-03T13:43:32Z"
+  },
+  "audio-session": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/200",
+    "upvotes": 2,
+    "closed": false
+  },
+  "audio-video-tracks": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/43",
+    "upvotes": 7,
+    "closed": false
+  },
+  "audiolistener": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/499",
+    "upvotes": 4,
+    "closed": false
+  },
+  "autocapitalize": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/66",
+    "upvotes": 9,
+    "closed": false
+  },
+  "autocorrect": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/282",
+    "upvotes": 3,
+    "closed": true
+  },
+  "autofill": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/500",
+    "upvotes": 12,
+    "closed": false
+  },
+  "background-attachment": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/498",
+    "upvotes": 2,
+    "closed": false
+  },
+  "background-clip-border-area": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/266",
+    "upvotes": 15,
+    "closed": true
+  },
+  "background-clip-text": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/129",
+    "upvotes": 14,
+    "closed": false
+  },
+  "background-fetch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/97",
+    "upvotes": 11,
+    "closed": false
+  },
+  "badging": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/117",
+    "upvotes": 10,
+    "closed": false
+  },
+  "barcode": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/121",
+    "upvotes": 20,
+    "closed": false
+  },
+  "baseline-shift": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/14",
+    "upvotes": 0,
+    "closed": true
+  },
+  "baseline-source": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/192",
+    "upvotes": 3,
+    "closed": false
+  },
+  "battery": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/45",
+    "upvotes": 8,
+    "closed": false
+  },
+  "beforeinstallprompt": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/106",
+    "upvotes": 13,
+    "closed": false
+  },
+  "beforeunload": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/10",
+    "upvotes": 8,
+    "closed": false
+  },
+  "bfcache-blocking-reasons": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/246",
+    "upvotes": 3,
+    "closed": false
+  },
+  "bigint-math": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/998",
+    "upvotes": 0,
+    "closed": false
+  },
+  "blocking-render": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/180",
+    "upvotes": 6,
+    "closed": true
+  },
+  "border-shape": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/555",
+    "upvotes": 111,
+    "closed": false
+  },
+  "box-decoration-break": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/41",
+    "upvotes": 13,
+    "closed": false
+  },
+  "calc-size": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/252",
+    "upvotes": 65,
+    "closed": false
+  },
+  "canvas-2d-alpha": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/34",
+    "upvotes": 3,
+    "closed": false
+  },
+  "canvas-2d-color-management": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/144",
+    "upvotes": 6,
+    "closed": false
+  },
+  "canvas-2d-desynchronized": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/100",
+    "upvotes": 1,
+    "closed": false
+  },
+  "canvas-context-lost": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/163",
+    "upvotes": 3,
+    "closed": false
+  },
+  "canvas-html": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/569",
+    "upvotes": 39,
+    "closed": false
+  },
+  "capture-handle": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/510",
+    "upvotes": 1,
+    "closed": false
+  },
+  "capture-stream-audio-video": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/77",
+    "upvotes": 4,
+    "closed": false
+  },
+  "caret-shape": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/424",
+    "upvotes": 16,
+    "closed": false
+  },
+  "case-sensitive-attributes": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/95",
+    "upvotes": 2,
+    "closed": false
+  },
+  "clear-site-data": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/552",
+    "upvotes": 2,
+    "closed": false
+  },
+  "clipboard-custom-format": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/176",
+    "upvotes": 3,
+    "closed": false
+  },
+  "clipboard-svg": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/239",
+    "upvotes": 3,
+    "closed": false
+  },
+  "clipboard-unsanitized-formats": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/230",
+    "upvotes": 2,
+    "closed": false
+  },
+  "clipboardchange": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/425",
+    "upvotes": 3,
+    "closed": false
+  },
+  "closewatcher": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/249",
+    "upvotes": 18,
+    "closed": true
+  },
+  "color-mix-variadic": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/852",
+    "upvotes": 7,
+    "closed": false
+  },
+  "colrv1": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/161",
+    "upvotes": 9,
+    "closed": false
+  },
+  "column-breaks": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/171",
+    "upvotes": 7,
+    "closed": false
+  },
+  "column-pseudo": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/294",
+    "upvotes": 8,
+    "closed": false
+  },
+  "column-wrap": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/960",
+    "upvotes": 12,
+    "closed": false
+  },
+  "composed-ranges": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/214",
+    "upvotes": 0,
+    "closed": true
+  },
+  "compression-dictionary-transport": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/258",
+    "upvotes": 7,
+    "closed": false
+  },
+  "connection-allowlists": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/912",
+    "upvotes": 3,
+    "closed": false
+  },
+  "contact-picker": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/114",
+    "upvotes": 5,
+    "closed": false
+  },
+  "container-anchor-position-queries": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/466",
+    "upvotes": 36,
+    "closed": false
+  },
+  "container-scroll-state-queries": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/272",
+    "upvotes": 112,
+    "closed": false
+  },
+  "container-style-queries": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/196",
+    "upvotes": 50,
+    "closed": true,
+    "threshold": "2026-05-27T13:40:48Z"
+  },
+  "container-timing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/918",
+    "upvotes": 2,
+    "closed": false
+  },
+  "content-index": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/125",
+    "upvotes": 2,
+    "closed": false
+  },
+  "content-visibility": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/183",
+    "upvotes": 0,
+    "closed": true
+  },
+  "context-fill-stroke": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/199",
+    "upvotes": 11,
+    "closed": false
+  },
+  "contrast-color": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/295",
+    "upvotes": 40,
+    "closed": true
+  },
+  "controls-list": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/68",
+    "upvotes": 8,
+    "closed": false
+  },
+  "cookie-store": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/135",
+    "upvotes": 18,
+    "closed": false
+  },
+  "corner": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/991",
+    "upvotes": 1,
+    "closed": false
+  },
+  "corner-shape": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/398",
+    "upvotes": 161,
+    "closed": false
+  },
+  "counter-reset-reversed": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/160",
+    "upvotes": 2,
+    "closed": false
+  },
+  "createimagebitmap": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/70",
+    "upvotes": 0,
+    "closed": true
+  },
+  "crisp-edges": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/32",
+    "upvotes": 0,
+    "closed": true
+  },
+  "cross-document-view-transitions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/248",
+    "upvotes": 70,
+    "closed": true,
+    "threshold": "2026-07-14T21:52:38Z"
+  },
+  "cross-fade": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/55",
+    "upvotes": 3,
+    "closed": false
+  },
+  "css-modules": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/233",
+    "upvotes": 45,
+    "closed": false
+  },
+  "css-object-model-csspseudoelement": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/951",
+    "upvotes": 14,
+    "closed": false
+  },
+  "css-typed-om": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/85",
+    "upvotes": 8,
+    "closed": true
+  },
+  "cursor": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/35",
+    "upvotes": 7,
+    "closed": false
+  },
+  "custom-ellipses": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/21",
+    "upvotes": 2,
+    "closed": false
+  },
+  "custom-media-queries": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/445",
+    "upvotes": 42,
+    "closed": false
+  },
+  "customizable-select": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/278",
+    "upvotes": 277,
+    "closed": false
+  },
+  "datalist": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/51",
+    "upvotes": 57,
+    "closed": false
+  },
+  "declarative-webmcp": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/545",
+    "upvotes": 1,
+    "closed": false
+  },
+  "details-content": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/261",
+    "upvotes": 0,
+    "closed": true
+  },
+  "device-bound-session-credentials": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/564",
+    "upvotes": 1,
+    "closed": false
+  },
+  "device-memory": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/79",
+    "upvotes": 1,
+    "closed": false
+  },
+  "device-posture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/270",
+    "upvotes": 3,
+    "closed": false
+  },
+  "devicepixelratio": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/16",
+    "upvotes": 7,
+    "closed": true
+  },
+  "dialog-closedby": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/279",
+    "upvotes": 86,
+    "closed": true,
+    "threshold": "2026-02-01T09:29:35Z"
+  },
+  "digital-credentials": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/513",
+    "upvotes": 2,
+    "closed": false
+  },
+  "digital-goods": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/168",
+    "upvotes": 4,
+    "closed": false
+  },
+  "display-animation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/210",
+    "upvotes": 21,
+    "closed": false
+  },
+  "display-contents": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/296",
+    "upvotes": 16,
+    "closed": false
+  },
+  "display-mode": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/508",
+    "upvotes": 6,
+    "closed": false
+  },
+  "display-ruby": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/142",
+    "upvotes": 3,
+    "closed": false
+  },
+  "display-state": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/965",
+    "upvotes": 1,
+    "closed": false
+  },
+  "document-caretpositionfrompoint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/29",
+    "upvotes": 1,
+    "closed": true
+  },
+  "document-isolation-policy": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/964",
+    "upvotes": 0,
+    "closed": false
+  },
+  "document-modelcontext": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/539",
+    "upvotes": 1,
+    "closed": false
+  },
+  "document-picture-in-picture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/260",
+    "upvotes": 30,
+    "closed": false
+  },
+  "dynamic-range-limit": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/553",
+    "upvotes": 5,
+    "closed": false
+  },
+  "early-data": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/78",
+    "upvotes": 3,
+    "closed": false
+  },
+  "edit-context": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/228",
+    "upvotes": 22,
+    "closed": false
+  },
+  "element": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/297",
+    "upvotes": 14,
+    "closed": false
+  },
+  "element-timing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/110",
+    "upvotes": 3,
+    "closed": false
+  },
+  "event-timing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/105",
+    "upvotes": 0,
+    "closed": true
+  },
+  "explicit-resource-management": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/366",
+    "upvotes": 23,
+    "closed": true
+  },
+  "ext-disjoint-timer-query": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/298",
+    "upvotes": 1,
+    "closed": false
+  },
+  "ext-float-blend": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/99",
+    "upvotes": 1,
+    "closed": false
+  },
+  "ext-frag-depth": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/44",
+    "upvotes": 1,
+    "closed": false
+  },
+  "ext-shader-texture-lod": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/42",
+    "upvotes": 0,
+    "closed": true
+  },
+  "ext-texture-compression-bptc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/103",
+    "upvotes": 1,
+    "closed": false
+  },
+  "ext-texture-compression-rgtc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/120",
+    "upvotes": 0,
+    "closed": true
+  },
+  "ext-texture-norm16": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/134",
+    "upvotes": 1,
+    "closed": true
+  },
+  "eyedropper": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/158",
+    "upvotes": 16,
+    "closed": false
+  },
+  "fast-seek": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/38",
+    "upvotes": 3,
+    "closed": false
+  },
+  "fedcm": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/208",
+    "upvotes": 50,
+    "closed": false
+  },
+  "federated-credentials": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/56",
+    "upvotes": 2,
+    "closed": false
+  },
+  "fetch-formdata": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/537",
+    "upvotes": 6,
+    "closed": false
+  },
+  "fetch-metadata": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/406",
+    "upvotes": 3,
+    "closed": false
+  },
+  "fetch-request-streams": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/83",
+    "upvotes": 15,
+    "closed": true
+  },
+  "fetchlater": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/286",
+    "upvotes": 6,
+    "closed": false
+  },
+  "field-content": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/979",
+    "upvotes": 2,
+    "closed": false
+  },
+  "field-sizing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/234",
+    "upvotes": 53,
+    "closed": true,
+    "threshold": "2026-06-16T10:50:35Z"
+  },
+  "filter-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/509",
+    "upvotes": 46,
+    "closed": false
+  },
+  "fit-content-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/299",
+    "upvotes": 9,
+    "closed": false
+  },
+  "flexbox-flex-wrap-balance": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/906",
+    "upvotes": 73,
+    "closed": false
+  },
+  "flow-start-flow-end": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/987",
+    "upvotes": 1,
+    "closed": false
+  },
+  "focus-without-user-activation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/990",
+    "upvotes": 0,
+    "closed": false
+  },
+  "focusgroup": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/546",
+    "upvotes": 74,
+    "closed": false
+  },
+  "font-family-math": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/185",
+    "upvotes": 3,
+    "closed": true
+  },
+  "font-family-ui": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/115",
+    "upvotes": 15,
+    "closed": false
+  },
+  "font-language-override": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/49",
+    "upvotes": 3,
+    "closed": false
+  },
+  "font-metric-overrides": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/132",
+    "upvotes": 5,
+    "closed": true
+  },
+  "font-palette-animation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/229",
+    "upvotes": 2,
+    "closed": false
+  },
+  "font-synthesis-position": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/217",
+    "upvotes": 4,
+    "closed": false
+  },
+  "font-variant-emoji": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/262",
+    "upvotes": 4,
+    "closed": false
+  },
+  "font-variant-position": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/48",
+    "upvotes": 3,
+    "closed": false
+  },
+  "font-width": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/285",
+    "upvotes": 3,
+    "closed": false
+  },
+  "frame-sizing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/914",
+    "upvotes": 53,
+    "closed": false
+  },
+  "fullscreen": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/93",
+    "upvotes": 17,
+    "closed": false
+  },
+  "function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/300",
+    "upvotes": 130,
+    "closed": false
+  },
+  "gamepad-haptics": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/87",
+    "upvotes": 11,
+    "closed": false
+  },
+  "gamepad-touch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/67",
+    "upvotes": 5,
+    "closed": false
+  },
+  "gamepad-vr": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/74",
+    "upvotes": 2,
+    "closed": false
+  },
+  "gamut-mapping": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/945",
+    "upvotes": 6,
+    "closed": false
+  },
+  "gap-decorations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/362",
+    "upvotes": 97,
+    "closed": false
+  },
+  "geolocation-element": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/515",
+    "upvotes": 9,
+    "closed": false
+  },
+  "getallrecords": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/422",
+    "upvotes": 8,
+    "closed": true
+  },
+  "getboxquads": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/301",
+    "upvotes": 4,
+    "closed": false
+  },
+  "getorinsert": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/399",
+    "upvotes": 15,
+    "closed": true
+  },
+  "gpc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/222",
+    "upvotes": 7,
+    "closed": true
+  },
+  "grid-lanes": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/308",
+    "upvotes": 140,
+    "closed": false
+  },
+  "hanging-punctuation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/302",
+    "upvotes": 26,
+    "closed": false
+  },
+  "has-slotted": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/276",
+    "upvotes": 46,
+    "closed": false
+  },
+  "heading-offset": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/876",
+    "upvotes": 12,
+    "closed": false
+  },
+  "heading-selectors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/384",
+    "upvotes": 17,
+    "closed": false
+  },
+  "hidden-until-found": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/170",
+    "upvotes": 9,
+    "closed": false
+  },
+  "highlightsfrompoint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/408",
+    "upvotes": 8,
+    "closed": true
+  },
+  "host-context": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/60",
+    "upvotes": 2,
+    "closed": false
+  },
+  "html-media-capture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/27",
+    "upvotes": 8,
+    "closed": false
+  },
+  "html-processing-instructions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/907",
+    "upvotes": 7,
+    "closed": false
+  },
+  "html-setters": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/930",
+    "upvotes": 16,
+    "closed": false
+  },
+  "html-streaming-setters": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/931",
+    "upvotes": 10,
+    "closed": false
+  },
+  "hyphenate-limit-chars": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/184",
+    "upvotes": 4,
+    "closed": true
+  },
+  "hyphenate-limit-lines": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/980",
+    "upvotes": 0,
+    "closed": false
+  },
+  "ident-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/992",
+    "upvotes": 0,
+    "closed": false
+  },
+  "if": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/303",
+    "upvotes": 122,
+    "closed": false
+  },
+  "iframe-credentialless": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/188",
+    "upvotes": 10,
+    "closed": false
+  },
+  "image-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/304",
+    "upvotes": 16,
+    "closed": false
+  },
+  "import-defer": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/919",
+    "upvotes": 11,
+    "closed": false
+  },
+  "import-maps-multiple": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/928",
+    "upvotes": 2,
+    "closed": true
+  },
+  "initial-letter": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/189",
+    "upvotes": 19,
+    "closed": false
+  },
+  "ink": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/148",
+    "upvotes": 4,
+    "closed": false
+  },
+  "input-color": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/22",
+    "upvotes": 18,
+    "closed": false
+  },
+  "input-color-alpha": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/397",
+    "upvotes": 22,
+    "closed": false
+  },
+  "input-date-time-month": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/925",
+    "upvotes": 12,
+    "closed": false
+  },
+  "input-date-time-week": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/926",
+    "upvotes": 9,
+    "closed": false
+  },
+  "insertable-streams": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/251",
+    "upvotes": 3,
+    "closed": false
+  },
+  "install": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/522",
+    "upvotes": 24,
+    "closed": false
+  },
+  "interaction-contentful-paint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/910",
+    "upvotes": 1,
+    "closed": false
+  },
+  "interactivity": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/305",
+    "upvotes": 14,
+    "closed": false
+  },
+  "interest-invokers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/464",
+    "upvotes": 55,
+    "closed": false
+  },
+  "interpolate-size": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/253",
+    "upvotes": 105,
+    "closed": false
+  },
+  "intersection-observer-v2": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/98",
+    "upvotes": 1,
+    "closed": false
+  },
+  "intl-locale-info": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/213",
+    "upvotes": 4,
+    "closed": true
+  },
+  "inverted-colors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/54",
+    "upvotes": 1,
+    "closed": false
+  },
+  "invoker-commands": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/287",
+    "upvotes": 93,
+    "closed": true,
+    "threshold": "2025-12-17T04:14:43Z"
+  },
+  "is-error": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/277",
+    "upvotes": 22,
+    "closed": false
+  },
+  "iterator-includes": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/953",
+    "upvotes": 2,
+    "closed": true
+  },
+  "iterator-join": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/944",
+    "upvotes": 1,
+    "closed": true
+  },
+  "iterator-zip-zipkeyed": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/950",
+    "upvotes": 0,
+    "closed": true
+  },
+  "jpegxl": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/215",
+    "upvotes": 540,
+    "closed": false
+  },
+  "js-modules-service-workers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/143",
+    "upvotes": 8,
+    "closed": true
+  },
+  "js-modules-shared-workers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/113",
+    "upvotes": 1,
+    "closed": true
+  },
+  "json-raw": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/203",
+    "upvotes": 1,
+    "closed": true
+  },
+  "justify-self-block": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/442",
+    "upvotes": 19,
+    "closed": false
+  },
+  "keyboard-lock": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/88",
+    "upvotes": 5,
+    "closed": false
+  },
+  "khr-parallel-shader-compile": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/104",
+    "upvotes": 2,
+    "closed": false
+  },
+  "languagedetector": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/511",
+    "upvotes": 5,
+    "closed": false
+  },
+  "languagemodel": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/556",
+    "upvotes": 1,
+    "closed": false
+  },
+  "largest-contentful-paint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/109",
+    "upvotes": 0,
+    "closed": true
+  },
+  "layout-instability": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/122",
+    "upvotes": 27,
+    "closed": false
+  },
+  "light-dark-image": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/568",
+    "upvotes": 19,
+    "closed": true
+  },
+  "line-clamp": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/267",
+    "upvotes": 65,
+    "closed": false
+  },
+  "link-parameters": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/923",
+    "upvotes": 37,
+    "closed": false
+  },
+  "link-rel-dns-prefetch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/359",
+    "upvotes": 0,
+    "closed": true
+  },
+  "link-rel-expect": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/240",
+    "upvotes": 2,
+    "closed": true
+  },
+  "link-rel-prefetch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/306",
+    "upvotes": 22,
+    "closed": false
+  },
+  "link-to": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/975",
+    "upvotes": 1,
+    "closed": false
+  },
+  "loading-lazy-media": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/534",
+    "upvotes": 56,
+    "closed": false
+  },
+  "local-fonts": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/174",
+    "upvotes": 11,
+    "closed": false
+  },
+  "local-network-access": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/367",
+    "upvotes": 8,
+    "closed": false
+  },
+  "long-animation-frames": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/235",
+    "upvotes": 6,
+    "closed": false
+  },
+  "longtasks": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/69",
+    "upvotes": 4,
+    "closed": false
+  },
+  "magnetometer": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/307",
+    "upvotes": 2,
+    "closed": false
+  },
+  "managed-media-source": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/216",
+    "upvotes": 1,
+    "closed": false
+  },
+  "manifest": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/57",
+    "upvotes": 26,
+    "closed": false
+  },
+  "manifest-localization": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/516",
+    "upvotes": 5,
+    "closed": false
+  },
+  "margin-trim": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/201",
+    "upvotes": 80,
+    "closed": false
+  },
+  "marker": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/128",
+    "upvotes": 28,
+    "closed": true
+  },
+  "mask-border": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/225",
+    "upvotes": 8,
+    "closed": false
+  },
+  "math-sum-precise": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/283",
+    "upvotes": 1,
+    "closed": true
+  },
+  "mathml-a": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/1005",
+    "upvotes": 0,
+    "closed": false
+  },
+  "measure-memory": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/138",
+    "upvotes": 2,
+    "closed": false
+  },
+  "media-pseudos": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/166",
+    "upvotes": 11,
+    "closed": true
+  },
+  "media-session": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/65",
+    "upvotes": 3,
+    "closed": false
+  },
+  "media-source": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/33",
+    "upvotes": 1,
+    "closed": false
+  },
+  "mediastream-recording": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/309",
+    "upvotes": 0,
+    "closed": true
+  },
+  "meta-application-title": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/280",
+    "upvotes": 7,
+    "closed": false
+  },
+  "meta-text-scale": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/517",
+    "upvotes": 27,
+    "closed": false
+  },
+  "meta-theme-color": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/145",
+    "upvotes": 18,
+    "closed": false
+  },
+  "mixin": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/877",
+    "upvotes": 23,
+    "closed": false
+  },
+  "move-before": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/273",
+    "upvotes": 44,
+    "closed": false
+  },
+  "navigation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/172",
+    "upvotes": 43,
+    "closed": true
+  },
+  "navigation-precommit-handlers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/523",
+    "upvotes": 4,
+    "closed": true
+  },
+  "navigation-source": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/973",
+    "upvotes": 15,
+    "closed": false
+  },
+  "navigation-timing-confidence": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/554",
+    "upvotes": 1,
+    "closed": false
+  },
+  "navigator-install": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/467",
+    "upvotes": 32,
+    "closed": false
+  },
+  "non-cookie-storage-access": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/247",
+    "upvotes": 2,
+    "closed": false
+  },
+  "notifications": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/23",
+    "upvotes": 28,
+    "closed": false
+  },
+  "numeric-factory-functions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/86",
+    "upvotes": 2,
+    "closed": true
+  },
+  "object-view-box": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/177",
+    "upvotes": 14,
+    "closed": false
+  },
+  "observable": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/288",
+    "upvotes": 27,
+    "closed": false
+  },
+  "oes-texture-half-float-linear": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/31",
+    "upvotes": 0,
+    "closed": true
+  },
+  "offline-audio-context-incremental-rendering": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/966",
+    "upvotes": 0,
+    "closed": false
+  },
+  "opaquerange": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/579",
+    "upvotes": 7,
+    "closed": false
+  },
+  "open-pseudo": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/310",
+    "upvotes": 23,
+    "closed": true
+  },
+  "origin": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/495",
+    "upvotes": 1,
+    "closed": false
+  },
+  "overflow-anchor": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/63",
+    "upvotes": 8,
+    "closed": true
+  },
+  "overflow-clip-margin": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/311",
+    "upvotes": 11,
+    "closed": false
+  },
+  "overlay": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/211",
+    "upvotes": 27,
+    "closed": false
+  },
+  "overscroll-behavior": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/567",
+    "upvotes": 36,
+    "closed": false
+  },
+  "ovr-multiview2": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/147",
+    "upvotes": 1,
+    "closed": false
+  },
+  "page-lifecycle": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/89",
+    "upvotes": 8,
+    "closed": false
+  },
+  "page-orientation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/126",
+    "upvotes": 3,
+    "closed": false
+  },
+  "page-selectors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/24",
+    "upvotes": 6,
+    "closed": false
+  },
+  "page-visibility-state": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/206",
+    "upvotes": 4,
+    "closed": false
+  },
+  "paint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/80",
+    "upvotes": 7,
+    "closed": false
+  },
+  "paint-order": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/91",
+    "upvotes": 2,
+    "closed": true
+  },
+  "paint-timing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/312",
+    "upvotes": 0,
+    "closed": true
+  },
+  "parse-html-unsafe": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/360",
+    "upvotes": 0,
+    "closed": true
+  },
+  "partitioned-cookies": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/204",
+    "upvotes": 5,
+    "closed": false
+  },
+  "password-credentials": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/73",
+    "upvotes": 3,
+    "closed": false
+  },
+  "path-shape": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/313",
+    "upvotes": 6,
+    "closed": false
+  },
+  "payment-handler": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/92",
+    "upvotes": 5,
+    "closed": false
+  },
+  "payment-request": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/58",
+    "upvotes": 12,
+    "closed": false
+  },
+  "periodic-background-sync": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/380",
+    "upvotes": 16,
+    "closed": false
+  },
+  "permissions-policy": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/479",
+    "upvotes": 11,
+    "closed": false
+  },
+  "picture-in-picture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/90",
+    "upvotes": 9,
+    "closed": false
+  },
+  "ping": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/20",
+    "upvotes": 4,
+    "closed": false
+  },
+  "pointer-lock": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/40",
+    "upvotes": 7,
+    "closed": false
+  },
+  "popover-hint": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/274",
+    "upvotes": 97,
+    "closed": true,
+    "threshold": "2026-01-30T18:20:05Z"
+  },
+  "prefers-reduced-data": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/314",
+    "upvotes": 16,
+    "closed": false
+  },
+  "prefers-reduced-transparency": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/220",
+    "upvotes": 5,
+    "closed": false
+  },
+  "presentation-api": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/53",
+    "upvotes": 9,
+    "closed": false
+  },
+  "private-click-measurement": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/167",
+    "upvotes": 1,
+    "closed": false
+  },
+  "profiler": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/152",
+    "upvotes": 1,
+    "closed": false
+  },
+  "progress-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/444",
+    "upvotes": 14,
+    "closed": true
+  },
+  "random-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/514",
+    "upvotes": 42,
+    "closed": true
+  },
+  "random-item": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/981",
+    "upvotes": 1,
+    "closed": false
+  },
+  "rcap": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/218",
+    "upvotes": 1,
+    "closed": true
+  },
+  "rch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/193",
+    "upvotes": 1,
+    "closed": true
+  },
+  "readable-byte-streams": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/137",
+    "upvotes": 1,
+    "closed": true
+  },
+  "readablestream-from": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/209",
+    "upvotes": 5,
+    "closed": false
+  },
+  "reading-flow": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/290",
+    "upvotes": 28,
+    "closed": false
+  },
+  "referencetarget": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/446",
+    "upvotes": 21,
+    "closed": false
+  },
+  "region-capture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/178",
+    "upvotes": 2,
+    "closed": false
+  },
+  "registerprotocolhandler": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/12",
+    "upvotes": 3,
+    "closed": false
+  },
+  "related-apps": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/493",
+    "upvotes": 2,
+    "closed": false
+  },
+  "remote-playback": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/64",
+    "upvotes": 4,
+    "closed": false
+  },
+  "reporting": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/156",
+    "upvotes": 1,
+    "closed": true
+  },
+  "reporting-coep-violations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/577",
+    "upvotes": 1,
+    "closed": false
+  },
+  "reporting-crashes": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/576",
+    "upvotes": 2,
+    "closed": false
+  },
+  "reporting-crashes-storage": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/845",
+    "upvotes": 2,
+    "closed": false
+  },
+  "reporting-deprecation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/575",
+    "upvotes": 1,
+    "closed": false
+  },
+  "reporting-integrity-violations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/580",
+    "upvotes": 2,
+    "closed": false
+  },
+  "reporting-permissions-policy-violations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/578",
+    "upvotes": 1,
+    "closed": false
+  },
+  "requestidlecallback": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/52",
+    "upvotes": 27,
+    "closed": false
+  },
+  "resizable": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/967",
+    "upvotes": 0,
+    "closed": false
+  },
+  "resize": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/17",
+    "upvotes": 8,
+    "closed": false
+  },
+  "retriable-module-loading": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/954",
+    "upvotes": 0,
+    "closed": false
+  },
+  "rex": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/194",
+    "upvotes": 0,
+    "closed": true
+  },
+  "rhythmic-sizing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/315",
+    "upvotes": 5,
+    "closed": false
+  },
+  "ric": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/195",
+    "upvotes": 0,
+    "closed": true
+  },
+  "ruby-overhang": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/268",
+    "upvotes": 2,
+    "closed": false
+  },
+  "sanitizer": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/363",
+    "upvotes": 119,
+    "closed": false
+  },
+  "savedata": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/81",
+    "upvotes": 8,
+    "closed": false
+  },
+  "scheduler": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/254",
+    "upvotes": 26,
+    "closed": false
+  },
+  "scope": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/219",
+    "upvotes": 4,
+    "closed": true
+  },
+  "scoped-custom-element-registries": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/364",
+    "upvotes": 30,
+    "closed": true
+  },
+  "screen-capture": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/47",
+    "upvotes": 8,
+    "closed": false
+  },
+  "screen-orientation-lock": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/46",
+    "upvotes": 6,
+    "closed": false
+  },
+  "scroll-axis-lock": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/955",
+    "upvotes": 8,
+    "closed": false
+  },
+  "scroll-buttons": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/316",
+    "upvotes": 36,
+    "closed": false
+  },
+  "scroll-driven-animations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/207",
+    "upvotes": 82,
+    "closed": true,
+    "threshold": "2026-07-03T08:44:29Z"
+  },
+  "scroll-initial-target": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/275",
+    "upvotes": 9,
+    "closed": false
+  },
+  "scroll-into-view-container": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/463",
+    "upvotes": 32,
+    "closed": false
+  },
+  "scroll-marker-targets": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/476",
+    "upvotes": 13,
+    "closed": false
+  },
+  "scroll-markers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/289",
+    "upvotes": 47,
+    "closed": false
+  },
+  "scroll-promises": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/898",
+    "upvotes": 3,
+    "closed": false
+  },
+  "scroll-snap-events": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/255",
+    "upvotes": 9,
+    "closed": false
+  },
+  "scroll-snap-type-pair": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/974",
+    "upvotes": 0,
+    "closed": false
+  },
+  "scroll-target-group": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/475",
+    "upvotes": 32,
+    "closed": false
+  },
+  "scroll-triggered-animations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/961",
+    "upvotes": 37,
+    "closed": false
+  },
+  "scrollbar-color": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/94",
+    "upvotes": 2,
+    "closed": true
+  },
+  "scrollend": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/187",
+    "upvotes": 5,
+    "closed": true
+  },
+  "secure-payment-confirmation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/383",
+    "upvotes": 4,
+    "closed": false
+  },
+  "selection": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/9",
+    "upvotes": 17,
+    "closed": false
+  },
+  "serial": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/139",
+    "upvotes": 4,
+    "closed": false
+  },
+  "serializable-errors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/108",
+    "upvotes": 5,
+    "closed": false
+  },
+  "service-workers-static-routes": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/859",
+    "upvotes": 2,
+    "closed": false
+  },
+  "shape-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/443",
+    "upvotes": 22,
+    "closed": true
+  },
+  "shapes-polygon-round": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/972",
+    "upvotes": 1,
+    "closed": false
+  },
+  "share": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/76",
+    "upvotes": 38,
+    "closed": false
+  },
+  "shared-workers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/19",
+    "upvotes": 5,
+    "closed": true
+  },
+  "shared-workers-extended-lifetime": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/929",
+    "upvotes": 2,
+    "closed": false
+  },
+  "show-picker-input": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/162",
+    "upvotes": 15,
+    "closed": false
+  },
+  "show-picker-select": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/226",
+    "upvotes": 12,
+    "closed": false
+  },
+  "sibling-count": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/361",
+    "upvotes": 85,
+    "closed": true,
+    "threshold": "2026-01-23T02:06:31Z"
+  },
+  "signature-based-resource-integrity": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/533",
+    "upvotes": 1,
+    "closed": false
+  },
+  "sizes-auto": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/250",
+    "upvotes": 41,
+    "closed": false
+  },
+  "smooth": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/154",
+    "upvotes": 4,
+    "closed": false
+  },
+  "soft-navigations": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/911",
+    "upvotes": 1,
+    "closed": false
+  },
+  "speak": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/317",
+    "upvotes": 3,
+    "closed": false
+  },
+  "speak-as": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/84",
+    "upvotes": 4,
+    "closed": false
+  },
+  "speculation-rules": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/186",
+    "upvotes": 36,
+    "closed": false
+  },
+  "speech-recognition": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/318",
+    "upvotes": 26,
+    "closed": false
+  },
+  "spelling-grammar-error": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/227",
+    "upvotes": 6,
+    "closed": false
+  },
+  "storage-buckets": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/231",
+    "upvotes": 1,
+    "closed": false
+  },
+  "stretch": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/319",
+    "upvotes": 36,
+    "closed": false
+  },
+  "style-query-range-syntax": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/465",
+    "upvotes": 28,
+    "closed": false
+  },
+  "supports-at-rule": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/447",
+    "upvotes": 30,
+    "closed": true
+  },
+  "supports-named-feature": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/943",
+    "upvotes": 9,
+    "closed": false
+  },
+  "switch-control": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/875",
+    "upvotes": 26,
+    "closed": false
+  },
+  "symbols-function": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/942",
+    "upvotes": 1,
+    "closed": false
+  },
+  "system-color-accentcolor": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/959",
+    "upvotes": 2,
+    "closed": false
+  },
+  "template-for": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/908",
+    "upvotes": 36,
+    "closed": false
+  },
+  "temporal": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/291",
+    "upvotes": 294,
+    "closed": true,
+    "threshold": "2025-12-12T19:49:15Z"
+  },
+  "text-autospace": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/284",
+    "upvotes": 1,
+    "closed": false
+  },
+  "text-box": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/265",
+    "upvotes": 91,
+    "closed": true,
+    "threshold": "2026-01-31T09:16:37Z"
+  },
+  "text-decoration-inset": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/977",
+    "upvotes": 3,
+    "closed": false
+  },
+  "text-decoration-selection": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/181",
+    "upvotes": 2,
+    "closed": false
+  },
+  "text-decoration-skip-spaces": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/956",
+    "upvotes": 0,
+    "closed": false
+  },
+  "text-fit": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/846",
+    "upvotes": 35,
+    "closed": false
+  },
+  "text-indent-each-line": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/149",
+    "upvotes": 1,
+    "closed": true
+  },
+  "text-indent-hanging": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/150",
+    "upvotes": 4,
+    "closed": true
+  },
+  "text-justify": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/75",
+    "upvotes": 5,
+    "closed": false
+  },
+  "text-modules": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/899",
+    "upvotes": 15,
+    "closed": true
+  },
+  "text-size-adjust": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/61",
+    "upvotes": 6,
+    "closed": false
+  },
+  "text-spacing-trim": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/236",
+    "upvotes": 7,
+    "closed": false
+  },
+  "text-wrap-pretty": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/212",
+    "upvotes": 36,
+    "closed": false
+  },
+  "time-relative-selectors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/25",
+    "upvotes": 2,
+    "closed": false
+  },
+  "toggleevent-source": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/462",
+    "upvotes": 8,
+    "closed": true
+  },
+  "top-level-await": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/441",
+    "upvotes": 58,
+    "closed": true,
+    "threshold": "2026-02-21T03:38:35Z"
+  },
+  "touch-events": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/18",
+    "upvotes": 9,
+    "closed": false
+  },
+  "transferable-streams": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/133",
+    "upvotes": 4,
+    "closed": false
+  },
+  "transformstream-transformer-cancel": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/321",
+    "upvotes": 3,
+    "closed": false
+  },
+  "translator": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/512",
+    "upvotes": 8,
+    "closed": false
+  },
+  "trusted-types": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/118",
+    "upvotes": 9,
+    "closed": true
+  },
+  "ua-client-hints": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/242",
+    "upvotes": 13,
+    "closed": false
+  },
+  "uint8array-base64-hex": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/264",
+    "upvotes": 0,
+    "closed": true
+  },
+  "unload": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/1004",
+    "upvotes": 0,
+    "closed": false
+  },
+  "url-cross-origin": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/561",
+    "upvotes": 2,
+    "closed": false
+  },
+  "url-integrity": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/565",
+    "upvotes": 5,
+    "closed": false
+  },
+  "url-referrer-policy": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/562",
+    "upvotes": 3,
+    "closed": false
+  },
+  "urlpattern": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/155",
+    "upvotes": 0,
+    "closed": true
+  },
+  "user-select": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/59",
+    "upvotes": 24,
+    "closed": true
+  },
+  "usermedia": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/581",
+    "upvotes": 6,
+    "closed": false
+  },
+  "video-dynamic-range": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/169",
+    "upvotes": 2,
+    "closed": false
+  },
+  "view-transition-class": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/244",
+    "upvotes": 0,
+    "closed": true
+  },
+  "view-transitions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/197",
+    "upvotes": 0,
+    "closed": true
+  },
+  "view-transitions-element-scoped": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/496",
+    "upvotes": 27,
+    "closed": false
+  },
+  "viewport-segments": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/382",
+    "upvotes": 5,
+    "closed": false
+  },
+  "virtual-keyboard": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/153",
+    "upvotes": 15,
+    "closed": false
+  },
+  "virtual-sensors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/224",
+    "upvotes": 1,
+    "closed": false
+  },
+  "wasm-branch-hinting": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/474",
+    "upvotes": 0,
+    "closed": true
+  },
+  "wasm-exnref-exceptions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/256",
+    "upvotes": 0,
+    "closed": true
+  },
+  "wasm-jspi": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/521",
+    "upvotes": 5,
+    "closed": true
+  },
+  "wasm-memory64": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/269",
+    "upvotes": 10,
+    "closed": true
+  },
+  "wasm-multi-memory": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/223",
+    "upvotes": 1,
+    "closed": true
+  },
+  "wasm-simd-relaxed": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/205",
+    "upvotes": 3,
+    "closed": true
+  },
+  "wasm-string-builtins": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/257",
+    "upvotes": 3,
+    "closed": false
+  },
+  "wasm-wide-arithmetic": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/978",
+    "upvotes": 0,
+    "closed": false
+  },
+  "web-animations-iterationcomposite": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/551",
+    "upvotes": 1,
+    "closed": false
+  },
+  "web-midi": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/50",
+    "upvotes": 22,
+    "closed": false
+  },
+  "web-otp": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/123",
+    "upvotes": 8,
+    "closed": false
+  },
+  "webauthn-signals": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/381",
+    "upvotes": 13,
+    "closed": false
+  },
+  "webcodecs": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/151",
+    "upvotes": 14,
+    "closed": false
+  },
+  "webdriver": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/96",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webdriver-bidi": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/175",
+    "upvotes": 5,
+    "closed": false
+  },
+  "webgl-compressed-texture-etc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/62",
+    "upvotes": 0,
+    "closed": true
+  },
+  "webgl-compressed-texture-etc1": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/37",
+    "upvotes": 0,
+    "closed": true
+  },
+  "webgl-compressed-texture-pvrtc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/30",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webgl-compressed-texture-s3tc": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/28",
+    "upvotes": 3,
+    "closed": false
+  },
+  "webgl-compressed-texture-s3tc-srgb": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/71",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webgl-desynchronized": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/101",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webgl-draw-buffers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/36",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webgl-multi-draw": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/130",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webgl-sab": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/72",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webgl2-desynchronized": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/102",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webgpu": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/202",
+    "upvotes": 78,
+    "closed": false
+  },
+  "webgpu-subgroups": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/501",
+    "upvotes": 6,
+    "closed": false
+  },
+  "webhid": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/1003",
+    "upvotes": 0,
+    "closed": false
+  },
+  "webnn": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/322",
+    "upvotes": 5,
+    "closed": false
+  },
+  "webrtc-diagnostic-logging": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/997",
+    "upvotes": 0,
+    "closed": false
+  },
+  "webrtc-encoded-transform": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/164",
+    "upvotes": 0,
+    "closed": true
+  },
+  "webtransport": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/159",
+    "upvotes": 36,
+    "closed": true
+  },
+  "webvtt-cue-alignment": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/39",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webvtt-regions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/82",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webxr-anchors": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/127",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-ar": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/131",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-depth-sensing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/140",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webxr-device": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/111",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-dom-overlays": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/119",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-gamepads": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/112",
+    "upvotes": 2,
+    "closed": false
+  },
+  "webxr-hand-input": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/263",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-hit-test": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/116",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-layers": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/323",
+    "upvotes": 1,
+    "closed": false
+  },
+  "webxr-lighting-estimation": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/141",
+    "upvotes": 1,
+    "closed": false
+  },
+  "wheel-events": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/26",
+    "upvotes": 7,
+    "closed": false
+  },
+  "wheel-events-momentum": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/952",
+    "upvotes": 0,
+    "closed": false
+  },
+  "white-space-trim": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/982",
+    "upvotes": 2,
+    "closed": false
+  },
+  "widows-orphans": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/11",
+    "upvotes": 16,
+    "closed": false
+  },
+  "window-controls-overlay": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/182",
+    "upvotes": 9,
+    "closed": false
+  },
+  "window-drag": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/913",
+    "upvotes": 3,
+    "closed": false
+  },
+  "window-management": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/198",
+    "upvotes": 14,
+    "closed": false
+  },
+  "window-management-resizing": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/968",
+    "upvotes": 0,
+    "closed": false
+  },
+  "word-break-auto-phrase": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/221",
+    "upvotes": 7,
+    "closed": false
+  },
+  "wrap-inside": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/983",
+    "upvotes": 1,
+    "closed": false
+  },
+  "writingsuggestions": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/238",
+    "upvotes": 1,
+    "closed": false
+  },
+  "zstd": {
+    "link": "https://github.com/web-platform-dx/developer-signals/issues/232",
+    "upvotes": 14,
+    "closed": true
+  }
+}

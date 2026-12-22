@@ -7,6 +7,7 @@ const self=fileURLToPath(import.meta.url)
 const root=fileURLToPath(new URL('.',import.meta.url))
 const jobs=[
  ['harvest','웹 기능 · MDN · WebStatus · W3C 목록','catalog metrics publications harvest-log'],
+ ['signals','Developer Signals · 종료 이슈 포함','signals'],
  ['chromium','ChromeStatus','chromium'],
  ['standards','기관별 명세 · 제안 목록','standards'],
  ['editions','TC39 연도판','editions'],

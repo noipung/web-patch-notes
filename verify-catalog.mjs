@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
 const {features,keys,releases}=load('catalog')
+const signals=load('signals')
 const {summary,missing,pairs}=load('coverage')
 const {data,detail,date}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
 assert.deepEqual(Object.keys(data),Object.keys(features))
@@ -15,6 +16,12 @@ let count=0
 for(const [id,f] of Object.entries(data)){
  assert.equal(f.status,features[id].baseline==null?'unknown':features[id].baseline||'limited')
  assert.ok(f.name&&typeof f.description==='string'&&Array.isArray(f.compat))
+ assert.equal(JSON.stringify(f.signals),JSON.stringify(signals[id]))
+ if(f.signals){
+  assert.match(f.signals.link,/^https:\/\/github\.com\/web-platform-dx\/developer-signals\/issues\/\d+$/)
+  if(f.signals.upvotes>=50)assert.ok(Number.isFinite(Date.parse(f.signals.threshold)),id)
+  else assert.equal(f.signals.threshold,undefined)
+ }
  assert.equal(f.support.length,3)
  for(const [key,name] of Object.entries({chrome:'Chrome',edge:'Edge',firefox:'Firefox',safari:'Safari',chrome_android:'Android Chrome',firefox_android:'Android Firefox',safari_ios:'iOS Safari'})){
   const version=features[id].support[key],released=releases[key][version]

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
 const {features,keys,releases,versions,time}=load('catalog')
 const date=time.slice(0,10)
+const developerSignals=load('signals')
 const metrics=load('metrics'),pub=load('publications'),anchors=load('anchors')
 const {drafts}=load('platform'), {matches}=load('chromium')
 const current=load('current-specs')
@@ -66,7 +67,7 @@ for(const [id,f] of Object.entries(features)){
  const modules=[...new Set(spec.map(modOf).filter(k=>pub[k]))]
  const edits=spec.filter(u=>drafts[u.split('#')[0]]?.anchors.includes(u.split('#')[1]))
  const confirmed=spec.filter(u=>current.drafts[u.split('#')[0]]?.anchors.includes(u.split('#')[1]))
- const signals=m.developer_signals
+ const signals=developerSignals[id]
  const discouraged=m.discouraged?.according_to?.map(x=>x.link).filter(safe)||[]
  const alternatives=m.discouraged?.alternatives?.map(x=>x.id).filter(k=>Object.hasOwn(features,k))||[]
  const standards=publications(spec)
@@ -190,7 +191,7 @@ for(const [id,f] of Object.entries(features)){
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',category:old?.category||f.group?.join(', ')||'기타',status,
-  signals:safe(signals?.link)&&Number.isInteger(signals.upvotes)?{link:signals.link,upvotes:signals.upvotes}:undefined,
+  signals,
   tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],mdn:primaryDoc(id,old?.name||f.name,mdn),misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date}
 }
