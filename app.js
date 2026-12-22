@@ -18,25 +18,97 @@ function news(id,[d,msg,url,t,node]){
 const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)))
  .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
 const tabs=(choices,active)=>`<div class="tabs">${Object.entries(choices).map(([key,label])=>`<button data-tab="${key}" aria-pressed="${active===key}">${label}</button>`).join('')}</div>`
-const select=(choices,val)=>`<label>${icon('M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',17)}<select aria-label="연도 선택">${choices.map(v=>`<option ${val===v?'selected':''}>${v}</option>`).join('')}</select>${icon('m6 9 6 6 6-6',15)}</label>`
-let filter='all',year='전체 연도',stage='all'
-let limit=60
-function feed(){
- const days=new Map()
- for(const event of all){
-  if(year!=='전체 연도'&&!year.startsWith(event.d.slice(0,4)))continue
-  if(filter!=='all'&&event.group!==filter)continue
-  if(!days.has(event.d))days.set(event.d,[])
-  days.get(event.d).push(event)
+const months=[...new Set(all.map(e=>e.d.slice(0,7)))]
+const years=[...new Set(months.map(m=>m.slice(0,4)))]
+let filter='all',stage='all',month=months[0]
+const environments=['Chrome','Firefox','Safari','Edge','Chrome Android','Firefox Android','Safari iOS']
+function progress(id,d){
+ const f=data[id]
+ const dates=new Map(f.misc.map(([b,,at])=>[b,at]))
+ const starts=[...f.support.map(([name,v])=>v?f.events.find(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith(name+' '))?.[0]:null),
+  ...['edge','chrome_android','firefox_android','safari_ios'].map(k=>dates.has(k)?dates.get(k)||undefined:null)]
+ const reached=f.low&&f.low<=d
+ const pending=[],unknown=[]
+ starts.forEach((at,i)=>{
+  if(reached)return
+  if(at===undefined)unknown.push(environments[i])
+  else if(!at||at>d)pending.push(environments[i])
+ })
+ const left=pending.length,uncertain=unknown.length
+ const done=7-left-uncertain
+ const info=[d+' 기준 · Baseline 대상 7개 환경',left?'남은 환경 · '+pending.join(', '):'',uncertain?'날짜 미확인 · '+unknown.join(', '):'',!left&&!uncertain&&!reached?'지원 기록은 모두 있지만 공식 Baseline 미도달':''].filter(Boolean).join(' / ')
+ const text=reached?'Newly 도달':uncertain?left+'–'+(left+uncertain)+'곳 남음':left?left+'곳 남음':'Limited'
+ return {left,uncertain,reached,info,html:`<span class="progress ${reached?'reached':''}" title="${info}" aria-label="${text}. ${info}"><span aria-hidden="true">${'<i></i>'.repeat(done)}${'<i class="uncertain"></i>'.repeat(uncertain)}${'<i class="pending"></i>'.repeat(left)}</span></span>`}
+}
+function calendar(){
+ const year=month.slice(0,4),pos=months.indexOf(month)
+ const step=(target,label,path)=>`<button aria-label="${label}" data-month="${target||''}" ${target?'':'disabled'}>${icon(path,17)}</button>`
+ const options=years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}년</option>`).join('')
+ const cells=Array.from({length:12},(_,i)=>{
+  const key=year+'-'+String(i+1).padStart(2,'0')
+  return `<button data-month="${key}" aria-pressed="${key===month}" ${months.includes(key)?'':'disabled'}>${i+1}월</button>`
+ }).join('')
+ return `<div class="calendar"><label><select aria-label="연도 선택">${options}</select>${icon('m6 9 6 6 6-6',15)}</label>
+ <div class="months">${cells}</div><div class="steps">${step(months[pos+1],'이전 기록 월','m15 6-6 6 6 6')}${step(months[pos-1],'다음 기록 월','m9 6 6 6-6 6')}</div>
+ <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
+}
+const sections=['Baseline 도달','브라우저 지원 확대','부분 지원','실험 지원','개발 진행','표준화','제안과 논의']
+function monthlyRows(){
+ const merged=new Map()
+ for(const e of all){
+  if(!e.d.startsWith(month)||filter!=='all'&&e.group!==filter)continue
+  const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
+  const key=e.id+':'+(priority<2?'support':priority+':'+e.node)
+  if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
+  const row=merged.get(key)
+  if(priority<row.priority){row.priority=priority;row.main=e}
+  row.events.push(e)
  }
- const groups=Array.from(days)
- const html=groups.slice(0,limit).map(([d,rows])=>`<section class="day">
- <h2><time datetime="${d}">${d.replaceAll('-','. ')}</time></h2>
- <div>${rows.map(({id,msg,group,node})=>link(id,`
-  <span class="tag ${group} n${node}">${icon(milestones[group][node],15)}${stages[group][node][0]}</span>
-  <span class="headline"><b>${data[id].name}</b><span>${msg}</span></span>${arrow}`,'update')).join('')}</div>
- </section>`).join('')
- return `<h1>CSS 패치노트</h1><div class="filters">${tabs(categories,filter)}${select(['전체 연도',...new Set(all.map(e=>e.d.slice(0,4)+'년'))],year)}</div><div class="feed">${html||'<p class="empty">해당 기간에 변경 기록이 없어요. <button data-reset>필터 초기화</button></p>'}</div>${groups.length>limit?'<button class="more" data-more>이전 소식 더 보기</button>':''}`
+ const rows=[...merged.values()]
+ for(const row of rows){
+  if(row.priority===1)row.progress=progress(row.id,row.main.d)
+  row.order=row.priority===0?row.main.node:row.progress?row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
+ }
+ return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
+}
+function releaseChip(e){
+ const match=e.msg.match(/^(Chrome|Firefox|Safari) ([^에 ·]+)/)
+ if(!match)return ''
+ const [,name,v]=match
+ const paths={Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
+ return `<span class="release ${name}" title="${e.d} · ${name} ${v}">${icon(paths[name],15)}${name} ${v}</span>`
+}
+function bundles(rows){
+ const groups=new Map()
+ for(const row of rows){
+  const {main:e,events}=row
+  const chips=[...new Set(events.map(releaseChip).filter(Boolean))].sort()
+  if(e.t==='dev')chips.push('<span class="release Chrome">ChromeStatus</span>')
+  const key=JSON.stringify([e.d,e.group,e.node,chips])
+  if(!groups.has(key))groups.set(key,{e,chips,items:[]})
+  groups.get(key).items.push(row)
+ }
+ return [...groups.values()]
+}
+function updateGroup({e,chips,items}){
+ const tag=e.group==='browser'&&e.node===3?'':`<span class="tag ${e.group} n${e.node}">${icon(milestones[e.group][e.node],15)}${stages[e.group][e.node][0]}</span>`
+ const day=+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
+ const features=items.map(({id,progress})=>link(id,`<b>${data[id].name}</b>${progress?.html||''}`,'update')).join('')
+ const evidence=items.map(({id,events,progress})=>`<section><b>${data[id].name}</b>${progress?'<p>'+progress.info+'</p>':''}
+ ${events.map(x=>`<p><time>${x.d}</time> ${ext(x.url,x.msg)}</p>`).join('')}</section>`).join('')
+ return `<div class="entry"><div class="bundle"><div class="shared">${tag}${chips.join('')}<time datetime="${e.d}">${day}</time></div>
+ <div class="featureLinks">${features}</div></div>
+ <button class="expand" aria-label="${day} ${data[items[0].id].name} 등 ${items.length}건 변경 근거" aria-expanded="false">${icon('m6 9 6 6 6-6',16)}</button>
+ <div class="evidence" hidden>${evidence}</div></div>`
+}
+function feed(){
+ const rows=monthlyRows()
+ const html=sections.map((label,i)=>{
+  const items=rows.filter(r=>r.priority===i)
+  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2><div class="feed">${bundles(items).map(updateGroup).join('')}</div></section>`:''
+ }).join('')
+ return `<h1>CSS 패치노트</h1>${calendar()}<div class="filters">${tabs(categories,filter)}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div>
+ ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
 }
 const ext=(url,label)=>!/^https?:\/\/[^\s"<>]+$/.test(url)?label:`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
 function timeline(id,selection='all'){
@@ -179,23 +251,25 @@ function render(){
  document.title=$('h1').textContent+' | CSS Patch Notes'
 }
 $('main').onclick=e=>{
- if(e.target.hasAttribute('data-more')){
-  const y=scrollY
-  limit+=60
-  $('main').innerHTML=feed()
-  scrollTo(0,y)
+ const expand=e.target.closest('.expand')
+ if(expand){
+  const panel=expand.nextElementSibling
+  panel.hidden=!panel.hidden
+  expand.setAttribute('aria-expanded',String(!panel.hidden))
   return
  }
+ const change=e.target.closest('[data-month]')
+ if(change&&change.dataset.month){month=change.dataset.month;render();return}
  const btn=e.target.closest('[data-tab]')
- if(e.target.hasAttribute('data-reset')){filter='all';year='전체 연도';render()}
+ if(e.target.hasAttribute('data-reset')){filter='all';render()}
  if(!btn)return
  if($('#log')){
   stage=btn.dataset.tab
   btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $('#log').innerHTML=timeline(location.hash.split('/')[2]||ids[0],stage)
- }else{limit=60;filter=btn.dataset.tab;render()}
+ }else{filter=btn.dataset.tab;render()}
 }
-$('main').onchange=e=>{if(e.target.tagName==='SELECT'){limit=60;year=e.target.value;render()}}
+$('main').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];render()}}
 const dlg=$('dialog'), input=$('dialog input')
 function search(){
  const q=qtext(input.value)

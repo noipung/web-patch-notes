@@ -149,31 +149,11 @@ h3,h2{font-size:20px}
 time,.badge{font-size:12px}
 li{gap:6px;flex-direction:column}
 }
-.feed{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
-.day{display:grid;grid-template-columns:134px minmax(0,1fr)}
-.day+.day,.update+.update{border-top:1px solid var(--line)}
-.day h2{padding:17px 0 0 20px;font-size:14px;line-height:22px}
-.day time{font-size:14px;color:var(--ink)}
-.update{display:grid;grid-template-columns:105px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:16px;line-height:1.5;font-size:14px}
-.update:hover,.update:focus-visible{background:var(--soft)}
-.update>svg{color:var(--muted);width:16px}
+.feed{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:600;font-size:12px;color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,var(--paper))}
 .dark .tag{color:color-mix(in srgb,var(--tone) 46%,white);background:color-mix(in srgb,var(--tone) 25%,var(--paper))}
-.headline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
-.headline b{font-size:15px}
-.headline span{color:var(--muted)}
-@media(max-width:1000px){
-.day{grid-template-columns:110px minmax(0,1fr)}
-.day h2{padding-left:12px}
-.update{padding:14px 8px;gap:5px}
-}
-@media(max-width:650px){
-.day{display:block}
-.day h2{padding:6px 12px;background:var(--bg)}
-.update{grid-template-columns:minmax(0,1fr) 18px;padding:12px}
-.update>svg{grid-column:2;grid-row:1/3}
-.headline{display:grid}
-}
+
+
 .groups{position:relative;overflow:auto;max-height:calc(100dvh - 325px);scrollbar-width:thin;margin-top:10px}
 summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--muted);padding:10px 0}
 .groups summary{background:var(--paper);padding:10px 6px;position:sticky;top:0;z-index:1}
@@ -189,9 +169,84 @@ summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--muted);padding
 .compat :is(th,td),article :is(th,td){border-bottom:1px solid var(--line);padding:8px 4px;overflow-wrap:anywhere}
 article label{display:inline-flex;padding:8px 12px;gap:5px}
 #keyQuery{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 8px 6px 0;max-width:100%}
-.more{display:block;margin:22px auto;color:var(--blue);padding:10px 20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
 #matches{max-height:60vh;overflow:auto}
 #matches svg{flex-shrink:0}
 @media(max-width:800px){.groups{max-height:calc(100dvh - 290px)}}
 @media(max-width:600px){.compat{font-size:11px}.compat th:first-child{width:35%}.heading .tabs{flex-wrap:wrap}}
+.calendar,.steps,.months{display:flex;align-items:center;gap:4px}
+.calendar{gap:10px;margin:22px 0;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:13px}
+.calendar label{border:0;padding:0}
+.calendar select{width:102px;padding:6px 25px 6px 9px;font-size:16px;font-weight:700}
+.calendar label svg{left:auto;right:6px}
+.calendar button{display:grid;place-items:center;height:34px;font-size:14px;border-radius:8px;font-weight:600}
+.calendar button:disabled{color:var(--muted);opacity:.38;cursor:default}
+.calendar button:enabled:hover{background:var(--soft);color:var(--blue)}
+.months{flex:1}
+.months button{flex:1}
+.months button[aria-pressed=true],.months button[aria-pressed=true]:hover{background:var(--blue);color:var(--paper)}
+.steps button,.latest{border:1px solid var(--line);width:31px}
+.calendar .latest{width:46px}
+.filters b{font-size:13px;color:var(--muted)}
+
+.progress{display:grid;gap:4px;justify-items:center;width:90px;font-size:12px;color:var(--blue);font-weight:650}
+.progress span{display:flex;gap:3px}
+.progress i{background:currentColor;width:10px;height:6px;border-radius:2px}
+.progress .pending{background:var(--line)}
+.progress .uncertain{background:repeating-linear-gradient(120deg,var(--muted) 0 1px,transparent 1px 3px)}
+.reached{color:var(--green)}
+@media(max-width:1080px){
+.calendar{flex-wrap:wrap}
+.months{order:4;flex-basis:100%}
+.steps{margin-left:auto}
+}
+@media(max-width:650px){
+.months{display:grid;grid-template-columns:repeat(6,1fr)}
+.filters b{display:block;margin-top:10px}
+.progress{width:77px}.progress i{width:8px}
+.calendar{gap:6px}
+}
+
+
+
+.bucket h2{font-size:18px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.bucket h2 small{font-size:12px;background:var(--soft);color:var(--blue);border-radius:20px;padding:0 8px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 44px}
+.entry+.entry{border-top:1px solid var(--line)}
+.bundle{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:18px;padding:14px 0 14px 18px}
+.shared,.featureLinks,.release{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.shared time{width:100%;font-size:12px}
+.featureLinks{gap:8px}
+.update{display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--bg);max-width:100%}
+.update b{font-weight:600;min-width:0}
+.update:hover,.expand:hover{background:var(--soft);color:var(--blue)}
+.update:hover{border-color:var(--blue)}
+.update .progress{width:auto}
+.progress span{gap:2px}
+.progress i{width:7px;height:6px}
+.evidence section+section{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.release{font-size:12px;font-weight:600;padding:3px 7px;background:var(--bg);border-radius:6px;color:var(--muted)}
+.Chrome svg{color:var(--green)}.Safari svg{color:var(--blue)}.Firefox svg{color:#ec7620}
+.expand{display:grid;place-items:center;color:var(--muted)}
+.expand[aria-expanded=true] svg{transform:rotate(180deg)}
+.evidence{grid-column:1/-1;padding:12px 18px;background:var(--bg);font-size:13px}
+.evidence p+p{margin-top:5px}
+.evidence a{color:var(--blue)}
+.evidence time{margin-right:10px}
+.tag.n0{--tone:#6850c7}
+.tag.baseline.n2{--tone:var(--green)}
+
+@media(max-width:1050px){
+.bundle{display:block;padding:12px 0 13px 14px}
+.shared{margin-bottom:9px}
+.shared time{width:auto;margin-left:auto}
+.entry{grid-template-columns:minmax(0,1fr) 34px}
+.expand{align-self:start;height:47px}
+.update{font-size:13px;padding:4px 8px}
+.featureLinks{gap:6px}
+}
+@media(max-width:420px){
+.release{padding:2px 4px}
+.shared{gap:4px}
+.shared time{font-size:11px}
+}
 
