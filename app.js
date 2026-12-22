@@ -14,6 +14,12 @@ function news(id,[d,msg,url,t,node,body]){
 }
 const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)))
  .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
+const histories=new Map()
+all.forEach((e,index)=>{
+ e.index=index
+ if(!histories.has(e.id))histories.set(e.id,[])
+ histories.get(e.id).push(e)
+})
 const months=[...new Set(all.map(e=>e.d.slice(0,7)))]
 const years=[...new Set(months.map(m=>m.slice(0,4)))]
 const technologies={all:'전체',css:'CSS',html:'HTML',javascript:'JS',api:'Web API',svg:'SVG',other:'기타'}
@@ -142,12 +148,13 @@ const techMark=k=>`<small class="techMark tech-${k}" title="${techNames[k]||'미
 function marksFor(id){
  return data[id].technologies.length?data[id].technologies:['other']
 }
-function feedLink(id,body,cls='eventName',group){
+function feedLink(main,body,cls='eventName',group){
+ const {id,index}=main
  const marks=marksFor(id).filter(k=>k!==group).map(techMark).join('')
- return `<button class="${cls}" data-preview="${id}" aria-haspopup="dialog" aria-expanded="false">${marks}${body}</button>`
+ return `<button class="${cls}" data-preview="${id}" data-event="${index}" aria-haspopup="dialog" aria-expanded="false">${marks}${body}</button>`
 }
 function featureList(items){
- const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress})=>feedLink(id,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
@@ -163,7 +170,7 @@ const eventTitle=e=>e.t==='dev'&&e.url.includes('chromestatus.com')?'Chrome · '
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
   const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
-  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(id,data[id].name)}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
+  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,data[id].name)}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }
 function releaseRows(items){
@@ -270,6 +277,58 @@ function positionPreview(){
  preview.style.left=Math.max(10,x)+'px'
  preview.style.top=Math.max(10,y)+'px'
 }
+function historySteps(id){
+ const groups=new Map()
+ for(const e of histories.get(id)||[]){
+  const match=e.group==='browser'&&e.msg.match(/^(Chrome|Safari|Firefox) ([^에 ·]+)/)
+  const release=match&&e.node===3
+  const key=[e.d,release||e.t==='low'?'release':[e.group,e.body,e.node,match?.[1]].join(':')].join('/')
+  if(!groups.has(key))groups.set(key,{main:e,events:[],versions:new Set()})
+  const step=groups.get(key)
+  step.events.push(e)
+  if(e.t==='low')step.main=e
+  if(release)step.versions.add(match[0])
+ }
+ return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
+}
+function setupHistory(id,start){
+ const steps=historySteps(id)
+ const box=preview.querySelector('.quickHistory')
+ if(!steps.length){box.remove();return}
+ let pos=start?steps.findIndex(s=>s.events.includes(start)):steps.length-1
+ const [prev,jump,next]=box.querySelectorAll('button')
+ function update(){
+  const {main:e,versions}=steps[pos]
+  prev.disabled=pos===0
+  next.disabled=pos===steps.length-1
+  const label=versions.size&&e.group==='browser'?[...versions].join(' · '):stageTag(e)
+  jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
+  jump.title='해당 월 패치노트로 이동 · '+[...versions].join(' · ')+(!versions.size?e.msg:'')
+  box.querySelector('.positions').innerHTML=steps.length>12?(pos+1)+' / '+steps.length:steps.map((_,i)=>`<i class="${i===pos?'current':''}"></i>`).join('')
+  positionPreview()
+ }
+ function move(delta){
+  clearTimeout(timer)
+  pinned=true
+  pos+=delta
+  update()
+  if(delta<0?prev.disabled:next.disabled)jump.focus({preventScroll:true})
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ jump.onclick=()=>{
+  const e=steps[pos].main
+  month=e.d.slice(0,7)
+  if(selected.size&&!techIndex.get(id).some(k=>selected.has(k)))selected.clear()
+  const row=monthlyRows().find(r=>r.events.includes(e))
+  history.replaceState(null,'','#/')
+  render()
+  const target=$(`[data-event="${row.main.index}"]`)
+  target.scrollIntoView({block:'center'})
+  target.focus({preventScroll:true})
+ }
+ update()
+}
 function showPreview(el,id,pin=false){
  hidePreview()
  anchor=el
@@ -281,7 +340,13 @@ function showPreview(el,id,pin=false){
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${f.name}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
+ <div class="quickHistory" role="group" aria-label="변경 이력">
+ <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
+ <button class="jump" aria-live="polite"></button>
+ <button aria-label="다음 이력">${icon('m9 6 6 6-6 6',18)}</button>
+ <div class="positions" aria-hidden="true"></div></div>
  <div class="quickLinks">${links.join('')}</div>`
+ setupHistory(id,all[el.dataset.event])
  preview.hidden=false
  positionPreview()
  if(pin)preview.querySelector('a').focus({preventScroll:true})
@@ -302,7 +367,7 @@ $('main').addEventListener('pointerout',e=>{
 })
 preview.onpointerenter=()=>clearTimeout(timer)
 preview.onpointerleave=deferHide
-preview.onclick=e=>{if(e.target.closest('button'))hidePreview(true)}
+preview.onclick=e=>{if(e.target.closest('.quickTitle button'))hidePreview(true)}
 document.addEventListener('pointerdown',e=>{
  if(!preview.contains(e.target)&&!anchor?.contains(e.target))hidePreview()
 })

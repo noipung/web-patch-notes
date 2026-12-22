@@ -239,3 +239,14 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .quickLinks{border-top:1px solid var(--line);padding-top:10px;margin-top:14px;gap:18px;font-size:13px;font-weight:600;color:var(--blue)}
 .quickLinks a:hover{text-decoration:underline}
 @media(max-width:380px){.quickSupport{display:grid;gap:5px}.quickLinks{gap:12px}}
+.quickHistory{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;background:var(--bg);border-radius:9px;margin-top:14px;padding:4px}
+.quickHistory button{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:6px;color:var(--blue);font-size:12px}
+.quickHistory button:disabled{opacity:.25;cursor:default}
+.quickHistory button:enabled:hover{background:var(--soft)}
+.quickHistory .jump{gap:4px 9px;flex-wrap:wrap;color:var(--ink);font-weight:600;--tone:var(--blue)}
+.jump time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.jump:hover time{text-decoration:underline}
+.positions{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--muted);padding-bottom:5px}
+.positions i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.32}
+.positions .current{opacity:1;background:var(--blue);transform:scale(1.35)}
+[data-event]:focus{outline:2px solid var(--blue);outline-offset:2px}
