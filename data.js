@@ -2,6 +2,23 @@ const snapshot = {
   "date": "2026-12-22",
   "data": {
     "anchor": {
+      "trials": {
+        "Chrome": [
+          "Chrome 110",
+          "Chromium 110 소스에서 실험 플래그를 확인했습니다.",
+          "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+        ],
+        "Firefox": [
+          "Nightly · 145",
+          "Firefox 145 소스에 Nightly 전용 활성화 조건이 있습니다.",
+          "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_145_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+        ],
+        "Safari": [
+          "STP 플래그",
+          "Safari Technology Preview에서 확인된 기록입니다.",
+          "https://webkit.org/blog/16458/announcing-interop-2025/"
+        ]
+      },
       "name": "CSS Anchor Positioning",
       "category": "레이아웃",
       "description": "다른 요소를 기준으로 툴팁이나 팝오버의 위치를 지정할 수 있어요.",
@@ -98,6 +115,19 @@ const snapshot = {
       "usage": "11.041"
     },
     "balance": {
+      "trials": {
+        "Chrome": [
+          "Chrome 113",
+          "Chromium 113 소스에서 실험 플래그를 확인했습니다.",
+          "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+        ],
+        "Firefox": [
+          "Nightly · 120",
+          "Firefox 120 소스에 Nightly 전용 활성화 조건이 있습니다.",
+          "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_120_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+        ],
+        "Safari": null
+      },
       "name": "text-wrap: balance",
       "category": "타이포그래피",
       "description": "여러 줄로 나뉜 제목의 줄 길이를 고르게 맞출 수 있어요.",
@@ -167,6 +197,23 @@ const snapshot = {
       "usage": "4.097"
     },
     "sibling": {
+      "trials": {
+        "Chrome": [
+          "Chrome 137",
+          "Chromium 137 소스에서 실험 플래그를 확인했습니다.",
+          "https://raw.githubusercontent.com/chromium/chromium/137.0.7151.55/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+        ],
+        "Firefox": [
+          "Nightly · 153",
+          "Firefox 153 소스에 Nightly 전용 활성화 조건이 있습니다.",
+          "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+        ],
+        "Safari": [
+          "STP 플래그",
+          "Safari Technology Preview에서 확인된 기록입니다.",
+          "https://bugs.webkit.org/show_bug.cgi?id=294895"
+        ]
+      },
       "name": "sibling-index()",
       "category": "함수",
       "description": "형제 요소 중 현재 요소가 몇 번째인지 CSS에서 읽을 수 있어요.",
@@ -245,6 +292,23 @@ const snapshot = {
       "usage": "0.091"
     },
     "has": {
+      "trials": {
+        "Chrome": [
+          "Chrome 101",
+          "Chromium 101 소스에서 실험 플래그를 확인했습니다.",
+          "https://raw.githubusercontent.com/chromium/chromium/101.0.4951.41/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+        ],
+        "Firefox": [
+          "Firefox 103",
+          "Firefox 103의 설정 플래그가 과거 호환성 기록에 남아 있습니다.",
+          "https://github.com/mdn/browser-compat-data/commit/bbd7f7616a622c0326b65bac15ca2e301c46765e"
+        ],
+        "Safari": [
+          "STP 137",
+          "Safari Technology Preview에서 확인된 기록입니다.",
+          "https://webkit.org/blog/13096/css-has-pseudo-class/"
+        ]
+      },
       "name": ":has()",
       "category": "선택자",
       "description": "특정 자식이나 형제 요소가 있는 요소를 선택할 수 있어요.",
@@ -329,6 +393,23 @@ const snapshot = {
       "usage": "57.548"
     },
     "nesting": {
+      "trials": {
+        "Chrome": [
+          "Chrome 110",
+          "Chromium 110 소스에서 실험 플래그를 확인했습니다.",
+          "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+        ],
+        "Firefox": [
+          "Nightly · 115",
+          "Firefox 115 소스에 Nightly 전용 활성화 조건이 있습니다.",
+          "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_115_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+        ],
+        "Safari": [
+          "STP 162",
+          "Safari Technology Preview에서 확인된 기록입니다.",
+          "https://webkit.org/blog/13813/try-css-nesting-today-in-safari-technology-preview/"
+        ]
+      },
       "name": "CSS Nesting",
       "category": "문법",
       "description": "스타일 규칙 안에 다른 규칙을 중첩해 선택자의 반복을 줄일 수 있어요.",

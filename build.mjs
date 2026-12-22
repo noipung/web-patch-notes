@@ -18,6 +18,24 @@ const meta = {
  ['2012-01-09','선택자 중첩에 대한 선행 논의',mail('2012Jan/0382')],['2018-07-05','편집 초안 작성 의결 기록',issue('998#issuecomment-402672406')]]]
 }
 const implementation=load('implementation')
+const audit=load('audit')
+function trial(id,browser){
+ const row=audit.find(r=>r.id===id&&r.browser===browser)
+ if(!row)return null
+ const doc=row.traces.find(t=>t.method==='manual-seed')
+ if(browser==='safari'){
+  // Internal WebKit settings alone do not establish public availability.
+  if(!doc)return null
+  const label={has:'STP 137',nesting:'STP 162'}[id]||'STP 플래그'
+  return [label,'Safari Technology Preview에서 확인된 기록입니다.',doc.url]
+ }
+ const sample=row.traces.find(t=>['source','BCD'].includes(t.method))
+ if(!sample)return null
+ const v=sample.version.match(/\d+/)[0]
+ if(browser==='chrome')return ['Chrome '+v,'Chromium '+v+' 소스에서 실험 플래그를 확인했습니다.',sample.url]
+ return sample.method==='BCD' ? ['Firefox '+v,'Firefox '+v+'의 설정 플래그가 과거 호환성 기록에 남아 있습니다.',sample.url]
+ : ['Nightly · '+v,'Firefox '+v+' 소스에 Nightly 전용 활성화 조건이 있습니다.',sample.url]
+}
 const data={}
 for (const [id,[name,category,description,history]] of Object.entries(meta)){
  const x=results[id], f=x.features[0], c=checks[id]
@@ -39,6 +57,7 @@ for (const [id,[name,category,description,history]] of Object.entries(meta)){
   if(d) events.push([d,'Baseline '+label+' 도달',c.statusURL,t])
  }
  const support=Object.entries(browsers).map(([k,b])=>[b,f.support[k],Math.round(c.status.wpt.stable[k].score*1000)/10])
- data[id]={name,category,description,history,events,support,spec:f.spec[0],url:c.statusURL,usage:(c.status.usage.chrome.daily*100).toFixed(3)}
+ const trials=Object.fromEntries(Object.entries(browsers).map(([key,b])=>[b,trial(id,key)]))
+ data[id]={trials,name,category,description,history,events,support,spec:f.spec[0],url:c.statusURL,usage:(c.status.usage.chrome.daily*100).toFixed(3)}
 }
 writeFileSync('data.js','const snapshot = '+JSON.stringify({date:time.slice(0,10),data},null,2)+'\n')
