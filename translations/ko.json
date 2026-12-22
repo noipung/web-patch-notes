@@ -3598,5 +3598,405 @@
   "scroll-markers": {
     "source": "A scroll marker scrolls a container to a scroll target. The ::scroll-marker CSS pseudo-element selects a scroll marker in a ::scroll-marker-group pseudo-element, generated before or after the scroll container. You can use them to navigate and style tables of contents, tab panels, and carousels.",
     "ko": "스크롤 표지는 컨테이너를 스크롤 대상 위치로 이동시키며, ::scroll-marker CSS 의사 요소는 스크롤 컨테이너 앞뒤에 생성된 ::scroll-marker-group 내부의 스크롤 표지를 선택합니다. 목차, 탭 패널, 캐러셀을 탐색하거나 꾸미는 데 사용할 수 있습니다."
+  },
+  "scroll-promises": {
+    "source": "The scroll(), scrollBy(), scrollTo(), and scrollIntoView() methods on the Element and Window interfaces return Promises that resolve when scrolling completes.",
+    "ko": "Element와 Window 인터페이스의 scroll(), scrollBy(), scrollTo(), scrollIntoView() 메서드는 스크롤이 완료되면 이행되는 프로미스를 반환합니다."
+  },
+  "scroll-snap": {
+    "source": "CSS scroll snap controls the panning and scrolling behavior within a scroll container.",
+    "ko": "CSS 스크롤 스냅은 스크롤 컨테이너 안에서 화면을 이동하거나 스크롤하는 동작을 제어합니다."
+  },
+  "scroll-snap-events": {
+    "source": "The scrollsnapchanging and scrollsnapchange events fire when a scroll gesture changes the selected scroll snap target.",
+    "ko": "scrollsnapchanging 및 scrollsnapchange 이벤트는 스크롤 제스처로 선택된 스크롤 스냅 대상이 바뀔 때 발생합니다."
+  },
+  "scroll-snap-type-pair": {
+    "source": "The scroll-snap-type: pair CSS declaration snaps scrolling to a single element in both the X and Y axes. You can use this to snap to scattered points of interest on a 2D plane.",
+    "ko": "scroll-snap-type: pair CSS 선언은 X축과 Y축의 스크롤을 모두 하나의 요소에 맞춥니다. 2차원 평면에 흩어진 관심 지점에 스냅을 적용할 수 있습니다."
+  },
+  "scroll-target-group": {
+    "source": "The scroll-target-group CSS property sets the container where anchor links act as scroll markers. Using selectors such as :target-current, you can style elements when a target has scrolled into view. It's an alternative to the ::scroll-marker-group pseudo-element, which generates scroll markers.",
+    "ko": "scroll-target-group CSS 속성은 앵커 링크가 스크롤 표지로 작동하는 컨테이너를 지정합니다. 스크롤 대상이 화면에 들어오면 :target-current 등의 선택자로 스타일을 적용할 수 있으며, 표지를 생성하는 ::scroll-marker-group 의사 요소를 대신할 수 있습니다."
+  },
+  "scroll-to-text-fragment": {
+    "source": "Text fragments are URL fragments on the form #:~:text=snippet and link to a snippet of text within a page. The browser may scroll, highlight, or otherwise bring that text to the reader's attention.",
+    "ko": "텍스트 프래그먼트는 #:~:text=snippet 형태로 페이지 안의 텍스트 일부를 가리킵니다. 브라우저는 해당 텍스트로 스크롤하거나 강조하는 등 독자가 알아볼 수 있게 표시할 수 있습니다."
+  },
+  "scroll-triggered-animations": {
+    "source": "Scroll-triggered animations start and stop CSS animations when an element is within or outside a scrolling range. It's an alternative to applying styles with the IntersectionObserver API. Not to be confused with scroll-driven animations.",
+    "ko": "스크롤로 발동하는 애니메이션은 요소가 스크롤 범위 안에 들어오거나 밖으로 벗어날 때 CSS 애니메이션을 시작하거나 중지합니다. IntersectionObserver API로 스타일을 적용하는 방법을 대신할 수 있으며, 스크롤 위치로 진행도를 제어하는 애니메이션과는 구분됩니다."
+  },
+  "scrollbar-color": {
+    "source": "The scrollbar-color CSS property sets the color of the scrollbar track and thumb.",
+    "ko": "scrollbar-color CSS 속성은 스크롤바의 트랙과 손잡이 색상을 지정합니다."
+  },
+  "scrollbar-gutter": {
+    "source": "The scrollbar-gutter CSS property reserves space for the scrollbar, preventing unwanted layout changes as the scrollbar appears and disappears.",
+    "ko": "scrollbar-gutter CSS 속성은 스크롤바 공간을 미리 확보해 스크롤바가 나타나거나 사라질 때 레이아웃이 원치 않게 바뀌는 것을 방지합니다."
+  },
+  "scrollbar-width": {
+    "source": "The scrollbar-width CSS property sets the width of the scrollbar.",
+    "ko": "scrollbar-width CSS 속성은 스크롤바의 너비를 지정합니다."
+  },
+  "scrollend": {
+    "source": "The scrollend event fires when an element or document has finished scrolling.",
+    "ko": "scrollend 이벤트는 요소나 문서의 스크롤이 끝날 때 발생합니다."
+  },
+  "search": {
+    "source": "The <search> HTML element is a container that represents the parts of the web page with search functionality.",
+    "ko": "<search> HTML 요소는 웹 페이지에서 검색 기능이 있는 부분을 담는 컨테이너입니다."
+  },
+  "search-input-type": {
+    "source": "The <input type=\"search\"> HTML element represents a text field for search queries.",
+    "ko": "<input type=\"search\"> HTML 요소는 검색어를 입력하는 텍스트 필드를 나타냅니다."
+  },
+  "section": {
+    "source": "The <section> element is a generic standalone section of a document, which doesn't have a more specific semantic element to represent it.",
+    "ko": "<section> 요소는 더 구체적인 시맨틱 요소로 표현하기 어려운 문서의 독립된 구역을 나타냅니다."
+  },
+  "secure-payment-confirmation": {
+    "source": "The payment extension of a web authentication credential allows a relying party (such as a bank) to create a credential that can be queried by any merchant origin as part of an online checkout that uses the Payment Request API's secure-payment-confirmation payment method. Also known as SPC.",
+    "ko": "웹 인증 자격 증명의 결제 확장은 은행 같은 신뢰 당사자가 자격 증명을 만들 수 있게 합니다. Payment Request API의 secure-payment-confirmation 결제 수단을 사용하는 온라인 결제에서 모든 판매자 출처가 이 자격 증명을 조회할 수 있으며, SPC라고도 합니다."
+  },
+  "select": {
+    "source": "The <select> element provides a menu of options for a user to pick from, typically rendered as a dropdown list.",
+    "ko": "<select> 요소는 사용자가 선택할 옵션 메뉴를 제공하며, 일반적으로 드롭다운 목록으로 표시합니다."
+  },
+  "selection": {
+    "source": "The ::selection CSS pseudo-element selects text a user has highlighted.",
+    "ko": "::selection CSS 의사 요소는 사용자가 선택해 강조 표시한 텍스트를 선택합니다."
+  },
+  "selection-api": {
+    "source": "The Selection API controls and modifies user text selections within the page.",
+    "ko": "Selection API는 페이지 안에서 사용자가 선택한 텍스트 범위를 제어하고 수정합니다."
+  },
+  "selectors": {
+    "source": "CSS selectors match elements based on their type, attributes, and relationship to other elements. They define the specific elements to which a block of styles will be applied. This feature represents the oldest selectors of CSS.",
+    "ko": "CSS 선택자는 요소의 유형, 속성, 다른 요소와의 관계를 기준으로 스타일을 적용할 요소를 지정합니다. 이 항목은 초기에 도입된 CSS 선택자를 다룹니다."
+  },
+  "serial": {
+    "source": "The navigator.serial API communicates with devices over serial ports, such as microcontrollers.",
+    "ko": "navigator.serial API는 직렬 포트를 통해 마이크로컨트롤러 같은 기기와 통신합니다."
+  },
+  "serializable-errors": {
+    "source": "The DOMException, Error, EvalError, RangeError, ReferenceError, SyntaxError, TypeError, and URIError objects are serializable. You can call structuredClone() on an error object or pass it to a worker using postMessage().",
+    "ko": "DOMException, Error, EvalError, RangeError, ReferenceError, SyntaxError, TypeError, URIError 객체를 직렬화할 수 있습니다. 오류 객체에 structuredClone()을 호출하거나 postMessage()로 워커에 전달할 수 있습니다."
+  },
+  "server-sent-events": {
+    "source": "The EventSource API creates a connection to a server and listens to a stream of events sent by the server.",
+    "ko": "EventSource API는 서버에 연결해 서버가 보내는 이벤트 스트림을 수신합니다."
+  },
+  "server-timing": {
+    "source": "The serverTiming property of a resource performance entry contains server timing information about network requests.",
+    "ko": "리소스 성능 항목의 serverTiming 속성에는 네트워크 요청의 서버 측 시간 정보가 들어 있습니다."
+  },
+  "service-workers": {
+    "source": "The service worker of a website is a script that runs in its own thread and which acts as local proxy that intercepts network requests from the website. Use a service worker to implement advanced caching strategies, offline support, background tasks, or push notification support on your website.",
+    "ko": "웹사이트의 서비스 워커는 별도 스레드에서 실행되는 스크립트이며, 로컬 프록시처럼 웹사이트의 네트워크 요청을 가로챕니다. 고급 캐싱 전략, 오프라인 지원, 백그라운드 작업, 푸시 알림 등을 구현할 수 있습니다."
+  },
+  "service-workers-static-routes": {
+    "source": "The service worker install event's addRoutes method declares resource paths that should either be fetched from the network or the cache, to bypass the service worker and improve performance.",
+    "ko": "서비스 워커 install 이벤트의 addRoutes 메서드는 서비스 워커를 거치지 않고 네트워크나 캐시에서 가져올 리소스 경로를 선언해 성능을 높입니다."
+  },
+  "set": {
+    "source": "Set objects store unique values of any type.",
+    "ko": "Set 객체는 타입에 관계없이 중복되지 않는 값을 저장합니다."
+  },
+  "set-methods": {
+    "source": "The difference(), intersection(), isDisjointFrom(), isSubsetOf(), isSupersetOf(), symmetricDifference(), and union() methods of the JavaScript Set object performs operations between two sets.",
+    "ko": "JavaScript Set 객체의 difference(), intersection(), isDisjointFrom(), isSubsetOf(), isSupersetOf(), symmetricDifference(), union() 메서드는 두 집합 사이의 연산을 수행합니다."
+  },
+  "setinterval": {
+    "source": "The setInterval() global function repeatedly executes provided code on a given delay, and the accompanying clearInterval() cancels the interval.",
+    "ko": "setInterval() 전역 함수는 지정한 간격으로 코드를 반복 실행하며, clearInterval()로 반복 실행을 취소합니다."
+  },
+  "settimeout": {
+    "source": "The setTimeout() global function executes provided code after a given duration of time, and the accompanying clearTimeout() cancels the timer.",
+    "ko": "setTimeout() 전역 함수는 지정한 시간이 지난 뒤 코드를 실행하며, clearTimeout()으로 타이머를 취소합니다."
+  },
+  "shadow-dom": {
+    "source": "Shadow DOM allows you to attach encapsulated \"shadow\" DOM trees to elements. A shadow DOM tree is a separate component, isolated from the scripts and styles in other parts of the document. This is a part of Web Components.",
+    "ko": "섀도 DOM을 사용하면 캡슐화된 섀도 DOM 트리를 요소에 붙일 수 있습니다. 문서의 다른 부분에 있는 스크립트와 스타일에서 격리된 별도 구성 요소이며 Web Components의 일부입니다."
+  },
+  "shadow-parts": {
+    "source": "The part and exportparts HTML attributes expose elements of a shadow DOM as named parts, which can be selected by the ::part() CSS pseudo-element for styling.",
+    "ko": "part 및 exportparts HTML 속성은 섀도 DOM 요소를 이름이 있는 부분으로 노출합니다. ::part() CSS 의사 요소로 해당 부분을 선택해 스타일을 적용할 수 있습니다."
+  },
+  "shape-function": {
+    "source": "The shape() CSS function creates shapes with a series of commands like line, move, and curve. It can be used with clip-path and shape-outside.",
+    "ko": "shape() CSS 함수는 line, move, curve 같은 명령을 조합해 도형을 만듭니다. clip-path와 shape-outside에 사용할 수 있습니다."
+  },
+  "shape-outside": {
+    "source": "The shape-outside CSS property, along with shape-margin and shape-image-threshold, sets the shape around which adjacent content will wrap.",
+    "ko": "shape-outside CSS 속성은 shape-margin 및 shape-image-threshold와 함께 인접 콘텐츠가 둘러 흐를 모양을 지정합니다."
+  },
+  "shapes": {
+    "source": "The circle(), ellipse(), inset(), and polygon() CSS shape functions create shapes for use with clip-path and shape-outside.",
+    "ko": "circle(), ellipse(), inset(), polygon() CSS 도형 함수는 clip-path와 shape-outside에 사용할 도형을 만듭니다."
+  },
+  "shapes-polygon-round": {
+    "source": "The polygon() CSS function accepts the round keyword and a <length> value that rounds every vertex of the polygon. You can use it to make rounded shapes without computing Bézier curves by hand.",
+    "ko": "polygon() CSS 함수는 다각형의 모든 꼭짓점을 둥글게 만드는 round 키워드와 <length> 값을 받습니다. 베지어 곡선을 직접 계산하지 않고 둥근 도형을 만들 수 있습니다."
+  },
+  "share": {
+    "source": "The navigator.share() method invokes the device's native sharing mechanism and passes text, links, files, and other content to share targets. Also known as the Web Share API.",
+    "ko": "navigator.share() 메서드는 기기의 기본 공유 기능을 호출해 텍스트, 링크, 파일 등의 콘텐츠를 공유 대상에 전달합니다. Web Share API라고도 합니다."
+  },
+  "shared-memory": {
+    "source": "The SharedArrayBuffer object represents bytes shared between multiple workers and the main thread. The Atomics object safely accesses SharedArrayBuffer data to make sure predictable values are read and written and that operations are not interrupted.",
+    "ko": "SharedArrayBuffer 객체는 여러 워커와 메인 스레드가 공유하는 바이트를 나타냅니다. Atomics 객체는 SharedArrayBuffer에 안전하게 접근해 예측 가능한 값을 읽고 쓰며 작업이 중간에 끊기지 않게 합니다."
+  },
+  "shared-storage": {
+    "source": "The sharedStorage API stores data to a shared space where the data can then be processed without the ability to track users across the different sites they visit. A common use case is measuring the reach of third-party ads without using user-tracking cookies.",
+    "ko": "sharedStorage API는 데이터를 공유 공간에 저장해 사용자가 방문한 여러 사이트에 걸쳐 사용자를 추적할 수 없는 방식으로 처리할 수 있게 합니다. 흔히 사용자 추적 쿠키 없이 서드 파티 광고 도달 범위를 측정하는 데 씁니다."
+  },
+  "shared-storage-locks": {
+    "source": "The withLock option to set(), append(), delete(), clear(), and batchUpdate() methods of the sharedStorage API prevents duplicate reporting from cross-site race conditions.",
+    "ko": "sharedStorage API의 set(), append(), delete(), clear(), batchUpdate() 메서드에 전달하는 withLock 옵션은 교차 사이트 경쟁 상태로 보고가 중복되는 것을 방지합니다."
+  },
+  "shared-workers": {
+    "source": "The SharedWorker() constructor runs a script in its own thread, which can send and receive messages with other scripts running at the same origin.",
+    "ko": "SharedWorker() 생성자는 스크립트를 별도 스레드에서 실행하며, 같은 출처에서 실행 중인 다른 스크립트와 메시지를 주고받을 수 있게 합니다."
+  },
+  "shared-workers-extended-lifetime": {
+    "source": "The extendedLifetime option of the SharedWorker() constructor gives shared workers extra time to perform operations after all pages using it have been navigated away from or closed.",
+    "ko": "SharedWorker() 생성자의 extendedLifetime 옵션은 공유 워커를 사용하던 모든 페이지를 떠나거나 닫은 뒤에도 워커가 작업을 마칠 수 있도록 시간을 더 줍니다."
+  },
+  "show-picker-input": {
+    "source": "The showPicker() method for <input> elements shows the user interface for picking a value. For example, for <input type=\"date\"> it shows the interface for picking a date.",
+    "ko": "<input> 요소의 showPicker() 메서드는 값을 고르는 사용자 인터페이스를 표시합니다. 예를 들어 <input type=\"date\">에서는 날짜 선택기를 표시합니다."
+  },
+  "show-picker-select": {
+    "source": "The showPicker() method for <select> elements shows the dropdown menu or other user interface for picking one of the options.",
+    "ko": "<select> 요소의 showPicker() 메서드는 옵션을 고르는 드롭다운 메뉴 등의 사용자 인터페이스를 표시합니다."
+  },
+  "sibling-count": {
+    "source": "The sibling-count() and sibling-index() CSS functions return integers that are useful to style elements based on their positions among siblings or on the number of siblings, for example as part of a calc() expression.",
+    "ko": "sibling-count()와 sibling-index() CSS 함수는 요소의 형제 간 위치나 형제 수에 따라 스타일을 적용할 때 쓸 정수를 반환합니다. 예를 들어 calc() 식 안에 사용할 수 있습니다."
+  },
+  "signature-based-resource-integrity": {
+    "source": "Signature-based resource integrity verifies a script's provenance by checking that the resource has been signed with a trusted key given by the <script> element's integrity attribute.",
+    "ko": "서명 기반 리소스 무결성 검사는 <script> 요소의 integrity 속성이 지정하는 신뢰할 수 있는 키로 리소스에 서명했는지 확인해 스크립트 출처를 검증합니다."
+  },
+  "sizes-auto": {
+    "source": "The sizes=\"auto\" attribute for the <img> HTML element sets the layout size for the image based on the computed layout size when choosing a source from the srcset. This attribute only applies to images with the loading=\"lazy\" attribute.",
+    "ko": "<img> HTML 요소의 sizes=\"auto\" 속성은 srcset에서 이미지 소스를 선택할 때 계산된 레이아웃 크기를 사용합니다. loading=\"lazy\" 속성이 있는 이미지에만 적용됩니다."
+  },
+  "slot": {
+    "source": "The <slot> HTML element is a placeholder inside a web component where consumers of the component can insert their own markup.",
+    "ko": "<slot> HTML 요소는 웹 컴포넌트를 사용하는 쪽에서 마크업을 삽입할 수 있도록 마련된 자리입니다."
+  },
+  "slot-assign": {
+    "source": "The assign() method for <slot> elements assigns nodes to the slot, as an alternative to using the slot and name HTML attributes. The nodes must be children of a shadow host and the shadow root must be created with the slotAssignment set to \"manual\". Also known as manual slot assignment.",
+    "ko": "<slot> 요소의 assign() 메서드는 slot 및 name HTML 속성 대신 노드를 슬롯에 직접 할당합니다. 노드는 섀도 호스트의 자식이어야 하고 섀도 루트는 slotAssignment를 \"manual\"로 설정해 만들어야 하며, 이를 수동 슬롯 할당이라고도 합니다."
+  },
+  "small": {
+    "source": "The <small> element represents side-comments and small print, like copyright and legal text, independent of its styled presentation. Styled in a reduced font size by default.",
+    "ko": "<small> 요소는 적용한 스타일과 관계없이 저작권이나 법률 관련 문구처럼 부가 설명이나 세부 안내를 나타냅니다. 기본적으로 작은 글꼴로 표시합니다."
+  },
+  "smil-svg-animations": {
+    "source": "The <animate>, <animateMotion>, and <animateTransform> SVG elements declaratively animate SVG elements. Also known as SMIL.",
+    "ko": "<animate>, <animateMotion>, <animateTransform> SVG 요소는 SVG 요소에 애니메이션을 선언적으로 적용합니다. SMIL이라고도 합니다."
+  },
+  "smooth": {
+    "source": "The image-rendering: smooth CSS declaration scales images while retaining a gradual color blending that is useful for photos.",
+    "ko": "image-rendering: smooth CSS 선언은 색이 점진적으로 섞이는 효과를 유지하면서 이미지 크기를 조절합니다. 사진의 크기를 바꿀 때 유용합니다."
+  },
+  "soft-navigations": {
+    "source": "A soft-navigation performance entry measures the duration of a soft navigation in a single page app. A soft navigation is defined as when a trusted user interaction causes a URL update and a visible contentful paint to the screen.",
+    "ko": "soft-navigation 성능 항목은 단일 페이지 앱의 소프트 탐색에 걸린 시간을 측정합니다. 신뢰할 수 있는 사용자 상호작용으로 URL이 갱신되고 화면에 콘텐츠가 새로 그려지는 경우를 소프트 탐색이라고 합니다."
+  },
+  "source": {
+    "source": "The <source> element sets a media resource for the <picture>, <video>, and <audio> elements.",
+    "ko": "<source> 요소는 <picture>, <video>, <audio> 요소에서 사용할 미디어 리소스를 지정합니다."
+  },
+  "sourcemap-header": {
+    "source": "The Sourcemap HTTP response header links generated code to a source map, so the browser shows the original source in a debugger. This makes it easier to work with minified or transpiled code.",
+    "ko": "Sourcemap HTTP 응답 헤더는 생성된 코드와 소스 맵을 연결해 브라우저 디버거에서 원본 소스를 표시할 수 있게 합니다. 축소하거나 트랜스파일한 코드를 다루기 쉬워집니다."
+  },
+  "span": {
+    "source": "The <span> HTML element is the generic inline container for content.",
+    "ko": "<span> HTML 요소는 콘텐츠를 담는 범용 인라인 컨테이너입니다."
+  },
+  "speak": {
+    "source": "The speak CSS property sets whether or not text should be spoken.",
+    "ko": "speak CSS 속성은 텍스트를 음성으로 읽을지 지정합니다."
+  },
+  "speak-as": {
+    "source": "The speak-as CSS property sets how any element's content is spoken. Not to be confused with the speak-as descriptor of @counter-style at-rules.",
+    "ko": "speak-as CSS 속성은 요소의 콘텐츠를 음성으로 읽는 방식을 지정합니다. @counter-style 앳 규칙의 speak-as 설명자와는 별개입니다."
+  },
+  "speculation-rules": {
+    "source": "Speculation rules are hints to the browser to proactively download pages in the background so they appear instantly when the user navigates to them.",
+    "ko": "추측 규칙은 사용자가 해당 페이지로 이동하면 즉시 표시할 수 있도록 브라우저에 백그라운드에서 페이지를 미리 내려받으라는 힌트를 줍니다."
+  },
+  "speech-recognition": {
+    "source": "The SpeechRecognition API converts audio into text using the device's speech recognition service.",
+    "ko": "SpeechRecognition API는 기기의 음성 인식 서비스를 사용해 오디오를 텍스트로 변환합니다."
+  },
+  "speech-recognition-grammar": {
+    "source": "The SpeechRecognition.grammars property of the Web Speech API represents a set of words or patterns of words that the recognition service should recognize, used for when the recognition service's accuracy is low.",
+    "ko": "Web Speech API의 SpeechRecognition.grammars 속성은 인식 서비스가 알아들어야 할 단어 또는 단어 패턴의 집합을 나타냅니다. 인식 정확도가 낮을 때 사용할 수 있습니다."
+  },
+  "speech-synthesis": {
+    "source": "The SpeechSynthesis API converts text to speech with artificial voices.",
+    "ko": "SpeechSynthesis API는 합성 음성으로 텍스트를 읽습니다."
+  },
+  "spellcheck": {
+    "source": "The spellcheck global HTML attribute sets whether the browser may check an element for spelling errors.",
+    "ko": "spellcheck HTML 전역 속성은 브라우저가 요소의 맞춤법을 검사해도 되는지 지정합니다."
+  },
+  "spelling-grammar-error": {
+    "source": "The ::spelling-error and ::grammar-error CSS pseudo-elements match text that is highlighted as misspelled and grammatically incorrect, respectively.",
+    "ko": "::spelling-error와 ::grammar-error CSS 의사 요소는 각각 맞춤법과 문법 오류로 강조 표시된 텍스트를 선택합니다."
+  },
+  "spread": {
+    "source": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected.",
+    "ko": "전개 구문(...)은 배열이나 문자열 같은 순회 가능 객체를 함수 호출의 인수나 배열 리터럴의 요소가 0개 이상 필요한 자리에 펼칠 수 있게 합니다."
+  },
+  "srcset": {
+    "source": "The srcset and sizes attributes for <img> elements set a list of possible sources for the image and a corresponding list of size conditions for choosing a source, to show a responsive image that fits the size of the display.",
+    "ko": "<img> 요소의 srcset과 sizes 속성은 사용할 수 있는 이미지 소스 목록과 소스를 선택할 크기 조건 목록을 지정합니다. 디스플레이 크기에 맞는 반응형 이미지를 표시할 수 있습니다."
+  },
+  "stable-array-sort": {
+    "source": "Stable array sort() function",
+    "ko": "배열의 sort() 함수에 안정 정렬을 적용합니다."
+  },
+  "starting-style": {
+    "source": "The @starting-style CSS at-rule sets the starting values for properties that are transitioning when the target element's style is first updated.",
+    "ko": "@starting-style CSS 앳 규칙은 대상 요소의 스타일이 처음 갱신될 때 전환되는 속성의 시작 값을 지정합니다."
+  },
+  "state": {
+    "source": "The :state() CSS pseudo-class matches custom elements based on their custom state, set through the ElementInternals.states API.",
+    "ko": ":state() CSS 의사 클래스는 ElementInternals.states API로 설정한 사용자 정의 상태에 따라 사용자 정의 요소를 선택합니다."
+  },
+  "static-positioning": {
+    "source": "The position: static CSS declaration positions an element in the normal flow. A statically positioned element ignores physical and logical properties such as top or inset-block-start.",
+    "ko": "position: static CSS 선언은 일반 흐름에 따라 요소를 배치합니다. 이 요소에는 top이나 inset-block-start 같은 물리 및 논리 위치 속성이 적용되지 않습니다."
+  },
+  "steps-easing": {
+    "source": "The steps() CSS easing function divides an animation or transition into equidistant intervals, jumping from value to value. The step-start and step-end keyword values are presets with a single interval.",
+    "ko": "steps() CSS 이징 함수는 애니메이션이나 전환을 같은 간격으로 나눠 값이 단계별로 바뀌게 합니다. step-start와 step-end 키워드는 한 단계만 지정하는 사전 설정입니다."
+  },
+  "sticky-positioning": {
+    "source": "The position: sticky CSS declaration positions an element in the normal flow until it crosses a specified threshold, at which points it becomes fixed (stuck) at that position.",
+    "ko": "position: sticky CSS 선언은 요소를 일반 흐름에 배치하다가 지정된 임계점을 넘으면 해당 위치에 고정합니다."
+  },
+  "storage-access": {
+    "source": "The document.requestStorageAccess() method allows content in iframes to request storing and reading cookies and other site data, while the document.hasStorageAccess() method checks if such access is granted.",
+    "ko": "document.requestStorageAccess() 메서드는 iframe의 콘텐츠가 쿠키와 다른 사이트 데이터를 저장하고 읽을 권한을 요청할 수 있게 합니다. document.hasStorageAccess() 메서드는 권한이 허용됐는지 확인합니다."
+  },
+  "storage-buckets": {
+    "source": "The navigator.storageBuckets API allows you to organize locally stored data into groups called storage buckets. Each bucket can have different settings, allowing the browser to manage and delete buckets independently rather than applying the same treatment to all.",
+    "ko": "navigator.storageBuckets API를 사용하면 로컬에 저장하는 데이터를 저장소 버킷이라는 그룹으로 나눌 수 있습니다. 버킷마다 설정을 다르게 지정해 브라우저가 개별적으로 관리하고 삭제할 수 있게 합니다."
+  },
+  "storage-manager": {
+    "source": "The navigator.storage API provides information about the availability and persistence of the data that a site stores on the device, by using APIs such as the Cache API or the IndexedDB API.",
+    "ko": "navigator.storage API는 사이트가 Cache API나 IndexedDB API 등을 통해 기기에 저장한 데이터의 이용 가능 여부와 지속성에 관한 정보를 제공합니다."
+  },
+  "streams": {
+    "source": "The streams API creates, composes, and consumes continuously generated data.",
+    "ko": "스트림 API는 계속 생성되는 데이터를 만들고 조합하고 소비합니다."
+  },
+  "stretch": {
+    "source": "The stretch CSS keyword expands a box as needed to fit its contents until the maximum size is reached, without preserving the content's preferred aspect ratio.",
+    "ko": "stretch CSS 키워드는 콘텐츠에 맞춰 상자를 최대 크기까지 늘립니다. 이때 콘텐츠가 선호하는 가로세로 비율은 유지하지 않습니다."
+  },
+  "string-at": {
+    "source": "The at() method of strings returns the character (one UTF-16 code unit) at an index, including negative indices for getting the character relative to the end of the string. Also known as the relative indexing method.",
+    "ko": "문자열의 at() 메서드는 지정한 인덱스의 문자(UTF-16 코드 단위 하나)를 반환합니다. 음수 인덱스로 문자열 끝부터 문자를 가져올 수 있어 상대 인덱싱 메서드라고도 합니다."
+  },
+  "string-codepoint": {
+    "source": "The codePointAt() method returns the numeric value of the UTF-16 code point at an index of the string. The fromCodePoint() method returns a string created from one or more code points.",
+    "ko": "codePointAt() 메서드는 문자열의 지정한 인덱스에 해당하는 UTF-16 코드 포인트의 숫자 값을 반환합니다. fromCodePoint() 메서드는 하나 이상의 코드 포인트로 문자열을 만듭니다."
+  },
+  "string-includes": {
+    "source": "The includes() method of strings returns whether a search string appears within the string.",
+    "ko": "문자열의 includes() 메서드는 찾는 문자열이 해당 문자열 안에 있는지 반환합니다."
+  },
+  "string-matchall": {
+    "source": "The matchAll() method of strings matches a string against a regular expression and returns an iterator of all results, including capturing groups.",
+    "ko": "문자열의 matchAll() 메서드는 문자열과 정규 표현식을 대조해 캡처 그룹을 포함한 모든 일치 결과의 이터레이터를 반환합니다."
+  },
+  "string-normalize": {
+    "source": "The normalize() method of strings returns a Unicode normal form of a string as a new string. More than one code point sequence can represent the same characters. You can use the normalize() method to find canonically or compatibly equivalent strings.",
+    "ko": "문자열의 normalize() 메서드는 유니코드 정규형으로 변환한 새 문자열을 반환합니다. 서로 다른 코드 포인트 시퀀스가 같은 문자를 나타낼 수 있으므로 정준적으로 또는 호환상 동등한 문자열을 찾는 데 사용할 수 있습니다."
+  },
+  "string-pad": {
+    "source": "The padStart() and padEnd() methods of strings return a string lengthened to a minimum number of characters by adding characters to the start or end of the string.",
+    "ko": "문자열의 padStart()와 padEnd() 메서드는 문자열의 시작이나 끝에 문자를 추가해 최소 길이를 충족하는 새 문자열을 반환합니다."
+  },
+  "string-raw": {
+    "source": "The String.raw() static method interpolates template literal substitutions, but ignores escape sequences. It is the tag function for template literals.",
+    "ko": "String.raw() 정적 메서드는 템플릿 리터럴의 치환 값을 삽입하고 이스케이프 시퀀스를 원래 형태로 유지합니다. 템플릿 리터럴의 태그 함수입니다."
+  },
+  "string-repeat": {
+    "source": "The repeat() method of strings returns the original string repeated a number of times.",
+    "ko": "문자열의 repeat() 메서드는 원본 문자열을 지정한 횟수만큼 반복한 문자열을 반환합니다."
+  },
+  "string-replaceall": {
+    "source": "The replaceAll() method of strings returns a new string where all matches of a pattern (a string or regular expression) have been substituted with a replacement string.",
+    "ko": "문자열의 replaceAll() 메서드는 문자열이나 정규 표현식 패턴에 일치하는 모든 부분을 지정한 대체 문자열로 바꾼 새 문자열을 반환합니다."
+  },
+  "string-startsends-with": {
+    "source": "The startsWith() and endsWith() methods of strings returns whether a search string appears at the beginning or end of the provided string.",
+    "ko": "문자열의 startsWith() 및 endsWith() 메서드는 찾는 문자열이 각각 주어진 문자열의 시작이나 끝에 있는지 반환합니다."
+  },
+  "string-substr": {
+    "source": "The substr() method of strings returns part of a string, starting from an index and ending a given number of characters after.",
+    "ko": "문자열의 substr() 메서드는 지정한 인덱스에서 시작해 지정된 문자 수만큼 잘라낸 문자열의 일부를 반환합니다."
+  },
+  "string-trim-leftright": {
+    "source": "The trimLeft() and trimRight() methods of strings return a new string with whitespace removed from the beginning or end of the string. They're aliases for trimStart() and trimEnd().",
+    "ko": "문자열의 trimLeft() 및 trimRight() 메서드는 각각 시작과 끝에서 공백을 제거한 새 문자열을 반환합니다. trimStart()와 trimEnd()의 별칭입니다."
+  },
+  "string-trim-startend": {
+    "source": "The trimStart() and trimEnd() methods of strings return a new string with whitespace removed from the beginning or end of the string.",
+    "ko": "문자열의 trimStart() 및 trimEnd() 메서드는 각각 시작과 끝에서 공백을 제거한 새 문자열을 반환합니다."
+  },
+  "string-wellformed": {
+    "source": "The isWellFormed() method of strings returns a boolean indicating if the string contains any Unicode lone surrogates. The toWellFormed() method returns a new string where all lone surrogates are replaced by the Unicode replacement character.",
+    "ko": "문자열의 isWellFormed() 메서드는 짝이 없는 유니코드 서로게이트가 있는지 판단한 불리언 값을 반환합니다. toWellFormed() 메서드는 짝이 없는 서로게이트를 모두 유니코드 대체 문자로 바꾼 새 문자열을 반환합니다."
+  },
+  "strings": {
+    "source": "The string type (and String object) represents a sequence of characters.",
+    "ko": "string 타입과 String 객체는 문자의 연속을 나타냅니다."
+  },
+  "strong": {
+    "source": "The <strong> HTML element brings attention to the content, styling text as bold by default.",
+    "ko": "<strong> HTML 요소는 콘텐츠의 중요성을 강조하며, 기본적으로 텍스트를 굵게 표시합니다."
+  },
+  "structured-clone": {
+    "source": "The structuredClone() global method creates a deep copy of an object. Values that cannot be cloned can instead be transferred, making the original value no longer usable.",
+    "ko": "structuredClone() 전역 메서드는 객체의 깊은 복사본을 만듭니다. 복제할 수 없는 값은 이전할 수 있으며, 이전하면 원본 값은 더 이상 사용할 수 없습니다."
+  },
+  "style": {
+    "source": "The <style> element embeds an inline CSS stylesheet in a document.",
+    "ko": "<style> 요소는 문서에 인라인 CSS 스타일시트를 삽입합니다."
+  },
+  "style-attr": {
+    "source": "The style global HTML attribute applies inline CSS styling declarations to individual elements.",
+    "ko": "style HTML 전역 속성은 개별 요소에 인라인 CSS 스타일 선언을 적용합니다."
+  },
+  "style-query-range-syntax": {
+    "source": "The @container style() CSS at-rule and if(style()) CSS function queries accept a range syntax, such as >, <, >=, <=, to query for inexact values.",
+    "ko": "@container style() CSS 앳 규칙과 if(style()) CSS 함수의 쿼리는 >, <, >=, <= 같은 범위 구문을 받아 값이 범위에 드는지 확인합니다."
+  },
+  "sub-sup": {
+    "source": "The <sub> and <sup> elements sets inline text to be displayed as subscript or superscript for solely typographical reasons.",
+    "ko": "<sub>와 <sup> 요소는 순전히 조판상의 목적으로 인라인 텍스트를 각각 아래 첨자와 위 첨자로 표시합니다."
+  },
+  "subgrid": {
+    "source": "The subgrid value for the grid-template-columns and grid-template-rows properties allows a grid item to inherit the grid definition of its parent grid container.",
+    "ko": "grid-template-columns와 grid-template-rows 속성의 subgrid 값은 그리드 항목이 부모 그리드 컨테이너의 그리드 정의를 이어받을 수 있게 합니다."
+  },
+  "subresource-integrity": {
+    "source": "Subresource integrity verifies that a resource, such as a script served from a content delivery network, matches a known cryptographic hash. Also known as SRI.",
+    "ko": "하위 리소스 무결성은 콘텐츠 전송 네트워크에서 제공하는 스크립트처럼 외부에서 가져오는 리소스가 알려진 암호학적 해시와 일치하는지 검증합니다. SRI라고도 합니다."
+  },
+  "summarizer": {
+    "source": "The Summarizer API uses an on-device language model to summarize text.",
+    "ko": "Summarizer API는 기기에서 실행되는 언어 모델로 텍스트를 요약합니다."
   }
 }
