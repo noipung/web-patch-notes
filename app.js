@@ -17,7 +17,7 @@ function diagram(id){
  sibling:[0,1,2,3].map(i=>rect(20+i*42,28,33,35,i===2?'currentColor':'var(--paper)')+`<text x="${36+i*42}" y="51" text-anchor="middle" font-family="monospace" stroke="none" fill="${i===2?'white':'currentColor'}">${i+1}</text>`).join(''),
  has:rect(34,12,132,66,'var(--paper)')+rect(49,28,34,34,'currentColor')+rect(92,28,58,34,'none','stroke-dasharray="4 4"'),
  nesting:rect(24,10,152,70)+rect(42,21,116,48,'var(--paper)')+rect(60,32,80,26,'currentColor')}
- return `<div class="diagram ${id}"><svg viewBox="0 0 200 90" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round">${drawings[id]}</svg></div>`
+ return `<div class="diagram ${id}"><svg viewBox="0 0 200 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${drawings[id]}</svg></div>`
 }
 const labels={low:'Newly available',high:'Widely available',browser:'브라우저 지원'}
 const badge=t=>`<span class="badge ${t}">${t==='browser'?icon('M3 4h18v16H3zM3 9h18',15):`<svg width="19" height="13" viewBox="0 0 22 14" fill="none" stroke-width="3" stroke="currentColor"><path d="m1 8 5 5 10-11 5 5" opacity=".4"/><path d="m1 7 5-5 10 11 5-6"/></svg>`}${labels[t]}</span>`
@@ -97,6 +97,7 @@ function search(){
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
 $('#search').onclick=()=>{input.value='';search();dlg.showModal()}
 input.oninput=search
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector("#matches a")?.click()}}
 $('form').onsubmit=e=>{if(e.submitter===null&&$('#matches a'))$('#matches a').click()}
 dlg.onclick=e=>{if(e.target===dlg||e.target.closest('a'))dlg.close()}
 document.onkeydown=e=>{if(!dlg.open&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}
@@ -108,3 +109,5 @@ theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 onhashchange=()=>{stage='all';render();scrollTo(0,0)}
 render()
+
+
