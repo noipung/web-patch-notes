@@ -273,7 +273,7 @@ function keyTable(keys){
 function about(){
  return `<article><h1>자동 수집 현황</h1><p>${date} 기준 · web-features ${summary.versions[0]} · MDN BCD ${summary.versions[1]}</p>
  <p>기술 필터는 MDN 호환성 키 기준입니다. JS는 자바스크립트 언어 기능, Web API는 브라우저 API입니다. 기타에는 별도 필터가 없는 기술과 미분류 기능이 포함됩니다. 여러 기술을 선택하면 하나라도 해당하는 기능을 표시합니다.</p>
- <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a href="?page=compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
+ <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a data-page="compat" href="?compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>표준화 경로별 자동 수집</h2>
  <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. CSS 세부 문법과 TC39 제안은 MDN에 연결된 하위 기능의 기록을 포함합니다. Git 날짜는 기본 브랜치에서 처음 확인한 커밋 시점이며 공식 승인일과 다를 수 있습니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
@@ -288,25 +288,59 @@ function updateKeys(){
  $('#dictionary').innerHTML='<p>'+hits.length+'개 · 처음 150개 표시</p>'+keyTable(hits.slice(0,150))
 }
 function pageQuery(page){
- const query=new URLSearchParams({page})
- if(page==='patchnotes'){
-  query.set('month',month)
-  for(const key of selected)query.append('tech',key)
- }
+ if(page!=='patchnotes')return '?'+page
+ const query=new URLSearchParams()
+ query.set('month',month)
+ for(const key of selected)query.append('tech',key)
  return '?'+query
 }
 function restorePage(){
  const query=new URLSearchParams(location.search)
- const route=location.hash.startsWith('#/')?location.hash.slice(2):query.get('page')
+ const route=['about','compat'].find(k=>query.has(k))||query.get('page')||location.hash.split('/')[1]
  const page=['about','compat'].includes(route)?route:'patchnotes'
  month=months.includes(query.get('month'))?query.get('month'):months[0]
  selected.clear()
  for(const key of query.getAll('tech'))if(key!=='all'&&Object.hasOwn(technologies,key))selected.add(key)
  toggleMenu(false)
- render(page,true)
+ const id=query.get('feature')
+ if(page==='patchnotes'&&id&&Object.hasOwn(data,id)){
+  openFeature(id,query)
+ }else{render(page,true);scrollTo(0,0);markSection()}
+}
+function eventKey(e){
+ return [e.d,e.t,e.node,e.body].filter(x=>x!=null).join('-')
+}
+function previewUrl(id,event){
+ const query=new URLSearchParams(pageQuery('patchnotes'))
+ query.set('feature',id)
+ const source=all[anchor.dataset.event]
+ if(source&&document.querySelectorAll('[data-preview="'+CSS.escape(id)+'"]').length>1)query.set('event',eventKey(source))
+ if(event&&source&&eventKey(event)!==eventKey(source))query.set('step',eventKey(event))
+ history.replaceState(null,'','?'+query)
+}
+function openFeature(id,query){
+ const events=histories.get(id)||[]
+ const records=query?events.filter(e=>e.d.startsWith(query.get('month')||'')):[]
+ const e=records.find(r=>eventKey(r)===query?.get('event'))||records[0]||events[0]
+ if(e)month=e.d.slice(0,7)
+ if(selected.size&&!techIndex.get(id).some(k=>selected.has(k)))selected.clear()
+ render('patchnotes',!!query)
+ const row=e&&monthlyRows().find(r=>r.events.includes(e))
+ const el=row?$(`[data-event="${row.main.index}"]`):$('#search')
+ const step=events.find(r=>eventKey(r)===query?.get('step'))
+ const center=()=>{
+  if(el===anchor&&row){
+   el.scrollIntoView({block:'center'})
+   positionPreview()
+   markSection()
+  }
+ }
+ if(row)el.scrollIntoView({block:'center'})
+ showPreview(el,id,step||(query?row?.main:e))
+ if(query)document.fonts.ready.then(()=>requestAnimationFrame(center))
 }
 function render(page='patchnotes',replace=false){
- hidePreview()
+ hidePreview(false,false)
  const url=pageQuery(page)
  if(location.search!==url||location.hash)history[replace?'replaceState':'pushState'](null,'',url)
  for(const link of document.querySelectorAll('.brand,.primary'))link.href=pageQuery('patchnotes')
@@ -326,7 +360,8 @@ function render(page='patchnotes',replace=false){
 }
 const preview=$('#preview')
 let anchor=null
-function hidePreview(restore=false){
+function hidePreview(restore=false,sync=true){
+ if(sync&&anchor)history.replaceState(null,'',pageQuery('patchnotes'))
  preview.hidden=true
  anchor?.setAttribute('aria-expanded','false')
  if(restore)anchor?.focus({preventScroll:true})
@@ -362,7 +397,7 @@ function previewTitle(id){
 function setupHistory(id,initialEvent){
  const steps=historySteps(id)
  const box=preview.querySelector('.quickHistory')
- if(!steps.length){box.remove();return}
+ if(!steps.length){box.remove();previewUrl(id);return}
  let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
  const track=box.querySelector('.positions')
@@ -370,6 +405,7 @@ function setupHistory(id,initialEvent){
  const visible=Math.min(7,dots.length)
  function update(){
   const {main:e,events}=steps[pos]
+  previewUrl(id,e)
   if(initialEvent&&data[id].signals)preview.querySelector('.interestLabel').innerHTML=flame(id,e.d)+'개발자 관심도'
   const chips=releaseChips(events)
   prev.disabled=pos===0
@@ -408,7 +444,7 @@ function setupHistory(id,initialEvent){
  }
  update()
 }
-function showPreview(el,id){
+function showPreview(el,id,initial=all[el.dataset.event]){
  hidePreview()
  anchor=el
  anchor.setAttribute('aria-expanded','true')
@@ -430,7 +466,7 @@ function showPreview(el,id){
  <button aria-label="다음 이력">${icon('m9 6 6 6-6 6',18)}</button>
  <div class="positions" aria-hidden="true"></div></div>
  <div class="quickLinks">${links.join('')}</div>`
- setupHistory(id,all[el.dataset.event])
+ setupHistory(id,initial)
  preview.hidden=false
  positionPreview()
  preview.querySelector('.quickTitle button').focus({preventScroll:true})
@@ -500,7 +536,7 @@ dlg.onclick=e=>{
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
-  showPreview($('#search'),result.dataset.result)
+  openFeature(result.dataset.result)
  }else if(e.target===dlg)dlg.close()
 }
 document.onkeydown=e=>{if(e.key==='Escape')toggleMenu(false);if(!dlg.open&&e.target.tagName!=='INPUT'&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}
@@ -511,13 +547,14 @@ function theme(dark){
 theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 document.addEventListener('click',e=>{
- const link=e.target.closest('a[href^="?page="]')
+ const link=e.target.closest('a[data-page]')
  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  toggleMenu(false)
- render(new URLSearchParams(link.search).get('page'))
+ render(link.dataset.page)
  scrollTo(0,0)
  markSection()
 })
+history.scrollRestoration='manual'
 window.addEventListener('popstate',restorePage)
 restorePage()
