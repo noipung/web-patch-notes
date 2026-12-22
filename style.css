@@ -1,3 +1,4 @@
+@font-face{font-family:Pretendard;src:url("./PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#171e32;--muted:#606b81;--line:#e2e7f0;--blue:#3059ed;--paper:white;--bg:#f8faff;--soft:#edf2ff;--green:#07835a;--mint:#e2f8ed}
 .dark{color-scheme:dark;--ink:#eef3ff;--muted:#aebad1;--line:#303e58;--blue:#91afff;--paper:#182238;--bg:#101827;--soft:#22345e;--green:#65d7a4;--mint:#153f37}
@@ -189,7 +190,7 @@ header{padding-block:10px}
  :is(.engine,.release,.version).Firefox{--brand:#F97316}
  :is(.engine,.release,.version).Safari{--brand:#3478F6}
 .engine{gap:2px}
-.engine i{display:grid;place-items:center;width:10px;height:7px;border-radius:3px;background:var(--brand);font:700 10px/1 Arial;color:white}
+.engine i{display:grid;place-items:center;width:10px;height:7px;border-radius:3px;background:var(--brand);font-weight:700;font-size:10px;line-height:1;color:white}
 .supportKey i{margin-right:4px;border-radius:50%;width:8px;height:8px}
 .gauge{gap:4px}
 .engine .added{position:relative}
@@ -213,7 +214,7 @@ header{padding-block:10px}
 .eventRow:is(.spec,.plan){grid-template-columns:63px 1fr;gap:5px 8px}
 .eventRow:is(.spec,.plan) .eventName{grid-column:2}
 }
-.techMark{--accent:#596679;display:inline-block;vertical-align:middle;white-space:nowrap;font:700 10px/17px system-ui;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.techMark{--accent:#596679;display:inline-block;vertical-align:middle;white-space:nowrap;font-weight:700;font-size:10px;line-height:17px;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
 .tech-css{--accent:#6443ba}
 .tech-html{--accent:#b33b14}
 .tech-javascript{--accent:#865800}
