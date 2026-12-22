@@ -329,10 +329,18 @@ function setupHistory(id,start){
  }
  update()
 }
+function expandPreview(){
+ clearTimeout(timer)
+ pinned=true
+ preview.querySelector('.quickMore').remove()
+ preview.querySelector('.quickDetails').hidden=false
+ positionPreview()
+ preview.querySelector('a').focus({preventScroll:true})
+}
 function showPreview(el,id,pin=false){
+ if(pin&&anchor===el&&!pinned){expandPreview();return}
  hidePreview()
  anchor=el
- pinned=pin
  anchor.setAttribute('aria-expanded','true')
  const f=data[id]
  const browsers=f.support.map(([name,v])=>`<span class="version ${name}">${browserIcon(name,15)}${name} <b>${v||'—'}</b></span>`).join('')
@@ -340,26 +348,29 @@ function showPreview(el,id,pin=false){
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${f.name}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
+ <button class="quickMore">${histories.has(id)?'변경 이력 · 문서':'관련 문서'} ${icon('m6 9 6 6 6-6',16)}</button>
+ <div class="quickDetails" hidden>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
  <button class="jump" aria-live="polite"></button>
  <button aria-label="다음 이력">${icon('m9 6 6 6-6 6',18)}</button>
  <div class="positions" aria-hidden="true"></div></div>
- <div class="quickLinks">${links.join('')}</div>`
+ <div class="quickLinks">${links.join('')}</div></div>`
+ preview.querySelector('.quickMore').onclick=expandPreview
  setupHistory(id,all[el.dataset.event])
  preview.hidden=false
- positionPreview()
- if(pin)preview.querySelector('a').focus({preventScroll:true})
+ if(pin)expandPreview()
+ else positionPreview()
 }
 function deferHide(){
  clearTimeout(timer)
- if(!pinned)timer=setTimeout(hidePreview,200)
+ if(!pinned)timer=setTimeout(hidePreview,250)
 }
 $('main').addEventListener('pointerover',e=>{
  const el=e.target.closest('[data-preview]')
  if(pinned||!el||el.contains(e.relatedTarget)||e.pointerType!=='mouse')return
  clearTimeout(timer)
- if(el!==anchor)timer=setTimeout(()=>showPreview(el,el.dataset.preview),200)
+ if(el!==anchor)timer=setTimeout(()=>showPreview(el,el.dataset.preview),120)
 })
 $('main').addEventListener('pointerout',e=>{
  const el=e.target.closest('[data-preview]')
