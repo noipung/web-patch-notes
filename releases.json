@@ -1,0 +1,403 @@
+[
+  {
+    "b": "chrome",
+    "version": "100.0.4896.60",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/100.0.4896.60/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"test\",",
+      "name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "101.0.4951.41",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/101.0.4951.41/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "102.0.5005.61",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/102.0.5005.61/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "103.0.5060.53",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/103.0.5060.53/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "104.0.5112.79",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/104.0.5112.79/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorPositioning\",\n      status: \"test\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "110.0.5481.77",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSNesting\",\n      status: \"experimental\"",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHas\",\n      status: \"stable\",",
+      "name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"experimental\",\n      base_feature: \"CSSPseudoHasNonForgivingParsing\",",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\",\n      base_feature: \"CssSelectorFragmentAnchor\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "111.0.5563.64",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/111.0.5563.64/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",",
+      "name: \"CSSNesting\",\n      status: \"experimental\"",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",",
+      "name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"experimental\",\n      base_feature: \"CSSPseudoHasNonForgivingParsing\",",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\",\n      base_feature: \"CssSelectorFragmentAnchor\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "112.0.5615.49",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/112.0.5615.49/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSNesting\",\n      status: \"stable\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"stable\",",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\",\n      base_feature: \"CssSelectorFragmentAnchor\",",
+      "name: \"CSSTextWrap\",\n      status: \"test\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "113.0.5672.63",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSNesting\",\n      status: \"stable\",",
+      "name: \"CSSOffsetPositionAnchor\",\n      status: \"experimental\",\n      base_feature: \"none\",",
+      "name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"stable\",",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\",\n      base_feature: \"CssSelectorFragmentAnchor\",",
+      "name: \"CSSTextWrap\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "chrome",
+    "version": "137.0.7151.55",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/137.0.7151.55/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+    "hits": [
+      "name: \"CSSAnchorRememberedScrollOffset\",\n      status: \"stable\",",
+      "name: \"CSSAnchorScope\",\n      status: \"stable\",",
+      "name: \"CSSAnchorSizeInsetsMargins\",\n      status: \"stable\",",
+      "name: \"CSSMarkerNestedPseudoElement\",\n      status: \"stable\",",
+      "name: \"CSSNestedPseudoElements\",\n      status: \"stable\",",
+      "name: \"CSSPseudoHasSlotted\",\n      status: \"experimental\",",
+      "name: \"CSSSelectorFragmentAnchor\",\n      status: \"experimental\",\n      base_feature: \"CssSelectorFragmentAnchor\",",
+      "name: \"CSSSiblingFunctions\",\n      status: \"experimental\","
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_103_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_103_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 3\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_115_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_115_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.nesting.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_116_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_116_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.nesting.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_119_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_119_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_120_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_120_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.text-wrap-balance.enabled\n  type: bool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always",
+      "- name: layout.css.text-wrap-balance.limit\n  type: int32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.text-wrap-balance-after-clamp.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_145_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_145_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.anchor-positioning.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.text-wrap-balance.limit\n  type: int32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.text-wrap-balance-after-clamp.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_146_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_146_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.anchor-positioning.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true",
+      "- name: layout.css.text-wrap-balance.limit\n  type: int32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.text-wrap-balance-after-clamp.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_152_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_152_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.anchor-positioning.enabled\n  type: RelaxedAtomicBool\n  value: true\n  mirror: always\n  rust: true",
+      "- name: layout.css.anchor-positioning.position-try-order.enabled\n  type: RelaxedAtomicBool\n  value: true\n  mirror: always\n  rust: true",
+      "- name: layout.css.text-wrap-balance.limit\n  type: int32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.text-wrap-balance-after-clamp.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "firefox",
+    "version": "FIREFOX_153_0_RELEASE",
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "hits": [
+      "- name: layout.css.anchor-positioning.enabled\n  type: RelaxedAtomicBool\n  value: true\n  mirror: always\n  rust: true",
+      "- name: layout.css.anchor-positioning.position-try-order.enabled\n  type: RelaxedAtomicBool\n  value: true\n  mirror: always\n  rust: true",
+      "- name: layout.css.text-wrap-balance.limit\n  type: int32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.text-wrap-balance-after-clamp.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments\n  type: uint32_t\n  value: 10\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reset-heuristic-during-animation\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.max-consecutive-adjustments-timeout-ms\n  type: uint32_t\n  value: 500\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.min-average-adjustment-threshold\n  type: uint32_t\n  value: 2\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.suppressions.enabled\n  type: bool\n  value: true\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.highlight\n  type: bool\n  value: false\n  mirror: always",
+      "- name: layout.css.scroll-anchoring.reselect-if-suboptimal\n  type: bool\n  value: true\n  mirror: always"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "Safari-613.1.17.0.1",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/Safari-613.1.17.0.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "error": "404"
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7614.1.19.1.3",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7614.1.19.1.3/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "error": "404"
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7615.1.21.110.1",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7615.1.21.110.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSNestingEnabled:\n  type: bool\n  status: preview\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapEnabled:\n  type: bool\n  status: testable\n  humanReadableName: \"CSS text-wrap property\"\n  humanReadableDescription: \"Enable text-wrap CSS property\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "HasPseudoClassEnabled:\n  type: bool\n  status: stable\n  humanReadableName: \":has() pseudo-class\"\n  humanReadableDescription: \"Enable :has() pseudo-class\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7616.1.20.10.3",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7616.1.20.10.3/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapNewValuesEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: balance stable pretty\"\n  humanReadableDescription: \"Enable text-wrap: balance/stable/pretty CSS support\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "HasPseudoClassEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \":has() pseudo-class\"\n  humanReadableDescription: \"Enable :has() pseudo-class\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7617.1.17.10.6",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapNewValuesEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: balance stable pretty\"\n  humanReadableDescription: \"Enable text-wrap: balance/stable/pretty CSS support\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "HasPseudoClassEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \":has() pseudo-class\"\n  humanReadableDescription: \"Enable :has() pseudo-class\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7618.1.15.14.7",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7618.1.15.14.7/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: pretty\"\n  humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapStyleEnabled:\n  type: bool\n  status: preview\n  category: css\n  humanReadableName: \"CSS text-wrap-style property\"\n  humanReadableDescription: \"Enable the property text-wrap-style, defined in CSS Text 4\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "HasPseudoClassEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \":has() pseudo-class\"\n  humanReadableDescription: \"Enable :has() pseudo-class\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7619.1.12.1",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7619.1.12.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: pretty\"\n  humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapStyleEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS text-wrap-style property\"\n  humanReadableDescription: \"Enable the property text-wrap-style, defined in CSS Text 4\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7620.1.16.111.1",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7620.1.16.111.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSAnchorPositioningEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Anchor Positioning\"\n  humanReadableDescription: \"Enable CSS Anchor Positioning\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: pretty\"\n  humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapStyleEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS text-wrap-style property\"\n  humanReadableDescription: \"Enable the property text-wrap-style, defined in CSS Text 4\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7621.2.5.11.4",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7621.2.5.11.4/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSAnchorPositioningEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Anchor Positioning\"\n  humanReadableDescription: \"Enable CSS Anchor Positioning\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSNestingEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Nesting\"\n  humanReadableDescription: \"Enable support for CSS nesting https://www.w3.org/TR/css-nesting-1/\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS text-wrap: pretty\"\n  humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapStyleEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS text-wrap-style property\"\n  humanReadableDescription: \"Enable the property text-wrap-style, defined in CSS Text 4\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7622.1.22.12.1",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7622.1.22.12.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSAnchorPositioningEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Anchor Positioning\"\n  humanReadableDescription: \"Enable CSS Anchor Positioning (except position-visibility)\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSAnchorPositioningPositionVisibilityEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Anchor Positioning: position-visibility\"\n  humanReadableDescription: \"Enable position-visibility specified in CSS Anchor Positioning\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n   type: bool\n   status: stable\n   category: css\n   humanReadableName: \"CSS text-wrap: pretty\"\n   humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n   defaultValue:\n     WebKitLegacy:\n       default: true\n     WebKit:\n       default: true\n     WebCore:\n       default: true"
+    ]
+  },
+  {
+    "b": "safari",
+    "version": "WebKit-7623.1.14.11.5",
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7623.1.14.11.5/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml",
+    "hits": [
+      "CSSAnchorPositioningEnabled:\n  type: bool\n  status: stable\n  category: css\n  humanReadableName: \"CSS Anchor Positioning\"\n  humanReadableDescription: \"Enable CSS Anchor Positioning\"\n  defaultValue:\n    WebKitLegacy:\n      default: true\n    WebKit:\n      default: true\n    WebCore:\n      default: true",
+      "CSSScrollAnchoringEnabled:\n  type: bool\n  status: testable\n  category: css\n  humanReadableName: \"CSS Scroll Anchoring\"\n  humanReadableDescription: \"Enable CSS Scroll Anchoring\"\n  defaultValue:\n    WebKitLegacy:\n      default: false\n    WebKit:\n      default: false\n    WebCore:\n      default: false",
+      "CSSTextWrapPrettyEnabled:\n   type: bool\n   status: stable\n   category: css\n   humanReadableName: \"CSS text-wrap: pretty\"\n   humanReadableDescription: \"Enable the pretty value for text-wrap-style\"\n   defaultValue:\n     WebKitLegacy:\n       default: true\n     WebKit:\n       default: true\n     WebCore:\n       default: true"
+    ]
+  }
+]

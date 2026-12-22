@@ -1,0 +1,1804 @@
+{
+  "time": "2026-12-22T04:43:39.028Z",
+  "bcd": {
+    "has": [
+      {
+        "date": "2018-04-11T11:49:35Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/a70b7a7b253a451744a5675e7e2c6b5953a41dee/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/a70b7a7b253a451744a5675e7e2c6b5953a41dee",
+        "chrome": {
+          "version_added": false
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2019-07-01T05:15:03Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/49b2f21cb88a6d10275a6435887ae79d35dda075/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/49b2f21cb88a6d10275a6435887ae79d35dda075",
+        "chrome": {
+          "version_added": false
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2019-07-02T11:41:19Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/2085ca9d1680e00918060c4275e0db1ced8bc3f0/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/2085ca9d1680e00918060c4275e0db1ced8bc3f0",
+        "chrome": {
+          "version_added": false
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2019-07-02T13:11:59Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/95ef9713ca12e62427c05ffade9ffdb46fd17fb2/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/95ef9713ca12e62427c05ffade9ffdb46fd17fb2",
+        "chrome": {
+          "version_added": false
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2019-07-25T09:53:15Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/8a4aa4ff30f5c90b67623d11d99b096a312fae20/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/8a4aa4ff30f5c90b67623d11d99b096a312fae20",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2020-01-03T16:02:24Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/20487abb6894d737acc482ba0c82703e6638047c/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/20487abb6894d737acc482ba0c82703e6638047c",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2020-02-18T12:51:57Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/4fc7f80a6fd4398ccdf190325aa11aaf633b9599/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/4fc7f80a6fd4398ccdf190325aa11aaf633b9599",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2020-12-10T11:18:55Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/2b87a204e620723a3bbebbf5aceb91734cfc52a1/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/2b87a204e620723a3bbebbf5aceb91734cfc52a1",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2021-03-04T14:26:32Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/120d2b0318e013b94a8e393bb1b9a093a722a956/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/120d2b0318e013b94a8e393bb1b9a093a722a956",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2021-08-18T14:56:16Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/0d67d44dfd3f11b8b1ea31803df68e5456509971/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/0d67d44dfd3f11b8b1ea31803df68e5456509971",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2021-12-22T15:14:59Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1fb112a4091118f41c2bf8d31898500edf737498/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1fb112a4091118f41c2bf8d31898500edf737498",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2022-02-01T11:35:46Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/66a11feb404b17d11bc46499f82da69084e045b9/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/66a11feb404b17d11bc46499f82da69084e045b9",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-06-15T21:56:01Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/da52849b5d5a431bb696265d09954b19f442f329/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/da52849b5d5a431bb696265d09954b19f442f329",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-07-10T11:51:08Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/499d5fa0371c2919eb3caf43bc11b2805ae99772/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/499d5fa0371c2919eb3caf43bc11b2805ae99772",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-07-19T17:01:34Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/5eca4b9366e2ed0ee0b1670329cf528f9cc2bc20/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/5eca4b9366e2ed0ee0b1670329cf528f9cc2bc20",
+        "chrome": {
+          "version_added": false,
+          "notes": "See <a href='https://crbug.com/669058'>bug 669058</a>."
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-07-21T10:24:07Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/cfd25685014ff537b17cca8113dfc3ae0bba87d5/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/cfd25685014ff537b17cca8113dfc3ae0bba87d5",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": false,
+          "notes": "See <a href='https://bugzil.la/418039'>bug 418039</a>."
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-08-15T06:10:17Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/bbd7f7616a622c0326b65bac15ca2e301c46765e/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/bbd7f7616a622c0326b65bac15ca2e301c46765e",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "103",
+          "flags": [
+            {
+              "type": "preference",
+              "name": "layout.css.has-selector.enabled",
+              "value_to_set": "true"
+            }
+          ],
+          "impl_url": "https://bugzil.la/418039"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2022-09-10T03:24:01Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/085deec40921b076bb12376339263875ee52a77b/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/085deec40921b076bb12376339263875ee52a77b",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "103",
+          "flags": [
+            {
+              "type": "preference",
+              "name": "layout.css.has-selector.enabled",
+              "value_to_set": "true"
+            }
+          ],
+          "impl_url": "https://bugzil.la/418039"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2023-05-18T13:31:11Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/aefaa5211d8d53ff38b93b38e19018a913e2d861/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/aefaa5211d8d53ff38b93b38e19018a913e2d861",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "103",
+          "flags": [
+            {
+              "type": "preference",
+              "name": "layout.css.has-selector.enabled",
+              "value_to_set": "true"
+            }
+          ],
+          "impl_url": "https://bugzil.la/418039"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2023-11-24T16:36:06Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/c27d617d55252c5bd8f69c4dc0f1f76dadf5194a/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/c27d617d55252c5bd8f69c4dc0f1f76dadf5194a",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2023-12-06T10:31:00Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c6fe26de8889a7ead4b233e1275a26750b6d6d9/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c6fe26de8889a7ead4b233e1275a26750b6d6d9",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2024-09-10T11:20:09Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2024-11-18T11:02:04Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/4e123884b0207b81e32bf6b6ede9caaff48454b5/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/4e123884b0207b81e32bf6b6ede9caaff48454b5",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2025-06-12T11:18:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      },
+      {
+        "date": "2025-11-04T11:04:30Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/9ec9ff9b03e756da2b1b906c9ef00334775453aa/css/selectors/has.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/9ec9ff9b03e756da2b1b906c9ef00334775453aa",
+        "chrome": {
+          "version_added": "105"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "15.4"
+        }
+      }
+    ],
+    "nesting": [
+      {
+        "date": "2023-04-19T09:40:48Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/8dce0293bbeee30270e2b37e9c2d539db01a52c0/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/8dce0293bbeee30270e2b37e9c2d539db01a52c0",
+        "chrome": {
+          "version_added": "112"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2023-04-20T04:46:52Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/99a5e4e35e1e51b64d3a6bccd6bb81237e7b7544/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/99a5e4e35e1e51b64d3a6bccd6bb81237e7b7544",
+        "chrome": {
+          "version_added": "112"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2023-05-18T13:31:11Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/aefaa5211d8d53ff38b93b38e19018a913e2d861/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/aefaa5211d8d53ff38b93b38e19018a913e2d861",
+        "chrome": {
+          "version_added": "112"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2023-05-22T13:25:15Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/e7a47b5c50d506655fb9075a033a88feb003119c/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/e7a47b5c50d506655fb9075a033a88feb003119c",
+        "chrome": {
+          "version_added": "112"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": "16.5"
+        }
+      },
+      {
+        "date": "2023-08-10T07:17:58Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/13ce926d7b1015a7911424aa686abf1aa4d62902/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/13ce926d7b1015a7911424aa686abf1aa4d62902",
+        "chrome": {
+          "version_added": "112",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": "16.5",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        }
+      },
+      {
+        "date": "2023-08-17T10:02:44Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/87a60f5a612f3281d3ac32ee65305a0b65f14316/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/87a60f5a612f3281d3ac32ee65305a0b65f14316",
+        "chrome": {
+          "version_added": "112",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        },
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": {
+          "version_added": "16.5",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        }
+      },
+      {
+        "date": "2023-12-06T10:31:00Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c6fe26de8889a7ead4b233e1275a26750b6d6d9/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c6fe26de8889a7ead4b233e1275a26750b6d6d9",
+        "chrome": {
+          "version_added": "112",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        },
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": {
+          "version_added": "16.5",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        }
+      },
+      {
+        "date": "2023-12-10T17:07:42Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/12747af66d783cf3cf803475edac2e596d32a810/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/12747af66d783cf3cf803475edac2e596d32a810",
+        "chrome": {
+          "version_added": "112",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        },
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": {
+          "version_added": "16.5",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        }
+      },
+      {
+        "date": "2023-12-10T17:55:36Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/ec6985a4485acf9193a6c5e112d58912c7e9665f/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/ec6985a4485acf9193a6c5e112d58912c7e9665f",
+        "chrome": {
+          "version_added": "112",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        },
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": {
+          "version_added": "16.5",
+          "partial_implementation": true,
+          "notes": "Does not support nested rules that start with a type selector."
+        }
+      },
+      {
+        "date": "2023-12-21T13:11:05Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/e88f6f610e8c37c72ecc0919155b11e5c4e65111/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/e88f6f610e8c37c72ecc0919155b11e5c4e65111",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2024-09-10T11:20:09Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2024-11-18T11:02:04Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/4e123884b0207b81e32bf6b6ede9caaff48454b5/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/4e123884b0207b81e32bf6b6ede9caaff48454b5",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2025-05-16T12:54:56Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d94c8a9469e71e6f9a5ff715a9c0577dadc2892e/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d94c8a9469e71e6f9a5ff715a9c0577dadc2892e",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2025-06-12T11:18:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2025-09-05T14:54:46Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/11a359c957d85bfb11ec644f9199b38647160b29/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/11a359c957d85bfb11ec644f9199b38647160b29",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2025-11-04T11:04:30Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/9ec9ff9b03e756da2b1b906c9ef00334775453aa/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/9ec9ff9b03e756da2b1b906c9ef00334775453aa",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2025-11-07T14:29:05Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1ee29a1c9d43d159650c3aeb023b94defd9cd3f4/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1ee29a1c9d43d159650c3aeb023b94defd9cd3f4",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2026-02-06T15:02:48Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/6aa2d8821e800bedd13098851cd6e2c81b9bbf18/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/6aa2d8821e800bedd13098851cd6e2c81b9bbf18",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      },
+      {
+        "date": "2026-05-07T12:23:18Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/69c382b1903d966b089004cf7b97a02b61c82a47/css/selectors/nesting.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/69c382b1903d966b089004cf7b97a02b61c82a47",
+        "chrome": [
+          {
+            "version_added": "120"
+          },
+          {
+            "version_added": "112",
+            "version_removed": "120",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ],
+        "firefox": {
+          "version_added": "117"
+        },
+        "safari": [
+          {
+            "version_added": "17.2"
+          },
+          {
+            "version_added": "16.5",
+            "version_removed": "17.2",
+            "partial_implementation": true,
+            "notes": "Does not support nested rules that start with a type selector."
+          }
+        ]
+      }
+    ],
+    "balance": [
+      {
+        "date": "2023-11-22T13:22:08Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/51d1b49fe106884559d8e5ab7be68103453c8e66/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/51d1b49fe106884559d8e5ab7be68103453c8e66",
+        "chrome": {
+          "version_added": "117"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2023-12-14T08:36:01Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/fc953f5aa9c4e42c3e86b6c02206bec4643fec31/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/fc953f5aa9c4e42c3e86b6c02206bec4643fec31",
+        "chrome": {
+          "version_added": "117"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2023-12-14T23:54:14Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/20a2febab131f90ab66e5839ccaea7129076c023/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/20a2febab131f90ab66e5839ccaea7129076c023",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2023-12-15T06:41:08Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/feba30e3dacbb00683fdf6f62b3a952157b101f1/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/feba30e3dacbb00683fdf6f62b3a952157b101f1",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2024-02-06T15:31:33Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/3cd0002956b455b75b9748873cff7f63e7a1eb7d/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/3cd0002956b455b75b9748873cff7f63e7a1eb7d",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2024-03-04T06:46:18Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1be73d9e29595d314fca9c793b3937279eaa1044/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1be73d9e29595d314fca9c793b3937279eaa1044",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2024-04-08T16:04:17Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/34a735817fcaaccb01f6b905f6f27029ee095c27/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/34a735817fcaaccb01f6b905f6f27029ee095c27",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "preview"
+        }
+      },
+      {
+        "date": "2024-04-12T07:05:56Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/99a07baff805e8de4f84af6188471f7c0c5935d6/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/99a07baff805e8de4f84af6188471f7c0c5935d6",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-06-11T16:53:53Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/532c5f975a34f6c7b7bf173e76818b74f380a107/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/532c5f975a34f6c7b7bf173e76818b74f380a107",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-06-17T09:22:29Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/deb4ad23db62e526394659786c8e9cfc700c1771/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/deb4ad23db62e526394659786c8e9cfc700c1771",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-08-02T10:26:43Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/4aae38f3781453c037ae1366eca47a2b46d60d23/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/4aae38f3781453c037ae1366eca47a2b46d60d23",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-09-10T11:20:09Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-11-26T06:01:17Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/5a26e08b1d4c3db998db02a3e8591b0245dc7383/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/5a26e08b1d4c3db998db02a3e8591b0245dc7383",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2024-12-06T09:43:50Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/4d0aa9143dcf4b29952a9caec1507401bb993b56/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/4d0aa9143dcf4b29952a9caec1507401bb993b56",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-04-08T20:44:09Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/534841837dffc3eeac8b5d599b201c6591a7dc4f/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/534841837dffc3eeac8b5d599b201c6591a7dc4f",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-06-12T11:18:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-06-17T16:17:59Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/27fd6154b5055f69ad1a89dd7bc9263c0f4ea725/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/27fd6154b5055f69ad1a89dd7bc9263c0f4ea725",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-07-23T02:55:50Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/13c1ed15a5f7c72923112d56b9a10c4903285738/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/13c1ed15a5f7c72923112d56b9a10c4903285738",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-10-31T11:03:50Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d4a9f99cd85d1c7ce76168e10f76306ca0810ddb/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d4a9f99cd85d1c7ce76168e10f76306ca0810ddb",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2025-10-31T16:28:39Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/a325940f87e9384db28ffdeca1b39a806af210d9/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/a325940f87e9384db28ffdeca1b39a806af210d9",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2026-02-19T09:32:19Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/912bf6649bcc025f202e9f1e1459395f466ce062/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/912bf6649bcc025f202e9f1e1459395f466ce062",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      },
+      {
+        "date": "2026-03-26T15:56:07Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/cccb9051406ff092f76b654a18476a2ca7377d35/css/properties/text-wrap.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/cccb9051406ff092f76b654a18476a2ca7377d35",
+        "chrome": {
+          "version_added": "114"
+        },
+        "firefox": {
+          "version_added": "121"
+        },
+        "safari": {
+          "version_added": "17.5"
+        }
+      }
+    ],
+    "sibling": [
+      {
+        "date": "2025-06-11T10:25:51Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/cf170cce82ec13e6ed4d9a1143f09663490e1b6b/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/cf170cce82ec13e6ed4d9a1143f09663490e1b6b",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-06-12T11:18:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-07-04T14:58:07Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d2a3725cc56e4dfaa4ca07253ffb569ad9490cdf/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d2a3725cc56e4dfaa4ca07253ffb569ad9490cdf",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-07-09T11:59:16Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1d9d0a4710525cd45d6f9e66d1a677bd78477051/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1d9d0a4710525cd45d6f9e66d1a677bd78477051",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-08-21T16:33:00Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/ba07fb4eb4fe824c4816c85e488bbae3e5eadbc9/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/ba07fb4eb4fe824c4816c85e488bbae3e5eadbc9",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": false,
+          "impl_url": "https://webkit.org/b/294895"
+        }
+      },
+      {
+        "date": "2025-10-10T12:09:55Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/fbfd3bd955af3803027016004483fed81153356d/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/fbfd3bd955af3803027016004483fed81153356d",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": "preview",
+          "impl_url": "https://webkit.org/b/290698"
+        }
+      },
+      {
+        "date": "2025-11-07T11:04:19Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/e25f472855c58c9863d5106e95b0b3190e43de9e/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/e25f472855c58c9863d5106e95b0b3190e43de9e",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": "preview",
+          "impl_url": "https://webkit.org/b/290698"
+        }
+      },
+      {
+        "date": "2025-12-05T12:01:17Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/f79d9471b1c9871a24d4e032af7b02a8f1577646/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/f79d9471b1c9871a24d4e032af7b02a8f1577646",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": "26.2"
+        }
+      },
+      {
+        "date": "2026-06-26T14:48:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/e4049b6062ca47b9e71469893ecb19149dccd1d4/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/e4049b6062ca47b9e71469893ecb19149dccd1d4",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": "preview",
+          "impl_url": "https://bugzil.la/1953973"
+        },
+        "safari": {
+          "version_added": "26.2"
+        }
+      },
+      {
+        "date": "2026-07-27T05:22:05Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/ea25d1e86fcc1fd0f75018909a37414d908524eb/css/types/sibling-index.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/ea25d1e86fcc1fd0f75018909a37414d908524eb",
+        "chrome": {
+          "version_added": "138"
+        },
+        "firefox": {
+          "version_added": "154"
+        },
+        "safari": {
+          "version_added": "26.2"
+        }
+      }
+    ],
+    "anchor": [
+      {
+        "date": "2024-04-21T21:10:34Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/de9fbb3e74a30e01a36ce4c483d44e893c72388b/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/de9fbb3e74a30e01a36ce4c483d44e893c72388b",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2024-04-22T13:06:50Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/37343292148ae835abff7e2cd722c385293ac784/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/37343292148ae835abff7e2cd722c385293ac784",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2024-05-27T12:54:01Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/6c10d9c6ba249642860571504de1c0491550951c/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/6c10d9c6ba249642860571504de1c0491550951c",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2024-06-26T07:38:10Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1d41e2a55cdc2addf4b96109948397158d3b7a2b/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1d41e2a55cdc2addf4b96109948397158d3b7a2b",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2024-07-09T13:55:47Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/08971fa071d2bb953147c5885ce61d70c235f8c5/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/08971fa071d2bb953147c5885ce61d70c235f8c5",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2024-09-10T11:20:09Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/7c20da786fcb7bd45cdbf4ca23569c052fdb7de1",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-06-12T11:18:13Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/b4b0de53d6feac5a2680c5b7867cba1ca30f4f7a",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": false
+        }
+      },
+      {
+        "date": "2025-06-17T16:17:59Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/27fd6154b5055f69ad1a89dd7bc9263c0f4ea725/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/27fd6154b5055f69ad1a89dd7bc9263c0f4ea725",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": false,
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2025-10-24T16:48:40Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/341db286cf02b3b0ded6116a1668993de00e18e5/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/341db286cf02b3b0ded6116a1668993de00e18e5",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "preview",
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2025-10-31T11:03:50Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d4a9f99cd85d1c7ce76168e10f76306ca0810ddb/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d4a9f99cd85d1c7ce76168e10f76306ca0810ddb",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "preview",
+          "impl_url": "https://bugzil.la/1838746"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2025-12-09T17:13:19Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/39d27dbbf0b9e8d030e2d101f87e819360289077/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/39d27dbbf0b9e8d030e2d101f87e819360289077",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2026-03-20T20:49:08Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d94c9aa46e26dac13c92c7983cbe9174be4178ec/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d94c9aa46e26dac13c92c7983cbe9174be4178ec",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2026-05-22T14:42:55Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/d87be354b2f09c046e8ba1d3cdd619e01d607203/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/d87be354b2f09c046e8ba1d3cdd619e01d607203",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2026-06-22T06:43:19Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/1c8d7073c8173fdc9c716517b7a21dc459afe3f0/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/1c8d7073c8173fdc9c716517b7a21dc459afe3f0",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2026-07-01T14:18:55Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/f582843743f2082434aaba324526328362d7a20d/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/f582843743f2082434aaba324526328362d7a20d",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      },
+      {
+        "date": "2026-09-25T08:43:44Z",
+        "url": "https://raw.githubusercontent.com/mdn/browser-compat-data/8a3a323119045ed4bd55d4d3d2b8b42ff773e998/css/properties/anchor-name.json",
+        "commit": "https://github.com/mdn/browser-compat-data/commit/8a3a323119045ed4bd55d4d3d2b8b42ff773e998",
+        "chrome": {
+          "version_added": "125"
+        },
+        "firefox": {
+          "version_added": "147"
+        },
+        "safari": {
+          "version_added": "26"
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "b": "chrome",
+      "date": "2022-02",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/4044b41a71d92cd6a1be00648c3e8ef30378600a/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2022-01-31T23:59:33Z",
+      "hits": [
+        "      name: \"CSSPseudoHas\",\n      status: \"test\",",
+        "      name: \"CSSPseudoHasInSnapshotProfile\",\n      status: \"experimental\",\n      implied_by: [\"CSSPseudoHas\"],"
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2022-07",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/5f94bf03adb0763fc660db9963e42bcee2509423/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2022-06-30T23:50:19Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      status: \"test\",",
+        "      name: \"CSSPseudoHas\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2023-02",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/ef6c5d494e4f7d9871cea93081c9f7a852514c82/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2023-01-31T23:50:00Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",",
+        "      name: \"CSSNesting\",\n      status: \"stable\"",
+        "      name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"experimental\",\n      base_feature: \"CSSPseudoHasNonForgivingParsing\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2023-04",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/b82362661f1fac1954ba59580b7b4945c939215d/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2023-03-31T23:59:53Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",\n      base_feature: \"none\",",
+        "      name: \"CSSNesting\",\n      status: \"stable\",",
+        "      name: \"CSSNestingIdent\",",
+        "      name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2023-07",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/61e0464712a1684dba09c1caec6129de884a80f0/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2023-06-30T23:51:22Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectMenuElement\"],\n      status: \"experimental\",\n      base_feature: \"none\",",
+        "      name: \"CSSNesting\",\n      status: \"stable\",",
+        "      name: \"CSSNestingIdent\",",
+        "      name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"stable\",",
+        "      name: \"CSSTextWrapBalanceByScore\",\n      status: \"test\",\n      depends_on: [\"CSSTextWrapPretty\"],"
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2023-11",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/68b0c2af74aec54dd426f760f89559ca677e4b47/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2023-10-31T23:59:33Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectListElement\"],\n      status: \"experimental\",\n      base_feature: \"none\",",
+        "      name: \"CSSNesting\",\n      status: \"stable\",",
+        "      name: \"CSSNestingIdent\",\n      status: \"stable\",",
+        "      name: \"CSSPseudoHasNonForgivingParsing\",\n      status: \"stable\",",
+        "      name: \"CSSTextWrapBalanceByScore\",\n      status: \"stable\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2024-04",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/b852f373c4dd312c572a9f1c95892c4a12f81e13/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2024-03-31T23:48:17Z",
+      "hits": [
+        "      name: \"CSSAnchorPositioning\",\n      implied_by: [\"HTMLSelectListElement\"],\n      status: \"experimental\",",
+        "      name: \"CSSAnchorPositioningCascadeFallback\",\n      implied_by: [\"CSSAnchorPositioning\"],",
+        "      name: \"CSSTextWrapBalanceByScore\",\n      status: \"stable\",",
+        "      name: \"GetNextSiblingPositionWhenLastChild\",\n      status: \"stable\",",
+        "      name: \"NextSiblingPositionUseNextCandidate\",\n      status: \"stable\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2025-05",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/388545bb627f929d012e37faf58450a138d69a77/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2025-04-30T23:59:16Z",
+      "hits": [
+        "      name: \"CSSPseudoHasSlotted\",\n      status: \"experimental\",",
+        "      name: \"CSSSiblingFunctions\",\n      status: \"experimental\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2025-08",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/1472d1bc9adbbc7279d1446f0abe4e505570da8a/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2025-07-31T23:53:01Z",
+      "hits": [
+        "      name: \"AnchorPositionAdjustmentWithoutOverflow\",\n      status: \"stable\",",
+        "      name: \"CSSPseudoHasSlotted\",\n      status: \"experimental\",",
+        "      name: \"CSSSiblingFunctions\",\n      status: \"stable\",",
+        "      name: \"CSSSiblingFunctionsInContainerQueries\",\n      status: \"stable\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2025-11",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/34964fc05e3f58afeb0cdf3f3029cca14a1a7733/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2025-10-31T23:44:15Z",
+      "hits": [
+        "      name: \"AnchorPositionAdjustmentWithoutOverflow\",\n      status: \"stable\",",
+        "      name: \"CSSPseudoHasSlotted\",\n      status: \"experimental\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "chrome",
+      "date": "2026-06",
+      "url": "https://raw.githubusercontent.com/chromium/chromium/7a61c9a812daff30af243d55f65b00aae25245c2/third_party/blink/renderer/platform/runtime_enabled_features.json5",
+      "revision": "2026-05-31T23:42:52Z",
+      "hits": [
+        "      name: \"AnchorPositionAdjustmentWithoutOverflow\",\n      status: \"stable\",",
+        "      name: \"AvoidMergingStyledSpanWithSiblings\",\n      status: \"stable\",",
+        "      name: \"CSSPseudoHasSlotted\",\n      status: \"experimental\",",
+        "      name: \"PositionOutsideTabSpanCheckSiblingNode\",\n      status: \"stable\","
+      ]
+    },
+    {
+      "b": "firefox",
+      "date": "2022-02",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/c46f450d488ca7983e429dd988cdaa53eea54af1/modules/libpref/init/StaticPrefList.yaml",
+      "revision": "2022-01-31T23:19:30Z",
+      "hits": [
+        "- name: plain_text.wrap_long_lines\n  type: bool\n  value: true\n  mirror: always\n\n#---------------------------------------------------------------------------"
+      ]
+    },
+    {
+      "b": "firefox",
+      "date": "2022-07",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/b1ad6b488089b6c4d1919093ed3f5f4413d542d5/modules/libpref/init/StaticPrefList.yaml",
+      "revision": "2022-06-30T23:03:26Z",
+      "hits": [
+        "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true\n",
+        "- name: plain_text.wrap_long_lines\n  type: bool\n  value: true\n  mirror: always\n\n#---------------------------------------------------------------------------"
+      ]
+    },
+    {
+      "b": "firefox",
+      "date": "2023-02",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/c84c95587e4652dd03aee0f9f40b0c029e6a34a5/modules/libpref/init/StaticPrefList.yaml",
+      "revision": "2023-01-31T23:59:11Z",
+      "hits": [
+        "- name: dom.clamp.timeout.nesting.level\n  type: uint32_t\n  value: 5\n  mirror: once\n\n# Disable custom highlight API; implementation pending.",
+        "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true\n",
+        "- name: plain_text.wrap_long_lines\n  type: bool\n  value: true\n  mirror: always\n\n#---------------------------------------------------------------------------"
+      ]
+    },
+    {
+      "b": "firefox",
+      "date": "2023-04",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/b96a8248b0ade5490068a3b757f09824ab322b5d/modules/libpref/init/StaticPrefList.yaml",
+      "revision": "2023-03-31T23:59:11Z",
+      "hits": [
+        "- name: dom.clamp.timeout.nesting.level\n  type: uint32_t\n  value: 5\n  mirror: once\n\n# Disable custom highlight API; implementation pending.",
+        "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true\n",
+        "- name: plain_text.wrap_long_lines\n  type: bool\n  value: true\n  mirror: always\n\n#---------------------------------------------------------------------------"
+      ]
+    },
+    {
+      "b": "firefox",
+      "date": "2023-07",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/a3198497c7326c0671f0c06c0821ef4147ed17e3/modules/libpref/init/StaticPrefList.yaml",
+      "revision": "2023-06-30T23:58:09Z",
+      "hits": [
+        "- name: dom.clamp.timeout.nesting.level\n  type: uint32_t\n  value: 5\n  mirror: once\n\n# Disable custom highlight API; implementation pending.",
+        "- name: layout.css.nesting.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true\n",
+        "- name: layout.css.has-selector.enabled\n  type: RelaxedAtomicBool\n  value: false\n  mirror: always\n  rust: true\n",
+        "- name: plain_text.wrap_long_lines\n  type: bool\n  value: true\n  mirror: always\n\n#---------------------------------------------------------------------------"
+      ]
+    }
+  ],
+  "errors": [
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2023-11-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2024-04-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2025-05-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2025-08-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2025-11-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/mozilla-firefox/firefox/commits?per_page=1&until=2026-06-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2022-02-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2022-07-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2023-02-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2023-04-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2023-07-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2023-11-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2024-04-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2025-05-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2025-08-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2025-11-01T00:00:00Z",
+      "403"
+    ],
+    [
+      "https://api.github.com/repos/WebKit/WebKit/commits?per_page=1&until=2026-06-01T00:00:00Z",
+      "403"
+    ]
+  ]
+}
