@@ -16,11 +16,15 @@ for(const [id,f] of Object.entries(data)){
  assert.equal(f.status,features[id].baseline==null?'unknown':features[id].baseline||'limited')
  assert.ok(f.name&&typeof f.description==='string'&&Array.isArray(f.compat))
  assert.equal(f.support.length,3)
- const edge=features[id].support.edge
- const released=releases.edge[edge]
- const starts=f.events.filter(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith('Edge '))
- assert.equal(starts.length,released&&released<=date?1:0,id)
- if(starts.length)assert.equal(starts[0][0],released,id)
+ for(const [key,name] of Object.entries({chrome:'Chrome',edge:'Edge',firefox:'Firefox',safari:'Safari',chrome_android:'Android Chrome',firefox_android:'Android Firefox',safari_ios:'iOS Safari'})){
+  const version=features[id].support[key],released=releases[key][version]
+  const starts=f.events.filter(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith(name+' '))
+  assert.equal(starts.length,released&&released<=date?1:0,id+' '+name)
+  if(starts.length){
+   assert.equal(starts[0][0],released,id)
+   assert.ok(starts[0][1].startsWith(name+' '+version+'에서'),id)
+  }
+ }
  assert.deepEqual(Array.from(f.compat),features[id].compat_features)
  assert.deepEqual(Array.from(f.technologies),[...new Set(f.compat.map(k=>k.split('.')[0]))])
  if(f.mdn)assert.equal(new URL(f.mdn).hostname,'developer.mozilla.org')

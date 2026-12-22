@@ -84,6 +84,10 @@ for(const [id,f] of Object.entries(features)){
  }
  // Edge release dates are available independently of the three-browser evidence audit.
  addRelease('Edge',f.support.edge,releases.edge[f.support.edge])
+ for(const [key,name] of Object.entries({chrome_android:'Android Chrome',firefox_android:'Android Firefox',safari_ios:'iOS Safari'})){
+  const v=f.support[key]
+  addRelease(name,v,releases[key][v])
+ }
  let dated=0
  for(const [b,name] of Object.entries(desktop)){
   const version=f.support[b],d=releases[b][version]

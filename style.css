@@ -135,9 +135,12 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .stageBlock{display:grid;grid-template-columns:100px minmax(0,1fr)}
 .stageBlock+.stageBlock{border-top:1px solid var(--line)}
 .stageLabel{padding:12px 0 12px 14px;background:var(--bg)}
-.bundle{display:grid;grid-template-columns:155px minmax(0,1fr)}
+.bundle{display:grid;grid-template-columns:184px minmax(0,1fr)}
 .releaseDate,.featureLinks,.release,.version{display:flex;align-items:center;gap:6px}
-.version{gap:4px}
+.version{gap:4px;white-space:nowrap}
+.version small{font-size:11px;color:var(--muted)}
+.release .version{flex-wrap:wrap}
+.jump .version{color:var(--ink)}
 .shared{display:grid;align-content:start;gap:3px;padding:13px 10px 12px 14px;background:var(--bg);border-right:1px solid var(--line)}
 .shared time{font-size:12px;color:var(--muted);font-weight:500;min-width:60px;white-space:nowrap}
 .releaseDate,.release{min-height:22px}

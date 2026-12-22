@@ -113,21 +113,35 @@ function browserIcon(name,size){
  const paths={Edge:'M2 12a10 10 0 0 1 20-1c0 3-2 5-5 5-3 0-5-2-5-4 2 0 3-1 3-2 0-2-2-3-4-3-4 0-7 2-9 5Zm0 0c0 6 4 10 10 10 4 0 7-2 9-5-6 3-14 0-14-5 0-2 2-4 4-5',Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
  return icon(paths[name],size)
 }
-function releaseChip([d,name,v]){
- return `<span class="release ${name}">${releaseTime(d)}<span class="version" title="${name} ${v}" aria-label="${name} ${v}" role="img">${browserIcon(name,15)}${v}</span></span>`
+const browserVersion=/^(?:(Android|iOS) )?(Chrome|Edge|Firefox|Safari) ([^에 ·]+)/
+function releaseChips(events){
+ const chips=new Map()
+ for(const e of events){
+  if(e.t!=='browser')continue
+  const match=e.msg.match(browserVersion)
+  if(!match)continue
+  const [,os,name,v]=match
+  const key=e.d+'/'+name+'/'+e.node
+  if(!chips.has(key))chips.set(key,{d:e.d,name})
+  const chip=chips.get(key)
+  if(os){chip.os=os;chip.mobile=v}
+  else chip.desktop=v
+ }
+ return [...chips.values()].sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name))
 }
-const browserVersion=/^(Chrome|Edge|Firefox|Safari) ([^에 ·]+)/
+function versionIcon({name,desktop,os,mobile}){
+ const label=[desktop&&name+' 데스크톱 '+desktop,mobile&&name+' '+os+' '+mobile].filter(Boolean).join(' · ')
+ const extra=mobile&&mobile!==desktop?`<small>${os} ${mobile}</small>`:''
+ return `<span class="version ${name}" title="${label}" aria-label="${label}" role="img">${browserIcon(name,15)}${desktop||''}${extra}</span>`
+}
+function releaseChip(chip){
+ return `<span class="release">${releaseTime(chip.d)}${versionIcon(chip)}</span>`
+}
 function bundles(rows){
  const groups=new Map()
  for(const row of rows){
   const {main:e,events}=row
-  const releases=new Map()
-  for(const event of events){
-   if(event.group!=='browser')continue
-   const match=event.msg.match(browserVersion)
-   if(match)releases.set(event.d+'/'+match[1]+'/'+match[2],[event.d,match[1],match[2]])
-  }
-  const chips=[...releases.values()].sort(([d,a],[t,b])=>d.localeCompare(t)||a.localeCompare(b))
+  const chips=releaseChips(events)
   const key=JSON.stringify([e.d,e.group,e.node,chips])
   if(!groups.has(key))groups.set(key,{e,chips,items:[]})
   groups.get(key).items.push(row)
@@ -139,7 +153,7 @@ function stageTag(e){
  return `<span class="tag ${e.group} n${e.node}" title="${description}">${icon(milestones[e.group][e.node],15)}${e.body?e.body+' ':''}${name}</span>`
 }
 function updateGroup({e,chips,items}){
- const showDate=!chips.length||e.group==='baseline'&&(e.node===2||chips.at(-1)[0]!==e.d)
+ const showDate=!chips.length||e.group==='baseline'&&(e.node===2||chips.at(-1).d!==e.d)
  const heading=showDate?`<div class="releaseDate">${releaseTime(e.d)}${chips.length?'<small>도달</small>':''}</div>`:''
  return `<div class="entry bundle"><div class="shared">${heading}${chips.map(releaseChip).join('')}</div>${featureList(items)}</div>`
 }
@@ -281,12 +295,11 @@ function historySteps(id){
  for(const e of histories.get(id)||[]){
   const match=e.group==='browser'&&e.msg.match(browserVersion)
   const release=match&&e.node===3
-  const key=[e.d,release||e.t==='low'?'release':[e.group,e.body,e.node,match?.[1]].join(':')].join('/')
-  if(!groups.has(key))groups.set(key,{main:e,events:[],versions:new Set()})
+  const key=[e.d,release||e.t==='low'?'release':[e.group,e.body,e.node,match?.[2]].join(':')].join('/')
+  if(!groups.has(key))groups.set(key,{main:e,events:[]})
   const step=groups.get(key)
   step.events.push(e)
   if(e.t==='low')step.main=e
-  if(release)step.versions.add(match[0])
  }
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
@@ -297,12 +310,13 @@ function setupHistory(id,start){
  let pos=start?steps.findIndex(s=>s.events.includes(start)):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
  function update(){
-  const {main:e,versions}=steps[pos]
+  const {main:e,events}=steps[pos]
+  const chips=releaseChips(events)
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
-  const label=[e.group==='browser'&&versions.size?'':stageTag(e),...versions].filter(Boolean).join(' · ')
+  const label=(e.group==='browser'&&e.node===3?'':stageTag(e))+chips.map(versionIcon).join('')
   jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
-  jump.title='해당 월 패치노트로 이동 · '+[...versions].join(' · ')+(!versions.size?e.msg:'')
+  jump.title='해당 월 패치노트로 이동 · '+e.msg
   box.querySelector('.positions').innerHTML=steps.length>12?(pos+1)+' / '+steps.length:steps.map((_,i)=>`<i class="${i===pos?'current':''}"></i>`).join('')
   positionPreview()
  }
