@@ -1,0 +1,17 @@
+project,feature,match,issue,current_upvotes,newly_date,upvotes_through_newly_utc,50th_surviving_reaction_utc
+signals,container-style-queries,ref,https://github.com/web-platform-dx/developer-signals/issues/196,50,2026-05-19,47,2026-05-27T13:40:48Z
+signals,scroll-driven-animations,ref,https://github.com/web-platform-dx/developer-signals/issues/207,82,2026-10-27,82,2026-07-03T08:44:29Z
+signals,field-sizing,ref,https://github.com/web-platform-dx/developer-signals/issues/234,53,2026-06-16,50,2026-06-16T10:50:35Z
+signals,anchor-positioning,ref,https://github.com/web-platform-dx/developer-signals/issues/245,285,2026-12-08,284,2025-12-12T15:30:21Z
+signals,cross-document-view-transitions,ref,https://github.com/web-platform-dx/developer-signals/issues/248,70,2026-12-08,70,2026-07-14T21:52:38Z
+signals,text-box,ref,https://github.com/web-platform-dx/developer-signals/issues/265,91,2026-08-18,77,2026-01-31T09:16:37Z
+signals,popover-hint,ref,https://github.com/web-platform-dx/developer-signals/issues/274,97,2026-12-14,97,2026-01-30T18:20:05Z
+signals,dialog-closedby,ref,https://github.com/web-platform-dx/developer-signals/issues/279,86,2026-12-14,85,2026-02-01T09:29:35Z
+signals,invoker-commands,ref,https://github.com/web-platform-dx/developer-signals/issues/287,93,2025-12-12,33,2025-12-17T04:14:43Z
+signals,temporal,ref,https://github.com/web-platform-dx/developer-signals/issues/291,294,2026-12-14,289,2025-12-12T19:49:15Z
+signals,attr,ref,https://github.com/web-platform-dx/developer-signals/issues/293,135,2026-12-14,134,2026-01-03T13:43:32Z
+signals,sibling-count,ref,https://github.com/web-platform-dx/developer-signals/issues/361,85,2026-08-18,85,2026-01-23T02:06:31Z
+signals,top-level-await,ref,https://github.com/web-platform-dx/developer-signals/issues/441,58,2026-09-14,58,2026-02-21T03:38:35Z
+interop,popover,title,https://github.com/web-platform-tests/interop/issues/423,64,2025-01-27,64,2023-10-24T04:15:16Z
+interop,navigation,title,https://github.com/web-platform-tests/interop/issues/709,96,2026-01-13,96,2024-10-09T10:39:16Z
+interop,anchor-positioning,title,https://github.com/web-platform-tests/interop/issues/752,97,2026-12-08,97,2024-10-09T15:36:47Z
