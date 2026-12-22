@@ -1,3 +1,19 @@
+const localFile=location.protocol==='file:'
+const rootPath=localFile?location.pathname:new URL('.',document.currentScript.src).pathname
+document.body.insertAdjacentHTML('afterbegin',`<header>
+<a data-page="patchnotes" href="./" class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#345cff"/><path d="m12 11-7 7 7 7m12-14 7 7-7 7M21 7l-6 22" stroke="white" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Web Patch Notes</a>
+<div class="tools"><button id="search" aria-label="기능 검색"></button><button id="theme" aria-label="테마 변경"></button></div>
+<button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
+<nav id="navigation">
+<a data-page="patchnotes" href="./" class="primary">패치노트</a>
+<div id="explore"></div>
+<a data-page="compat" href="./compat">호환성 사전</a>
+<a data-page="about" href="./about">자동 수집 현황</a>
+</nav></header>
+<main class="wrap"></main>
+
+<aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
+<dialog><form method="dialog"><input type="search" placeholder="웹 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -273,7 +289,7 @@ function keyTable(keys){
 function about(){
  return `<article><h1>자동 수집 현황</h1><p>${date} 기준 · web-features ${summary.versions[0]} · MDN BCD ${summary.versions[1]}</p>
  <p>기술 필터는 MDN 호환성 키 기준입니다. JS는 자바스크립트 언어 기능, Web API는 브라우저 API입니다. 기타에는 별도 필터가 없는 기술과 미분류 기능이 포함됩니다. 여러 기술을 선택하면 하나라도 해당하는 기능을 표시합니다.</p>
- <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a data-page="compat" href="?compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
+ <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a data-page="compat" href="./compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>표준화 경로별 자동 수집</h2>
  <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. CSS 세부 문법과 TC39 제안은 MDN에 연결된 하위 기능의 기록을 포함합니다. Git 날짜는 기본 브랜치에서 처음 확인한 커밋 시점이며 공식 승인일과 다를 수 있습니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
@@ -287,16 +303,21 @@ function updateKeys(){
  const hits=keyIndex.filter(k=>(!$('#unlinked').checked||!detail[k][4])&&k.toLowerCase().includes(qtext($('#keyQuery').value)))
  $('#dictionary').innerHTML='<p>'+hits.length+'개 · 처음 150개 표시</p>'+keyTable(hits.slice(0,150))
 }
-function pageQuery(page){
- if(page!=='patchnotes')return '?'+page
+function feedQuery(includeMonth=false){
  const query=new URLSearchParams()
- query.set('month',month)
+ if(includeMonth||month!==months[0])query.set('month',month)
  for(const key of selected)query.append('tech',key)
- return '?'+query
+ return query
+}
+function pageUrl(page){
+ if(page!=='patchnotes')return rootPath+(localFile?'#/':'')+page
+ const query=feedQuery()
+ return rootPath+(query.size?'?'+query:'')
 }
 function restorePage(){
  const query=new URLSearchParams(location.search)
- const route=['about','compat'].find(k=>query.has(k))||query.get('page')||location.hash.split('/')[1]
+ const path=location.pathname.slice(rootPath.length).split('/')[0]
+ const route=(path!=='index.html'&&path)||['about','compat'].find(k=>query.has(k))||query.get('page')||location.hash.split('/')[1]
  const page=['about','compat'].includes(route)?route:'patchnotes'
  month=months.includes(query.get('month'))?query.get('month'):months[0]
  selected.clear()
@@ -311,12 +332,12 @@ function eventKey(e){
  return [e.d,e.t,e.node,e.body].filter(x=>x!=null).join('-')
 }
 function previewUrl(id,event){
- const query=new URLSearchParams(pageQuery('patchnotes'))
+ const query=feedQuery(true)
  query.set('feature',id)
  const source=all[anchor.dataset.event]
  if(source&&document.querySelectorAll('[data-preview="'+CSS.escape(id)+'"]').length>1)query.set('event',eventKey(source))
  if(event&&source&&eventKey(event)!==eventKey(source))query.set('step',eventKey(event))
- history.replaceState(null,'','?'+query)
+ history.replaceState(null,'',rootPath+'?'+query)
 }
 function openFeature(id,query){
  const events=histories.get(id)||[]
@@ -341,14 +362,14 @@ function openFeature(id,query){
 }
 function render(page='patchnotes',replace=false){
  hidePreview(false,false)
- const url=pageQuery(page)
- if(location.search!==url||location.hash)history[replace?'replaceState':'pushState'](null,'',url)
- for(const link of document.querySelectorAll('.brand,.primary'))link.href=pageQuery('patchnotes')
+ const url=pageUrl(page)
+ if(location.pathname+location.search+location.hash!==url)history[replace?'replaceState':'pushState'](null,'',url)
  for(const a of document.querySelectorAll('nav a')){
-  if(a.search===url)a.setAttribute('aria-current','page')
+  if(a.dataset.page===page)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
  $('main').innerHTML=page==='about'?about():page==='compat'?`<article><h1>웹 호환성 사전</h1><p>MDN 세부 문법별 지원 버전입니다. — 표시는 지원 버전 정보가 없는 경우입니다.</p><input type="search" id="keyQuery" placeholder="API, 요소, 속성 검색"><label><input type="checkbox" id="unlinked">그룹 미연결 항목만</label><div id="dictionary"></div></article>`:feed()
+ for(const link of document.querySelectorAll('a[data-page]'))link.href=pageUrl(link.dataset.page)
  $('#explore').innerHTML=$('.period')?sidebar():''
  markSection()
  if(page==='compat'){
@@ -361,7 +382,7 @@ function render(page='patchnotes',replace=false){
 const preview=$('#preview')
 let anchor=null
 function hidePreview(restore=false,sync=true){
- if(sync&&anchor)history.replaceState(null,'',pageQuery('patchnotes'))
+ if(sync&&anchor)history.replaceState(null,'',pageUrl('patchnotes'))
  preview.hidden=true
  anchor?.setAttribute('aria-expanded','false')
  if(restore)anchor?.focus({preventScroll:true})
