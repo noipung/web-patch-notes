@@ -68,7 +68,19 @@ const stages={
  plan:[['선행 논의','같은 문제를 다룬 이른 기록입니다.'],['구체안 논의','구체적인 문법이나 동작을 제안하고 검토합니다.'],['CSSWG 의결','CSS 작업반이 문법을 채택하거나 초안 작업에 합의합니다.']],
  spec:[['ED','Editor’s Draft · 편집자가 수시로 갱신하는 초안입니다.'],['WD','Working Draft · W3C가 공개한 작업 초안입니다. 날짜는 조사한 발행본에서 문법을 확인한 시점입니다.'],['CR','Candidate Recommendation · 구현과 테스트로 명세를 검증하는 후보 권고안입니다.'],['REC','Recommendation · W3C가 공식 표준으로 채택한 권고안입니다.']],
  baseline:[['Limited','Limited availability · Baseline 대상 브라우저 중 지원하지 않는 곳이 있습니다.'],['Newly','Newly available · 대상 브라우저 모두에서 사용할 수 있습니다.'],['Widely','Widely available · 공통 지원 후 30개월이 지났습니다.']],
- browser:[['개발 등록','브라우저 개발 기록이 등록된 날입니다. 실제 구현 시작일과 다를 수 있습니다.'],['실험 지원','플래그 등의 설정으로 시험하는 단계입니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','대표 문법을 기본 설정에서 지원하는 버전의 출시일입니다.']]
+ browser:[['개발 진행','개발이 진행된 단계입니다. 표시한 날짜는 개발 기록 등록일입니다. 실제 구현 시작일과 다를 수 있습니다.'],['실험 지원','플래그 등의 설정으로 시험하는 단계입니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','대표 문법을 기본 설정에서 지원하는 버전의 출시일입니다.']]
+}
+const milestones={
+ plan:['M3 4h18v12H9l-6 5zM7 8h10M7 12h6','M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0v1H8z','M3 12l5 5L21 4M12 17l2 2 8-9'],
+ spec:['M4 16 16 4l4 4-12 12H4zM13 7l4 4','M5 3h10l4 4v14H5zM9 11h6M9 15h6','M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6M7 10l2 2 4-4','M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6'],
+ baseline:['M4 20v-4m6 4v-9m6 9V6m5 14V2','M3 12l5 5L21 4','M2 12l5 5L19 5M12 16l2 2 8-9'],
+ browser:['M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18','M8 3h8m-6 0v6L3 21h18L14 9V3M7 15h10','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18v18M12 8h8m-8 4h9m-9 4h8','M3 4h18v16H3zM3 9h18M9 14l2 2 4-4']
+}
+function widelyDate(start){
+ const [y,m,d]=start.split('-').map(Number)
+ const last=new Date(Date.UTC(y,m+30,0))
+ last.setUTCDate(Math.min(d,last.getUTCDate()))
+ return last.toISOString().slice(0,10)
 }
 function processPage(id){
  const f=data[id], history=f?.history||[], events=f?.events||[]
@@ -77,12 +89,15 @@ function processPage(id){
  const low=events.find(e=>e[3]==='low'), high=events.find(e=>e[3]==='high')
  function track(label,type,records=[],current=-1){
   const nodes=stages[type].map(([name,hint],i)=>{
-   const record=records[i], reached=type!=='browser'&&current>=i&&current>=0
-   const status=record?.[0]||(reached?'날짜 미확인':current>=0&&type!=='browser'?'미도달':'기록 미확인')
-   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):f?status:''
-   return `<button class="point ${!f?'sample':i===current?'now':record||reached?'done':''}" aria-expanded="false"><i></i><b>${name}</b>${f?'<small>'+status+'</small>':''}</button><template><b>${label} · ${name}</b><p>${hint}</p>${note}</template>`
+   const record=records[i]
+   const inferred=!record && (i<current && type!=='browser' || type==='plan'&&i===1&&records[2] || type==='browser'&&i===0&&records[3])
+   const forecast=type==='baseline'&&i===2&&low&&!high?widelyDate(low[0]):null
+   const state=!f?'sample':forecast?'forecast':i===current?'now':record?'done':inferred?'inferred':''
+   const status=record?.[0]||(forecast?forecast+' 예상':inferred?'?':type==='spec'?'미도달':'기록 미확인')
+   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):!f?'':forecast?'Newly 도달일 '+low[0]+'에서 30개월을 더한 예상일입니다. '+ext('https://web.dev/baseline','Baseline 기준'):inferred?'후속 기록을 근거로 진행을 추정했습니다. 정확한 날짜는 확인되지 않았습니다.':status
+   return `<button class="point ${state}" aria-expanded="false"><i>${icon(milestones[type][i],17)}</i><b>${name}</b>${f?'<small>'+status+'</small>':''}</button><template><b>${label} · ${name}</b><p>${hint}</p>${note}</template>`
   }).join('')
-  return `<div class="track"><h3>${label}</h3><div class="points">${nodes}</div><div class="explain" hidden></div></div>`
+  return `<div class="track ${type}"><h3>${label}</h3><div class="points">${nodes}</div><div class="explain" hidden></div></div>`
  }
  const browsers=['Chrome','Firefox','Safari'].map(b=>{
   const list=events.filter(e=>e[3]==='browser'&&e[1].startsWith(b+' ')&&!e[1].includes('anchor-valid'))
@@ -94,7 +109,7 @@ function processPage(id){
  tabs({all:'전체 과정',...Object.fromEntries(ids.map(i=>[i,data[i].name]))},id||'all')+
  `<section class="journey">
  <div class="journeyTitle"><h2>${f?f.name:'단계별 안내'}</h2>${f?link(id,'전체 이력 보기 →'):''}</div>
- <p>${f?'수집 기준 '+date+' · 날짜는 확인된 기록을 표시합니다.':'기능을 선택하면 단계별 기록과 출처를 볼 수 있습니다.'} 간격은 기간과 무관합니다.</p>
+ <p>${f?'수집 기준 '+date+' · ?는 후속 기록으로 추정한 단계이며 날짜는 미확인입니다.':'기능을 선택하면 단계별 기록과 출처를 볼 수 있습니다.'} 간격은 기간과 무관합니다.</p>
  ${track('제안과 논의','plan',id?plan[id].map(i=>history[i]):[])}
  ${track('표준화','spec',[null,draft],draft?1:-1)}
  ${track('Baseline','baseline',[null,low,high],high?2:low?1:-1)}
@@ -149,6 +164,7 @@ theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 onhashchange=()=>{stage='all';render();scrollTo(0,0)}
 render()
+
 
 
 
