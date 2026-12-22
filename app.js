@@ -110,7 +110,7 @@ function monthlyRows(){
 }
 const releaseTime=d=>`<time datetime="${d}">${+d.slice(5,7)}월 ${+d.slice(8)}일</time>`
 function browserIcon(name,size){
- const paths={Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
+ const paths={Edge:'M2 12a10 10 0 0 1 20-1c0 3-2 5-5 5-3 0-5-2-5-4 2 0 3-1 3-2 0-2-2-3-4-3-4 0-7 2-9 5Zm0 0c0 6 4 10 10 10 4 0 7-2 9-5-6 3-14 0-14-5 0-2 2-4 4-5',Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
  return icon(paths[name],size)
 }
 function releaseChip([d,name,v]){
@@ -330,7 +330,12 @@ function showPreview(el,id){
  anchor=el
  anchor.setAttribute('aria-expanded','true')
  const f=data[id]
- const browsers=f.support.map(([name,v])=>`<span class="version ${name}">${browserIcon(name,15)}${name} <b>${v||'—'}</b></span>`).join('')
+ const versions=new Map([...f.support,...f.misc])
+ const browsers=environments.map(([name,key])=>{
+  const v=versions.get(key)
+  const label=name+' '+(v||'지원 버전 미확인')
+  return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
+ }).join('')
  const links=[f.mdn&&ext(f.mdn,'MDN'),f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${f.name}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>

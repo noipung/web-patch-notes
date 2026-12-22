@@ -238,7 +238,7 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .quickSupport b{color:var(--ink);font-variant-numeric:tabular-nums}
 .quickLinks{border-top:1px solid var(--line);padding-top:10px;margin-top:14px;gap:18px;font-size:13px;font-weight:600;color:var(--blue)}
 .quickLinks a:hover{text-decoration:underline}
-@media(max-width:380px){.quickSupport{display:grid;gap:5px}.quickLinks{gap:12px}}
+@media(max-width:380px){.quickSupport{gap:5px}.quickLinks{gap:12px}}
 .quickHistory{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;background:var(--bg);border-radius:9px;margin-top:14px;padding:4px}
 .quickHistory button{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:6px;color:var(--blue);font-size:12px}
 .quickHistory button:disabled{opacity:.25;cursor:default}
