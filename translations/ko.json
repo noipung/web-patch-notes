@@ -4398,5 +4398,405 @@
   "user-activation": {
     "source": "The navigator.userActivation API reveals whether the user has interacted with the page through an \"activation\" gesture such as a click, tap, or key press. User activation gated APIs (such as the fullscreen API) fail without user interaction, and this API allows you to predict such a failure.",
     "ko": "navigator.userActivation API는 사용자가 클릭, 탭, 키 입력처럼 페이지를 활성화하는 동작을 했는지 알려 줍니다. 전체 화면 API처럼 사용자 활성화가 필요한 API는 상호작용이 없으면 실패하므로 이 API로 실패 여부를 미리 판단할 수 있습니다."
+  },
+  "user-agent-sniffing": {
+    "source": "The navigator.userAgent property and several others loosely identify a browser. Selectively showing content based on the user agent string, also known as user agent sniffing, is unreliable. Consider using feature detection or user agent client hints instead.",
+    "ko": "navigator.userAgent를 비롯한 여러 속성은 브라우저를 대략 식별합니다. 사용자 에이전트 문자열을 기준으로 콘텐츠를 다르게 표시하는 사용자 에이전트 스니핑은 신뢰하기 어려우므로 기능 감지나 사용자 에이전트 클라이언트 힌트 사용을 고려할 수 있습니다."
+  },
+  "user-pseudos": {
+    "source": "The :user-valid and :user-invalid pseudo-classes match form controls that have been marked as valid or invalid based on their validation constraints.",
+    "ko": ":user-valid와 :user-invalid 의사 클래스는 유효성 검사 제약에 따라 각각 유효하거나 유효하지 않다고 표시된 폼 컨트롤을 선택합니다."
+  },
+  "user-select": {
+    "source": "The user-select CSS property controls which elements can be selected by the user.",
+    "ko": "user-select CSS 속성은 사용자가 선택할 수 있는 요소를 제어합니다."
+  },
+  "usermedia": {
+    "source": "The <usermedia> HTML element represents a button that, upon activation, toggles camera or microphone streams. If needed, it may prompt the user to choose whether to grant the page access to the camera and microphone.",
+    "ko": "<usermedia> HTML 요소는 활성화하면 카메라나 마이크 스트림을 켜거나 끄는 버튼을 나타냅니다. 필요하면 페이지의 카메라 및 마이크 접근을 허용할지 사용자에게 물을 수 있습니다."
+  },
+  "var": {
+    "source": "The <var> element represents the name of a variable in a mathematical expression or a programming context.",
+    "ko": "<var> 요소는 수식이나 프로그래밍 문맥에서 변수 이름을 나타냅니다."
+  },
+  "vertical-align": {
+    "source": "The vertical-align CSS property sets the vertical alignment of inline, inline-block, and table cell elements. It has no effect on block-level elements.",
+    "ko": "vertical-align CSS 속성은 인라인 요소, 인라인 블록 요소, 표 셀 요소의 세로 정렬을 지정합니다. 블록 수준 요소에는 영향을 주지 않습니다."
+  },
+  "vertical-form-controls": {
+    "source": "The writing-mode CSS property orients form elements (such as radio buttons, progress bars, or select menus) vertically when the writing mode is vertical-lr or vertical-rl. The direction CSS property sets whether inputs flow from top to bottom or bottom to top.",
+    "ko": "writing-mode CSS 속성이 vertical-lr 또는 vertical-rl이면 라디오 버튼, 진행률 표시줄, 선택 메뉴 같은 폼 요소가 세로로 배치됩니다. direction CSS 속성은 입력 컨트롤이 위에서 아래 또는 아래에서 위로 배치되는지 지정합니다."
+  },
+  "vibration": {
+    "source": "The navigator.vibrate() method makes a tactile alert, if the device is equipped with a haptic motor.",
+    "ko": "navigator.vibrate() 메서드는 기기에 햅틱 모터가 있으면 진동으로 알림을 전달합니다."
+  },
+  "video": {
+    "source": "The <video> element plays videos or movies, optionally with controls provided by the browser.",
+    "ko": "<video> 요소는 동영상이나 영화를 재생하며, 브라우저에서 제공하는 재생 컨트롤을 표시할 수도 있습니다."
+  },
+  "video-dynamic-range": {
+    "source": "The video-dynamic-range CSS media query sets styles based on whether a device can display video with at least standard range colors or at least high range colors. Non-visual devices will match neither.",
+    "ko": "video-dynamic-range CSS 미디어 쿼리는 기기가 적어도 표준 범위 또는 높은 범위의 색으로 동영상을 표시할 수 있는지에 따라 스타일을 적용합니다. 시각 출력이 없는 기기는 어느 쪽에도 일치하지 않습니다."
+  },
+  "view-transition-class": {
+    "source": "The view-transition-class CSS property sets a name that can be used to apply styles to multiple named view transition pseudo-elements.",
+    "ko": "view-transition-class CSS 속성은 이름이 지정된 여러 뷰 전환 의사 요소에 스타일을 적용할 때 사용할 이름을 지정합니다."
+  },
+  "view-transitions": {
+    "source": "View transitions allow you to create animated visual transitions between different states of a document.",
+    "ko": "뷰 전환을 사용하면 문서의 서로 다른 상태 사이에 시각적 전환 애니메이션을 만들 수 있습니다."
+  },
+  "view-transitions-element-scoped": {
+    "source": "The startViewTransition() method of an Element object starts a view transition that affects only that element's DOM tree. You can use this to run separate elements' transitions concurrently.",
+    "ko": "Element 객체의 startViewTransition() 메서드는 해당 요소의 DOM 트리에만 적용되는 뷰 전환을 시작합니다. 별개 요소의 전환을 동시에 실행할 수 있습니다."
+  },
+  "viewport-segments": {
+    "source": "The viewport segment CSS environment variables and media features, and the viewport.segments API, allow you to adapt your layout to devices where the display is split, such as on foldable devices.",
+    "ko": "뷰포트 세그먼트 CSS 환경 변수와 미디어 기능, viewport.segments API를 사용하면 폴더블 기기처럼 화면이 나뉘는 기기에 레이아웃을 맞출 수 있습니다."
+  },
+  "viewport-unit-variants": {
+    "source": "The sv*, lv*, and dv* CSS viewport units are relative to the smallest, largest, and current (dynamic) viewport size. They are used to size elements in relation to the viewport's dimensions.",
+    "ko": "sv*, lv*, dv* CSS 뷰포트 단위는 각각 가장 작은 뷰포트, 가장 큰 뷰포트, 현재의 동적 뷰포트 크기를 기준으로 합니다. 뷰포트 크기에 맞춰 요소 크기를 설정할 때 사용합니다."
+  },
+  "viewport-units": {
+    "source": "The vw, vh, vmin, and vmax CSS viewport units are relative to the size of the viewport, and are used to size elements in relation to the viewport's dimensions.",
+    "ko": "vw, vh, vmin, vmax CSS 뷰포트 단위는 뷰포트 크기를 기준으로 요소 크기를 지정할 때 사용합니다."
+  },
+  "virtual-keyboard": {
+    "source": "The navigator.virtualKeyboard API inspects and controls on-screen virtual keyboards. You can use it to programmatically hide or show a virtual keyboard or respond to the keyboard disappearing or appearing.",
+    "ko": "navigator.virtualKeyboard API는 화면 가상 키보드를 확인하고 제어합니다. 코드에서 가상 키보드를 표시하거나 숨기고, 키보드가 나타나거나 사라질 때 대응할 수 있습니다."
+  },
+  "virtual-pressure-sources": {
+    "source": "The CreateVirtualPressureSource WebDriver command creates artificial sources of compute pressure for testing without the need real device sources of compute pressure.",
+    "ko": "CreateVirtualPressureSource WebDriver 명령은 가상 컴퓨팅 부하 소스를 만들어 실제 기기의 부하 소스 없이 테스트할 수 있게 합니다."
+  },
+  "virtual-sensors": {
+    "source": "The CreateVirtualSensor WebDriver command creates a virtual sensor for testing applications that use sensor APIs, without the need for real device sensors.",
+    "ko": "CreateVirtualSensor WebDriver 명령은 가상 센서를 만들어 실제 기기의 센서 없이 센서 API를 사용하는 앱을 테스트할 수 있게 합니다."
+  },
+  "visibility": {
+    "source": "The visibility CSS property sets whether an element is shown. Invisible elements still affect the document layout.",
+    "ko": "visibility CSS 속성은 요소를 표시할지 지정합니다. 숨겨진 요소도 문서 레이아웃에는 영향을 줍니다."
+  },
+  "visual-viewport": {
+    "source": "The visualViewport API provides a way to query and modify the user-visible viewport of a web page.",
+    "ko": "visualViewport API로 웹 페이지에서 사용자에게 실제로 보이는 뷰포트를 조회하고 변경할 수 있습니다."
+  },
+  "wasm": {
+    "source": "The WebAssembly.instantiate() and WebAssembly.instantiateStreaming() global static methods load WebAssembly code (also known as Wasm), a portable binary instruction format.",
+    "ko": "WebAssembly.instantiate()와 WebAssembly.instantiateStreaming() 전역 정적 메서드는 이식 가능한 바이너리 명령 형식인 WebAssembly(Wasm) 코드를 불러옵니다."
+  },
+  "wasm-bigint": {
+    "source": "Integer values pass bidirectionally between JavaScript and WebAssembly, converted to i64 values in WebAssembly or BigInt values in JavaScript.",
+    "ko": "정수 값은 JavaScript와 WebAssembly 사이를 양방향으로 오갈 수 있습니다. WebAssembly에서는 i64 값으로, JavaScript에서는 BigInt 값으로 변환합니다."
+  },
+  "wasm-branch-hinting": {
+    "source": "Branch hints in WebAssembly allows a browser to optimize performance when a branch is a likely to take a specific path.",
+    "ko": "WebAssembly의 분기 힌트는 분기가 특정 경로를 택할 가능성이 높을 때 브라우저가 성능을 최적화할 수 있게 합니다."
+  },
+  "wasm-bulk-memory": {
+    "source": "Bulk memory operations, such as copy and init, mirror the efficiency of native memcpy and memmove operations.",
+    "ko": "copy와 init 같은 대량 메모리 연산은 네이티브 memcpy 및 memmove 연산에 준하는 효율로 처리합니다."
+  },
+  "wasm-exception-handling": {
+    "source": "Exceptions break the normal control flow of execution to represent exceptional behavior, such as an error. You can respond to the exception in JavaScript code.",
+    "ko": "예외는 오류 같은 비정상 동작을 나타내기 위해 정상 실행 흐름을 중단합니다. JavaScript 코드에서 예외에 대응할 수 있습니다."
+  },
+  "wasm-exnref-exceptions": {
+    "source": "When caught, an exception is reified into an exception reference, a value of the new type exnref.",
+    "ko": "포착된 예외는 새 타입인 exnref의 값인 예외 참조로 구체화됩니다."
+  },
+  "wasm-extended-constant-expressions": {
+    "source": "The i32.add, i32.sub, i32.mul, i64.add, i64.sub, and i64.mul operations extend constant expressions to include arithmetic.",
+    "ko": "i32.add, i32.sub, i32.mul, i64.add, i64.sub, i64.mul 연산은 상수 표현식에서 산술 연산을 사용할 수 있게 합니다."
+  },
+  "wasm-garbage-collection": {
+    "source": "Garbage collection tracks references for better memory management with garbage-collected languages running in WebAssmbly.",
+    "ko": "가비지 컬렉션은 객체 참조를 추적해 WebAssembly에서 가비지 컬렉션을 사용하는 언어가 메모리를 더 효율적으로 관리할 수 있게 합니다."
+  },
+  "wasm-jspi": {
+    "source": "The JavaScript promise integration (JSPI) suspends a WebAssembly module when it calls a JavaScript method that returns a promise. The module resumes when the promise is resolved. You can use this to call asynchronous web APIs from synchronous WebAssembly.",
+    "ko": "JavaScript 프로미스 통합(JSPI)은 WebAssembly 모듈이 프로미스를 반환하는 JavaScript 메서드를 호출하면 모듈을 일시 중단하고, 프로미스가 이행되면 재개합니다. 동기 WebAssembly 코드에서 비동기 웹 API를 호출할 수 있습니다."
+  },
+  "wasm-memory64": {
+    "source": "Instructions accept 64-bit memory indexes.",
+    "ko": "WebAssembly 명령은 64비트 메모리 인덱스를 받을 수 있습니다."
+  },
+  "wasm-multi-memory": {
+    "source": "A single module in WebAssembly can have multiple memories.",
+    "ko": "WebAssembly 모듈 하나에 여러 메모리를 둘 수 있습니다."
+  },
+  "wasm-multi-value": {
+    "source": "Instructions and blocks can produce multiple result values.",
+    "ko": "WebAssembly의 명령과 블록은 둘 이상의 결과 값을 만들 수 있습니다."
+  },
+  "wasm-mutable-globals": {
+    "source": "Mutable global variables are importable and exportable.",
+    "ko": "변경 가능한 전역 변수는 가져오고 내보낼 수 있습니다."
+  },
+  "wasm-non-trapping-float-to-int": {
+    "source": "Saturating floating-point to integer conversion operators return the maximum or minimum integer value on overflow instead of trapping.",
+    "ko": "포화 부동 소수점-정수 변환 연산자는 오버플로가 발생해도 트랩을 일으키지 않고 정수의 최댓값이나 최솟값을 반환합니다."
+  },
+  "wasm-reference-types": {
+    "source": "The externref type can be both a value type and a table element type, while funcref can be a value type.",
+    "ko": "externref 타입은 값 타입과 테이블 요소 타입으로 쓸 수 있으며, funcref는 값 타입으로 쓸 수 있습니다."
+  },
+  "wasm-sign-extension-operators": {
+    "source": "Sign-extension operator instructions extend the width of 8-bit, 16-bit, and 32-bit values to 32-bit and 64-bit values.",
+    "ko": "부호 확장 명령은 8비트, 16비트, 32비트 값을 부호를 유지한 채 32비트 또는 64비트로 확장합니다."
+  },
+  "wasm-simd": {
+    "source": "128-bit SIMD (Single Instruction Multiple Data) performs one instruction on multiple units of data, when running on hardware that supports such instructions. Also known as vector instructions.",
+    "ko": "128비트 SIMD(Single Instruction Multiple Data)는 지원 하드웨어에서 여러 데이터 단위에 하나의 명령을 적용합니다. 벡터 명령이라고도 합니다."
+  },
+  "wasm-simd-relaxed": {
+    "source": "Relaxed SIMD (Single Instruction Multiple Data) introduces local non-determinism, where the results of the instructions may vary based on hardware support.",
+    "ko": "완화된 SIMD(Single Instruction Multiple Data)는 일부 명령의 결과가 하드웨어 지원에 따라 달라질 수 있는 국소적 비결정성을 허용합니다."
+  },
+  "wasm-string-builtins": {
+    "source": "The WebAssembly builtin string functions mirror a subset of the JavaScript String API and adapt it to be efficiently callable without JavaScript glue code.",
+    "ko": "WebAssembly 내장 문자열 함수는 JavaScript String API의 일부 기능에 대응하며, JavaScript 연결 코드 없이 효율적으로 호출할 수 있습니다."
+  },
+  "wasm-tail-call-optimization": {
+    "source": "Tail call optimization discards a caller frame and replaces the call with a jump instruction.",
+    "ko": "꼬리 호출 최적화는 호출자 프레임을 제거하고 호출을 점프 명령으로 바꿉니다."
+  },
+  "wasm-threads": {
+    "source": "Threads in WebAssembly run code in parallel, while atomic memory instructions can guarantee that no two threads can read or write to shared memory at the same time.",
+    "ko": "WebAssembly 스레드는 코드를 병렬로 실행합니다. 원자적 메모리 명령은 두 스레드가 공유 메모리에 동시에 읽거나 쓰지 못하도록 보장할 수 있습니다."
+  },
+  "wasm-typed-fun-refs": {
+    "source": "A typed function reference can be called directly.",
+    "ko": "타입이 지정된 함수 참조는 직접 호출할 수 있습니다."
+  },
+  "wasm-wide-arithmetic": {
+    "source": "Wide 128-bit integer arithmetic instructions operate on larger-than-64-bit numbers with results represented by two 64-bit integers. You can use these instructions to improve performance for some use cases, such as arbitrary precision math.",
+    "ko": "128비트 정수 산술 명령은 64비트보다 큰 수를 연산하고 결과를 64비트 정수 두 개로 표현합니다. 임의 정밀도 연산 등 일부 작업의 성능을 높이는 데 사용할 수 있습니다."
+  },
+  "wbr": {
+    "source": "The <wbr> HTML element represents a word break opportunity, to explicitly mark a place within a word where a line might be broken.",
+    "ko": "<wbr> HTML 요소는 단어 안에서 줄바꿈할 수 있는 위치를 명시합니다."
+  },
+  "weak-references": {
+    "source": "The WeakRef and FinalizationRegistry objects hold references to garbage-collectable objects without creating strong references that prevent their garbage collection.",
+    "ko": "WeakRef와 FinalizationRegistry 객체는 가비지 컬렉션 대상 객체를 참조하면서도 수집을 막는 강한 참조는 만들지 않습니다."
+  },
+  "weakmap": {
+    "source": "A WeakMap object holds key-value pairs that do not create strong references to its keys, such that value data can be associated with a key without preventing garbage collection of the key.",
+    "ko": "WeakMap 객체는 키를 강하게 참조하지 않는 키-값 쌍을 저장합니다. 키의 가비지 컬렉션을 막지 않으면서 키에 값을 연결할 수 있습니다."
+  },
+  "weakset": {
+    "source": "A WeakSet object stores unique values of any type without creating strong references to the values, such that membership in the set does not prevent garbage collection of the value.",
+    "ko": "WeakSet 객체는 타입에 관계없이 중복되지 않는 값을 강하게 참조하지 않고 저장합니다. 집합에 속해 있어도 값의 가비지 컬렉션이 막히지 않습니다."
+  },
+  "web-animations": {
+    "source": "The web animation API programmatically creates, inspects, and controls element animations, to change and synchronize appearance over time.",
+    "ko": "웹 애니메이션 API를 통해 코드로 요소 애니메이션을 만들고 검사하고 제어해 화면 표시를 시간에 따라 바꾸고 동기화할 수 있습니다."
+  },
+  "web-animations-iterationcomposite": {
+    "source": "The iterationComposite property of a KeyframeEffect object sets whether an animation's iterations are calculated independently (\"replace\") or are accumulated with the value of the previous iteration (\"accumulate\").",
+    "ko": "KeyframeEffect 객체의 iterationComposite 속성은 애니메이션의 각 반복을 독립적으로 계산할지(\"replace\"), 이전 반복의 값에 누적할지(\"accumulate\") 지정합니다."
+  },
+  "web-audio": {
+    "source": "The Web Audio API creates graphs of audio nodes that handle sound inputs, synthesize sounds, apply effects, create visualizations, and output to audio devices.",
+    "ko": "Web Audio API는 오디오 노드를 그래프로 연결해 소리 입력을 처리하고, 소리를 합성하고, 효과와 시각화를 만들고, 오디오 기기로 출력합니다."
+  },
+  "web-bluetooth": {
+    "source": "The Web Bluetooth API enables selecting and communicating with nearby Bluetooth devices.",
+    "ko": "Web Bluetooth API를 사용하면 근처의 Bluetooth 기기를 선택해 통신할 수 있습니다."
+  },
+  "web-cryptography": {
+    "source": "The Web Cryptography API performs low-level cryptographic operations, such as encryption, decryption, and signature verification. Also known as the Web Crypto API.",
+    "ko": "Web Cryptography API는 암호화, 복호화, 서명 검증 같은 저수준 암호 연산을 수행합니다. Web Crypto API라고도 합니다."
+  },
+  "web-locks": {
+    "source": "The navigator.locks API coordinates work with shared resources through mutually exclusive ownership of a resource's name. Also known as web locks.",
+    "ko": "navigator.locks API는 리소스 이름에 대한 배타적 소유권을 사용해 공유 리소스에 접근하는 작업을 조율합니다. 웹 잠금이라고도 합니다."
+  },
+  "web-midi": {
+    "source": "The Web MIDI API enables selecting MIDI input and output devices and sending and receiving MIDI messages.",
+    "ko": "Web MIDI API를 사용하면 MIDI 입력 및 출력 기기를 선택하고 MIDI 메시지를 주고받을 수 있습니다."
+  },
+  "web-nfc": {
+    "source": "The NDEFReader API reads and writes messages to near-field communication (NFC) tags.",
+    "ko": "NDEFReader API는 근거리 무선 통신(NFC) 태그의 메시지를 읽고 씁니다."
+  },
+  "web-otp": {
+    "source": "The OTPCredential API represents a one-time-password (OTP).",
+    "ko": "OTPCredential API는 일회용 비밀번호(OTP)를 나타냅니다."
+  },
+  "webauthn": {
+    "source": "The web authentication API allows you to create public key-based credentials and use them for authentication, such as when signing in. Also known as WebAuthn.",
+    "ko": "웹 인증 API를 사용하면 공개 키 기반 자격 증명을 만들고 로그인 등의 인증에 사용할 수 있습니다. WebAuthn이라고도 합니다."
+  },
+  "webauthn-public-key-easy": {
+    "source": "The getAuthenticatorData(), getPublicKey(), and getPublicKeyAlgorithm() methods of AuthenticatorAttestationResponse access credential data inside attestationObject without the need to parse it.",
+    "ko": "AuthenticatorAttestationResponse의 getAuthenticatorData(), getPublicKey(), getPublicKeyAlgorithm() 메서드는 attestationObject를 직접 파싱하지 않고 그 안의 자격 증명 데이터에 접근할 수 있게 합니다."
+  },
+  "webauthn-signals": {
+    "source": "The signalUnknownCredential(), signalAllAcceptedCredentials(), and signalCurrentUserDetails() methods of PublicKeyCredential inform authenticators of the state of public key credentials, so that incorrect or revoked credentials may be updated, removed, or hidden.",
+    "ko": "PublicKeyCredential의 signalUnknownCredential(), signalAllAcceptedCredentials(), signalCurrentUserDetails() 메서드는 공개 키 자격 증명의 상태를 인증 장치에 알립니다. 이를 통해 잘못됐거나 폐기된 자격 증명을 갱신하거나 제거하거나 숨길 수 있습니다."
+  },
+  "webcodecs": {
+    "source": "The WebCodecs API provides low-level access to individual video frames and chunks of audio samples, for full control over the way media is processed.",
+    "ko": "WebCodecs API는 개별 동영상 프레임과 오디오 샘플 청크에 저수준으로 접근해 미디어 처리 방식을 세밀하게 제어할 수 있게 합니다."
+  },
+  "webdriver": {
+    "source": "The WebDriver protocol allows out-of-process programs to inspect and control browsers to, for example, run tests of web applications. Also known as WebDriver classic.",
+    "ko": "WebDriver 프로토콜은 별도 프로세스의 프로그램이 브라우저를 검사하고 제어할 수 있게 해 웹 앱 테스트 등의 작업을 지원합니다. WebDriver classic이라고도 합니다."
+  },
+  "webdriver-bidi": {
+    "source": "WebDriver BiDi is a bidirectional protocol that allows a WebDriver client and a browser to communicate with each other.",
+    "ko": "WebDriver BiDi는 WebDriver 클라이언트와 브라우저가 서로 통신할 수 있게 하는 양방향 프로토콜입니다."
+  },
+  "webgl": {
+    "source": "The WebGLRenderingContext API is the \"webgl\" rendering context for the <canvas> element. It represents a space for drawing two- and three-dimensional graphics and animations.",
+    "ko": "WebGLRenderingContext API는 <canvas> 요소의 \"webgl\" 렌더링 컨텍스트입니다. 2차원 및 3차원 그래픽과 애니메이션을 그리는 공간을 나타냅니다."
+  },
+  "webgl-color-buffer-float": {
+    "source": "The WEBGL_color_buffer_float extension for WebGL 1.0 contexts adds the 32-bit floating-point type RGBA32F as a color-renderable format.",
+    "ko": "WebGL 1.0 컨텍스트의 WEBGL_color_buffer_float 확장은 32비트 부동 소수점 타입 RGBA32F를 색상 렌더링에 사용할 수 있는 형식으로 추가합니다."
+  },
+  "webgl-color-management": {
+    "source": "The drawingBufferColorSpace and unpackColorSpace properties of WebGLRenderingContext sets the color representation for the buffer and imported textures, such as \"srgb\" or \"display-p3\".",
+    "ko": "WebGLRenderingContext의 drawingBufferColorSpace와 unpackColorSpace 속성은 버퍼와 가져온 텍스처에서 사용할 \"srgb\" 또는 \"display-p3\" 같은 색상 표현 방식을 각각 지정합니다."
+  },
+  "webgl-compressed-texture-astc": {
+    "source": "The WEBGL_compressed_texture_astc extension for WebGL 1.0 and 2.0 contexts adds the Adaptive Scalable Texture Compression format to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_astc 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 Adaptive Scalable Texture Compression 형식을 추가합니다."
+  },
+  "webgl-compressed-texture-etc": {
+    "source": "The WEBGL_compressed_texture_etc extension for WebGL 1.0 and 2.0 contexts adds many ETC2 and EAC compressed texture formats to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_etc 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 여러 ETC2 및 EAC 압축 텍스처 형식을 추가합니다."
+  },
+  "webgl-compressed-texture-etc1": {
+    "source": "The WEBGL_compressed_texture_etc1 extension for WebGL 1.0 and 2.0 contexts adds the ETC1 compressed texture format to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_etc1 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 ETC1 압축 텍스처 형식을 추가합니다."
+  },
+  "webgl-compressed-texture-pvrtc": {
+    "source": "The WEBGL_compressed_texture_pvrtc extension for WebGL 1.0 and 2.0 contexts adds PVRTC compressed texture formats to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_pvrtc 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 PVRTC 압축 텍스처 형식을 추가합니다."
+  },
+  "webgl-compressed-texture-s3tc": {
+    "source": "The WEBGL_compressed_texture_s3tc extension for WebGL 1.0 and 2.0 contexts adds S3TC compressed texture formats to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_s3tc 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 S3TC 압축 텍스처 형식을 추가합니다."
+  },
+  "webgl-compressed-texture-s3tc-srgb": {
+    "source": "The WEBGL_compressed_texture_s3tc_srgb extension for WebGL 1.0 and 2.0 contexts adds S3TC compressed texture formats for the sRGB colorspace to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_compressed_texture_s3tc_srgb 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 sRGB 색 공간용 S3TC 압축 텍스처 형식을 추가합니다."
+  },
+  "webgl-debug-renderer-info": {
+    "source": "The WEBGL_debug_renderer_info extension for WebGL 1.0 and 2.0 contexts exposes information about the graphics driver for debugging purposes.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_debug_renderer_info 확장은 디버깅에 사용할 그래픽 드라이버 정보를 제공합니다."
+  },
+  "webgl-debug-shaders": {
+    "source": "The WEBGL_debug_shaders extension for WebGL 1.0 and 2.0 contexts adds the getTranslatedShaderSource() method to debug shaders from privileged contexts.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_debug_shaders 확장은 권한이 있는 컨텍스트에서 셰이더를 디버깅할 때 사용하는 getTranslatedShaderSource() 메서드를 추가합니다."
+  },
+  "webgl-depth-texture": {
+    "source": "The WEBGL_depth_texture extension for WebGL 1.0 contexts defines 2D depth and depth-stencil textures.",
+    "ko": "WebGL 1.0 컨텍스트의 WEBGL_depth_texture 확장은 2차원 깊이 텍스처와 깊이·스텐실 텍스처를 정의합니다."
+  },
+  "webgl-desynchronized": {
+    "source": "The optional desynchronized parameter of a canvas's getContext() method permits the browser to draw a WebGL canvas independently of the event loop. This can reduce drawing latency.",
+    "ko": "캔버스의 getContext() 메서드에서 선택적 desynchronized 매개변수를 사용하면 브라우저가 이벤트 루프와 독립적으로 WebGL 캔버스를 그려 그리기 지연을 줄일 수 있습니다."
+  },
+  "webgl-draw-buffers": {
+    "source": "The WEBGL_draw_buffers extension for WebGL 1.0 contexts enables a fragment shader to write to several textures, which is useful for deferred shading, for example.",
+    "ko": "WebGL 1.0 컨텍스트의 WEBGL_draw_buffers 확장은 프래그먼트 셰이더가 여러 텍스처에 쓸 수 있게 합니다. 예를 들어 지연 셰이딩에 사용할 수 있습니다."
+  },
+  "webgl-lose-context": {
+    "source": "The WEBGL_lose_context extension for WebGL 1.0 and 2.0 contexts simulates losing and restoring a WebGLRenderingContext or WebGL2RenderingContext.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_lose_context 확장은 WebGLRenderingContext 또는 WebGL2RenderingContext의 손실과 복원을 시뮬레이션합니다."
+  },
+  "webgl-multi-draw": {
+    "source": "The WEBGL_multi_draw extension for WebGL 1.0 and 2.0 contexts renders more than one primitive with a single function call.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 WEBGL_multi_draw 확장은 함수 한 번 호출로 기본 도형을 여러 개 렌더링합니다."
+  },
+  "webgl-oes-draw-buffers-indexed": {
+    "source": "The OES_draw_buffers_indexed extension for WebGL 2.0 contexts allows you to control blending on a per-color basis when writing to multiple color buffers simultaneously.",
+    "ko": "WebGL 2.0 컨텍스트의 OES_draw_buffers_indexed 확장은 여러 색상 버퍼에 동시에 기록할 때 색상별로 혼합을 제어할 수 있게 합니다."
+  },
+  "webgl-sab": {
+    "source": "SharedArrayBuffer objects can be used in WebGL APIs that previously only worked with ArrayBuffer objects.",
+    "ko": "기존에 ArrayBuffer 객체만 받던 WebGL API에서 SharedArrayBuffer 객체를 사용할 수 있습니다."
+  },
+  "webgl2": {
+    "source": "The WebGL2RenderingContext API is the \"webgl2\" rendering context for the <canvas> element. It represents a space for drawing two- and three-dimensional graphics and animations. It corresponds to OpenGL ES 3.0.",
+    "ko": "WebGL2RenderingContext API는 <canvas> 요소의 \"webgl2\" 렌더링 컨텍스트로 2차원 및 3차원 그래픽과 애니메이션을 그리는 공간을 나타냅니다. OpenGL ES 3.0에 대응합니다."
+  },
+  "webgl2-color-management": {
+    "source": "The drawingBufferColorSpace and unpackColorSpace properties of WebGL2RenderingContext sets the color representation for the buffer and imported textures, such as \"srgb\" or \"display-p3\".",
+    "ko": "WebGL2RenderingContext의 drawingBufferColorSpace와 unpackColorSpace 속성은 버퍼와 가져온 텍스처에서 사용할 \"srgb\" 또는 \"display-p3\" 같은 색상 표현 방식을 각각 지정합니다."
+  },
+  "webgl2-desynchronized": {
+    "source": "The optional desynchronized parameter of a canvas's getContext() method permits the browser to draw a WebGL2 canvas independently of the event loop. This can reduce drawing latency.",
+    "ko": "캔버스의 getContext() 메서드에서 선택적 desynchronized 매개변수를 사용하면 브라우저가 이벤트 루프와 독립적으로 WebGL2 캔버스를 그려 그리기 지연을 줄일 수 있습니다."
+  },
+  "webgpu": {
+    "source": "The navigator.gpu API performs operations such as rendering and computation on dedicated graphics hardware (also known as a Graphics Processing Unit).",
+    "ko": "navigator.gpu API는 GPU로도 알려진 전용 그래픽 하드웨어에서 렌더링과 계산 등의 작업을 실행합니다."
+  },
+  "webgpu-subgroups": {
+    "source": "The subgroups extension for the WebGPU Shading Language (WGSL) enables SIMD parallelism. Using subgroups, threads in a workgroup can efficiently communicate and perform collective operations.",
+    "ko": "WebGPU 셰이딩 언어(WGSL)의 subgroups 확장은 SIMD 병렬 처리를 활성화합니다. 하위 그룹을 사용하면 작업 그룹의 스레드들이 효율적으로 통신하고 집단 연산을 수행할 수 있습니다."
+  },
+  "webhid": {
+    "source": "The WebHID API provides access to Human Interface Devices (HID) that are connected to the user's device.",
+    "ko": "WebHID API는 사용자 기기에 연결된 휴먼 인터페이스 장치(HID)에 접근할 수 있게 합니다."
+  },
+  "webnn": {
+    "source": "The WebNN API constructs and executes computational graphs of neural networks by making use of the various machine learning capabilities and hardware accelerators available on the device. Also known as Web Neural Network API.",
+    "ko": "WebNN API는 기기에서 사용할 수 있는 여러 기계 학습 기능과 하드웨어 가속기를 활용해 신경망 연산 그래프를 만들고 실행합니다. Web Neural Network API라고도 합니다."
+  },
+  "webp": {
+    "source": "The WebP image format is a raster graphics file format that supports animation, alpha transparency, and lossy as well as lossless compression.",
+    "ko": "WebP는 애니메이션, 알파 투명도, 손실 및 무손실 압축을 지원하는 래스터 그래픽 파일 형식입니다."
+  },
+  "webrtc": {
+    "source": "The WebRTC API establishes real-time communication channels directly between browsers. It is commonly used in video conferencing applications.",
+    "ko": "WebRTC API는 브라우저 사이에 실시간 통신 채널을 직접 연결합니다. 주로 화상 회의 앱에 사용합니다."
+  },
+  "webrtc-diagnostic-logging": {
+    "source": "The startDiagnosticLogging(), stopDiagnosticLogging(), and cancelDiagnosticLogging() static methods of the RTCPeerConnection API control the collection of internal WebRTC diagnostic data. The data can be used for local debugging or, with user permission, shared with the browser vendor.",
+    "ko": "RTCPeerConnection API의 startDiagnosticLogging(), stopDiagnosticLogging(), cancelDiagnosticLogging() 정적 메서드는 내부 WebRTC 진단 데이터 수집을 제어합니다. 수집한 데이터는 로컬 디버깅에 쓰거나 사용자의 허락을 받아 브라우저 공급업체와 공유할 수 있습니다."
+  },
+  "webrtc-encoded-transform": {
+    "source": "The WebRTC encoded transform API allows you to modify audio and video streams in WebRTC connections. For example, it can be used for visual effects or custom codecs.",
+    "ko": "WebRTC 인코딩 변환 API는 WebRTC 연결의 오디오 및 동영상 스트림을 수정할 수 있게 합니다. 시각 효과나 사용자 정의 코덱에 사용할 수 있습니다."
+  },
+  "webrtc-sctp": {
+    "source": "The sctp object on RTCPeerConnection represents the negotiated SCTP transport. SCTP (Stream Control Transmission Protocol) is the protocol that RTCDataChannel uses.",
+    "ko": "RTCPeerConnection의 sctp 객체는 협상을 통해 설정된 SCTP 전송을 나타냅니다. SCTP(Stream Control Transmission Protocol)는 RTCDataChannel이 사용하는 프로토콜입니다."
+  },
+  "webrtc-stats": {
+    "source": "The RTCPeerConnection.getStats(), RTCRtpSender.getStats(), and RTCRtpReceiver.getStats() methods return detailed information about the status, performance, network, and media for a given WebRTC connection.",
+    "ko": "RTCPeerConnection.getStats(), RTCRtpSender.getStats(), RTCRtpReceiver.getStats() 메서드는 특정 WebRTC 연결의 상태, 성능, 네트워크 및 미디어에 관한 상세 정보를 반환합니다."
+  },
+  "websockets": {
+    "source": "The WebSocket API opens a two-way communication channel between the user's browser and a server.",
+    "ko": "WebSocket API는 사용자의 브라우저와 서버 사이에 양방향 통신 채널을 엽니다."
+  },
+  "webtransport": {
+    "source": "The WebTransport API transmits data between a client and a server, by using the HTTP/3 protocol.",
+    "ko": "WebTransport API는 HTTP/3 프로토콜을 사용해 클라이언트와 서버 사이에서 데이터를 전송합니다."
+  },
+  "webusb": {
+    "source": "The WebUSB API exposes USB compatible devices to web pages.",
+    "ko": "WebUSB API는 웹 페이지에서 USB 호환 기기에 접근할 수 있게 합니다."
+  },
+  "webvr": {
+    "source": "The navigator.getVRDisplays() API represents virtual reality (VR) devices, including sensors and head-mounted displays.",
+    "ko": "navigator.getVRDisplays() API는 센서와 헤드 마운트 디스플레이 등 가상 현실(VR) 기기를 나타냅니다."
+  },
+  "webvtt": {
+    "source": "WebVTT is a captions and subtitles format. WebVTT files are loaded using the <track> element, and the VTTCue API can be used to create or update cues dynamically.",
+    "ko": "WebVTT는 캡션과 자막 형식입니다. <track> 요소로 WebVTT 파일을 불러오며, VTTCue API로 자막 큐를 동적으로 만들거나 갱신할 수 있습니다."
+  },
+  "webvtt-cue-alignment": {
+    "source": "The WebVTT cue alignment settings control which part of the cue is aligned with the given line and position. Cue alignment is set using line and position settings in WebVTT files or the lineAlign and positionAlign properties of VTTCue using JavaScript.",
+    "ko": "WebVTT 큐 정렬 설정은 큐의 어느 부분을 지정된 줄과 위치에 맞출지 제어합니다. WebVTT 파일의 line 및 position 설정이나 JavaScript에서 VTTCue의 lineAlign 및 positionAlign 속성으로 정렬을 지정합니다."
   }
 }
