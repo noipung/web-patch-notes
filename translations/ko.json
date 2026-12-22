@@ -3198,5 +3198,405 @@
   "progress-function": {
     "source": "The progress() CSS function returns a ratio for the relative position of one value between two other values, clamped between 0 and 1. You can use it to interpolate a value for other calculations.",
     "ko": "progress() CSS 함수는 한 값이 두 값 사이에서 어느 위치에 있는지를 0과 1 사이로 제한된 비율로 반환합니다. 다른 계산에 필요한 값을 보간하는 데 사용할 수 있습니다."
+  },
+  "promise": {
+    "source": "A promise represents an asynchronous operation which eventually succeeds or fails.",
+    "ko": "프로미스는 최종적으로 성공하거나 실패하는 비동기 작업을 나타냅니다."
+  },
+  "promise-allsettled": {
+    "source": "The Promise.allSettled() static method waits for an array of promises to settle (resolve or reject).",
+    "ko": "Promise.allSettled() 정적 메서드는 배열의 모든 프로미스가 이행되거나 거부될 때까지 기다립니다."
+  },
+  "promise-any": {
+    "source": "The Promise.any() static method returns a promise that fulfills as soon as the first of an iterable of promises fulfills, with that promise's value. Otherwise, it rejects with an AggregateError when all of the promises have rejected.",
+    "ko": "Promise.any() 정적 메서드는 전달한 순회 가능 객체에서 가장 먼저 이행된 프로미스의 값으로 이행되는 프로미스를 반환합니다. 모든 프로미스가 거부되면 AggregateError로 거부됩니다."
+  },
+  "promise-finally": {
+    "source": "The promise finally() method executes a function when the promise settles (resolves or rejects).",
+    "ko": "프로미스의 finally() 메서드는 프로미스가 이행되거나 거부돼 결과가 확정될 때 함수를 실행합니다."
+  },
+  "promise-try": {
+    "source": "The Promise.try() static method returns a promise that takes a callback of any kind (returns or throws, synchronously or asynchronously) and wraps its result in a Promise.",
+    "ko": "Promise.try() 정적 메서드는 동기 또는 비동기로 값을 반환하거나 오류를 던지는 콜백을 받아 실행 결과를 Promise로 감싸 반환합니다."
+  },
+  "promise-withresolvers": {
+    "source": "The Promise.withResolvers() static method is an alternative to the Promise() constructor that returns both the promise and resolution functions. You can use this to access resolve and reject outside the scope of the executor function.",
+    "ko": "Promise.withResolvers() 정적 메서드는 Promise() 생성자 대신 사용할 수 있으며 프로미스와 결과를 확정하는 함수를 함께 반환합니다. 실행 함수 스코프 밖에서도 resolve와 reject를 사용할 수 있습니다."
+  },
+  "protected-audience": {
+    "source": "The protected audience API facilitates advertisement sales by allowing sites to register users as part of an interest group or to choose which ads appear based on those interest groups, while minimizing the ability of advertisers to track specific members of the interest group. Also known as FLEDGE.",
+    "ko": "Protected Audience API는 사이트가 사용자를 관심사 그룹에 등록하거나 그룹에 따라 표시할 광고를 선택할 수 있게 합니다. 광고 판매를 지원하면서 광고주가 개별 구성원을 추적할 가능성을 줄이며, FLEDGE라고도 합니다."
+  },
+  "proto": {
+    "source": "The __proto__ property of objects partially exposes the prototype of an object.",
+    "ko": "객체의 __proto__ 속성은 객체의 프로토타입을 부분적으로 노출합니다."
+  },
+  "proxy-reflect": {
+    "source": "The Proxy and Reflect JavaScript built-ins intercept and define custom behavior for fundamental language operations (such as property lookup, assignment, enumeration, or function invocation).",
+    "ko": "JavaScript 내장 객체인 Proxy와 Reflect는 속성 조회, 할당, 열거, 함수 호출 등 언어의 기본 동작을 가로채고 사용자 정의 동작을 지정할 수 있게 합니다."
+  },
+  "push": {
+    "source": "The Push API subscribes to and receives server-initiated messages. Subscribers receive pushed messages in the background, even after periods inactive or offline.",
+    "ko": "Push API는 서버가 먼저 보내는 메시지를 구독하고 받습니다. 구독자는 일정 시간 동안 활동하지 않았거나 오프라인이었다가 돌아온 경우에도 백그라운드에서 푸시 메시지를 받습니다."
+  },
+  "q": {
+    "source": "The <q> element represents a short inline quotation.",
+    "ko": "<q> 요소는 짧은 인라인 인용문을 나타냅니다."
+  },
+  "q-unit": {
+    "source": "The Q CSS length unit is an absolute length anchored to the physical measurement of quarter-millimeters. 1Q is equivalent to 1/40 of 1 centimeter.",
+    "ko": "Q CSS 길이 단위는 4분의 1밀리미터를 기준으로 하는 절대 길이입니다. 1Q는 1센티미터의 40분의 1입니다."
+  },
+  "queuemicrotask": {
+    "source": "The queueMicrotask() method schedules a function to run after the currently running synchronous JavaScript finishes but before returning to the event loop.",
+    "ko": "queueMicrotask() 메서드는 현재 실행 중인 동기 JavaScript가 끝난 뒤 이벤트 루프로 돌아가기 전에 함수를 실행하도록 예약합니다."
+  },
+  "quotes": {
+    "source": "The quotes CSS property sets the quotation marks inserted via the content CSS property or <q> element.",
+    "ko": "quotes CSS 속성은 content CSS 속성이나 <q> 요소를 통해 삽입할 인용 부호를 지정합니다."
+  },
+  "random-function": {
+    "source": "The random() CSS function chooses a random numeric value within a specified range. This allows for dynamic, randomized styling using CSS.",
+    "ko": "random() CSS 함수는 지정한 범위에서 임의의 숫자 값을 선택합니다. CSS로 동적인 무작위 스타일을 적용할 때 사용할 수 있습니다."
+  },
+  "random-item": {
+    "source": "The random-item() CSS function chooses a random value from a list of values.",
+    "ko": "random-item() CSS 함수는 값 목록에서 임의의 값 하나를 선택합니다."
+  },
+  "rcap": {
+    "source": "The rcap CSS length unit is a font-relative length equal to the value of the cap unit on the root element. Cap-height is approximately equal to the height of a capital Latin letter.",
+    "ko": "rcap CSS 길이 단위는 루트 요소의 cap 단위 값에 해당하는 글꼴 상대 길이입니다. 대문자 높이는 보통 라틴 대문자의 높이와 비슷합니다."
+  },
+  "rch": {
+    "source": "The rch CSS length unit is a font-relative length equal to the value of the ch unit on the root element. ch length is based on the width of the zero (0) character.",
+    "ko": "rch CSS 길이 단위는 루트 요소의 ch 단위 값에 해당하는 글꼴 상대 길이입니다. ch 길이는 숫자 0의 너비를 기준으로 합니다."
+  },
+  "read-write-pseudos": {
+    "source": "The :read-only and :read-write CSS pseudo-classes match elements that are read-only or read-write, respectively. For example, :read-only matches <input> and <textarea> elements with the readonly attribute.",
+    "ko": ":read-only 및 :read-write CSS 의사 클래스는 각각 읽기 전용 요소와 읽고 쓸 수 있는 요소를 선택합니다. 예를 들어 :read-only는 readonly 속성이 있는 <input> 및 <textarea>와 일치합니다."
+  },
+  "readable-byte-streams": {
+    "source": "A ReadableStream constructed with { type: \"bytes\" } reads bytes from a stream without making extra copies, improving efficiency for streams of large chunks. Also known as BYOB or bring your own buffer.",
+    "ko": "{ type: \"bytes\" }로 생성한 ReadableStream은 추가 복사 없이 바이트를 읽어 청크가 큰 스트림의 처리 효율을 높입니다. BYOB(bring your own buffer)라고도 합니다."
+  },
+  "readablestream-from": {
+    "source": "The ReadableStream.from() static method converts an iterable or async iterable object, such as an array or async generator function, into a readable stream.",
+    "ko": "ReadableStream.from() 정적 메서드는 배열이나 비동기 제너레이터 함수 같은 순회 가능 또는 비동기 순회 가능 객체를 읽기 가능 스트림으로 바꿉니다."
+  },
+  "reading-flow": {
+    "source": "The reading-flow CSS property sets the order in which flex or grid elements are rendered to speech or reached via focus navigation. The reading-order property overrides this order.",
+    "ko": "reading-flow CSS 속성은 플렉스나 그리드 요소를 음성으로 읽거나 포커스로 탐색하는 순서를 지정합니다. reading-order 속성으로 이 순서를 재정의할 수 있습니다."
+  },
+  "rect-xywh": {
+    "source": "The rect() CSS function creates a rectangle shape with insets from the edges of an element. The xywh() CSS function creates a rectangle shifted by an x and y distance. They can be used with clip-path and shape-outside.",
+    "ko": "rect() CSS 함수는 요소 가장자리에서 안쪽으로 들어간 직사각형을 만들며, xywh() 함수는 x와 y만큼 이동한 직사각형을 만듭니다. 두 함수는 clip-path와 shape-outside에 사용할 수 있습니다."
+  },
+  "referencetarget": {
+    "source": "The referenceTarget property of a ShadowRoot object forwards attributes such as for and aria-labelledby to elements inside a shadow DOM. You can use this to, for example, link a <label> to its <input> even if the <input> is in the shadow DOM of a web component.",
+    "ko": "ShadowRoot 객체의 referenceTarget 속성은 for 및 aria-labelledby 같은 속성의 참조를 섀도 DOM 내부 요소로 전달합니다. 예를 들어 웹 컴포넌트의 섀도 DOM 안에 <input>이 있어도 <label>과 연결할 수 있습니다."
+  },
+  "referrer-policy": {
+    "source": "The Referrer-Policy HTTP response header and referrerpolicy HTML attributes control whether requests have the Referer header and what information the header contains.",
+    "ko": "Referrer-Policy HTTP 응답 헤더와 referrerpolicy HTML 속성은 요청에 Referer 헤더를 포함할지, 헤더에 어떤 정보를 넣을지 제어합니다."
+  },
+  "regexp": {
+    "source": "The RegExp object represents a regular expression, a notation for matching text patterns.",
+    "ko": "RegExp 객체는 텍스트 패턴을 찾는 표기법인 정규 표현식을 나타냅니다."
+  },
+  "regexp-compile": {
+    "source": "The compile() method of RegExp objects recompiles an existing regular expression object using a new pattern and flags.",
+    "ko": "RegExp 객체의 compile() 메서드는 기존 정규 표현식 객체에 새 패턴과 플래그를 적용해 다시 컴파일합니다."
+  },
+  "regexp-escape": {
+    "source": "The RegExp.escape() static method takes a string and replaces any characters that are potentially special characters of a regular expression with equivalent escape sequences. For example, RegExp.escape(\"[abc]\") returns \"\\\\[abc\\\\]\".",
+    "ko": "RegExp.escape() 정적 메서드는 문자열을 받아 정규 표현식의 특수 문자로 해석될 수 있는 문자를 대응하는 이스케이프 시퀀스로 바꿉니다. 예를 들어 RegExp.escape(\"[abc]\")는 \"\\\\[abc\\\\]\"를 반환합니다."
+  },
+  "regexp-static-properties": {
+    "source": "The RegExp object has several static properties to access the input and results of the most-recent regular expression match.",
+    "ko": "RegExp 객체에는 가장 최근에 수행한 정규 표현식 일치 검사의 입력과 결과에 접근할 수 있는 정적 속성이 있습니다."
+  },
+  "region-capture": {
+    "source": "When using navigator.mediaDevices.getDisplayMedia() to capture a browser tab as a video stream, the region capture API allows you to crop the video to the bounding box of a given element. In contrast to the element capture API, any content that overlays that element is also captured.",
+    "ko": "navigator.mediaDevices.getDisplayMedia()로 브라우저 탭을 동영상 스트림으로 캡처할 때 영역 캡처 API를 사용하면 지정한 요소의 경계 상자에 맞춰 영상을 자를 수 있습니다. 요소 캡처 API와 달리 해당 요소 위에 겹쳐 있는 콘텐츠도 함께 캡처합니다."
+  },
+  "registered-custom-properties": {
+    "source": "The CSS.registerProperty() static method and the @property CSS at-rule register custom properties for which types and behaviors can be defined.",
+    "ko": "CSS.registerProperty() 정적 메서드와 @property CSS 앳 규칙은 타입과 동작을 정의할 수 있는 사용자 정의 속성을 등록합니다."
+  },
+  "registerprotocolhandler": {
+    "source": "The navigator.registerProtocolHandler() method declares a site's ability to handle an address scheme (also known as a protocol). For example, an email site can register to open mailto: URLs or a VoIP site to open tel: URLs.",
+    "ko": "navigator.registerProtocolHandler() 메서드는 사이트가 처리할 주소 스킴 또는 프로토콜을 등록합니다. 예를 들어 이메일 사이트는 mailto: URL을, VoIP 사이트는 tel: URL을 열도록 등록할 수 있습니다."
+  },
+  "related-apps": {
+    "source": "The related_applications web app manifest member lists operating system-specific applications that are related to the current web app, such as an Android app that provides similar functionality. The getInstalledRelatedApps() method lists which of those are installed on the current device.",
+    "ko": "웹 앱 매니페스트의 related_applications 멤버는 유사한 기능을 제공하는 Android 앱처럼 현재 웹 앱과 관련된 운영체제별 앱을 나열합니다. getInstalledRelatedApps() 메서드는 그중 현재 기기에 설치된 앱을 알려 줍니다."
+  },
+  "related-website-sets": {
+    "source": "Related website sets declares relationships between sites so the browser allows cookie and storage access between them through methods such as document.requestStorageAccessFor().",
+    "ko": "관련 웹사이트 집합은 사이트 간 관계를 선언해 브라우저가 document.requestStorageAccessFor() 같은 메서드를 통해 해당 사이트 간 쿠키와 저장소 접근을 허용할 수 있게 합니다."
+  },
+  "relative-color": {
+    "source": "The from keyword for color functions (color(), hsl(), oklch(), etc.) creates a new color based on a given color by modifying the values of the input color. Also known as relative color syntax (RCS).",
+    "ko": "color(), hsl(), oklch() 같은 색상 함수의 from 키워드는 입력 색의 성분 값을 수정해 새 색을 만듭니다. 상대 색상 구문(RCS)이라고도 합니다."
+  },
+  "relative-positioning": {
+    "source": "The position: relative CSS declaration offsets the position of an element relative to its position in the normal flow.",
+    "ko": "position: relative CSS 선언은 요소를 일반 흐름에 배치한 위치를 기준으로 이동합니다."
+  },
+  "rem": {
+    "source": "The rem CSS length unit is a font-relative length that is equal to the font size of the root HTML element which for most browsers is 16px.",
+    "ko": "rem CSS 길이 단위는 루트 HTML 요소의 글꼴 크기와 같은 상대 길이이며, 대부분의 브라우저에서 기본값은 16px입니다."
+  },
+  "remote-playback": {
+    "source": "The Remote Playback API initiates and controls playback of media on connected remote devices, such as smart TVs with AirPlay or Chromecast capabilities.",
+    "ko": "Remote Playback API는 AirPlay나 Chromecast를 지원하는 스마트 TV 등 연결된 원격 기기에서 미디어 재생을 시작하고 제어합니다."
+  },
+  "reporting": {
+    "source": "The Reporting-Endpoints HTTP response header and ReportingObserver() API send selected reports, such as Content Security Policy (CSP) violation reports or crash reports, to a nominated URL or callback function.",
+    "ko": "Reporting-Endpoints HTTP 응답 헤더와 ReportingObserver() API는 콘텐츠 보안 정책(CSP) 위반이나 비정상 종료 등 선택한 보고서를 지정된 URL 또는 콜백 함수로 전달합니다."
+  },
+  "reporting-coep-violations": {
+    "source": "COEP violation reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header or the ReportingObserver API when a page violates its Cross-Origin-Embedder-Policy policy.",
+    "ko": "COEP 위반 보고는 페이지가 Cross-Origin-Embedder-Policy를 위반하면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL 또는 ReportingObserver API로 보고서를 보냅니다."
+  },
+  "reporting-crashes": {
+    "source": "Crash reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header when a user is unable to continue using the page because the browser or tab crashed.",
+    "ko": "비정상 종료 보고는 브라우저나 탭이 비정상 종료되어 페이지를 계속 사용할 수 없으면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL에 보고서를 보냅니다."
+  },
+  "reporting-crashes-storage": {
+    "source": "The window.crashReport object is a key-value store to record information about your application's state. If there's a crash, then the data in the key-value store is sent to your crash reporting endpoint, to help you pinpoint the cause of the crash.",
+    "ko": "window.crashReport 객체는 앱 상태 정보를 기록하는 키-값 저장소입니다. 비정상 종료가 발생하면 원인을 찾을 수 있도록 데이터를 지정한 비정상 종료 보고 엔드포인트로 보냅니다."
+  },
+  "reporting-csp-violations": {
+    "source": "CSP violation reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header or the ReportingObserver API when a page violates its content security policy.",
+    "ko": "CSP 위반 보고는 페이지가 콘텐츠 보안 정책을 위반하면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL 또는 ReportingObserver API로 보고서를 보냅니다."
+  },
+  "reporting-deprecation": {
+    "source": "Deprecation reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header or the ReportingObserver API when a page uses a deprecated API or other browser feature.",
+    "ko": "지원 중단 보고는 페이지가 지원 중단 예정인 API나 기타 브라우저 기능을 사용하면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL 또는 ReportingObserver API로 보고서를 보냅니다."
+  },
+  "reporting-integrity-violations": {
+    "source": "Subresource integrity violation reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header or the ReportingObserver API when a resource request violates an integrity check.",
+    "ko": "하위 리소스 무결성 위반 보고는 리소스 요청이 무결성 검사를 통과하지 못하면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL 또는 ReportingObserver API로 보고서를 보냅니다."
+  },
+  "reporting-interventions": {
+    "source": "Intervention reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header when the browser has not honored an application's request, contrary to specified behavior, such as for security or privacy reasons.",
+    "ko": "개입 보고는 브라우저가 보안이나 개인정보 보호 등의 이유로 명세에 정해진 동작과 달리 앱의 요청을 따르지 않았을 때 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL에 보고서를 보냅니다."
+  },
+  "reporting-permissions-policy-violations": {
+    "source": "Permissions policy violation reporting sends a report to a URL nominated by the Reporting-Endpoints HTTP response header or the ReportingObserver API when a page violates a policy. You can also use the Permissions-Policy-Report-Only header to receive reports of what might break under a given policy.",
+    "ko": "권한 정책 위반 보고는 페이지가 정책을 위반하면 Reporting-Endpoints HTTP 응답 헤더로 지정한 URL 또는 ReportingObserver API로 보고서를 보냅니다. Permissions-Policy-Report-Only 헤더로 특정 정책을 적용하면 어떤 기능이 작동하지 않을지 보고받을 수도 있습니다."
+  },
+  "request-animation-frame": {
+    "source": "The requestAnimationFrame() method schedules a function that runs before the next repaint. You can use it to animate content with JavaScript.",
+    "ko": "requestAnimationFrame() 메서드는 다음 다시 그리기 전에 실행할 함수를 예약합니다. JavaScript로 콘텐츠에 애니메이션을 적용할 수 있습니다."
+  },
+  "request-animation-frame-workers": {
+    "source": "The requestAnimationFrame() method in workers schedules a function that runs before the next repaint. Together with offscreen canvas, you can animate content from a worker.",
+    "ko": "워커의 requestAnimationFrame() 메서드는 다음 다시 그리기 전에 실행할 함수를 예약합니다. 화면 밖 캔버스와 함께 사용하면 워커에서 콘텐츠에 애니메이션을 적용할 수 있습니다."
+  },
+  "request-video-frame-callback": {
+    "source": "The requestVideoFrameCallback() method for <video> schedules a function that runs with the next video frame. It is similar to requestAnimationFrame(), but for video.",
+    "ko": "<video>의 requestVideoFrameCallback() 메서드는 다음 동영상 프레임과 함께 실행할 함수를 예약합니다. 동영상용 requestAnimationFrame()과 비슷합니다."
+  },
+  "requestclose": {
+    "source": "The requestClose() method of a <dialog> HTML element closes the dialog, firing a cancel event first, which listeners can use to prevent the dialog from closing. This differs from the close() method, which only fires the non-cancelable close event.",
+    "ko": "<dialog> HTML 요소의 requestClose() 메서드는 대화상자를 닫기 전에 cancel 이벤트를 발생시켜 리스너가 닫기를 막을 수 있게 합니다. close() 메서드는 취소할 수 없는 close 이벤트만 발생시킵니다."
+  },
+  "requestidlecallback": {
+    "source": "The requestIdleCallback() API queues a function that runs in idle browser time, either at the end of a frame or when the user is inactive. Also known as the background tasks API.",
+    "ko": "requestIdleCallback() API는 프레임 끝이나 사용자가 활동하지 않을 때처럼 브라우저가 유휴 상태일 때 실행할 함수를 예약합니다. 백그라운드 작업 API라고도 합니다."
+  },
+  "resizable": {
+    "source": "A resizable media query sets styles based on whether the user may resize the window.",
+    "ko": "resizable 미디어 쿼리는 사용자가 창 크기를 조절할 수 있는지에 따라 스타일을 적용합니다."
+  },
+  "resizable-buffers": {
+    "source": "The resize() method of an ArrayBuffer and the grow() method of a SharedArrayBuffer, constructed with the maxByteLength option, changes the size of the buffer in place.",
+    "ko": "maxByteLength 옵션으로 만든 ArrayBuffer의 resize() 메서드와 SharedArrayBuffer의 grow() 메서드는 기존 버퍼의 크기를 직접 변경합니다."
+  },
+  "resize": {
+    "source": "The resize CSS property sets whether an element can be resized by the user, and on which axes.",
+    "ko": "resize CSS 속성은 사용자가 요소 크기를 조절할 수 있는지, 어느 축에서 조절할 수 있는지 지정합니다."
+  },
+  "resize-observer": {
+    "source": "The ResizeObserver API observes and reacts to changes in the size of DOM elements.",
+    "ko": "ResizeObserver API는 DOM 요소의 크기 변화를 관찰하고 대응합니다."
+  },
+  "resolution": {
+    "source": "The resolution CSS media query sets styles based on the pixel density, or how many pixels a device uses to display a single CSS pixel.",
+    "ko": "resolution CSS 미디어 쿼리는 기기가 CSS 픽셀 하나를 표시하는 데 쓰는 물리 픽셀 수, 즉 픽셀 밀도에 따라 스타일을 적용합니다."
+  },
+  "resolution-compat": {
+    "source": "The -webkit-device-pixel-ratio, -webkit-min-device-pixel-ratio, and -webkit-max-device-pixel-ratio CSS media queries are standardized compatibility alternatives to resolution media queries.",
+    "ko": "-webkit-device-pixel-ratio, -webkit-min-device-pixel-ratio, -webkit-max-device-pixel-ratio CSS 미디어 쿼리는 resolution 미디어 쿼리를 대신할 수 있는 표준화된 호환 구문입니다."
+  },
+  "resource-size": {
+    "source": "The decodedBodySize, encodedBodySize, and transferSize properties of the PerformanceResourceTiming API reports the size of resources loaded.",
+    "ko": "PerformanceResourceTiming API의 decodedBodySize, encodedBodySize, transferSize 속성은 불러온 리소스의 크기를 보고합니다."
+  },
+  "resource-timing": {
+    "source": "A resource performance entry records when a network event happens while loading a resource, such as when a connection starts and ends. You can use this information to measure loading times.",
+    "ko": "리소스 성능 항목은 연결 시작과 종료 등 리소스를 불러오는 중에 네트워크 이벤트가 발생한 시점을 기록합니다. 로드 시간을 측정할 때 사용할 수 있습니다."
+  },
+  "retriable-module-loading": {
+    "source": "You can retry importing a module that failed to import previously. Failed module imports, through the import JavaScript statement, the import() JavaScript syntax, or dynamically created <script src=\"…\" type=\"module\"> HTML elements, aren't cached.",
+    "ko": "이전에 가져오지 못한 모듈을 다시 가져올 수 있습니다. JavaScript의 import 문이나 import() 구문, 동적으로 생성한 <script src=\"…\" type=\"module\"> HTML 요소를 통한 가져오기는 실패하면 캐시되지 않습니다."
+  },
+  "revert-rule": {
+    "source": "The revert-rule CSS keyword resets a property to its previous value in the cascade, as if the current style rule had not been present. It's especially useful with conditionals, to cancel a declaration when the condition is not met.",
+    "ko": "revert-rule CSS 키워드는 현재 스타일 규칙이 없었던 것처럼 속성을 캐스케이드에서의 이전 값으로 되돌립니다. 조건을 충족하지 않을 때 선언을 취소하는 등 조건문과 함께 쓰기 좋습니다."
+  },
+  "revert-value": {
+    "source": "The revert CSS keyword resets any property to its previous default, provided by either the user or browser stylesheets. For example, setting display: revert on a <div> will likely result in display: block, the browser default style. This is often confused with initial.",
+    "ko": "revert CSS 키워드는 속성을 사용자 또는 브라우저 스타일시트가 제공하는 이전 기본값으로 돌립니다. 예를 들어 <div>의 display: revert는 대개 브라우저 기본 스타일인 display: block을 적용하며, 명세의 초깃값을 사용하는 initial과 구분됩니다."
+  },
+  "rex": {
+    "source": "The rex CSS length unit is a font-relative length that is equal to the x-height of the root element.",
+    "ko": "rex CSS 길이 단위는 루트 요소 글꼴의 x 높이와 같은 상대 길이입니다."
+  },
+  "rgb": {
+    "source": "The rgb(), rgba(), and hexadecimal (as in #004488ff) notations pick colors using red, green, blue, and alpha (transparency) channels.",
+    "ko": "rgb(), rgba(), #004488ff 같은 16진수 표기법은 빨강, 초록, 파랑, 알파(투명도) 채널로 색을 지정합니다."
+  },
+  "rhythmic-sizing": {
+    "source": "The line-height-step CSS property creates consistent vertical rhythm by setting the spacing between body text baselines. It rounds taller lines like headings up to the next multiple of the body text spacing.",
+    "ko": "line-height-step CSS 속성은 본문 텍스트의 기준선 간격을 지정해 세로 간격을 일정하게 유지합니다. 제목처럼 더 높은 줄은 본문 간격의 다음 배수로 올림합니다."
+  },
+  "ric": {
+    "source": "The ric CSS length unit, or root international character, is a font-relative length equal to the width of CJK character relative to the root element.",
+    "ko": "ric CSS 길이 단위는 루트 요소 글꼴에서 한중일 한 글자의 너비를 기준으로 하는 상대 길이입니다. root international character의 약칭입니다."
+  },
+  "rlh": {
+    "source": "The rlh CSS length unit is a font-relative length relative to the line height of root element.",
+    "ko": "rlh CSS 길이 단위는 루트 요소의 줄 높이를 기준으로 하는 상대 길이입니다."
+  },
+  "root": {
+    "source": "The :root pseudo-class matches the root element of the document, usually the <html> element.",
+    "ko": ":root 의사 클래스는 일반적으로 <html>인 문서의 루트 요소와 일치합니다."
+  },
+  "round-mod-rem": {
+    "source": "The round(), mod(), and rem() CSS functions compute rounded values and the remainder after division.",
+    "ko": "round(), mod(), rem() CSS 함수는 반올림한 값과 나눗셈의 나머지를 계산합니다."
+  },
+  "ruby": {
+    "source": "The <ruby> element produces small annotations that are rendered with its base text.",
+    "ko": "<ruby> 요소는 본문 글자와 함께 작은 주석을 표시합니다."
+  },
+  "ruby-align": {
+    "source": "The ruby-align CSS property sets the spacing and alignment of ruby annotation text when it does not fill its available space.",
+    "ko": "ruby-align CSS 속성은 루비 주석 텍스트가 사용 가능한 공간을 채우지 않을 때 간격과 정렬을 지정합니다."
+  },
+  "ruby-overhang": {
+    "source": "The ruby-overhang CSS property sets whether ruby annotations may overlap adjacent text.",
+    "ko": "ruby-overhang CSS 속성은 루비 주석이 인접한 텍스트와 겹쳐도 되는지 지정합니다."
+  },
+  "ruby-position": {
+    "source": "The ruby-position CSS property sets the position of a ruby annotation in relation to its base text. Annotations can display over, under, or interleaved with the base text.",
+    "ko": "ruby-position CSS 속성은 루비 주석을 본문 글자에 상대적으로 배치합니다. 본문 위나 아래 또는 글자 사이에 주석을 표시할 수 있습니다."
+  },
+  "s": {
+    "source": "The <s> HTML element indicates text that is no longer relevant or accurate, styling text as strikethrough by default.",
+    "ko": "<s> HTML 요소는 더 이상 유효하거나 정확하지 않은 텍스트를 나타내며, 기본적으로 취소선을 그어 표시합니다."
+  },
+  "safe-area-inset": {
+    "source": "The safe-area-inset- CSS environment variables represent a rectangle that cannot cut off content within a non-rectangular screen. For example, top:\\ env(safe-area-inset-top); positions the top of an element below the notch on an iPhone.",
+    "ko": "safe-area-inset- CSS 환경 변수는 직사각형이 아닌 화면에서도 콘텐츠가 잘리지 않는 직사각형 영역을 나타냅니다. 예를 들어 top: env(safe-area-inset-top);은 요소의 위쪽을 iPhone의 노치 아래에 배치합니다."
+  },
+  "samp": {
+    "source": "The <samp> element represents a sample or quoted output from a computer program. Styled in a monospace font by default.",
+    "ko": "<samp> 요소는 컴퓨터 프로그램의 예시 출력이나 인용한 출력을 나타냅니다. 기본적으로 고정폭 글꼴로 표시합니다."
+  },
+  "sanitizer": {
+    "source": "The Sanitizer API customizes the sanitization of HTML parsed and inserted into the DOM in a way that can prevent cross-site scripting attacks. You can use it with DOM APIs that accept a sanitizer option, such as parseHTML() or setHTML().",
+    "ko": "Sanitizer API는 DOM으로 파싱하고 삽입하는 HTML의 정제 방식을 사용자 정의해 교차 사이트 스크립팅 공격을 방지할 수 있게 합니다. parseHTML()이나 setHTML()처럼 sanitizer 옵션을 받는 DOM API와 함께 사용할 수 있습니다."
+  },
+  "savedata": {
+    "source": "Browsers send the Save-Data HTTP request header when the user turns on a data-saving mode. It is a hint to reduce data sent to the browser. Servers should respond with alternative content, such as smaller images and videos, or different markup and styling.",
+    "ko": "브라우저는 사용자가 데이터 절약 모드를 켜면 Save-Data HTTP 요청 헤더를 보내 전송량을 줄이라고 알립니다. 서버는 더 작은 이미지나 동영상, 다른 마크업이나 스타일 등 대체 콘텐츠를 응답으로 보내야 합니다."
+  },
+  "scheduler": {
+    "source": "The scheduler API provides a way to prioritize all tasks belonging to an application.",
+    "ko": "scheduler API는 앱에 속한 모든 작업의 우선순위를 지정하는 방법을 제공합니다."
+  },
+  "scope": {
+    "source": "The @scope CSS at-rule sets the scope for a group of rules.",
+    "ko": "@scope CSS 앳 규칙은 규칙 그룹의 적용 범위를 지정합니다."
+  },
+  "scope-pseudo": {
+    "source": "The :scope CSS pseudo-class matches the scoping root, for instance the element that querySelector() is called on, or the root of a DOM subtree specified with @scope.",
+    "ko": ":scope CSS 의사 클래스는 querySelector()를 호출한 요소나 @scope로 지정한 DOM 하위 트리의 루트처럼 범위의 루트와 일치합니다."
+  },
+  "scoped-custom-element-registries": {
+    "source": "The CustomElementRegistry() constructor creates a new custom element registry that's separate from the global window.customElements registry. Creating more than one registry is useful for multiple custom elements that have the same tag name to coexist.",
+    "ko": "CustomElementRegistry() 생성자는 전역 window.customElements 레지스트리와 별개인 새 사용자 정의 요소 레지스트리를 만듭니다. 여러 레지스트리를 만들면 태그 이름이 같은 사용자 정의 요소들을 함께 사용할 수 있습니다."
+  },
+  "screen": {
+    "source": "The window.screen property contains information about the screen of the output device that the referenced window is being rendered on.",
+    "ko": "window.screen 속성은 해당 창을 렌더링하는 출력 기기의 화면 정보를 담습니다."
+  },
+  "screen-capture": {
+    "source": "The navigator.mediaDevices.getDisplayMedia() method asks the user to choose a screen or portion of a screen (such as a window) to capture as a media stream.",
+    "ko": "navigator.mediaDevices.getDisplayMedia() 메서드는 미디어 스트림으로 캡처할 화면이나 창 같은 화면의 일부를 사용자가 선택하도록 요청합니다."
+  },
+  "screen-orientation": {
+    "source": "The screen.orientation API gets information about the orientation of the viewport, such as landscape or portrait. With this API, you can adapt an application's layout or behavior in response to changes in orientation.",
+    "ko": "screen.orientation API는 뷰포트의 가로 또는 세로 방향 같은 정보를 가져옵니다. 방향이 바뀔 때 앱의 레이아웃이나 동작을 조정할 수 있습니다."
+  },
+  "screen-orientation-lock": {
+    "source": "The screen.orientation.lock() method prevents changes to the screen orientation, typically in fullscreen applications such as games. For example, while locked, rotating a phone to the side won't change the screen orientation from landscape to portrait.",
+    "ko": "screen.orientation.lock() 메서드는 주로 게임 같은 전체 화면 앱에서 화면 방향이 바뀌지 않게 합니다. 잠금 중에는 예를 들어 휴대폰을 옆으로 돌려도 화면이 가로에서 세로로 전환되지 않습니다."
+  },
+  "screen-wake-lock": {
+    "source": "The navigator.wakeLock.request(\"screen\") API prevents the device's screen from dimming or being turned off.",
+    "ko": "navigator.wakeLock.request(\"screen\") API는 기기 화면이 어두워지거나 꺼지는 것을 막습니다."
+  },
+  "script": {
+    "source": "The <script> element contains or loads data or executable code. This is typically used to load JavaScript code. The <noscript> element represents alternative content to show when scripting is not allowed.",
+    "ko": "<script> 요소는 데이터나 실행 가능한 코드를 담거나 불러오며, 주로 JavaScript 코드를 가져오는 데 쓰입니다. <noscript> 요소는 스크립트를 실행할 수 없을 때 표시할 대체 콘텐츠를 나타냅니다."
+  },
+  "scripting": {
+    "source": "The scripting CSS media query sets styles based on whether scripting such as JavaScript is available. Values are enabled if scripting is available, initial-only if scripting is only available on page load (for example, printed content), or none.",
+    "ko": "scripting CSS 미디어 쿼리는 JavaScript 같은 스크립트를 사용할 수 있는지에 따라 스타일을 적용합니다. 스크립트를 사용할 수 있으면 enabled, 인쇄 콘텐츠처럼 페이지를 불러올 때만 사용할 수 있으면 initial-only, 사용할 수 없으면 none이 적용됩니다."
+  },
+  "scroll-axis-lock": {
+    "source": "The scroll-axis-lock property controls whether scrolling is locked to one dimension at a time or freely follows movement in two dimensions. By default, browsers may lock the scroll axis, ignoring minor perpendicular scrolling, when scrolling is nearly vertical or horizontal.",
+    "ko": "scroll-axis-lock 속성은 한 번에 한 축으로만 스크롤할지 두 축에서 움직임을 자유롭게 따를지 제어합니다. 브라우저는 기본적으로 움직임이 거의 세로나 가로 방향일 때 수직 방향의 작은 움직임을 무시하고 스크롤 축을 고정할 수 있습니다."
+  },
+  "scroll-behavior": {
+    "source": "The scroll-behavior CSS property controls whether scrolling is smooth or snaps, for scroll actions not performed by the user such as those triggered by navigation.",
+    "ko": "scroll-behavior CSS 속성은 탐색에 따른 스크롤처럼 사용자가 직접 실행하지 않은 스크롤이 부드럽게 이동할지 즉시 이동할지 제어합니다."
+  },
+  "scroll-buttons": {
+    "source": "The ::scroll-button(<dir>) CSS pseudo-element is a focusable button which scrolls its originating scroll container element in the specified direction.",
+    "ko": "::scroll-button(<dir>) CSS 의사 요소는 포커스를 받을 수 있는 버튼으로, 자신을 생성한 스크롤 컨테이너를 지정된 방향으로 스크롤합니다."
+  },
+  "scroll-driven-animations": {
+    "source": "The animation-timeline, scroll-timeline, and view-timeline CSS properties advance animations based on the user's scroll position.",
+    "ko": "animation-timeline, scroll-timeline, view-timeline CSS 속성은 사용자의 스크롤 위치에 따라 애니메이션을 진행합니다."
+  },
+  "scroll-elements": {
+    "source": "The scroll() and scrollBy() methods change the scroll position of overflow content within an element. Similar to setting scrollTop and scrollLeft properties, but with options setting whether the scroll should animate smoothly or jump. Note that scrollTo() is an alias for scroll().",
+    "ko": "scroll()과 scrollBy() 메서드는 요소 안에서 넘치는 콘텐츠의 스크롤 위치를 바꿉니다. scrollTop과 scrollLeft 설정과 비슷하지만 부드럽거나 즉시 이동하도록 지정할 수 있으며, scrollTo()는 scroll()의 별칭입니다."
+  },
+  "scroll-initial-target": {
+    "source": "The scroll-initial-target: nearest CSS declaration sets the initial scroll position of its scroll container to the top of the element, much like scrolling to a URL fragment.",
+    "ko": "scroll-initial-target: nearest CSS 선언은 URL 프래그먼트로 스크롤하는 것처럼 스크롤 컨테이너의 처음 스크롤 위치를 해당 요소의 위쪽에 맞춥니다."
+  },
+  "scroll-into-view": {
+    "source": "The scrollIntoView() method scrolls an element's ancestor containers such that the element is visible to the user.",
+    "ko": "scrollIntoView() 메서드는 사용자가 요소를 볼 수 있도록 조상 컨테이너를 스크롤합니다."
+  },
+  "scroll-into-view-container": {
+    "source": "The container option of the scrollIntoView() method sets which ancestor scroll container to scroll. The \"nearest\" value scrolls only the nearest ancestor, instead of the default \"all\".",
+    "ko": "scrollIntoView() 메서드의 container 옵션은 어느 조상 스크롤 컨테이너를 스크롤할지 지정합니다. 기본값인 \"all\"은 모두 스크롤하고, \"nearest\"는 가장 가까운 조상만 스크롤합니다."
+  },
+  "scroll-marker-targets": {
+    "source": "The :target-current CSS pseudo-class selects the active scroll marker (as in ::scroll-marker), while the :target-after and :target-before pseudo-classes select the inactive markers preceding and following the active scroll marker.",
+    "ko": ":target-current CSS 의사 클래스는 ::scroll-marker로 생성한 표지 등 활성 스크롤 표지를 선택하고, :target-after와 :target-before는 활성 표지 뒤와 앞의 비활성 표지를 각각 선택합니다."
+  },
+  "scroll-markers": {
+    "source": "A scroll marker scrolls a container to a scroll target. The ::scroll-marker CSS pseudo-element selects a scroll marker in a ::scroll-marker-group pseudo-element, generated before or after the scroll container. You can use them to navigate and style tables of contents, tab panels, and carousels.",
+    "ko": "스크롤 표지는 컨테이너를 스크롤 대상 위치로 이동시키며, ::scroll-marker CSS 의사 요소는 스크롤 컨테이너 앞뒤에 생성된 ::scroll-marker-group 내부의 스크롤 표지를 선택합니다. 목차, 탭 패널, 캐러셀을 탐색하거나 꾸미는 데 사용할 수 있습니다."
   }
 }
