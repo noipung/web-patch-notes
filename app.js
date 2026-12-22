@@ -238,11 +238,15 @@ function markSection(){
  const buttons=[...document.querySelectorAll('[data-section]')]
  if(!buttons.length)return
  const atEnd=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-1
- if(sectionJump?.y!==scrollY||!sectionJump.button.isConnected)sectionJump=null
+ if(sectionJump&&(!sectionJump.button.isConnected||(!sectionJump.moving&&Math.abs(sectionJump.y-scrollY)>1)))sectionJump=null
  const current=sectionJump?.button||(atEnd?buttons.at(-1):null)||buttons.filter(b=>document.getElementById(b.dataset.section).getBoundingClientRect().top<=90).at(-1)||buttons[0]
  for(const b of buttons)b.toggleAttribute('data-current',b===current)
 }
 window.addEventListener('scroll',markSection,{passive:true})
+window.addEventListener('scrollend',()=>{
+ if(sectionJump)sectionJump.moving=false
+ markSection()
+})
 window.addEventListener('resize',markSection)
 const menu=$('#menu')
 function toggleMenu(open){
@@ -330,6 +334,9 @@ function setupHistory(id,start){
  if(!steps.length){box.remove();return}
  let pos=start?steps.findIndex(s=>s.events.includes(start)):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
+ const track=box.querySelector('.positions')
+ const dots=steps.map(()=>track.appendChild(document.createElement('i')))
+ const visible=Math.min(7,dots.length)
  function update(){
   const {main:e,events}=steps[pos]
   const chips=releaseChips(events)
@@ -338,7 +345,16 @@ function setupHistory(id,start){
   const label=(e.group==='browser'&&e.node===3?'':stageTag(e))+chips.map(versionIcon).join('')
   jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
   jump.title='해당 월 패치노트로 이동 · '+e.msg
-  box.querySelector('.positions').innerHTML=steps.length>12?(pos+1)+' / '+steps.length:steps.map((_,i)=>`<i class="${i===pos?'current':''}"></i>`).join('')
+  const start=Math.max(0,Math.min(pos-3,dots.length-visible))
+  dots.forEach((dot,i)=>{
+   const slot=i-start
+   const edge=Math.min(start>0?slot:3,start+visible<dots.length?visible-1-slot:3)
+   let scale=[.38,.56,.75,.75][edge]
+   if(slot<0||slot>=visible)scale=0
+   if(i===pos)scale=1
+   dot.style.transform=`translateX(${(slot-(visible-1)/2)*11}px) scale(${scale})`
+   dot.classList.toggle('current',i===pos)
+  })
   positionPreview()
  }
  function move(delta){
@@ -415,8 +431,12 @@ $('#explore').onclick=e=>{
  const section=e.target.closest('[data-section]')
  if(section){
   toggleMenu(false)
-  document.getElementById(section.dataset.section).scrollIntoView()
-  sectionJump={button:section,y:scrollY}
+  const target=document.getElementById(section.dataset.section)
+  const top=scrollY+target.getBoundingClientRect().top-parseFloat(getComputedStyle(target).scrollMarginTop)
+  const y=Math.max(0,Math.min(top,document.documentElement.scrollHeight-innerHeight))
+  const moving=Math.abs(scrollY-y)>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'onscrollend' in window
+  sectionJump={button:section,y,moving}
+  window.scrollTo({top:y,behavior:moving?'smooth':'instant'})
   markSection()
   return
  }

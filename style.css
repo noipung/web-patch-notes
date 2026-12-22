@@ -257,8 +257,11 @@ header{padding-block:10px}
 .quickHistory .jump{gap:4px 9px;flex-wrap:wrap;color:var(--ink);font-weight:600;--tone:var(--blue)}
 .jump time{font-variant-numeric:tabular-nums;color:var(--muted)}
 .jump:hover time{text-decoration:underline}
-.positions{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--muted);padding-bottom:5px}
-.positions i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.32}
-.positions .current{opacity:1;background:var(--blue);transform:scale(1.35)}
+.positions{grid-column:1/-1;position:relative;justify-self:center;width:78px;height:15px;overflow:hidden}
+.positions i{position:absolute;left:calc(50% - 4px);top:1px;width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.42}
+.positions .current{opacity:1;background:var(--blue)}
+@media(prefers-reduced-motion:no-preference){
+.positions i{transition:transform .22s ease-out,opacity .18s,background-color .18s}
+}
 [data-event]:focus{outline:2px solid var(--blue);outline-offset:2px}
 [data-preview]:hover{background:var(--soft)}
