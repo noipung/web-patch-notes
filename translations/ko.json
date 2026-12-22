@@ -3998,5 +3998,405 @@
   "summarizer": {
     "source": "The Summarizer API uses an on-device language model to summarize text.",
     "ko": "Summarizer API는 기기에서 실행되는 언어 모델로 텍스트를 요약합니다."
+  },
+  "supports": {
+    "source": "The @supports at-rule applies styles based on a browser's support for CSS features, such as a CSS property and value. Also known as feature queries.",
+    "ko": "@supports 앳 규칙은 브라우저가 특정 CSS 속성과 값 등의 기능을 지원하는지에 따라 스타일을 적용합니다. 기능 쿼리라고도 합니다."
+  },
+  "supports-at-rule": {
+    "source": "The at-rule() function, when used with @supports, checks if a CSS at-rule is supported. For example @supports at-rule(@starting-style) checks if the @starting-style at-rule is supported.",
+    "ko": "at-rule() 함수를 @supports와 함께 쓰면 CSS 앳 규칙의 지원 여부를 확인할 수 있습니다. 예를 들어 @supports at-rule(@starting-style)은 @starting-style 앳 규칙이 지원되는지 확인합니다."
+  },
+  "supports-compat": {
+    "source": "The @supports (-webkit-transform-3d) CSS media query is a standardized compatibility alternative to @supports (transform-style).",
+    "ko": "@supports (-webkit-transform-3d) 구문은 @supports (transform-style)을 대신할 수 있는 표준화된 호환 구문입니다."
+  },
+  "supports-named-feature": {
+    "source": "The named-feature() function, when used with @supports, checks if a named CSS behavior is supported. The CSS behavior names are defined by specification. For example, @supports named-feature(anchor-position-follows-transforms) checks whether anchor-positioning applies after transforms.\"",
+    "ko": "named-feature() 함수를 @supports와 함께 쓰면 명세가 정의한 이름으로 CSS 동작의 지원 여부를 확인합니다. 예를 들어 @supports named-feature(anchor-position-follows-transforms)는 변환 후 앵커 위치 지정이 적용되는지 확인합니다."
+  },
+  "svg": {
+    "source": "The SVG image format, represented by the <svg> element, creates two-dimensional vector graphics with declarative or scripted interaction and animation.",
+    "ko": "<svg> 요소로 표현하는 SVG 이미지 형식은 2차원 벡터 그래픽을 만들며, 선언이나 스크립트를 통한 상호작용과 애니메이션을 지원합니다."
+  },
+  "svg-discouraged": {
+    "source": "The SVG 1.1 image format has several components that were excluded from SVG 2, such as fonts, alternate glyphs, and the xlink namespace.",
+    "ko": "SVG 1.1 이미지 형식에는 글꼴, 대체 글리프, xlink 네임스페이스 등 SVG 2에서 제외된 구성 요소가 포함돼 있습니다."
+  },
+  "svg-filters": {
+    "source": "The <filter> SVG element applies custom effects such as color manipulation, blurring, or morphing to SVG elements.",
+    "ko": "<filter> SVG 요소는 색상 조작, 흐림, 모양 변형 등의 사용자 정의 효과를 SVG 요소에 적용합니다."
+  },
+  "switch-control": {
+    "source": "The switch attribute, when present on an <input type=\"checkbox\"> HTML element, renders a switch control with an on and off state instead of a checkbox control.",
+    "ko": "<input type=\"checkbox\"> HTML 요소에 switch 속성을 지정하면 체크박스 대신 켜짐과 꺼짐 상태가 있는 스위치를 렌더링합니다."
+  },
+  "symbol": {
+    "source": "A Symbol value is a unique, non-enumerable primitive value used for encapsulation or information hiding. For example, a symbol can be a key of an object that can never collide with any other key.",
+    "ko": "Symbol 값은 캡슐화나 정보 은닉에 쓰는 고유하고 열거할 수 없는 원시 값입니다. 예를 들어 객체의 키로 사용하면 다른 키와 충돌하지 않습니다."
+  },
+  "symbols-function": {
+    "source": "The symbols() CSS function defines counter styles as a value of properties such as list-style. It's an inline alternative to the @counter-style CSS at-rule.",
+    "ko": "symbols() CSS 함수는 list-style 같은 속성 값에서 카운터 스타일을 정의합니다. @counter-style CSS 앳 규칙을 인라인으로 대체할 수 있습니다."
+  },
+  "system-color": {
+    "source": "The system color CSS keywords, such as ButtonBorder or LinkText, allow you to match default colors from the user agent.",
+    "ko": "ButtonBorder나 LinkText 같은 시스템 색상 CSS 키워드를 사용하면 사용자 에이전트의 기본 색상과 일치시킬 수 있습니다."
+  },
+  "system-color-accentcolor": {
+    "source": "The AccentColor and AccentColorText CSS system color values are the background color and text color of accented user interface controls. To prevent browser fingerprinting, browsers may (and often do) use fixed color values that do not reflect user customization or theming choices.",
+    "ko": "AccentColor와 AccentColorText CSS 시스템 색상 값은 강조된 사용자 인터페이스 컨트롤의 배경색과 텍스트 색입니다. 브라우저는 핑거프린팅을 방지하기 위해 사용자 설정이나 테마를 반영하지 않는 고정 색상 값을 사용할 수 있으며, 실제로 그런 경우가 많습니다."
+  },
+  "tab-size": {
+    "source": "The tab-size CSS property sets the width of the tab character.",
+    "ko": "tab-size CSS 속성은 탭 문자의 너비를 지정합니다."
+  },
+  "tabindex": {
+    "source": "The tabindex HTML attribute make an element focusable, and sets the element's relative ordering for sequential focus navigation.",
+    "ko": "tabindex HTML 속성은 요소가 포커스를 받을 수 있게 하고, 순차 포커스 탐색에서 요소가 차지하는 순서를 지정합니다."
+  },
+  "table": {
+    "source": "The <table> HTML element, with several related elements, represents tabular data in rows and columns of cells.",
+    "ko": "<table> HTML 요소는 관련 요소들과 함께 행과 열로 구성된 셀에 표 형식 데이터를 표현합니다."
+  },
+  "table-discouraged": {
+    "source": "Attributes and properties of table elements, such as align, vAlign, noWrap, bgcolor, or char set various visual presentation properties of the table and its sections and cells.",
+    "ko": "표 요소의 align, vAlign, noWrap, bgcolor, char 같은 속성은 표, 표 구역, 셀의 여러 표시 방식을 지정합니다."
+  },
+  "target": {
+    "source": "The :target CSS pseudo-class matches the element with an ID matching the URL fragment.",
+    "ko": ":target CSS 의사 클래스는 ID가 URL 프래그먼트와 일치하는 요소를 선택합니다."
+  },
+  "target-text": {
+    "source": "The ::target-text pseudo-element allows you to style text highlighted by a URL text fragment such as #:~:text=snippet.",
+    "ko": "::target-text 의사 요소는 #:~:text=snippet 같은 URL 텍스트 프래그먼트로 강조 표시된 텍스트에 스타일을 적용합니다."
+  },
+  "target-within": {
+    "source": "The :target-within CSS pseudo-class matches the element with an ID matching the URL fragment and its ancestors.",
+    "ko": ":target-within CSS 의사 클래스는 ID가 URL 프래그먼트와 일치하는 요소와 그 조상 요소를 선택합니다."
+  },
+  "template": {
+    "source": "The <template> HTML element holds HTML fragments which you can clone and insert into the document using JavaScript.",
+    "ko": "<template> HTML 요소는 JavaScript로 복제해 문서에 삽입할 HTML 조각을 담습니다."
+  },
+  "template-for": {
+    "source": "The <template for=\"…\"> HTML element replaces the content at a named range or insertion point, marked by the processing instructions <?start name=\"…\"> and <?end> or <?marker name=\"…\">. You can use this to stream or \"patch\" partial updates into the document out of order.",
+    "ko": "<template for=\"…\"> HTML 요소는 <?start name=\"…\">와 <?end> 또는 <?marker name=\"…\"> 처리 명령으로 표시한 이름 있는 범위나 삽입 지점의 콘텐츠를 교체합니다. 부분 업데이트를 순서와 무관하게 스트리밍하거나 문서에 적용할 수 있습니다."
+  },
+  "template-literals": {
+    "source": "Template literals are literals delimited with backtick (`) characters, allowing for multi-line strings, string interpolation with embedded expressions, and special constructs called tagged templates.",
+    "ko": "템플릿 리터럴은 백틱 문자로 감싼 리터럴입니다. 여러 줄 문자열, 내장 표현식을 통한 문자열 보간, 태그가 지정된 템플릿을 지원합니다."
+  },
+  "temporal": {
+    "source": "The Temporal API allows you to work with dates, times, time zones, and durations. It is more powerful than the Date API.",
+    "ko": "Temporal API는 날짜, 시각, 시간대와 기간을 다루며 Date API보다 다양한 기능을 제공합니다."
+  },
+  "text-align": {
+    "source": "The text-align CSS property sets the horizontal placement of the inner content of a block element.",
+    "ko": "text-align CSS 속성은 블록 요소 안의 콘텐츠를 가로로 정렬하는 방식을 지정합니다."
+  },
+  "text-align-last": {
+    "source": "The text-align-last CSS property sets the alignment of the last line of text before a forced line break.",
+    "ko": "text-align-last CSS 속성은 강제 줄바꿈 앞의 마지막 텍스트 줄을 정렬하는 방식을 지정합니다."
+  },
+  "text-autospace": {
+    "source": "The text-autospace CSS property sets whether and how to insert spaces in inter-script text (such as when mixing Latin and Chinese characters) and around punctuation.",
+    "ko": "text-autospace CSS 속성은 라틴 문자와 중국어 문자를 섞는 경우처럼 서로 다른 문자 체계 사이와 구두점 주변에 공백을 넣을지, 어떻게 넣을지 지정합니다."
+  },
+  "text-box": {
+    "source": "The text-box CSS property sets the spacing above and below text based on a font's typographic features. For example, text-box: trim-both ex alphabetic trims the top to the top of the letter x and the bottom to the bottom of most letters, without descenders.",
+    "ko": "text-box CSS 속성은 글꼴의 조판 특성을 기준으로 텍스트 위와 아래의 간격을 지정합니다. 예를 들어 text-box: trim-both ex alphabetic은 위를 x의 윗부분, 아래를 디센더가 없는 대부분의 글자 밑부분에 맞춰 자릅니다."
+  },
+  "text-combine-upright": {
+    "source": "The text-combine-upright CSS property displays multiple characters in the space of a single character in vertical text. This is used in East Asian documents to display Latin-based strings such as components of a date or letters of an initialism.",
+    "ko": "text-combine-upright CSS 속성은 세로 쓰기 텍스트에서 글자 한 자리에 여러 글자를 표시합니다. 동아시아 문서에서 날짜의 일부나 약어의 머리글자 등 라틴 문자 계열 문자열을 표시할 때 사용합니다."
+  },
+  "text-decoration": {
+    "source": "The text-decoration CSS property sets the style and color of decorative lines including underline, overline, line-through, or a combination of lines.",
+    "ko": "text-decoration CSS 속성은 밑줄, 윗줄, 취소선 또는 여러 줄을 조합한 장식선의 스타일 및 색을 지정합니다."
+  },
+  "text-decoration-inset": {
+    "source": "The text-decoration-inset CSS property offsets the start and end point of a text decoration. You can use this to shorten, lengthen, or shift the position of an underline, overline, or line-through.",
+    "ko": "text-decoration-inset CSS 속성은 텍스트 장식의 시작점과 끝점을 이동합니다. 밑줄, 윗줄, 취소선을 줄이거나 늘리거나 위치를 옮길 수 있습니다."
+  },
+  "text-decoration-line-blink": {
+    "source": "The text-decoration: blink CSS declaration flashes text between visible and invisible.",
+    "ko": "text-decoration: blink CSS 선언은 텍스트가 보이는 상태와 숨겨진 상태를 오가며 깜박이게 합니다."
+  },
+  "text-decoration-selection": {
+    "source": "The text-decoration CSS property in a ::selection rule sets the underline and other text decoration styles on the text a user has highlighted.",
+    "ko": "::selection 규칙의 text-decoration CSS 속성은 사용자가 선택해 강조한 텍스트의 밑줄과 기타 텍스트 장식 스타일을 지정합니다."
+  },
+  "text-decoration-skip-ink": {
+    "source": "The text-decoration-skip-ink CSS property sets whether underlines and overlines may be interrupted where the line would cross a glyph.",
+    "ko": "text-decoration-skip-ink CSS 속성은 밑줄이나 윗줄이 글리프와 교차하는 부분에서 끊길 수 있는지 지정합니다."
+  },
+  "text-decoration-skip-ink-all": {
+    "source": "The text-decoration-skip-ink: all CSS declaration forces interruptions in underlines and overlines where the line would cross a glyph. This contrasts with auto, which does not skip for CJK glyphs.",
+    "ko": "text-decoration-skip-ink: all CSS 선언은 밑줄과 윗줄이 글리프와 교차하는 부분에서 끊기도록 강제합니다. auto를 지정하면 한중일 글리프에서는 선을 끊지 않습니다."
+  },
+  "text-decoration-skip-spaces": {
+    "source": "The text-decoration-skip-spaces CSS property sets whether text decoration lines (such as underlines and overlines) skip over whitespace characters. You can use this to prevent decorations from being drawn under spaces, which is sometimes more visually appealing.",
+    "ko": "text-decoration-skip-spaces CSS 속성은 밑줄이나 윗줄 같은 텍스트 장식선이 공백 문자를 건너뛸지 지정합니다. 공백 아래에 장식선을 그리지 않아 더 깔끔하게 표시할 수 있습니다."
+  },
+  "text-decoration-spelling-grammar": {
+    "source": "The text-decoration-line: spelling-error and text-decoration-line: grammar-error CSS declarations apply the browser's marking for spelling and grammatical mistakes. This is typically a wavy underline in red or green.",
+    "ko": "text-decoration-line: spelling-error 및 text-decoration-line: grammar-error CSS 선언은 브라우저의 맞춤법 및 문법 오류 표시를 적용합니다. 일반적으로 빨간색이나 초록색 물결 밑줄입니다."
+  },
+  "text-emphasis": {
+    "source": "The text-emphasis CSS property sets position and style for text emphasis marks, especially for East Asian languages.",
+    "ko": "text-emphasis CSS 속성은 강조 표시의 위치와 스타일을 지정하며, 주로 동아시아 언어의 텍스트에 사용합니다."
+  },
+  "text-encoding": {
+    "source": "The TextEncoder API transforms a stream of code points into a byte stream with UTF-8 encoding, and TextDecoder does the reverse.",
+    "ko": "TextEncoder API는 코드 포인트의 스트림을 UTF-8로 인코딩된 바이트 스트림으로 바꾸며, TextDecoder는 그 반대로 변환합니다."
+  },
+  "text-fit": {
+    "source": "The text-fit CSS property scales text to fill the inline size of its container. You can use this to grow or shrink headlines, captions, or pull quotes to fit a container.",
+    "ko": "text-fit CSS 속성은 컨테이너의 인라인 크기를 채우도록 텍스트 크기를 조절합니다. 제목, 캡션, 발췌 인용문을 컨테이너에 맞춰 확대하거나 축소할 수 있습니다."
+  },
+  "text-indent": {
+    "source": "The text-indent CSS property sets the size of the empty space (indentation) at the beginning of lines in a text.",
+    "ko": "text-indent CSS 속성은 텍스트 줄의 시작에 둘 빈 공간인 들여쓰기 크기를 지정합니다."
+  },
+  "text-indent-each-line": {
+    "source": "The text-indent: each-line CSS declaration indents text after forced breaks as well as to the first line of a block.",
+    "ko": "text-indent: each-line CSS 선언은 블록의 첫 줄뿐 아니라 강제 줄바꿈 뒤의 줄에도 들여쓰기를 적용합니다."
+  },
+  "text-indent-hanging": {
+    "source": "The text-indent: hanging CSS declaration indents all lines except the first.",
+    "ko": "text-indent: hanging CSS 선언은 첫 줄을 제외한 모든 줄을 들여씁니다."
+  },
+  "text-justify": {
+    "source": "The text-justify CSS property sets the justification method of text when text-align: justify is set.",
+    "ko": "text-justify CSS 속성은 text-align: justify가 설정된 텍스트에서 양쪽 정렬 방식을 지정합니다."
+  },
+  "text-modules": {
+    "source": "Module import … with { type: \"text\" } statements load text data as a string value.",
+    "ko": "모듈의 import … with { type: \"text\" } 문은 텍스트 데이터를 문자열 값으로 불러옵니다."
+  },
+  "text-orientation": {
+    "source": "The text-orientation CSS property sets the how text is typeset within a line when the writing mode is vertical.",
+    "ko": "text-orientation CSS 속성은 세로 쓰기 모드에서 한 줄 안의 텍스트를 조판하는 방식을 지정합니다."
+  },
+  "text-overflow": {
+    "source": "The text-overflow CSS property sets how hidden overflow content appears to users. The property can clip content, truncate content with an ellipsis (…), or truncate with a custom string.",
+    "ko": "text-overflow CSS 속성은 넘쳐서 숨겨진 콘텐츠를 사용자에게 어떻게 표시할지 지정합니다. 콘텐츠를 자르거나 말줄임표(…) 또는 사용자 정의 문자열로 잘린 부분을 표시할 수 있습니다."
+  },
+  "text-shadow": {
+    "source": "The text-shadow CSS property sets the position and styles of shadow on text.",
+    "ko": "text-shadow CSS 속성은 텍스트 그림자의 위치와 스타일을 지정합니다."
+  },
+  "text-size-adjust": {
+    "source": "The text-size-adjust CSS property disables or modifies the browser's default text size adjustment for small screen sizes.",
+    "ko": "text-size-adjust CSS 속성은 작은 화면에서 브라우저가 기본으로 수행하는 텍스트 크기 조정을 끄거나 변경합니다."
+  },
+  "text-spacing-trim": {
+    "source": "The text-spacing-trim CSS property controls spacing around CJK characters, avoiding excessive whitespace when using full-width punctuation characters.",
+    "ko": "text-spacing-trim CSS 속성은 한중일 문자 주변의 간격을 제어해 전각 문장 부호를 사용할 때 지나친 공백을 줄입니다."
+  },
+  "text-stroke-fill": {
+    "source": "The -webkit-text-stroke-width and -webkit-text-stroke-color CSS properties set the thickness and color of text outlines. The -webkit-text-fill-color sets the color within text character outlines. Both default to the text color.",
+    "ko": "-webkit-text-stroke-width와 -webkit-text-stroke-color CSS 속성은 텍스트 윤곽선의 두께와 색을 지정하며, -webkit-text-fill-color는 글자 윤곽선 내부의 색을 정합니다. 윤곽선과 채우기의 기본 색상은 텍스트 색입니다."
+  },
+  "text-tracks": {
+    "source": "The <track> element is used as a child of the media elements that lets you specify a timed text track to be displayed in parallel with the media element.",
+    "ko": "<track> 요소는 미디어 요소의 자식으로 사용하며, 재생 시간에 맞춰 미디어와 함께 표시할 텍스트 트랙을 지정할 수 있습니다."
+  },
+  "text-transform": {
+    "source": "The text-transform CSS property sets text case and capitalization.",
+    "ko": "text-transform CSS 속성은 텍스트의 대소문자와 첫 글자의 대문자 표기를 지정합니다."
+  },
+  "text-underline-offset": {
+    "source": "The text-underline-offset CSS property shifts underlines on text from the initial position by a given distance. The initial position is affected by the text-underline-position property.",
+    "ko": "text-underline-offset CSS 속성은 텍스트 밑줄을 초기 위치에서 지정한 거리만큼 옮깁니다. 초기 위치는 text-underline-position 속성의 영향을 받습니다."
+  },
+  "text-underline-position": {
+    "source": "The text-underline-position CSS property sets the position of underlines on text. For example, text-underline-position: under places the underline below the text, avoiding crossing descenders. The underline may be further adjusted by the text-underline-offset property.",
+    "ko": "text-underline-position CSS 속성은 밑줄 위치를 지정합니다. 예를 들어 text-underline-position: under는 밑줄이 글자의 디센더와 교차하지 않도록 텍스트 아래에 배치하며, text-underline-offset 속성으로 위치를 더 조정할 수 있습니다."
+  },
+  "text-wrap": {
+    "source": "The text-wrap CSS property sets how lines break in text that overflows the container. It is a shorthand for text-wrap-style and text-wrap-mode.",
+    "ko": "text-wrap CSS 속성은 텍스트가 컨테이너에서 넘칠 때 줄을 나누는 방식을 지정합니다. text-wrap-style과 text-wrap-mode를 묶은 단축 속성입니다."
+  },
+  "text-wrap-balance": {
+    "source": "The text-wrap: balance CSS declaration balances the length of each line when text is broken into multiple lines. Also known as headline balancing.",
+    "ko": "text-wrap: balance CSS 선언은 텍스트를 여러 줄로 나눌 때 각 줄의 길이를 비슷하게 맞춥니다. 제목 줄 길이 균형 맞추기라고도 합니다."
+  },
+  "text-wrap-pretty": {
+    "source": "The text-wrap: pretty CSS declaration prioritizes better layout over speed when text is broken into multiple lines.",
+    "ko": "text-wrap: pretty CSS 선언은 텍스트를 여러 줄로 나눌 때 처리 속도보다 레이아웃 품질을 우선합니다."
+  },
+  "textarea": {
+    "source": "The <textarea> element represents an editing control that allows users to enter multi-line, free-form, plain text.",
+    "ko": "<textarea> 요소는 사용자가 여러 줄의 일반 텍스트를 자유롭게 입력할 수 있는 편집 컨트롤을 나타냅니다."
+  },
+  "textpath": {
+    "source": "The <textPath> SVG element places text along the shape of a <path> element.",
+    "ko": "<textPath> SVG 요소는 <path> 요소의 경로를 따라 텍스트를 배치합니다."
+  },
+  "time": {
+    "source": "The <time> HTML element represents a time, such as a calendar date, clock time, or duration. It may include the datetime attribute to translate dates into machine-readable format.",
+    "ko": "<time> HTML 요소는 달력 날짜, 시각, 기간 같은 시간 정보를 나타냅니다. datetime 속성을 추가해 날짜를 기계가 읽을 수 있는 형식으로 제공할 수 있습니다."
+  },
+  "time-relative-selectors": {
+    "source": "The :past and :future CSS pseudo-classes match prior or upcoming text track cues during media playback.",
+    "ko": ":past와 :future CSS 의사 클래스는 미디어를 재생하는 동안 각각 재생 시점이 지난 텍스트 트랙 큐와 앞으로 표시할 텍스트 트랙 큐를 선택합니다."
+  },
+  "title": {
+    "source": "The <title> element sets the title of the document and exposes it to users via the UI of the browser or app they're using and through assistive technology.",
+    "ko": "<title> 요소는 문서 제목을 지정하고 브라우저나 앱의 UI 및 보조 기술을 통해 사용자에게 제목을 제공합니다."
+  },
+  "title-attr": {
+    "source": "The title global HTML attribute sets information about an element, such as a name or description. The value is typically shown as a tooltip that appears on mouse over. Since it's not often available to touch-only, keyboard-only, or assistive technology users, it's not a substitute for other text.",
+    "ko": "title HTML 전역 속성은 요소의 이름이나 설명 같은 정보를 지정하며, 보통 마우스 포인터를 올리면 도구 설명으로 표시합니다. 터치, 키보드 또는 보조 기술만 사용하는 경우 내용을 확인하기 어려워 다른 텍스트를 대신할 수 없습니다."
+  },
+  "toggleevent-source": {
+    "source": "The source property of a ToggleEvent object is the element which triggered the toggle event to fire for a popover, <dialog>, or <details> element, if applicable.",
+    "ko": "ToggleEvent 객체의 source 속성은 해당하는 경우 팝오버, <dialog>, <details> 요소의 토글 이벤트를 발생시킨 요소를 나타냅니다."
+  },
+  "top-level-await": {
+    "source": "The await keyword, when used at the top level of a module (outside of an async function), delays parent module execution until after a promise fulfills.",
+    "ko": "비동기 함수 바깥인 모듈 최상위에서 await 키워드를 사용하면 프로미스가 이행될 때까지 상위 모듈의 실행을 미룹니다."
+  },
+  "topics": {
+    "source": "The topics API reports a user's likely subject-matter interests (as determined by the browser, known as topics) to iframes. This allows for interest-based advertising that does not rely on user's exact browsing history, third-party cookies, or fingerprinting.",
+    "ko": "Topics API는 브라우저가 추정한 사용자의 관심 주제를 iframe에 전달합니다. 사용자의 정확한 방문 기록, 서드 파티 쿠키, 핑거프린팅에 의존하지 않고 관심사 기반 광고를 제공할 수 있습니다."
+  },
+  "touch-action": {
+    "source": "The touch-action CSS property sets whether an element on a touch screen can be panned or pinched to zoom.",
+    "ko": "touch-action CSS 속성은 터치스크린에서 요소를 밀어서 이동하거나 손가락을 오므리고 벌려 확대·축소할 수 있는지 지정합니다."
+  },
+  "touch-events": {
+    "source": "Touch events touchstart, touchmove, touchend, and touchcancel fire when users interact with a touch-sensitive surface, such as a screen or drawing tablet. These events are similar to mouse events.",
+    "ko": "touchstart, touchmove, touchend, touchcancel 터치 이벤트는 사용자가 화면이나 드로잉 태블릿 같은 터치 감지 표면과 상호작용할 때 발생합니다. 마우스 이벤트와 비슷합니다."
+  },
+  "transferable-arraybuffer": {
+    "source": "The transfer() and transferToFixedLength() methods of ArrayBuffer move a buffer from one context to another (for example, to a worker).",
+    "ko": "ArrayBuffer의 transfer() 및 transferToFixedLength() 메서드는 버퍼를 한 컨텍스트에서 다른 컨텍스트로 옮깁니다. 예를 들어 워커로 이동할 수 있습니다."
+  },
+  "transferable-streams": {
+    "source": "Streams are transferable objects, which can be moved between contexts such as windows and workers.",
+    "ko": "스트림은 창과 워커 등 서로 다른 컨텍스트 사이에서 이동할 수 있는 이전 가능 객체입니다."
+  },
+  "transform-box": {
+    "source": "The transform-box CSS property sets the position and dimensions of the reference box relative to which an element's transformations are calculated.",
+    "ko": "transform-box CSS 속성은 요소의 변환을 계산하는 기준 상자의 위치와 크기를 지정합니다."
+  },
+  "transforms2d": {
+    "source": "The transform CSS property and its 2D transform functions allow rotating, scaling, skewing, and translating an element. Arbitrary 2D transforms are also possible using a transformation matrix.",
+    "ko": "transform CSS 속성과 2D 변환 함수로 요소를 회전하거나 확대·축소하거나 기울이거나 이동할 수 있습니다. 변환 행렬로 임의의 2차원 변환을 적용할 수도 있습니다."
+  },
+  "transforms3d": {
+    "source": "The transform CSS property and its 3D transform functions allow rotations and other transforms in three dimensions, including perspective transforms.",
+    "ko": "transform CSS 속성과 3D 변환 함수는 원근 변환을 포함해 3차원에서 요소를 회전하거나 다른 방식으로 변환할 수 있게 합니다."
+  },
+  "transformstream-transformer-cancel": {
+    "source": "The cancel() method of a TransformStream transformer cleans up resources when the readable side cancels or the writable side aborts.",
+    "ko": "TransformStream 변환기의 cancel() 메서드는 읽기 쪽이 취소되거나 쓰기 쪽이 중단될 때 리소스를 정리합니다."
+  },
+  "transition-behavior": {
+    "source": "The transition-behavior: allow-discrete CSS declaration allows transitions for properties whose animation behavior is discrete. Such properties can't be interpolated and swap from their start value to the end value at 50%.",
+    "ko": "transition-behavior: allow-discrete CSS 선언은 애니메이션 동작이 불연속적인 속성의 전환을 허용합니다. 이러한 속성은 값을 보간할 수 없어 전환이 50% 진행되면 시작 값에서 끝 값으로 바뀝니다."
+  },
+  "transitions": {
+    "source": "The transition shorthand CSS property sets how changes to an element's styles may occur over time. Transitions can be applied to specific CSS properties, all properties, or none.",
+    "ko": "transition CSS 단축 속성은 요소의 스타일 변경이 시간에 따라 진행되는 방식을 지정합니다. 일부 CSS 속성이나 모든 속성에 전환을 적용하거나 아예 적용하지 않을 수 있습니다."
+  },
+  "translate": {
+    "source": "The translate HTML attribute marks whether an element's text should be translated.",
+    "ko": "translate HTML 속성은 요소의 텍스트를 번역해야 하는지 나타냅니다."
+  },
+  "translator": {
+    "source": "The Translator API translates some text from one natural language to another, using machine translation.",
+    "ko": "Translator API는 기계 번역으로 한 자연어의 텍스트를 다른 자연어로 바꿉니다."
+  },
+  "trig-functions": {
+    "source": "The sin(), cos(), tan(), asin(), acos(), atan(), and atan2() CSS functions compute various trigonometric functions.",
+    "ko": "sin(), cos(), tan(), asin(), acos(), atan(), atan2() CSS 함수는 여러 삼각함수 값을 계산합니다."
+  },
+  "trusted-types": {
+    "source": "Trusted types allow you to lock down insecure parts of the DOM API and prevent client-side cross-site scripting (XSS) attacks.",
+    "ko": "신뢰할 수 있는 타입을 사용하면 DOM API에서 안전하지 않은 부분의 사용을 제한해 클라이언트 측 교차 사이트 스크립팅(XSS) 공격을 방지할 수 있습니다."
+  },
+  "two-value-display": {
+    "source": "The display CSS property accepts multiple keyword values, such as inline flex or block flow, to explicitly set an element's inner and outer layout mode. Also known as 2-value, multi-keyword, or multiple value syntax.",
+    "ko": "display CSS 속성은 inline flex나 block flow처럼 여러 키워드 값을 받아 요소의 바깥쪽과 안쪽 레이아웃 방식을 명시적으로 지정합니다. 두 값 구문, 다중 키워드 구문, 다중 값 구문이라고도 합니다."
+  },
+  "typed-array-iteration-methods": {
+    "source": "Typed array iteration methods",
+    "ko": "형식화 배열을 순회하는 메서드입니다."
+  },
+  "typed-array-iterators": {
+    "source": "Typed arrays are iterable with the for … of statement and enumerable with the methods entries(), keys(), and values().",
+    "ko": "형식화 배열은 for … of 문으로 순회할 수 있으며, entries(), keys(), values() 메서드로 항목, 키, 값을 각각 열거할 수 있습니다."
+  },
+  "typed-arrays": {
+    "source": "Typed arrays are ordered lists of JavaScript values, where all values are of the same numerical type, such as 8-bit integers or 32-bit floating point numbers.",
+    "ko": "형식화 배열은 8비트 정수나 32비트 부동 소수점 수처럼 같은 숫자 타입의 JavaScript 값을 순서대로 담습니다."
+  },
+  "u": {
+    "source": "The <u> HTML element makes non-textual annotations, styling text as underlined by default.",
+    "ko": "<u> HTML 요소는 말로 표현하지 않는 주석을 나타내며, 기본적으로 텍스트에 밑줄을 표시합니다."
+  },
+  "ua-client-hints": {
+    "source": "The Sec-CH-UA HTTP request header and the navigator.userAgentData API expose browser and platform information used to vary responses and application logic. User agent client hints are similar to user agent strings but more privacy-preserving and safer to parse.",
+    "ko": "Sec-CH-UA HTTP 요청 헤더와 navigator.userAgentData API는 응답 및 앱 로직을 환경에 맞게 조정하는 데 쓰이는 브라우저와 플랫폼 정보를 제공합니다. 사용자 에이전트 클라이언트 힌트는 사용자 에이전트 문자열과 비슷하면서도 개인정보 보호에 유리하고 더 안전하게 파싱할 수 있습니다."
+  },
+  "uint8array-base64-hex": {
+    "source": "The Uint8Array.fromBase64() static method and the toBase64() and setFromBase64() instance methods convert to and from base64 strings. Similarly, the Uint8Array.fromHex() static method and the toHex() and setFromHex() instance methods convert to and from hex strings.",
+    "ko": "Uint8Array.fromBase64() 정적 메서드와 toBase64() 및 setFromBase64() 인스턴스 메서드는 바이트 배열과 Base64 문자열을 서로 변환합니다. 마찬가지로 Uint8Array.fromHex() 정적 메서드와 toHex() 및 setFromHex() 인스턴스 메서드는 16진수 문자열을 변환합니다."
+  },
+  "unicode-point-escapes": {
+    "source": "Unicode point escapes (\\\\u{}) represent Unicode characters within strings.",
+    "ko": "유니코드 코드 포인트 이스케이프(\\u{})는 문자열 안에서 유니코드 문자를 나타냅니다."
+  },
+  "unload": {
+    "source": "The unload event may be fired when a document or one of its descendants is being unloaded, after it is no longer visible to the user.",
+    "ko": "unload 이벤트는 문서가 사용자에게 더 이상 보이지 않은 뒤 문서나 그 하위 요소가 언로드될 때 발생할 수 있습니다."
+  },
+  "unset-value": {
+    "source": "The unset keyword resets any CSS property, removing any values previously set by the author, user, or browser. Inherited properties (like color) reset to the parent element's computed value. Non-inherited properties (like display) reset to the specified initial value (inline).",
+    "ko": "unset 키워드는 작성자, 사용자 또는 브라우저가 지정한 CSS 속성 값을 제거해 재설정합니다. color 같은 상속 속성은 부모 요소의 계산값을, display 같은 비상속 속성은 명세의 초깃값인 inline 등을 사용합니다."
+  },
+  "update": {
+    "source": "The update CSS media query sets styles based on whether and how fast the user's device can modify display after it has been rendered. For example, you can avoid animations on devices that aren't fast enough to display them smoothly.",
+    "ko": "update CSS 미디어 쿼리는 사용자 기기가 렌더링 후 표시를 갱신할 수 있는지, 얼마나 빠르게 갱신하는지에 따라 스타일을 적용합니다. 예를 들어 애니메이션을 부드럽게 표시할 수 없는 기기에서 애니메이션을 끌 수 있습니다."
+  },
+  "upgrade-insecure-requests": {
+    "source": "The Upgrade-Insecure-Requests HTTP request header tells the server that the response should redirect to a secure (HTTPS) resource.",
+    "ko": "Upgrade-Insecure-Requests HTTP 요청 헤더는 서버에 안전한 HTTPS 리소스로 리디렉션해야 한다고 알립니다."
+  },
+  "url": {
+    "source": "A URL object represents a web address, like https://example.com/, and parts of the address, such as the domain, path, and query string (as URLSearchParams).",
+    "ko": "URL 객체는 https://example.com/ 같은 웹 주소와 도메인, 경로, 쿼리 문자열(URLSearchParams) 등의 주소 구성 요소를 나타냅니다."
+  },
+  "url-canparse": {
+    "source": "The URL.canParse() static method checks whether a URL can be parsed into a valid URL object. It's an alternative to calling new URL() in a try … catch statement.",
+    "ko": "URL.canParse() 정적 메서드는 URL을 유효한 URL 객체로 파싱할 수 있는지 확인합니다. try … catch 문에서 new URL()을 호출하는 대신 사용할 수 있습니다."
+  },
+  "url-cross-origin": {
+    "source": "The url() CSS function accepts a cross-origin() modifier to control cross-origin resource sharing (CORS) when requesting the URL. For example, url(\"https://example.com\" cross-origin(anonymous))) does not send credentials to the URL.",
+    "ko": "url() CSS 함수는 URL 요청의 교차 출처 리소스 공유(CORS)를 제어하는 cross-origin() 수정자를 받습니다. 예를 들어 url(\"https://example.com\" cross-origin(anonymous))는 해당 URL로 자격 증명을 보내지 않습니다."
+  },
+  "url-integrity": {
+    "source": "The url() CSS function accepts an integrity() modifier to use subresource integrity to verify the response from the requested URL.",
+    "ko": "url() CSS 함수는 integrity() 수정자를 받아 하위 리소스 무결성으로 요청한 URL의 응답을 검증합니다."
+  },
+  "url-referrer-policy": {
+    "source": "The url() CSS function accepts a referrer-policy() modifier to choose which referrer to send when requesting the URL.  For example, `url(\"https://example.com\" referrer-policy(no-referrer)) does not send a referrer to the URL.",
+    "ko": "url() CSS 함수는 URL 요청에 보낼 리퍼러를 정하는 referrer-policy() 수정자를 받습니다. 예를 들어 url(\"https://example.com\" referrer-policy(no-referrer))는 해당 URL에 리퍼러를 보내지 않습니다."
+  },
+  "urlpattern": {
+    "source": "The URLPattern API creates patterns that can be matched against URLs or URL components.",
+    "ko": "URLPattern API는 URL 또는 URL 구성 요소에 일치하는 패턴을 만듭니다."
+  },
+  "user-action-pseudos": {
+    "source": "The :active, :focus, and :hover CSS pseudo-classes match elements based on how users are interacting with them.",
+    "ko": ":active, :focus, :hover CSS 의사 클래스는 사용자가 요소와 상호작용하는 방식에 따라 일치하는 요소를 선택합니다."
+  },
+  "user-activation": {
+    "source": "The navigator.userActivation API reveals whether the user has interacted with the page through an \"activation\" gesture such as a click, tap, or key press. User activation gated APIs (such as the fullscreen API) fail without user interaction, and this API allows you to predict such a failure.",
+    "ko": "navigator.userActivation API는 사용자가 클릭, 탭, 키 입력처럼 페이지를 활성화하는 동작을 했는지 알려 줍니다. 전체 화면 API처럼 사용자 활성화가 필요한 API는 상호작용이 없으면 실패하므로 이 API로 실패 여부를 미리 판단할 수 있습니다."
   }
 }
