@@ -398,5 +398,205 @@
   "background-sync": {
     "source": "The background synchronization API registers a service worker callback to run only when the device is no longer offline. You can use this to let users continue using your app while offline and synchronize with a server after reconnecting.",
     "ko": "백그라운드 동기화 API는 기기가 다시 온라인이 됐을 때만 실행되는 서비스 워커 콜백을 등록합니다. 사용자는 오프라인에서도 앱을 계속 사용할 수 있으며, 다시 연결되면 서버와 동기화할 수 있습니다."
+  },
+  "badging": {
+    "source": "The navigator.setAppBadge() method allows installed web applications to display an application badge, typically a dot or number shown alongside the application's icon on the device's home screen or application dock.",
+    "ko": "navigator.setAppBadge() 메서드를 사용하면 설치된 웹 앱에 배지를 표시할 수 있습니다. 배지는 일반적으로 기기의 홈 화면이나 앱 독에 있는 앱 아이콘 옆에 점이나 숫자로 표시됩니다."
+  },
+  "barcode": {
+    "source": "The BarcodeDetector API recognizes various barcode formats in images.",
+    "ko": "BarcodeDetector API는 이미지에서 여러 형식의 바코드를 인식합니다."
+  },
+  "barprop": {
+    "source": "The visible property of the window.locationbar, window.menubar, window.personalbar, window.scrollbars, window.statusbar, and window.toolbar APIs historically represented the visibility of a browser user interface. For privacy reasons, it now represents whether the window is a pop-up.",
+    "ko": "window.locationbar, window.menubar, window.personalbar, window.scrollbars, window.statusbar, window.toolbar API의 visible 속성은 원래 브라우저 사용자 인터페이스의 표시 여부를 나타냈습니다. 현재는 개인정보 보호를 위해 창이 팝업인지 나타냅니다."
+  },
+  "base": {
+    "source": "The <base> element sets the base URL (the URL that relative URLs are relative to) for all relative URLs in the document.",
+    "ko": "<base> 요소는 문서 안의 모든 상대 URL을 해석하는 기준 URL을 설정합니다."
+  },
+  "base64encodedecode": {
+    "source": "The atob() and btoa() global functions encode and decode strings to and from base 64, respectively.",
+    "ko": "atob()와 btoa() 전역 함수는 각각 Base64 문자열을 디코딩하고 문자열을 Base64로 인코딩합니다."
+  },
+  "baseline-shift": {
+    "source": "The baseline-shift CSS property sets the position of an element relative to its dominant baseline.",
+    "ko": "baseline-shift CSS 속성은 주 기준선을 기준으로 요소의 위치를 지정합니다."
+  },
+  "baseline-source": {
+    "source": "The baseline-source CSS property controls how inline-level boxes with multiple lines of text are aligned with the surrounding text. By default, which typographic baseline is used depends on the display property value.",
+    "ko": "baseline-source CSS 속성은 여러 줄의 텍스트가 있는 인라인 수준 상자를 주변 텍스트에 맞춰 정렬하는 방식을 제어합니다. 기본적으로 사용할 타이포그래피 기준선은 display 속성 값에 따라 달라집니다."
+  },
+  "battery": {
+    "source": "The navigator.getBattery() API obtains information about the device's battery, including charge level and status. Also known as the Battery API.",
+    "ko": "navigator.getBattery() API는 충전 수준과 상태를 비롯한 기기의 배터리 정보를 가져옵니다. Battery API라고도 합니다."
+  },
+  "bdi": {
+    "source": "The <bdi> element isolates text that may have a different text direction from its surrounding text. This prevents the browser's bidirectional text algorithm from affecting or being affected by the direction of the surrounding text.",
+    "ko": "<bdi> 요소는 주변과 다른 방향으로 쓰인 텍스트를 격리합니다. 브라우저가 양방향 텍스트 알고리즘을 적용할 때 격리된 텍스트와 주변 텍스트의 방향이 서로 영향을 주지 않게 합니다."
+  },
+  "bdo": {
+    "source": "The <bdo> element overrides the directionality of text, so that the text within is rendered in a different direction than the surrounding text.",
+    "ko": "<bdo> 요소는 텍스트 방향을 재정의해 내부 텍스트를 주변과 다른 방향으로 표시할 수 있도록 합니다."
+  },
+  "beacons": {
+    "source": "The navigator.sendBeacon() method asynchronously sends an HTTP POST request with a limited amount of data, typically for app state, events, and analytics data. The one-way beacon is guaranteed to be initiated before the browser unloads the page, but the sender does not get to handle the response.",
+    "ko": "navigator.sendBeacon() 메서드는 앱 상태, 이벤트, 분석 정보 등 제한된 양의 데이터를 담은 HTTP POST 요청을 비동기적으로 보냅니다. 단방향 전송은 브라우저가 페이지를 언로드하기 전에 시작되며, 발신 측은 응답을 처리할 수 없습니다."
+  },
+  "before-after": {
+    "source": "The ::before and ::after CSS pseudo-elements select inline boxes preceding and following an element. They are often used with the content property to generate cosmetic content.",
+    "ko": "::before와 ::after CSS 의사 요소는 요소의 앞과 뒤에 놓이는 인라인 상자를 각각 선택합니다. content 속성과 함께 장식용 콘텐츠를 생성하는 데 자주 사용합니다."
+  },
+  "beforeinstallprompt": {
+    "source": "The beforeinstallprompt event fires when a Progressive Web App (PWA) is installable. You can cancel the event and later call event.prompt() to control when the installation prompt is shown. The appinstalled event fires when the PWA is successfully installed.",
+    "ko": "beforeinstallprompt 이벤트는 프로그레시브 웹 앱(PWA)을 설치할 수 있을 때 발생합니다. 이벤트를 취소한 뒤 원하는 시점에 event.prompt()를 호출해 설치 메시지를 띄울 수 있으며, 설치가 성공하면 appinstalled 이벤트가 발생합니다."
+  },
+  "beforeunload": {
+    "source": "The beforeunload event is fired when the current window is about to be unloaded. Typically this is used to display a dialog to confirm if users really want to leave the page when there is unsaved data that would be lost.",
+    "ko": "beforeunload 이벤트는 현재 창을 언로드하기 직전에 발생합니다. 보통 저장하지 않은 데이터가 유실될 수 있을 때 대화상자를 띄워 사용자에게 페이지를 떠날지 확인하는 데 사용합니다."
+  },
+  "bfcache-blocking-reasons": {
+    "source": "The notRestoredReasons property of a PerformanceNavigationTiming object explains why the current document was blocked from using the back/forward cache (also known as the bfcache) on navigation.",
+    "ko": "PerformanceNavigationTiming 객체의 notRestoredReasons 속성은 탐색 중에 현재 문서가 뒤로·앞으로 이동 캐시(bfcache)를 사용할 수 없었던 이유를 알려줍니다."
+  },
+  "bigint": {
+    "source": "The BigInt JavaScript type represents integers of any size, including integers too large for the primitive Number type.",
+    "ko": "JavaScript의 BigInt 타입은 기본 타입인 Number의 범위를 넘는 정수를 포함해 크기 제한 없이 정수를 표현합니다."
+  },
+  "bigint-math": {
+    "source": "Math methods in the BigInt namespace, such as BigInt.abs() or BigInt.sqrt(), do common mathematical functions on BigInt values. They're similar to the Math namespace methods but for BigInt values instead.",
+    "ko": "BigInt.abs()나 BigInt.sqrt() 같은 BigInt 네임스페이스의 수학 메서드는 BigInt 값에 일반적인 수학 연산을 수행합니다. Math 네임스페이스의 메서드와 비슷하며 BigInt 값을 대상으로 합니다."
+  },
+  "bigint64array": {
+    "source": "The BigInt64Array and BigUint64Array typed arrays represent 64-bit integers, signed and unsigned respectively.",
+    "ko": "BigInt64Array와 BigUint64Array 형식화 배열은 각각 부호 있는 64비트 정수와 부호 없는 64비트 정수를 나타냅니다."
+  },
+  "blocking-render": {
+    "source": "The blocking=\"render\" attribute for <link>, <script>, and <style> elements blocks rendering until the external script or stylesheet has been loaded. For <link rel=\"expect\">, rendering is blocked until a specific element is in the DOM.",
+    "ko": "<link>, <script>, <style> 요소의 blocking=\"render\" 속성은 외부 스크립트나 스타일시트가 로드될 때까지 렌더링을 차단합니다. <link rel=\"expect\">의 경우 지정된 요소가 DOM에 들어올 때까지 렌더링을 차단합니다."
+  },
+  "blockquote": {
+    "source": "The <blockquote> element represents an extended quotation, styling contents as an indented block by default.",
+    "ko": "<blockquote> 요소는 긴 인용문을 나타내며, 기본적으로 내용을 들여쓴 블록으로 표시합니다."
+  },
+  "bmp": {
+    "source": "The BMP image format is an uncompressed raster graphics file format. Also known as a bitmap.",
+    "ko": "BMP는 압축하지 않은 래스터 그래픽 파일 형식이며, 비트맵이라고도 합니다."
+  },
+  "body": {
+    "source": "The <body> element represents the content of an HTML document.",
+    "ko": "<body> 요소는 HTML 문서의 콘텐츠를 나타냅니다."
+  },
+  "border-image": {
+    "source": "The border-image CSS property draws an image around an element.",
+    "ko": "border-image CSS 속성은 요소 둘레에 이미지를 그립니다."
+  },
+  "border-radius": {
+    "source": "The border-radius CSS property rounds the corners of the border drawn around an element.",
+    "ko": "border-radius CSS 속성은 요소 둘레에 그린 테두리의 모서리를 둥글게 만듭니다."
+  },
+  "border-shape": {
+    "source": "The border-shape CSS property sets the geometry of the border box, changing the shape of any applicable border, border image, focus outline, or shadow.",
+    "ko": "border-shape CSS 속성은 테두리 상자의 형태를 지정해 적용된 테두리, 테두리 이미지, 포커스 윤곽선 또는 그림자의 모양을 바꿉니다."
+  },
+  "borders": {
+    "source": "The border CSS property sets the color, style, and width of the line around an element.",
+    "ko": "border CSS 속성은 요소 둘레에 그리는 선의 색상, 스타일, 너비를 설정합니다."
+  },
+  "box-decoration-break": {
+    "source": "The box-decoration-break CSS property sets whether box decorations, such as borders or backgrounds, of an element divided across a page, column, or region wraps each fragment or splits across the break.",
+    "ko": "box-decoration-break CSS 속성은 페이지, 열 또는 영역 경계에서 요소가 나뉠 때 테두리나 배경 같은 상자 장식을 각 조각에 따로 적용할지, 전체에 적용한 뒤 경계에서 나눌지 지정합니다."
+  },
+  "box-shadow": {
+    "source": "The box-shadow CSS property applies shadow effects around an element's frame. This can create drop shadow and inner shadow effects.",
+    "ko": "box-shadow CSS 속성은 요소의 틀에 그림자 효과를 적용합니다. 바깥쪽 그림자와 안쪽 그림자 효과를 만들 수 있습니다."
+  },
+  "box-sizing": {
+    "source": "The box-sizing CSS property sets whether an element's width and height are calculated based on the content-box, which does not count the size of borders or padding, or border-box, which does count them.",
+    "ko": "box-sizing CSS 속성은 요소의 너비와 높이를 계산하는 기준을 지정합니다. content-box는 테두리와 패딩을 제외하고, border-box는 둘 다 포함합니다."
+  },
+  "br": {
+    "source": "The <br> element produces line breaks in text.",
+    "ko": "<br> 요소는 텍스트에 줄바꿈을 삽입합니다."
+  },
+  "broadcast-channel": {
+    "source": "The BroadcastChannel API allows you to send messages between same-origin browsing contexts, such as between the same page loaded in multiple tabs.",
+    "ko": "BroadcastChannel API를 사용하면 여러 탭에 열린 같은 페이지처럼 출처가 같은 브라우징 컨텍스트 사이에 메시지를 보낼 수 있습니다."
+  },
+  "brotli": {
+    "source": "Brotli is a lossless data compression algorithm. When used as a content encoding, it often provides better compression than gzip.",
+    "ko": "Brotli는 무손실 데이터 압축 알고리즘입니다. 콘텐츠 인코딩에 사용하면 gzip보다 압축률이 높은 경우가 많습니다."
+  },
+  "button": {
+    "source": "The <button> HTML element represents a button that triggers some action, such as submitting a form or opening a dialog, styled as a labeled rectangular box by default.",
+    "ko": "<button> HTML 요소는 폼 제출이나 대화상자 열기 같은 동작을 실행하는 버튼을 나타냅니다. 기본적으로 레이블이 있는 사각형 상자로 표시합니다."
+  },
+  "calc": {
+    "source": "The calc() CSS function computes mathematical expressions such a calc(100%/3 - 1em).",
+    "ko": "calc() CSS 함수는 calc(100%/3 - 1em) 같은 수식을 계산합니다."
+  },
+  "calc-constants": {
+    "source": "The e, pi, infinity, and NaN keywords represent well-defined constants accepted in CSS math functions such as calc().",
+    "ko": "e, pi, infinity, NaN 키워드는 calc() 같은 CSS 수학 함수에서 사용할 수 있는 상수를 나타냅니다."
+  },
+  "calc-size": {
+    "source": "The calc-size() CSS function computes mathematical expressions that include height and width keyword values, for example calc-size(fit-content, size / 2). Not to be confused with the calc() CSS function, which cannot use keyword values.",
+    "ko": "calc-size() CSS 함수는 calc-size(fit-content, size / 2)처럼 높이와 너비를 나타내는 키워드 값이 포함된 수식을 계산합니다. calc() CSS 함수에는 이러한 키워드 값을 사용할 수 없습니다."
+  },
+  "canvas": {
+    "source": "The <canvas> HTML element is a space to draw graphics in, using the 2D canvas API, WebGL, or WebGPU.",
+    "ko": "<canvas> HTML 요소는 2D 캔버스 API, WebGL 또는 WebGPU로 그래픽을 그릴 수 있는 영역입니다."
+  },
+  "canvas-2d": {
+    "source": "The CanvasRenderingContext2D API is the \"2d\" rendering context for the <canvas> element. It represents a flat, two-dimensional space for drawing graphics and animations.",
+    "ko": "CanvasRenderingContext2D API는 <canvas> 요소의 \"2d\" 렌더링 컨텍스트입니다. 그래픽과 애니메이션을 그리는 2차원 평면을 나타냅니다."
+  },
+  "canvas-2d-alpha": {
+    "source": "The optional alpha parameter of a 2D canvas's getContext() method sets whether the canvas has an alpha transparency channel. If set to false, then this permits the browser to optimize compositing for an opaque canvas.",
+    "ko": "2D 캔버스의 getContext() 메서드에서 선택적 alpha 매개변수는 캔버스에 투명도를 나타내는 알파 채널을 둘지 지정합니다. false로 설정하면 브라우저가 불투명한 캔버스에 맞춰 합성을 최적화할 수 있습니다."
+  },
+  "canvas-2d-color-management": {
+    "source": "The optional colorSpace parameter of a 2D canvas's getContext() method chooses the color representation, such as \"srgb\" or \"display-p3\".",
+    "ko": "2D 캔버스의 getContext() 메서드에서 선택적 colorSpace 매개변수는 \"srgb\" 또는 \"display-p3\" 같은 색상 표현 방식을 선택합니다."
+  },
+  "canvas-2d-desynchronized": {
+    "source": "The optional desynchronized parameter of a canvas's getContext() method permits the browser to draw a 2D canvas independently of the event loop. This can reduce drawing latency.",
+    "ko": "캔버스의 getContext() 메서드에서 선택적 desynchronized 매개변수를 사용하면 브라우저가 이벤트 루프와 독립적으로 2D 캔버스를 그려 그리기 지연을 줄일 수 있습니다."
+  },
+  "canvas-2d-willreadfrequently": {
+    "source": "The optional willReadFrequently parameter of a canvas's getContext() method permits the browser to optimize for frequent getImageData() calls by avoiding hardware acceleration. Also known as multiple readback.",
+    "ko": "캔버스의 getContext() 메서드에서 선택적 willReadFrequently 매개변수를 사용하면 브라우저가 하드웨어 가속을 사용하지 않고 잦은 getImageData() 호출에 맞춰 최적화할 수 있습니다. 이 동작을 여러 번 읽어 오기(multiple readback)라고도 합니다."
+  },
+  "canvas-context-lost": {
+    "source": "The contextlost event for <canvas> fires when the canvas backing storage is lost, while the contextrestored event fires when it is recreated.",
+    "ko": "<canvas>의 contextlost 이벤트는 캔버스의 내부 저장 공간이 손실될 때 발생하고, contextrestored 이벤트는 해당 저장 공간을 다시 만들 때 발생합니다."
+  },
+  "canvas-createconicgradient": {
+    "source": "The createConicGradient() methods draw a conic gradient to a 2D canvas.",
+    "ko": "createConicGradient() 메서드는 2D 캔버스에 원뿔형 그라데이션을 그립니다."
+  },
+  "canvas-html": {
+    "source": "A <canvas> HTML element with the content=\"drawable\" attribute can draw descendant elements in its rendering context. You can use it to style and layout text in a canvas, expose canvas content to browser features (like accessibility, translate, or find-in-page), and apply 2D and 3D effects to HTML.",
+    "ko": "content=\"drawable\" 속성을 지정한 <canvas> HTML 요소는 하위 요소를 자체 렌더링 컨텍스트에 그릴 수 있습니다. 캔버스 안에서 텍스트를 꾸미고 배치하거나, 캔버스 콘텐츠를 접근성·번역·페이지 내 검색 같은 브라우저 기능에 노출하거나, HTML에 2D 및 3D 효과를 적용할 수 있습니다."
+  },
+  "canvas-reset": {
+    "source": "The reset() method clears a canvas to its initial state.",
+    "ko": "reset() 메서드는 캔버스를 지우고 초기 상태로 되돌립니다."
+  },
+  "canvas-roundrect": {
+    "source": "The roundRect() methods draw a rounded rectangle to a 2D canvas.",
+    "ko": "roundRect() 메서드는 2D 캔버스에 모서리가 둥근 사각형을 그립니다."
+  },
+  "cap": {
+    "source": "The cap CSS length unit corresponds to the height of Latin capital letters.",
+    "ko": "cap CSS 길이 단위는 라틴 대문자의 높이에 해당합니다."
+  },
+  "capture-handle": {
+    "source": "The capture handle API allows you to share a custom handle (a string) from a web application being captured by getDisplayMedia() to the capturing web application.",
+    "ko": "캡처 핸들 API를 사용하면 getDisplayMedia()로 캡처되는 웹 앱이 사용자 정의 핸들(문자열)을 캡처하는 웹 앱에 전달할 수 있습니다."
+  },
+  "capture-stream-audio-video": {
+    "source": "The captureStream() method for <audio> and <video> elements returns a MediaStream for the media element's content. You can use this to record media or send it elsewhere, such as a canvas or WebRTC connection.",
+    "ko": "<audio>와 <video> 요소의 captureStream() 메서드는 해당 미디어 요소의 콘텐츠에 대한 MediaStream을 반환합니다. 이를 사용해 미디어를 녹화하거나 캔버스나 WebRTC 연결 같은 다른 대상으로 보낼 수 있습니다."
   }
 }
