@@ -1,0 +1,218 @@
+{
+  "has": [
+    {
+      "id": 5794378545102848,
+      "name": ":has() pseudo class",
+      "created": "2021-05-11 12:35:26.958651",
+      "chrome": {
+        "bug": "https://crbug.com/669058",
+        "flag": false,
+        "desktop": 105
+      },
+      "status": {
+        "text": "Enabled by default",
+        "val": 5,
+        "milestone_str": "105"
+      },
+      "meta": {
+        "intent_stage": "Shipped",
+        "intent_stage_int": 8,
+        "bug_url": "https://crbug.com/669058",
+        "flag_name": "CSSPseudoHas"
+      },
+      "stages": [
+        {
+          "stage_type": 110
+        },
+        {
+          "stage_type": 120,
+          "intent_thread_url": "https://groups.google.com/u/1/a/chromium.org/g/blink-dev/c/hqkcKdDrhXE?pli=1"
+        },
+        {
+          "stage_type": 130
+        },
+        {
+          "stage_type": 140
+        },
+        {
+          "stage_type": 150,
+          "experiment_goals": ""
+        },
+        {
+          "stage_type": 160,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/5fbb4d2e-cddb-db5e-37b0-989c12a94253%40igalia.com"
+        }
+      ]
+    }
+  ],
+  "balance": [],
+  "nesting": [
+    {
+      "id": 5070369895743488,
+      "name": "Relaxed CSS Nesting",
+      "created": "2023-10-02 09:08:59.863101",
+      "chrome": {
+        "flag": false,
+        "desktop": 120
+      },
+      "status": {
+        "text": "Enabled by default",
+        "val": 5,
+        "milestone_str": "120"
+      },
+      "meta": {
+        "intent_stage": "None",
+        "intent_stage_int": 0,
+        "flag_name": "CSSNestingIdent"
+      },
+      "stages": [
+        {
+          "stage_type": 320
+        },
+        {
+          "stage_type": 330
+        },
+        {
+          "stage_type": 360,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/CAKFBnUpW7rNg%3DUMe34ERTnaFug2W1FPzmYEypOKqLN1Kk1OE2Q%40mail.gmail.com"
+        }
+      ]
+    },
+    {
+      "id": 5800613594529792,
+      "name": "CSS Nesting",
+      "created": "2022-10-03 10:21:15.006514",
+      "chrome": {
+        "bug": "https://crbug.com/1095675",
+        "flag": false,
+        "desktop": 112
+      },
+      "status": {
+        "text": "Enabled by default",
+        "val": 5,
+        "milestone_str": "112"
+      },
+      "meta": {
+        "intent_stage": "Prepare to ship",
+        "intent_stage_int": 5,
+        "bug_url": "https://crbug.com/1095675",
+        "flag_name": ""
+      },
+      "stages": [
+        {
+          "stage_type": 220,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/YzrEmc%2BqlqPv72Au%40google.com"
+        },
+        {
+          "stage_type": 230
+        },
+        {
+          "stage_type": 250,
+          "experiment_goals": "",
+          "experiment_risks": ""
+        },
+        {
+          "stage_type": 260,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/Y8ph9gk50U2D92f3%40google.com"
+        }
+      ]
+    }
+  ],
+  "sibling": [
+    {
+      "id": 6225478530367488,
+      "name": "CSS sibling-index() and sibling-count()",
+      "created": "2025-02-27 09:07:01.218207",
+      "chrome": {
+        "bug": "https://crbug.com/40282719",
+        "flag": false,
+        "desktop": 138
+      },
+      "status": {
+        "text": "In development",
+        "val": 3,
+        "milestone_str": "In development"
+      },
+      "meta": {
+        "intent_stage": "None",
+        "intent_stage_int": 0,
+        "bug_url": "https://crbug.com/40282719",
+        "flag_name": "#enable-experimental-web-platform-features"
+      },
+      "stages": [
+        {
+          "stage_type": 110
+        },
+        {
+          "stage_type": 120,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/67c70d35.2b0a0220.36af1.0007.GAE%40google.com"
+        },
+        {
+          "stage_type": 130
+        },
+        {
+          "stage_type": 140
+        },
+        {
+          "stage_type": 150
+        },
+        {
+          "stage_type": 160,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/CACuPfeTS2BYBs8yqpNXnJa5tAMwPar4X3jOPtLddMydRX0oEoA%40mail.gmail.com"
+        }
+      ]
+    }
+  ],
+  "anchor": [
+    {
+      "id": 5124922471874560,
+      "name": "CSS Anchor Positioning",
+      "created": "2022-05-13 18:04:24.961369",
+      "chrome": {
+        "bug": "https://issues.chromium.org/issues/40059176",
+        "flag": true,
+        "desktop": 125
+      },
+      "status": {
+        "text": "In developer trial (Behind a flag)",
+        "val": 4,
+        "milestone_str": "125"
+      },
+      "meta": {
+        "intent_stage": "Start prototyping",
+        "intent_stage_int": 1,
+        "bug_url": "https://issues.chromium.org/issues/40059176",
+        "flag_name": "CSSAnchorPositioning"
+      },
+      "stages": [
+        {
+          "stage_type": 110
+        },
+        {
+          "stage_type": 120,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/g/blink-dev/c/vsPddM3fGj0/m/5s87Yx95BAAJ"
+        },
+        {
+          "stage_type": 130
+        },
+        {
+          "stage_type": 140
+        },
+        {
+          "stage_type": 150,
+          "intent_thread_url": "",
+          "experiment_goals": "",
+          "experiment_risks": ""
+        },
+        {
+          "stage_type": 160,
+          "intent_thread_url": "https://groups.google.com/a/chromium.org/d/msgid/blink-dev/491e36ec-58fb-40e2-906d-4ecc97e6d99an%40chromium.org"
+        }
+      ]
+    }
+  ],
+  "balanceGrammar": [
+    "https://www.w3.org/TR/2015/WD-css-text-4-20150922/",
+    "rap 5.1. Text Wrap Settings: the text-wrap property Name: text-wrap Value: normal | nowrap | balance Initial: normal Applies to: all elements Inherite"
+  ]
+}
