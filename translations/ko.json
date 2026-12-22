@@ -998,5 +998,205 @@
   "cursor": {
     "source": "The cursor CSS property styles the pointer, allowing you to provide hints to the user on how to interact with the hovered element.",
     "ko": "cursor CSS 속성은 포인터의 모양을 바꿔 사용자가 포인터를 올린 요소와 어떻게 상호작용할 수 있는지 알려 줍니다."
+  },
+  "custom-ellipses": {
+    "source": "The text-overflow CSS property with a string value sets the string representing clipped text.",
+    "ko": "text-overflow CSS 속성에 문자열 값을 지정하면 잘린 텍스트를 대신 표시할 문자열을 설정할 수 있습니다."
+  },
+  "custom-media-queries": {
+    "source": "The @custom-media CSS at-rule names a media query, which you can reuse in multiple @media rules.",
+    "ko": "@custom-media CSS 앳 규칙은 미디어 쿼리에 이름을 붙여 여러 @media 규칙에서 재사용할 수 있게 합니다."
+  },
+  "custom-properties": {
+    "source": "Custom properties are CSS properties prefixed with -- that set values you can reuse with the var() function. For example, you can set a --key-color property to reuse as border-color: var(--key-color). Also known as CSS variables.",
+    "ko": "사용자 정의 속성은 이름이 --로 시작하는 CSS 속성으로, 설정한 값을 var() 함수로 재사용할 수 있습니다. 예를 들어 --key-color 속성을 설정하고 border-color: var(--key-color)로 재사용할 수 있으며, CSS 변수라고도 합니다."
+  },
+  "customizable-select": {
+    "source": "The <select> element's appearance, including the button, selected option, picker dropdown, and options, can be customized using CSS.",
+    "ko": "CSS로 <select> 요소의 버튼, 선택된 옵션, 드롭다운 선택기, 옵션 등의 모양을 꾸밀 수 있습니다."
+  },
+  "customized-built-in-elements": {
+    "source": "Customized built-in elements are HTML elements that extend built-in elements using the is attribute, to add new behaviors that you define.",
+    "ko": "사용자 정의 내장 요소는 is 속성으로 내장 HTML 요소를 확장해 개발자가 정의한 새 동작을 추가합니다."
+  },
+  "data": {
+    "source": "The <data> element links a given piece of content with a machine-readable translation.",
+    "ko": "<data> 요소는 콘텐츠를 기계가 읽을 수 있는 형태의 값과 연결합니다."
+  },
+  "data-urls": {
+    "source": "Data URLs are URLs that start with the data: scheme and which directly contain data rather than point to remote resources.",
+    "ko": "데이터 URL은 data: 스킴으로 시작하며 원격 리소스를 가리키는 대신 데이터를 직접 포함합니다."
+  },
+  "datalist": {
+    "source": "The <datalist> element sets recommended values for an <input> element. Browsers may show a dropdown menu of all values or match values as the user types.",
+    "ko": "<datalist> 요소는 <input> 요소의 권장 값을 지정합니다. 브라우저는 모든 값을 드롭다운 메뉴에 표시하거나 사용자가 입력하는 내용과 일치하는 값을 표시할 수 있습니다."
+  },
+  "dataset": {
+    "source": "The dataset API attaches and accesses custom data on elements, using either the dataset property of HTMLElement or attributes prefixed with data-.",
+    "ko": "dataset API는 HTMLElement의 dataset 속성이나 data-로 시작하는 속성을 사용해 요소에 사용자 정의 데이터를 연결하고 읽습니다."
+  },
+  "date": {
+    "source": "The Date object represents a single moment in time.",
+    "ko": "Date 객체는 특정한 한 시점을 나타냅니다."
+  },
+  "date-get-year-set-year": {
+    "source": "The getYear() and setYear() methods of Date objects get and set the year as an offset to 1900.",
+    "ko": "Date 객체의 getYear()와 setYear() 메서드는 1900년을 기준으로 한 차이로 연도를 가져오거나 설정합니다."
+  },
+  "date-to-gmt-string": {
+    "source": "The toGMTString() method of Date objects is an alias to the toUTCString() method.",
+    "ko": "Date 객체의 toGMTString() 메서드는 toUTCString() 메서드의 별칭입니다."
+  },
+  "declarative-shadow-dom": {
+    "source": "The shadowrootmode attribute on <template> creates a shadow root without the use of JavaScript. It is a declarative alternative to the attachShadow() method.",
+    "ko": "<template>의 shadowrootmode 속성은 JavaScript 없이 섀도 루트를 만듭니다. attachShadow() 메서드와 같은 기능을 선언적으로 사용할 수 있습니다."
+  },
+  "declarative-webmcp": {
+    "source": "The toolname, tooldescription, and toolautosubmit HTML form element attributes register actions that can be called by in-browser AI agents or browser extensions. Also known as declarative WebMCP.",
+    "ko": "HTML 폼 요소의 toolname, tooldescription, toolautosubmit 속성은 브라우저 내 AI 에이전트나 브라우저 확장 프로그램이 호출할 수 있는 작업을 등록합니다. 선언형 WebMCP라고도 합니다."
+  },
+  "dedicated-workers": {
+    "source": "The Worker() constructor runs a script in its own thread, which can send and receive messages with the script that created it. Also known as web workers.",
+    "ko": "Worker() 생성자는 스크립트를 별도 스레드에서 실행합니다. 이 스크립트와 생성한 쪽의 스크립트는 서로 메시지를 주고받을 수 있으며, 이를 웹 워커라고도 합니다."
+  },
+  "default": {
+    "source": "The :default CSS pseudo-class matches the default element in a group of related form controls, such as checkboxes and radio buttons with the checked attribute.",
+    "ko": ":default CSS 의사 클래스는 관련 폼 컨트롤 그룹에서 기본값으로 지정된 요소와 일치합니다. checked 속성이 있는 체크박스나 라디오 버튼이 이에 해당합니다."
+  },
+  "del": {
+    "source": "The <del> element represents a range of text that has been deleted from a document, styling text as strikethrough by default.",
+    "ko": "<del> 요소는 문서에서 삭제된 텍스트 범위를 나타내며, 기본적으로 텍스트에 취소선을 표시합니다."
+  },
+  "description-list": {
+    "source": "The <dl>, <dt>, and <dd> HTML elements represent a list of terms and their associated descriptions. Use a description list to create glossaries or similar list of key-value pairs.",
+    "ko": "<dl>, <dt>, <dd> HTML 요소는 용어와 해당 설명을 나열합니다. 용어집이나 이와 비슷한 키-값 쌍 목록을 만들 수 있습니다."
+  },
+  "destructuring": {
+    "source": "The destructuring assignment syntax is a JavaScript expression that unpacks values from arrays, or properties from objects, into distinct variables.",
+    "ko": "구조 분해 할당은 배열의 값이나 객체의 속성을 개별 변수에 할당하는 JavaScript 구문입니다."
+  },
+  "details": {
+    "source": "The <details> element is a disclosure widget which can be expanded to reveal additional content. When closed, only the nested <summary> element is visible.",
+    "ko": "<details> 요소는 펼치면 추가 콘텐츠를 표시하는 위젯입니다. 닫혀 있을 때는 내부의 <summary> 요소만 보입니다."
+  },
+  "details-content": {
+    "source": "The ::details-content pseudo-element selects the expandable content of a <details> element, excluding the <summary>.",
+    "ko": "::details-content 의사 요소는 <details> 요소의 펼칠 수 있는 콘텐츠를 선택하며 <summary>는 선택하지 않습니다."
+  },
+  "details-name": {
+    "source": "Multiple <details> elements which use the same name attribute are mutually exclusive. When one member of the group is opened, all other members are closed.",
+    "ko": "name 속성 값이 같은 여러 <details> 요소 중 하나를 열면 그룹의 다른 요소가 모두 닫힙니다."
+  },
+  "device-bound-session-credentials": {
+    "source": "Device-bound session credentials is a protocol to request proof of possession of a private key. Regularly confirming key possession can help protect against cookie theft.",
+    "ko": "기기에 바인딩된 세션 자격 증명은 개인 키를 보유하고 있다는 증명을 요청하는 프로토콜입니다. 키 보유 여부를 주기적으로 확인하면 쿠키 도난을 방지하는 데 도움이 됩니다."
+  },
+  "device-memory": {
+    "source": "The navigator.deviceMemory property is the approximate amount of device memory, in gigabytes.",
+    "ko": "navigator.deviceMemory 속성은 기기의 대략적인 메모리 용량을 기가바이트 단위로 나타냅니다."
+  },
+  "device-orientation-events": {
+    "source": "The DeviceMotion and DeviceOrientation events report the movement and orientation of the browser's device in physical space. Note that coordinates can differ noticeably between platforms and devices.",
+    "ko": "DeviceMotion 및 DeviceOrientation 이벤트는 브라우저를 실행하는 기기의 물리적 움직임과 방향을 보고합니다. 좌표는 플랫폼이나 기기에 따라 크게 다를 수 있습니다."
+  },
+  "device-posture": {
+    "source": "The device posture API and the device-posture CSS media feature reflect the physical posture of a device, such as whether a foldable device is folded or unfolded.",
+    "ko": "기기 자세 API와 device-posture CSS 미디어 기능은 폴더블 기기가 접혀 있는지 펼쳐져 있는지 등 기기의 물리적 자세를 나타냅니다."
+  },
+  "device-queries": {
+    "source": "The device-aspect-ratio, device-height, and device-width media features describe physical properties of the displaying output device.",
+    "ko": "device-aspect-ratio, device-height, device-width 미디어 기능은 화면을 표시하는 출력 기기의 물리적 특성을 나타냅니다."
+  },
+  "devicepixelratio": {
+    "source": "The window.devicePixelRatio property is the ratio of the size of one CSS pixel to the vertical size of one physical pixel on the current display device.",
+    "ko": "window.devicePixelRatio 속성은 현재 디스플레이에서 CSS 픽셀 하나의 크기를 물리 픽셀 하나의 세로 크기로 나눈 비율입니다."
+  },
+  "dfn": {
+    "source": "The <dfn> element marks a term to be defined, styling text as italic by default.",
+    "ko": "<dfn> 요소는 정의하려는 용어를 표시하며, 기본적으로 텍스트를 이탤릭체로 표시합니다."
+  },
+  "dialog": {
+    "source": "The <dialog> HTML element represents a modal or non-modal dialog box, such as a confirmation prompt or a subwindow used to enter data.",
+    "ko": "<dialog> HTML 요소는 확인 메시지나 데이터 입력용 하위 창 같은 모달 또는 비모달 대화상자를 나타냅니다."
+  },
+  "dialog-closedby": {
+    "source": "The closedby HTML attribute for <dialog> sets which user actions close a dialog. For example, closedby=\"any\" allows the dialog to be closed by clicking outside of it.",
+    "ko": "<dialog>의 closedby HTML 속성은 대화상자를 닫는 사용자 동작을 지정합니다. 예를 들어 closedby=\"any\"를 지정하면 대화상자 바깥을 클릭해 닫을 수 있습니다."
+  },
+  "digital-credentials": {
+    "source": "The digital credentials API issues and requests digital credentials, such as driver's licenses or ID cards, with the browser or operating system. Digital credentials extend the navigator.credentials credential management API.",
+    "ko": "디지털 자격 증명 API는 브라우저나 운영체제를 통해 운전면허증이나 신분증 같은 디지털 자격 증명을 발급하고 요청합니다. 이 기능은 자격 증명 관리 API인 navigator.credentials를 확장합니다."
+  },
+  "digital-goods": {
+    "source": "The window.getDigitalGoodsService API connects to stores or billing services for in-app products and subscriptions.",
+    "ko": "window.getDigitalGoodsService API는 앱 내 상품과 구독을 처리하는 스토어나 결제 서비스에 연결합니다."
+  },
+  "dir": {
+    "source": "The dir global HTML attribute sets an element's text direction to left to right (ltr), right to left (rtl), or based on the content (auto). Elements generally inherit their parent's direction when the attribute is omitted.",
+    "ko": "dir HTML 전역 속성은 요소의 텍스트 방향을 왼쪽에서 오른쪽(ltr), 오른쪽에서 왼쪽(rtl) 또는 콘텐츠에 따른 방향(auto)으로 지정합니다. 생략하면 요소는 일반적으로 부모 요소의 방향을 상속합니다."
+  },
+  "dir-pseudo": {
+    "source": "The :dir() CSS functional pseudo-class matches elements by text direction, either right to left (rtl) or left to right (ltr).",
+    "ko": ":dir() CSS 함수형 의사 클래스는 텍스트 방향이 오른쪽에서 왼쪽(rtl)인지 왼쪽에서 오른쪽(ltr)인지에 따라 요소를 선택합니다."
+  },
+  "dirname": {
+    "source": "The dirname attribute of <textarea> and <input> HTML elements includes the field's writing direction as form data on submission.",
+    "ko": "<textarea>와 <input> HTML 요소의 dirname 속성은 폼을 제출할 때 입력 필드의 글자 진행 방향을 폼 데이터에 포함합니다."
+  },
+  "display": {
+    "source": "The display CSS property sets the display behavior of an element's box within its layout and sets the layout behavior for its child elements.",
+    "ko": "display CSS 속성은 요소의 상자가 레이아웃에서 표시되는 방식과 자식 요소가 배치되는 방식을 지정합니다."
+  },
+  "display-animation": {
+    "source": "You can animate elements between display: none and any other display value or animate between content-visibility: hidden and any other content-visibility value. This also applies to transitions.",
+    "ko": "display: none과 다른 display 값 사이 또는 content-visibility: hidden과 다른 content-visibility 값 사이의 변경에 애니메이션을 적용할 수 있습니다. CSS 전환에도 적용됩니다."
+  },
+  "display-contents": {
+    "source": "The display: contents CSS declaration sets an element to display only its contents, not itself.",
+    "ko": "display: contents CSS 선언은 요소 자체의 상자 없이 그 콘텐츠만 표시합니다."
+  },
+  "display-flow-root": {
+    "source": "The display: flow-root CSS declaration sets an element as the root element of a new flow layout for its children, preventing margin collapse with sibling elements.",
+    "ko": "display: flow-root CSS 선언은 요소를 자식 요소를 위한 새 흐름 레이아웃의 루트로 만들어 형제 요소와 마진이 상쇄되는 것을 막습니다."
+  },
+  "display-list-item": {
+    "source": "The display: list-item CSS declaration renders an element with the box layout of a <li> HTML element.",
+    "ko": "display: list-item CSS 선언은 <li> HTML 요소와 같은 상자 레이아웃으로 요소를 렌더링합니다."
+  },
+  "display-mode": {
+    "source": "The display-mode CSS media query sets styles based on whether the web page is in an ordinary browser tab mode or another mode, such as fullscreen, standalone, or minimal-ui.",
+    "ko": "display-mode CSS 미디어 쿼리는 웹 페이지가 일반 브라우저 탭에서 표시되는지, fullscreen, standalone, minimal-ui 같은 다른 모드에서 표시되는지에 따라 스타일을 적용합니다."
+  },
+  "display-ruby": {
+    "source": "The display: ruby CSS declaration renders an element with the box layout of a <ruby> HTML element. Child elements may use equivalents to <ruby> internal elements such as display: ruby-base for <rb>.",
+    "ko": "display: ruby CSS 선언은 <ruby> HTML 요소와 같은 상자 레이아웃으로 요소를 렌더링합니다. 자식 요소에는 <rb>에 해당하는 display: ruby-base처럼 <ruby>의 내부 요소에 대응하는 값을 사용할 수 있습니다."
+  },
+  "display-state": {
+    "source": "A display-state media query sets styles based on whether the window is normal, minimized, maximized, or fullscreen.",
+    "ko": "display-state 미디어 쿼리는 창이 일반 상태, 최소화, 최대화 또는 전체 화면 중 어떤 상태인지에 따라 스타일을 적용합니다."
+  },
+  "display-table": {
+    "source": "The display: table CSS declaration renders an element with the box layout of a <table> HTML element. Child elements may use equivalents to <table> internal elements such as display: table-row for <tr>.",
+    "ko": "display: table CSS 선언은 <table> HTML 요소와 같은 상자 레이아웃으로 요소를 렌더링합니다. 자식 요소에는 <tr>에 해당하는 display: table-row처럼 <table>의 내부 요소에 대응하는 값을 사용할 수 있습니다."
+  },
+  "div": {
+    "source": "The <div> HTML element is the generic container for content.",
+    "ko": "<div> HTML 요소는 콘텐츠를 담는 범용 컨테이너입니다."
+  },
+  "document-caretpositionfrompoint": {
+    "source": "The document.caretPositionFromPoint() method finds an insertion point, represented by a DOM node and an offset within that node, for given coordinates in the viewport.",
+    "ko": "document.caretPositionFromPoint() 메서드는 지정한 뷰포트 좌표의 삽입 위치를 찾습니다. 삽입 위치는 DOM 노드와 해당 노드 내의 오프셋으로 표현합니다."
+  },
+  "document-colors": {
+    "source": "A document's bgColor, fgColor, alinkColor, linkColor, and vlinkColor properties get and set the background, foreground, active link, link, and visited link colors of that document.",
+    "ko": "문서의 bgColor, fgColor, alinkColor, linkColor, vlinkColor 속성은 각각 문서의 배경색, 전경색, 활성 링크 색상, 링크 색상, 방문한 링크 색상을 읽고 설정합니다."
+  },
+  "document-isolation-policy": {
+    "source": "The Document-Isolation-Policy HTTP response header makes a document cross-origin isolated, giving it access to APIs such as SharedArrayBuffer, without requiring the document or those it embeds to send Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy headers.",
+    "ko": "Document-Isolation-Policy HTTP 응답 헤더는 문서를 교차 출처 격리 상태로 만들어 SharedArrayBuffer 같은 API를 사용할 수 있게 합니다. 문서나 문서에 포함된 리소스가 Cross-Origin-Opener-Policy 또는 Cross-Origin-Embedder-Policy 헤더를 보낼 필요가 없습니다."
+  },
+  "document-modelcontext": {
+    "source": "The document.modelContext API registers page actions that can be called by in-browser AI agents or browser extensions. Also known as WebMCP.",
+    "ko": "document.modelContext API는 브라우저 내 AI 에이전트나 브라우저 확장 프로그램이 호출할 수 있는 페이지 작업을 등록합니다. WebMCP라고도 합니다."
   }
 }
