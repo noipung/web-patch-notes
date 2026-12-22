@@ -2,47 +2,52 @@ const $=s=>document.querySelector(s)
 const {data,date}=snapshot, ids=Object.keys(data)
 const icon=(path,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
 const arrow=icon('M5 12h14m-6-6 6 6-6 6')
-function diagram(id){
- const rect=(x,y,w,h,fill='none',rest='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" ${rest}/>`
- const drawings={
- anchor:rect(33,48,64,28,'var(--paper)')+rect(88,16,80,34,'currentColor')+'<path d="M98 27h60m-60 10h32" stroke="white" stroke-width="3"/><path d="M65 48V32h22" stroke-dasharray="3 3"/><circle cx="65" cy="48" r="4" fill="currentColor"/><path d="M48 62h34" stroke-width="3"/>',
- balance:[102,138,118,132].map((w,i)=>rect(100-w/2,16+i*17,w,8,i===0||i===3?'currentColor':'currentColor', 'opacity="'+[1,.75,.55,.35][i]+'" stroke="none"')).join('')+'<path d="M100 7v76" stroke-dasharray="2 4"/>',
- sibling:[0,1,2,3].map(i=>rect(20+i*42,28,33,35,i===2?'currentColor':'var(--paper)')+`<text x="${36+i*42}" y="51" text-anchor="middle" font-family="monospace" stroke="none" fill="${i===2?'white':'currentColor'}">${i+1}</text>`).join(''),
- has:rect(34,12,132,66,'var(--paper)')+rect(49,28,34,34,'currentColor')+rect(92,28,58,34,'none','stroke-dasharray="4 4"'),
- nesting:rect(24,10,152,70)+rect(42,21,116,48,'var(--paper)')+rect(60,32,80,26,'currentColor')}
- return `<div class="diagram ${id}"><svg viewBox="0 0 200 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${drawings[id]}</svg></div>`
-}
 const labels={low:'Newly available',high:'Widely available',browser:'브라우저 지원'}
 const badge=t=>`<span class="badge ${t}">${t==='browser'?icon('M3 4h18v16H3zM3 9h18',15):`<svg width="19" height="13" viewBox="0 0 22 14" fill="none" stroke-width="3" stroke="currentColor"><path d="m1 8 5 5 10-11 5 5" opacity=".4"/><path d="m1 7 5-5 10 11 5-6"/></svg>`}${labels[t]}</span>`
 const link=(id,body,cls='')=>`<a class="${cls}" href="#/features/${id}">${body}</a>`
-const all=ids.flatMap(id=>data[id].events.map(([d,msg,url,t])=>({id,d,msg,url,t}))).sort((a,b)=>b.d.localeCompare(a.d))
-const current=id=>all.find(e=>e.id===id&&e.t!=='browser')
+const plan={has:[0,1,2],nesting:[0,null,1],balance:[null,0,null],sibling:[0,1,2],anchor:[0,1,2]}
+const categories={all:'전체',plan:'제안과 논의',spec:'표준화',browser:'브라우저 구현',baseline:'Baseline'}
+function news(id,[d,msg,url,t],index){
+ let group='browser',node=0
+ if(t==='low'||t==='high'){
+  group='baseline'
+  node=t==='low'?1:2
+ }else if(t==='browser')node=msg.includes('부분 지원')?2:3
+ else if(url.startsWith('https://www.w3.org/TR/')){
+  group='spec'
+  node=1
+ }else if(plan[id].includes(index)){
+  group='plan'
+  node=plan[id].indexOf(index)
+ }
+ return {id,d,msg,url,t,group,node}
+}
+const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map((row,i)=>news(id,row,i)))
+ .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
+const current=id=>all.find(e=>e.id===id&&e.group==='baseline')
 const tabs=(choices,active)=>`<div class="tabs">${Object.entries(choices).map(([key,label])=>`<button data-tab="${key}" aria-pressed="${active===key}">${label}</button>`).join('')}</div>`
 const select=(choices,val)=>`<label>${icon('M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',17)}<select aria-label="연도 선택">${choices.map(v=>`<option ${val===v?'selected':''}>${v}</option>`).join('')}</select>${icon('m6 9 6 6 6-6',15)}</label>`
 let filter='all',year='전체 연도',stage='all'
 function feed(){
- const rows=new Map()
- for(const e of all){
-  if(year!=='전체 연도'&&!year.startsWith(e.d.slice(0,4)))continue
-  if(filter!=='all'&&e.t!==filter)continue
-  const k=e.id+e.d
-  if(!rows.has(k)||e.t!=='browser')rows.set(k,e)
+ const days=new Map()
+ for(const event of all){
+  if(year!=='전체 연도'&&!year.startsWith(event.d.slice(0,4)))continue
+  if(filter!=='all'&&event.group!==filter)continue
+  if(!days.has(event.d))days.set(event.d,[])
+  days.get(event.d).push(event)
  }
- let last='',html=''
- for(const {id,d,t,msg} of rows.values()){
-  const {name,description}=data[id],month=d.slice(0,7)
-  const browser=all.find(e=>e.id===id&&e.d===d&&e.t==='browser')
-  const detail=t==='browser'?msg+'.':t==='high'?'주요 브라우저가 모두 지원한 지 30개월이 지났어요.':(browser?browser.msg.split('에서')[0]+'의 지원으로 ':'')+'주요 브라우저에서 모두 사용할 수 있어요.'
-  if(month!==last)html+=(last?'</div></section>':'')+`<section class="month"><h2>${month.slice(0,4)}년 ${+month.slice(5)}월</h2><div>`
-  last=month
-  html+=link(id,`<div class="copy"><div class="meta">${badge(t)}<time>${d.replaceAll('-','. ')}</time></div><h3>${name}</h3><p>${description}</p><small>${detail}</small></div>${diagram(id)}${arrow}`,'card')
- }
- return `<h1>CSS 패치노트</h1><div class="filters">${tabs({all:'전체',low:'Newly available',high:'Widely available',browser:'브라우저 지원'},filter)}${select(['전체 연도',...new Set(all.map(e=>e.d.slice(0,4)+'년'))],year)}</div><div class="rail">${html?html+'</div></section>':'<p class="empty">해당 기간에 변경 기록이 없어요. <button data-reset>필터 초기화</button></p>'}</div>`
+ const html=Array.from(days,([d,rows])=>`<section class="day">
+ <h2><time datetime="${d}">${d.replaceAll('-','. ')}</time></h2>
+ <div>${rows.map(({id,msg,group,node})=>link(id,`
+  <span class="tag ${group} n${node}">${icon(milestones[group][node],15)}${stages[group][node][0]}</span>
+  <span class="headline"><b>${data[id].name}</b><span>${msg}</span></span>${arrow}`,'update')).join('')}</div>
+ </section>`).join('')
+ return `<h1>CSS 패치노트</h1><div class="filters">${tabs(categories,filter)}${select(['전체 연도',...new Set(all.map(e=>e.d.slice(0,4)+'년'))],year)}</div><div class="feed">${html||'<p class="empty">해당 기간에 변경 기록이 없어요. <button data-reset>필터 초기화</button></p>'}</div>`
 }
 const ext=(url,label)=>`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
 function timeline(id,selection='all'){
- const f=data[id]
- return '<ol>'+[...f.history,...f.events].sort((a,b)=>b[0].localeCompare(a[0])).filter(e=>selection==='all'||(selection==='spec'?!e[3]:selection==='browser'?e[3]==='browser':['low','high'].includes(e[3]))).map(([d,msg,url])=>`<li><time>${d}</time>${ext(url,msg)}</li>`).join('')+'</ol>'
+ const rows=all.filter(e=>e.id===id&&(selection==='all'||selection===e.group))
+ return '<ol>'+rows.map(({d,msg,url})=>`<li><time>${d}</time>${ext(url,msg)}</li>`).join('')+'</ol>'
 }
 const stages={
  plan:[['선행 논의','같은 문제를 다룬 이른 기록입니다.'],['구체안 논의','구체적인 문법이나 동작을 제안하고 검토합니다.'],['CSSWG 의결','CSS 작업반이 문법을 채택하거나 초안 작업에 합의합니다.']],
@@ -64,7 +69,6 @@ function widelyDate(start){
 }
 function feature(id){
  const f=data[id], {history,events}=f
- const plan={has:[0,1,2],nesting:[0,null,1],balance:[null,0,null],sibling:[0,1,2],anchor:[0,1,2]}
  const draft=history.find(e=>e[2].startsWith('https://www.w3.org/TR/'))
  const low=events.find(e=>e[3]==='low'), high=events.find(e=>e[3]==='high')
  function track(label,type,records=[],current=-1){
@@ -102,7 +106,7 @@ function feature(id){
  <tbody>${f.support.map(([b,v,w])=>`<tr><th>${b}</th><td>${v}+</td><td>${w}%</td></tr>`).join('')}</tbody></table><p>${scope}</p></section>
  <section><h2>Chrome 일일 사용 지표</h2><strong>${f.usage}%</strong>
  <p>Chrome 관측값 · ${date} 수집</p><div>${ext(f.spec,'CSS 명세')}　${ext(f.url,'WebStatus')}</div></section></div>
- <div class="heading"><h2>변경 이력</h2>${tabs({all:'전체',spec:'논의와 개발',browser:'브라우저',baseline:'Baseline'},stage)}</div><div id="log">${timeline(id,stage)}</div></section>`
+ <div class="heading"><h2>변경 이력</h2>${tabs(categories,stage)}</div><div id="log">${timeline(id,stage)}</div></section>`
 }
 $('main').addEventListener('click',e=>{
  const point=e.target.closest('.point')
@@ -131,7 +135,7 @@ function render(){
  $('nav').innerHTML=`<a href="#/" class="primary ${!page?'selected':''}">${icon('M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4',18)}Patch Notes</a>
  <a href="#/features" class="primary ${id?'active':''}">${icon('m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',18)}Features</a>
  ${group('low')}${group('high')}<a href="#/about" class="about">데이터 출처 및 기준 ↗</a>`
- $('main').innerHTML=id?feature(id):page==='about'?`<article><h1>데이터 출처 및 기준</h1><p>${date}에 수집한 CSS 기능 5개의 기록입니다. 실시간 데이터는 아닙니다.</p><h2>지원과 Baseline</h2><p>${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}의 브라우저 버전 출시일을 사용합니다. ${ext('https://github.com/web-platform-dx/web-features','web-features')}의 기능 그룹과 개별 문법의 지원일은 다를 수 있습니다. 같은 날의 공통 지원과 출시는 전체 목록에서 묶었습니다.</p><h2>발전 과정</h2><p>W3C 발행본과 CSSWG 이슈, 회의록, ChromeStatus를 대조했습니다. 초기 기록은 확인한 선행 논의이며 최초 제안일을 보장하지 않습니다. 각 이력에서 원문을 열 수 있습니다.</p></article>`:feed()
+ $('main').innerHTML=id?feature(id):page==='about'?`<article><h1>데이터 출처 및 기준</h1><p>${date}에 수집한 CSS 기능 5개의 기록입니다. 실시간 데이터는 아닙니다.</p><h2>지원과 Baseline</h2><p>${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}의 브라우저 버전 출시일을 사용합니다. ${ext('https://github.com/web-platform-dx/web-features','web-features')}의 기능 그룹과 개별 문법의 지원일은 다를 수 있습니다. 패치노트는 날짜가 확인된 기록을 최신순으로 보여줍니다. 같은 날의 소식도 각각 표시하며 예상일은 제외합니다.</p><h2>발전 과정</h2><p>W3C 발행본과 CSSWG 이슈, 회의록, ChromeStatus를 대조했습니다. 초기 기록은 확인한 선행 논의이며 최초 제안일을 보장하지 않습니다. 각 이력에서 원문을 열 수 있습니다.</p></article>`:feed()
  document.title=$('h1').textContent+' | CSS Patch Notes'
 }
 $('main').onclick=e=>{

@@ -4,7 +4,7 @@
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 "Pretendard","Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
 a,button,select,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 button,select{border:0;background:none;cursor:pointer;padding:0}
-.brand,.tools,.filters,.tabs,.meta,.badge,label,.card,form,#matches a,#search{display:flex;align-items:center}
+.brand,.tools,.filters,.tabs,.badge,label,form,#matches a,#search{display:flex;align-items:center}
 .brand{gap:10px;font-size:21px;letter-spacing:-.05em;font-weight:750;white-space:nowrap}
 nav a:hover,.active,article a,button:hover,.empty button{color:var(--blue)}
 #search{background:var(--bg);border-radius:9px;border:1px solid var(--line);font-size:14px;color:var(--muted);gap:9px;padding:6px 10px}
@@ -22,29 +22,12 @@ label svg{position:absolute;pointer-events:none;left:12px}
 label svg:last-child{right:11px;left:auto}
 select{appearance:none;padding:8px 34px 8px 38px;width:139px}
 option{background:var(--paper)}
-.rail{padding-top:29px;min-height:42vh}
-.month{display:grid;grid-template-columns:177px 1fr}
-.month>div{border-left:1px solid #ced9f5;position:relative;padding:0 0 24px 34px}
-.month>div:before{content:'';position:absolute;left:-7px;top:26px;width:9px;height:9px;border:2px solid var(--bg);background:var(--blue);border-radius:50%;box-shadow:0 0 0 3px var(--soft)}
-.month:first-child>div:after{content:'';position:absolute;left:-1px;top:0;width:1px;height:22px;background:var(--bg)}
-.month h2{font-size:21px;padding-top:15px;letter-spacing:-.05em}
-.card,.journey,.stats section,dialog{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 7px #1b346006}
-.card{gap:24px;padding:24px 25px 24px 29px;transition:.18s}
-.card+.card{margin-top:16px}
-.card:hover{transform:translateY(-2px);box-shadow:0 7px 24px #183b8012;border-color:#98adff}
-.card>svg{color:var(--muted);flex-shrink:0}
-.copy{flex:1}
-.meta{gap:14px}
+.journey,.stats section,dialog{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 7px #1b346006}
 time,small{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .badge{gap:6px;color:var(--blue);background:var(--soft);padding:3px 9px;border-radius:6px;font-size:13px;letter-spacing:-.01em;font-weight:650;width:fit-content}
 .high{color:var(--green);background:var(--mint)}
 .badge.browser{background:var(--bg);color:var(--muted)}
 h3{font-size:23px;letter-spacing:-.04em;margin:10px 0 3px;line-height:1.35}
-.card p{font-size:15px;color:var(--ink)}
-.card small{display:block;margin-top:6px;letter-spacing:-.02em}
-.diagram{--color:var(--blue);color:var(--color);border-radius:11px;width:186px;height:114px;display:grid;place-items:center;background:radial-gradient(color-mix(in srgb,currentColor 20%,transparent) .8px,transparent .9px) center/11px 11px,color-mix(in srgb,currentColor 7%,var(--paper))}
-.diagram svg{width:94%;height:95%}
-.balance{--color:#119a83}.sibling{--color:#8957ed}.has{--color:#ec8144}.nesting{--color:#338ac4}
 h2{font-size:23px}
 article h2{margin:34px 0 14px}
 article p{margin:14px 0}
@@ -121,20 +104,11 @@ tbody tr{border-top:1px solid var(--line)}
 .track{padding:4px 0}.wrap{padding-top:16px}.feature>p{margin-bottom:10px}
 }
 @media(max-width:1150px){
-.month{grid-template-columns:135px 1fr}
-.month h2{font-size:18px}
-.month>div{padding-left:21px}
-.card{gap:12px;padding:20px}
-.card .diagram{width:132px;height:95px}
 .track{grid-template-columns:105px 1fr}
 }
 @media(max-width:1000px){
-.month{display:block}
-.month>div{padding:0 0 24px;border:none}
-.month>div:before,.month>div:after{display:none}
-.month h2{padding:0 0 12px}
 .stats{grid-template-columns:1fr}
-.card .diagram{display:none}
+
 }
 @media(max-width:800px){
 body{padding:0}
@@ -169,16 +143,34 @@ h1{font-size:25px}
 .feature>p{font-size:14px}
 .filters{display:block;position:relative}
 .filters label{margin:8px 0 0}.filters select{width:100%}
-.filters .tabs{display:grid;grid-template-columns:1fr 1fr}
+.filters .tabs{display:flex}
 .tabs button{flex-shrink:0}
-.rail{padding-top:20px}
-.card{padding:18px;display:block;position:relative}
-.card .diagram{display:none}
-.card>svg{position:absolute;top:21px;right:16px}
 h3,h2{font-size:20px}
-.card p{font-size:14px}
-.card small{font-size:12px}
-.meta{gap:8px}
 time,.badge{font-size:12px}
 li{gap:6px;flex-direction:column}
+}
+.feed{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.day{display:grid;grid-template-columns:134px minmax(0,1fr)}
+.day+.day,.update+.update{border-top:1px solid var(--line)}
+.day h2{padding:17px 0 0 20px;font-size:14px;line-height:22px}
+.day time{font-size:14px;color:var(--ink)}
+.update{display:grid;grid-template-columns:105px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:16px;line-height:1.5;font-size:14px}
+.update:hover,.update:focus-visible{background:var(--soft)}
+.update>svg{color:var(--muted);width:16px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:6px;width:fit-content;font-weight:600;font-size:12px;color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,var(--paper))}
+.dark .tag{color:color-mix(in srgb,var(--tone) 46%,white);background:color-mix(in srgb,var(--tone) 25%,var(--paper))}
+.headline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
+.headline b{font-size:15px}
+.headline span{color:var(--muted)}
+@media(max-width:1000px){
+.day{grid-template-columns:110px minmax(0,1fr)}
+.day h2{padding-left:12px}
+.update{padding:14px 8px;gap:5px}
+}
+@media(max-width:650px){
+.day{display:block}
+.day h2{padding:6px 12px;background:var(--bg)}
+.update{grid-template-columns:minmax(0,1fr) 18px;padding:12px}
+.update>svg{grid-column:2;grid-row:1/3}
+.headline{display:grid}
 }
