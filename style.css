@@ -16,7 +16,7 @@ p,small,time{color:var(--muted)}
 .tabs{gap:8px;flex-wrap:wrap}
 .tabs button,label{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 17px;font-size:14px;font-weight:600;letter-spacing:-.018em;color:var(--muted)}
 .tabs button:hover,label:hover{border-color:var(--blue);color:var(--blue)}
-.tabs [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
 label{position:relative;border-radius:9px;gap:9px;color:var(--ink);padding:0}
 label svg{position:absolute;pointer-events:none;left:12px}
 label svg:last-child{right:11px;left:auto}
@@ -188,12 +188,6 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .calendar .latest{width:46px}
 .filters b{font-size:13px;color:var(--muted)}
 
-.progress{display:grid;gap:4px;justify-items:center;width:90px;font-size:12px;color:var(--blue);font-weight:650}
-.progress span{display:flex;gap:3px}
-.progress i{background:currentColor;width:10px;height:6px;border-radius:2px}
-.progress .pending{background:var(--line)}
-.progress .uncertain{background:repeating-linear-gradient(120deg,var(--muted) 0 1px,transparent 1px 3px)}
-.reached{color:var(--green)}
 @media(max-width:1080px){
 .calendar{flex-wrap:wrap}
 .months{order:4;flex-basis:100%}
@@ -202,7 +196,6 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 @media(max-width:650px){
 .months{display:grid;grid-template-columns:repeat(6,1fr)}
 .filters b{display:block;margin-top:10px}
-.progress{width:77px}.progress i{width:8px}
 .calendar{gap:6px}
 }
 
@@ -220,9 +213,6 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .update b{font-weight:600;min-width:0}
 .update:hover,.expand:hover{background:var(--soft);color:var(--blue)}
 .update:hover{border-color:var(--blue)}
-.update .progress{width:auto}
-.progress span{gap:2px}
-.progress i{width:7px;height:6px}
 .evidence section+section{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 .release{font-size:12px;font-weight:600;padding:3px 7px;background:var(--bg);border-radius:6px;color:var(--muted)}
 .Chrome svg{color:var(--green)}.Safari svg{color:var(--blue)}.Firefox svg{color:#ec7620}
@@ -249,4 +239,24 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .shared{gap:4px}
 .shared time{font-size:11px}
 }
+
+
+.supportKey,.engine,.gauge{display:inline-flex;align-items:center}
+.supportKey{display:flex;flex-wrap:wrap;gap:6px 15px;margin:0 0 11px;color:var(--muted);font-size:12px}
+.keyNote{margin-left:auto}
+.engine.Chrome{--brand:#EAB308}
+.engine.Edge{--brand:#0D9488}
+.engine.Firefox{--brand:#F97316}
+.engine.Safari{--brand:#3478F6}
+.engine{gap:2px}
+.engine i{display:grid;place-items:center;width:10px;height:7px;border-radius:3px;background:var(--brand);font:700 10px/1 Arial;color:white}
+.supportKey i{margin-right:4px;border-radius:50%;width:8px;height:8px}
+.gauge{gap:4px}
+.engine .added{position:relative}
+.engine .added::after{content:"";position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.engine .pending,.engine .unknown{background:var(--line);color:var(--muted)}
+.engine .unknown{font-size:8px}
+@media(max-width:1050px){.keyNote{margin-left:0}}
+@media(max-width:600px){.supportKey{gap:5px 10px;font-size:11px}.keyNote{width:100%}.gauge{gap:3px}}
+
 

@@ -21,24 +21,47 @@ const tabs=(choices,active)=>`<div class="tabs">${Object.entries(choices).map(([
 const months=[...new Set(all.map(e=>e.d.slice(0,7)))]
 const years=[...new Set(months.map(m=>m.slice(0,4)))]
 let filter='all',stage='all',month=months[0]
-const environments=['Chrome','Firefox','Safari','Edge','Chrome Android','Firefox Android','Safari iOS']
+const supportStates={added:['','이번 달 추가'],existing:['✓','기존 지원'],pending:['−','미지원'],unknown:['?','날짜 미확인']}
+const environments=[
+ ['Chrome','Chrome','chrome_android','Android'],
+ ['Edge','edge'],
+ ['Firefox','Firefox','firefox_android','Android'],
+ ['Safari','Safari','safari_ios','iOS']
+]
 function progress(id,d){
  const f=data[id]
- const dates=new Map(f.misc.map(([b,,at])=>[b,at]))
- const starts=[...f.support.map(([name,v])=>v?f.events.find(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith(name+' '))?.[0]:null),
-  ...['edge','chrome_android','firefox_android','safari_ios'].map(k=>dates.has(k)?dates.get(k)||undefined:null)]
- const reached=f.low&&f.low<=d
- const pending=[],unknown=[]
- starts.forEach((at,i)=>{
-  if(reached)return
-  if(at===undefined)unknown.push(environments[i])
-  else if(!at||at>d)pending.push(environments[i])
+ const versions=new Map(f.misc.map(([key,v,at])=>[key,{v,at}]))
+ for(const [name,v] of f.support){
+  const release=f.events.find(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith(name+' '))
+  if(v)versions.set(name,{v,at:release?.[0]})
+ }
+ let left=0,uncertain=0
+ const notes=[]
+ function status(key,name){
+  const item=versions.get(key)
+  let state
+  if(!item||item.at>d){left++;state='pending'}
+  else if(!item.at){uncertain++;state='unknown'}
+  else state=item.at.slice(0,7)===d.slice(0,7)?'added':'existing'
+  notes.push(name+' '+supportStates[state][1]+(item&&state!=='pending'?' ('+item.v+')':''))
+  return state
+ }
+ const cells=environments.map(([name,desktop,mobile,os])=>{
+  const pc=status(desktop,name+' 데스크톱')
+  const phone=mobile?status(mobile,name+' '+os):pc
+  return {name,os,pc,phone}
  })
- const left=pending.length,uncertain=unknown.length
- const done=7-left-uncertain
- const info=[d+' 기준 · Baseline 대상 7개 환경',left?'남은 환경 · '+pending.join(', '):'',uncertain?'날짜 미확인 · '+unknown.join(', '):'',!left&&!uncertain&&!reached?'지원 기록은 모두 있지만 공식 Baseline 미도달':''].filter(Boolean).join(' / ')
- const text=reached?'Newly 도달':uncertain?left+'–'+(left+uncertain)+'곳 남음':left?left+'곳 남음':'Limited'
- return {left,uncertain,reached,info,html:`<span class="progress ${reached?'reached':''}" title="${info}" aria-label="${text}. ${info}"><span aria-hidden="true">${'<i></i>'.repeat(done)}${'<i class="uncertain"></i>'.repeat(uncertain)}${'<i class="pending"></i>'.repeat(left)}</span></span>`}
+ return {left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
+}
+function bars({cells,info}){
+ const html=cells.map(({name,os,pc,phone})=>{
+  const bar=(state,label)=>`<i class="${state}" title="${name} ${label} · ${supportStates[state][1]}">${state==='unknown'?'?':''}</i>`
+  return `<span class="engine ${name}">${bar(pc,'데스크톱')}${os?bar(phone,os):''}</span>`
+ }).join('')
+ return `<span class="gauge" role="img" aria-label="${info}">${html}</span>`
+}
+function legend(){
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="keyNote">아래 점(•) 이번 달 추가　회색 미지원</span></div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -93,11 +116,11 @@ function bundles(rows){
 function updateGroup({e,chips,items}){
  const tag=e.group==='browser'&&e.node===3?'':`<span class="tag ${e.group} n${e.node}">${icon(milestones[e.group][e.node],15)}${stages[e.group][e.node][0]}</span>`
  const day=+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
- const features=items.map(({id,progress})=>link(id,`<b>${data[id].name}</b>${progress?.html||''}`,'update')).join('')
+ const features='<div class="featureLinks">'+items.map(({id,progress})=>link(id,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update')).join('')+'</div>'
  const evidence=items.map(({id,events,progress})=>`<section><b>${data[id].name}</b>${progress?'<p>'+progress.info+'</p>':''}
  ${events.map(x=>`<p><time>${x.d}</time> ${ext(x.url,x.msg)}</p>`).join('')}</section>`).join('')
  return `<div class="entry"><div class="bundle"><div class="shared">${tag}${chips.join('')}<time datetime="${e.d}">${day}</time></div>
- <div class="featureLinks">${features}</div></div>
+ ${features}</div>
  <button class="expand" aria-label="${day} ${data[items[0].id].name} 등 ${items.length}건 변경 근거" aria-expanded="false">${icon('m6 9 6 6 6-6',16)}</button>
  <div class="evidence" hidden>${evidence}</div></div>`
 }
@@ -105,7 +128,7 @@ function feed(){
  const rows=monthlyRows()
  const html=sections.map((label,i)=>{
   const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2><div class="feed">${bundles(items).map(updateGroup).join('')}</div></section>`:''
+  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${bundles(items).map(updateGroup).join('')}</div></section>`:''
  }).join('')
  return `<h1>CSS 패치노트</h1>${calendar()}<div class="filters">${tabs(categories,filter)}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
@@ -293,3 +316,4 @@ theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 onhashchange=()=>{stage='all';toggleMenu(false);render();scrollTo(0,0)}
 render()
+
