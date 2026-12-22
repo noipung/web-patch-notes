@@ -64,15 +64,55 @@ function detail(id){
  <h2>변경 이력</h2>${tabs({all:'전체',spec:'논의와 개발',browser:'브라우저',baseline:'Baseline'},stage)}${timeline(id,stage)}
  <p>${ext(f.spec,'명세')}　${ext(f.url,'WebStatus 데이터')}　<a href="#/process/${id}">발전 과정 보기 →</a></p></article>`
 }
-const step=(a,b)=>`<div class="step"><b>${a}</b><p>${b}</p></div>`
-function processPage(id){
- return title('CSS 발전 과정','아이디어가 브라우저에 도입되고 널리 쓰이기까지의 과정을 살펴보세요.')+tabs({all:'전체 과정',...Object.fromEntries(ids.map(i=>[i,data[i].name]))},id||'all')+(id?`<article>${link(id,data[id].name+' 상세 보기 →')}${timeline(id)}</article>`:`
- <div class="flow">${step('기능 제안과 CSSWG 논의','개발자가 문제와 해결책을 제안하면 CSS 작업반이 문법과 동작을 논의합니다.')}
- <div class="lanes"><div><h3>표준화</h3>${step('편집 초안 · ED','편집자가 합의 내용을 반영하고 실험 결과에 따라 문서를 고칩니다.')}${step('작업 초안 · WD','모듈 단위로 공개해 검토를 받습니다. 이때도 출시할 수 있습니다.')}${step('후보 권고안 · CR → 권고안 · REC','구현과 테스트로 검증하고 검토를 거쳐 공식 표준으로 채택합니다.')}</div>
- <div><h3>브라우저 구현</h3>${step('실험적 구현','브라우저마다 독립적으로 개발하고 플래그 등으로 시험합니다.')}${step('테스트와 피드백','WPT로 동작 차이를 확인하고 명세와 구현에 반영합니다.')}${step('정식 출시와 지원 확대','브라우저가 차례로 기본 지원을 시작하고 실제 사용이 늘어날 수 있습니다.')}</div></div>
- <p>표준화와 구현은 동시에 진행됩니다. Baseline은 브라우저 지원을 기준으로 합니다.</p>
- ${step(badge('low'),'Baseline 대상 브라우저 모두에서 지원합니다.')}${step(badge('high'),'공통 지원 시점에서 30개월이 지났습니다. 실제 사용률은 별도로 측정합니다.')}<a href="#/features">지원 단계별 기능 보기 →</a></div>`)
+const stages={
+ plan:[['선행 논의','같은 문제를 다룬 이른 기록입니다.'],['구체안 논의','구체적인 문법이나 동작을 제안하고 검토합니다.'],['CSSWG 의결','CSS 작업반이 문법을 채택하거나 초안 작업에 합의합니다.']],
+ spec:[['ED','Editor’s Draft · 편집자가 수시로 갱신하는 초안입니다.'],['WD','Working Draft · W3C가 공개한 작업 초안입니다. 날짜는 조사한 발행본에서 문법을 확인한 시점입니다.'],['CR','Candidate Recommendation · 구현과 테스트로 명세를 검증하는 후보 권고안입니다.'],['REC','Recommendation · W3C가 공식 표준으로 채택한 권고안입니다.']],
+ baseline:[['Limited','Limited availability · Baseline 대상 브라우저 중 지원하지 않는 곳이 있습니다.'],['Newly','Newly available · 대상 브라우저 모두에서 사용할 수 있습니다.'],['Widely','Widely available · 공통 지원 후 30개월이 지났습니다.']],
+ browser:[['개발 등록','브라우저 개발 기록이 등록된 날입니다. 실제 구현 시작일과 다를 수 있습니다.'],['실험 지원','플래그 등의 설정으로 시험하는 단계입니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','대표 문법을 기본 설정에서 지원하는 버전의 출시일입니다.']]
 }
+function processPage(id){
+ const f=data[id], history=f?.history||[], events=f?.events||[]
+ const plan={has:[0,1,2],nesting:[0,null,1],balance:[null,0,null],sibling:[0,1,2],anchor:[0,1,2]}
+ const draft=history.find(e=>e[2].startsWith('https://www.w3.org/TR/'))
+ const low=events.find(e=>e[3]==='low'), high=events.find(e=>e[3]==='high')
+ function track(label,type,records=[],current=-1){
+  const nodes=stages[type].map(([name,hint],i)=>{
+   const record=records[i], reached=type!=='browser'&&current>=i&&current>=0
+   const status=record?.[0]||(reached?'날짜 미확인':current>=0&&type!=='browser'?'미도달':'기록 미확인')
+   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):f?status:''
+   return `<button class="point ${!f?'sample':i===current?'now':record||reached?'done':''}" aria-expanded="false"><i></i><b>${name}</b>${f?'<small>'+status+'</small>':''}</button><template><b>${label} · ${name}</b><p>${hint}</p>${note}</template>`
+  }).join('')
+  return `<div class="track"><h3>${label}</h3><div class="points">${nodes}</div><div class="explain" hidden></div></div>`
+ }
+ const browsers=['Chrome','Firefox','Safari'].map(b=>{
+  const list=events.filter(e=>e[3]==='browser'&&e[1].startsWith(b+' ')&&!e[1].includes('anchor-valid'))
+  const release=list.find(e=>!e[1].includes('부분'))
+  const dev=b==='Chrome'?history.find(e=>e[1].includes('ChromeStatus')&&!e[1].includes('Relaxed')):null
+  return track(b,'browser',[dev,null,list.find(e=>e[1].includes('부분')),release],release?3:-1)
+ }).join('')
+ return title('CSS 발전 과정','표준화와 브라우저 구현은 동시에 진행될 수 있어요. 단계를 눌러 자세히 살펴보세요.')+
+ tabs({all:'전체 과정',...Object.fromEntries(ids.map(i=>[i,data[i].name]))},id||'all')+
+ `<section class="journey">
+ <div class="journeyTitle"><h2>${f?f.name:'단계별 안내'}</h2>${f?link(id,'전체 이력 보기 →'):''}</div>
+ <p>${f?'수집 기준 '+date+' · 날짜는 확인된 기록을 표시합니다.':'기능을 선택하면 단계별 기록과 출처를 볼 수 있습니다.'} 간격은 기간과 무관합니다.</p>
+ ${track('제안과 논의','plan',id?plan[id].map(i=>history[i]):[])}
+ ${track('표준화','spec',[null,draft],draft?1:-1)}
+ ${track('Baseline','baseline',[null,low,high],high?2:low?1:-1)}
+ <details class="implement"><summary>브라우저 구현 <span>${id==='anchor'?'anchor-name 기준 · ':''}Chrome · Firefox · Safari</span></summary>
+ ${browsers}</details></section>
+ <p class="footnote">표준화는 명세 모듈을, Baseline은 기능 그룹을 기준으로 표시합니다. ${id==='anchor'?'Anchor Positioning 그룹에는 anchor-name 이후에 지원된 문법도 포함됩니다. ':''}실제 사용률과 테스트 점수는 ${id?link(id,'기능 상세'):'각 기능의 상세 페이지'}에서 확인할 수 있습니다.</p>`
+}
+$('main').addEventListener('click',e=>{
+ const point=e.target.closest('.point')
+ if(!point)return
+ const track=point.closest('.track'), panel=track.querySelector('.explain')
+ const close=point.getAttribute('aria-expanded')==='true'
+ track.querySelectorAll('.point').forEach(b=>b.setAttribute('aria-expanded','false'))
+ point.setAttribute('aria-expanded',String(!close))
+ panel.hidden=close
+ panel.replaceChildren(point.nextElementSibling.content.cloneNode(true))
+})
+
 function render(){
  const [,page,id]=location.hash.split('/')
  const valid=ids.includes(id)?id:null
@@ -109,5 +149,7 @@ theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 onhashchange=()=>{stage='all';render();scrollTo(0,0)}
 render()
+
+
 
 

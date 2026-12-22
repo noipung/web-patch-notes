@@ -157,3 +157,33 @@ li{gap:6px;flex-direction:column}
 strong{font-size:21px}
 }
 
+.journey{margin:28px 0 14px;padding:28px 34px 0;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.journeyTitle,.implement summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.journey a,.footnote a{color:var(--blue);font-size:14px}
+.journey>p,.footnote{font-size:14px;margin:6px 0 20px}
+.track{border-top:1px solid var(--line);display:grid;grid-template-columns:175px 1fr;align-items:center;padding:20px 0;--accent:var(--blue)}
+.track h3,.implement summary{font-size:18px;font-weight:700;margin:0}
+.points{display:flex}
+.point{flex:1;display:grid;justify-items:center;gap:4px;font-size:15px;position:relative;padding:9px 0;min-width:0}
+.point i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);background:var(--paper);margin-bottom:5px;box-shadow:0 0 0 5px var(--paper);z-index:1}
+.point:not(:first-of-type):before{content:'';position:absolute;width:100%;right:50%;top:16px;border-top:2px dashed var(--line)}
+.point.done i,.point.now i,.point.sample i{border-color:var(--accent)}
+.point.done i{background:var(--accent)}
+.point.now i{background:var(--accent);outline:4px solid var(--soft);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--accent)}
+.point.now,.point[aria-expanded=true],.implement summary:hover{color:var(--accent,var(--blue))}
+.point.sample:before,.point.now:before,.point.done:before{border-top-style:solid;border-color:var(--accent)}
+.point:hover i,.point[aria-expanded=true] i{outline:4px solid var(--soft)}
+.explain{grid-column:1/-1;background:var(--bg);padding:15px 20px;border-radius:12px;margin-top:10px;font-size:14px}
+.explain p{margin:4px 0}
+.implement{margin:0;padding:0;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.implement summary{padding:24px 0;list-style:none}
+.implement summary:after{content:'';width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 4px}
+.implement[open] summary:after{transform:rotate(225deg)}
+.implement span{font-size:14px;font-weight:400;color:var(--muted);margin-right:auto}
+.implement .track{--accent:var(--green)}
+@media(max-width:800px){
+.journey{padding:18px 14px 0}.track{display:block;padding:14px 0}.track h3,.implement summary{font-size:16px}
+.point{font-size:13px}.point small{font-size:clamp(9px,2.6vw,13px);letter-spacing:-.04em}.points{margin:8px -6px 0}
+.journeyTitle h2{font-size:18px}.journeyTitle a{flex-shrink:0;font-size:12px}
+.implement summary{display:grid;grid-template-columns:1fr auto;gap:4px;padding:16px 0}.implement span{grid-row:2;font-size:12px}
+}
