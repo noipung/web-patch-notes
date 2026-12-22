@@ -1998,5 +1998,405 @@
   "image-set": {
     "source": "The image-set() CSS function provides a set of images at different resolutions or pixel densities, which the browser can pick from, depending on the device capabilities.",
     "ko": "image-set() CSS 함수는 해상도나 픽셀 밀도가 서로 다른 이미지 집합을 제공해 브라우저가 기기 성능에 맞는 이미지를 선택할 수 있게 합니다."
+  },
+  "imagebitmaprenderingcontext": {
+    "source": "The ImageBitmapRenderingContext API is the \"bitmaprenderer\" rendering context for the <canvas> element. It is commonly used to transfer frames from an OffscreenCanvas to a user-visible <canvas> element.",
+    "ko": "ImageBitmapRenderingContext API는 <canvas> 요소의 \"bitmaprenderer\" 렌더링 컨텍스트입니다. 주로 OffscreenCanvas에서 사용자에게 보이는 <canvas> 요소로 프레임을 전송하는 데 사용합니다."
+  },
+  "ime-mode": {
+    "source": "The ime-mode CSS property sets the state of the input method editor for text fields.",
+    "ko": "ime-mode CSS 속성은 텍스트 입력란의 입력기 상태를 설정합니다."
+  },
+  "img": {
+    "source": "The <img> element adds an image into the document.",
+    "ko": "<img> 요소는 문서에 이미지를 삽입합니다."
+  },
+  "import": {
+    "source": "The @import CSS at-rule loads styles from another stylesheet.",
+    "ko": "@import CSS 앳 규칙은 다른 스타일시트에서 스타일을 불러옵니다."
+  },
+  "import-assertions": {
+    "source": "Module import … assert { type: \"json\" } and import … assert { type: \"css\" } JavaScript statements load JSON and CSS data.",
+    "ko": "JavaScript 모듈의 import … assert { type: \"json\" } 문과 import … assert { type: \"css\" } 문은 JSON 및 CSS 데이터를 불러옵니다."
+  },
+  "import-defer": {
+    "source": "The import defer and import.defer() JavaScript statements import a module while deferring its evaluation until its first use.",
+    "ko": "JavaScript의 import defer 문과 import.defer() 문은 모듈을 가져오되 처음 사용할 때까지 평가를 미룹니다."
+  },
+  "import-maps": {
+    "source": "A <script type=\"importmap\"> HTML element provides an import map as a JSON string. An import map controls how the browser should resolve module specifiers when importing JavaScript modules.",
+    "ko": "<script type=\"importmap\"> HTML 요소는 가져오기 맵을 JSON 문자열로 제공합니다. 가져오기 맵은 JavaScript 모듈을 가져올 때 브라우저가 모듈 지정자를 해석하는 방식을 제어합니다."
+  },
+  "import-maps-multiple": {
+    "source": "Multiple <script type=\"importmap\"> HTML elements merge to produce the overall import map.",
+    "ko": "여러 <script type=\"importmap\"> HTML 요소를 합쳐 하나의 전체 가져오기 맵을 만듭니다."
+  },
+  "indeterminate": {
+    "source": "The :indeterminate CSS pseudo-class selects any form element whose state is indeterminate, such as checkboxes that have been set to an indeterminate state with JavaScript, or radio buttons which are members of a group in which all radio buttons are unchecked.",
+    "ko": ":indeterminate CSS 의사 클래스는 상태가 미정인 폼 요소를 선택합니다. JavaScript로 미정 상태를 설정한 체크박스나 그룹에서 어떤 항목도 선택되지 않은 라디오 버튼 등이 해당됩니다."
+  },
+  "indexeddb": {
+    "source": "The IndexedDB API is a local storage transactional object database.",
+    "ko": "IndexedDB API는 로컬에 데이터를 저장하는 트랜잭션 기반 객체 데이터베이스입니다."
+  },
+  "individual-transforms": {
+    "source": "The translate, rotate, and scale CSS properties apply single transformations independently, as opposed to applying multiple transformations with the transform CSS property.",
+    "ko": "translate, rotate, scale CSS 속성은 이동, 회전, 크기 조절을 각각 독립적으로 적용합니다. transform CSS 속성은 여러 변환을 한 번에 적용할 수 있습니다."
+  },
+  "inert": {
+    "source": "The inert HTML attribute marks an element and its descendants as non-interactive. Inert elements don't get focus or fire click events.",
+    "ko": "inert HTML 속성은 요소와 하위 요소를 상호작용할 수 없는 상태로 만듭니다. 이러한 요소는 포커스를 받거나 클릭 이벤트를 발생시키지 않습니다."
+  },
+  "inherit-value": {
+    "source": "The inherit keyword resets any CSS property to the computed value of that property from the parent element.",
+    "ko": "inherit 키워드는 CSS 속성 값을 부모 요소에서 계산된 같은 속성 값으로 설정합니다."
+  },
+  "initial-letter": {
+    "source": "The initial-letter CSS property sets the number of lines the first letter of an element occupies. You can use the property to make a raised capital or drop cap.",
+    "ko": "initial-letter CSS 속성은 요소의 첫 글자가 차지하는 줄 수를 지정합니다. 첫 글자를 본문 위로 키우거나 여러 줄에 걸쳐 내리는 데 사용할 수 있습니다."
+  },
+  "initial-value": {
+    "source": "The initial keyword resets any CSS property to its initial value as defined by the specification. For example, the initial value of the display property is inline, regardless of the element being styled. Not to be confused with revert, which resets to the user or browser default style.",
+    "ko": "initial 키워드는 CSS 속성을 명세에서 정의한 초깃값으로 되돌립니다. 예를 들어 요소의 종류와 관계없이 display의 초깃값은 inline이며, revert는 사용자나 브라우저의 기본 스타일을 복원합니다."
+  },
+  "ink": {
+    "source": "The navigator.ink API uses the system compositor to draw to a <canvas> element ahead of pointer events, reducing the delay between moving a stylus or cursor and a pen stroke appearing on screen.",
+    "ko": "navigator.ink API는 포인터 이벤트에 앞서 시스템 합성기로 <canvas> 요소에 획을 그려 스타일러스 또는 커서가 움직인 후 화면에 획이 나타날 때까지의 지연을 줄입니다."
+  },
+  "input": {
+    "source": "The <input type=\"text\"> HTML element allows the user to enter information into a form. By default, an <input> element is a text input.",
+    "ko": "<input type=\"text\"> HTML 요소는 사용자가 폼에 정보를 입력할 수 있는 텍스트 입력란입니다. <input>의 기본 유형은 텍스트 입력란입니다."
+  },
+  "input-button": {
+    "source": "The <input type=\"button\"> HTML element represents a button that triggers some action, such as submitting a form or opening a dialog, styled as a labeled rectangular box by default. Not to be confused with the <button> element, which contains HTML content.",
+    "ko": "<input type=\"button\"> HTML 요소는 폼 제출이나 대화상자 열기 같은 동작을 실행하는 버튼을 나타냅니다. 기본적으로 레이블이 있는 사각형으로 표시하며, <button> 요소는 내부에 HTML 콘텐츠를 담을 수 있습니다."
+  },
+  "input-checkbox": {
+    "source": "The <input type=\"checkbox\"> HTML element represents a tickable box with two states, checked and unchecked.",
+    "ko": "<input type=\"checkbox\"> HTML 요소는 선택과 선택 해제의 두 가지 상태를 가진 체크박스를 나타냅니다."
+  },
+  "input-color": {
+    "source": "The <input type=\"color\"> HTML element shows a color picker from which users can choose a color value.",
+    "ko": "<input type=\"color\"> HTML 요소는 사용자가 색상 값을 고를 수 있는 색상 선택기를 표시합니다."
+  },
+  "input-color-alpha": {
+    "source": "The ability to control the opacity of a color picked using <input type=\"color\"> and determine the colorspace of the selected color.",
+    "ko": "<input type=\"color\">에서 선택한 색의 불투명도를 조절하고 색 공간을 지정할 수 있습니다."
+  },
+  "input-date-time": {
+    "source": "The <input type=\"date\"> and <input type=\"time\"> HTML elements show date and time pickers.",
+    "ko": "<input type=\"date\">와 <input type=\"time\"> HTML 요소는 각각 날짜와 시간 선택기를 표시합니다."
+  },
+  "input-date-time-month": {
+    "source": "The <input type=\"month\"> HTML element shows a month picker.",
+    "ko": "<input type=\"month\"> HTML 요소는 월 선택기를 표시합니다."
+  },
+  "input-date-time-week": {
+    "source": "The <input type=\"week\"> HTML element shows a week picker.",
+    "ko": "<input type=\"week\"> HTML 요소는 주 선택기를 표시합니다."
+  },
+  "input-email-tel-url": {
+    "source": "The <input type=\"email\">, <input type=\"tel\">, and <input type=\"url\"> HTML elements represent email address, telephone number, and URL fields in a form.",
+    "ko": "<input type=\"email\">, <input type=\"tel\">, <input type=\"url\"> HTML 요소는 각각 폼의 이메일 주소, 전화번호, URL 입력란을 나타냅니다."
+  },
+  "input-event": {
+    "source": "The input event fires when a form control changes or an element with the contenteditable attribute changes.",
+    "ko": "input 이벤트는 폼 컨트롤이나 contenteditable 속성이 있는 요소의 내용이 변경될 때 발생합니다."
+  },
+  "input-file": {
+    "source": "The <input type=\"file\"> HTML element shows a file picker from which users can choose a file to upload with the form.",
+    "ko": "<input type=\"file\"> HTML 요소는 폼과 함께 업로드할 파일을 사용자가 선택할 수 있도록 파일 선택기를 표시합니다."
+  },
+  "input-file-multiple": {
+    "source": "The <input type=\"file\" multiple> HTML element shows a file picker from which users can choose one or more files to upload with a form.",
+    "ko": "<input type=\"file\" multiple> HTML 요소는 폼과 함께 업로드할 파일을 하나 이상 선택할 수 있도록 파일 선택기를 표시합니다."
+  },
+  "input-file-webkitdirectory": {
+    "source": "The <input type=\"file\" webkitdirectory> HTML element shows a file picker from which users can choose a folder to upload with the form.",
+    "ko": "<input type=\"file\" webkitdirectory> HTML 요소는 폼과 함께 업로드할 폴더를 선택할 수 있도록 파일 선택기를 표시합니다."
+  },
+  "input-hidden": {
+    "source": "The <input type=\"hidden\"> HTML element represents a form field that is not shown visually but is still included in the form submission.",
+    "ko": "<input type=\"hidden\"> HTML 요소는 화면에 표시되지 않지만 제출 데이터에 포함되는 폼 필드를 나타냅니다."
+  },
+  "input-image": {
+    "source": "The <input type=\"image\"> HTML element is an image that can be used to submit a form, like the <input type=\"submit\"> element.",
+    "ko": "<input type=\"image\"> HTML 요소는 <input type=\"submit\">처럼 폼을 제출할 수 있는 이미지를 표시합니다."
+  },
+  "input-number": {
+    "source": "The <input type=\"number\"> HTML element represents numeric input data.",
+    "ko": "<input type=\"number\"> HTML 요소는 숫자 입력란을 나타냅니다."
+  },
+  "input-password": {
+    "source": "The <input type=\"password\"> HTML element represents a field for users to enter a password. The password is hidden from view, typically replaced by dots or asterisks.",
+    "ko": "<input type=\"password\"> HTML 요소는 비밀번호 입력란을 나타냅니다. 입력한 비밀번호는 보통 점이나 별표로 대체해 화면에서 숨깁니다."
+  },
+  "input-radio": {
+    "source": "The <input type=\"radio\"> HTML element represents one button in a group such that only one can be chosen at a time.",
+    "ko": "<input type=\"radio\"> HTML 요소는 한 번에 하나만 선택할 수 있는 버튼 그룹의 개별 버튼을 나타냅니다."
+  },
+  "input-range": {
+    "source": "The <input type=\"range\"> element represents a slider for choosing an inexact value between a minimum and maximum value.",
+    "ko": "<input type=\"range\"> HTML 요소는 최솟값과 최댓값 사이에서 정밀한 입력 없이 값을 고르는 슬라이더를 나타냅니다."
+  },
+  "input-reset": {
+    "source": "The <input type=\"reset\"> HTML element represents a button that sets all form fields to their initial values.",
+    "ko": "<input type=\"reset\"> HTML 요소는 모든 폼 필드를 초깃값으로 되돌리는 버튼을 나타냅니다."
+  },
+  "input-selectors": {
+    "source": "The :checked, :disabled, and :enabled CSS pseudo-classes match form elements based on their state.",
+    "ko": ":checked, :disabled, :enabled CSS 의사 클래스는 폼 요소의 상태에 따라 일치하는 요소를 선택합니다."
+  },
+  "input-submit": {
+    "source": "The <input type=\"submit\"> HTML element represents a button that triggers an action on its associated <form>, such as sending the form data to a server.",
+    "ko": "<input type=\"submit\"> HTML 요소는 폼 데이터를 서버로 보내는 등 연결된 <form>의 동작을 실행하는 버튼을 나타냅니다."
+  },
+  "inputmode": {
+    "source": "The inputmode global HTML attribute gives a hint about what type of data is to be entered into an <input> element, such as text, numeric, or email, so the browser may help the user enter data using an adapted input mechanism, such as an on-screen virtual keyboard.",
+    "ko": "inputmode HTML 전역 속성은 <input> 요소에 들어갈 데이터가 텍스트, 숫자, 이메일 등 어떤 유형인지 알려 줍니다. 브라우저는 이에 맞는 화면 키보드 등으로 입력을 도울 수 있습니다."
+  },
+  "ins": {
+    "source": "The <ins> element represents a range of text that has been inserted into a document, styling text as underlined by default.",
+    "ko": "<ins> 요소는 문서에 삽입된 텍스트 범위를 나타내며, 기본적으로 밑줄을 그어 표시합니다."
+  },
+  "insertable-streams": {
+    "source": "The MediaStreamTrackProcessor and MediaStreamTrackGenerator APIs modify the contents of a media track for merging streams, applying real-time effects like funny hats, and content overlays.",
+    "ko": "MediaStreamTrackProcessor와 MediaStreamTrackGenerator API는 스트림을 합치거나 우스꽝스러운 모자 같은 실시간 효과 또는 콘텐츠 오버레이를 적용할 수 있도록 미디어 트랙의 내용을 수정합니다."
+  },
+  "install": {
+    "source": "The <install> HTML element represents a button that, upon activation, prompts the user to choose whether to install a progressive web app.",
+    "ko": "<install> HTML 요소는 활성화하면 프로그레시브 웹 앱을 설치할지 사용자에게 묻는 버튼을 나타냅니다."
+  },
+  "interaction": {
+    "source": "The pointer, any-pointer, hover, and any-hover CSS media queries set styles based on the presence of pointing devices and their ability to hover over elements. For example, most smartphones match the (hover: none) and (pointer: coarse) media query.",
+    "ko": "pointer, any-pointer, hover, any-hover CSS 미디어 쿼리는 포인팅 기기의 유무와 요소 위에 포인터를 올려 둘 수 있는지에 따라 스타일을 적용합니다. 예를 들어 대부분의 스마트폰은 (hover: none)과 (pointer: coarse)에 일치합니다."
+  },
+  "interaction-contentful-paint": {
+    "source": "An interaction-contentful-paint performance entry measures the duration of an interaction that causes one or more contentful paints. You can use it to measure LCP for soft navigations in single page apps.",
+    "ko": "interaction-contentful-paint 성능 항목은 콘텐츠가 그려지는 페인트를 한 번 이상 일으킨 상호작용의 지속 시간을 측정합니다. 단일 페이지 앱에서 문서를 다시 불러오지 않는 탐색의 LCP를 측정할 때 사용할 수 있습니다."
+  },
+  "interactivity": {
+    "source": "The interactivity: inert CSS declaration makes an element and its descendants inert, like when using the inert HTML attribute. Inert elements can't be focused or clicked, their text can't be selected or found using the browser's find-in-page feature.",
+    "ko": "interactivity: inert CSS 선언은 inert HTML 속성처럼 요소와 하위 요소를 상호작용할 수 없는 상태로 만듭니다. 해당 요소에 포커스를 주거나 클릭할 수 없으며, 그 안의 텍스트를 선택하거나 페이지 내 검색으로 찾을 수도 없습니다."
+  },
+  "interest-invokers": {
+    "source": "Interest invokers, registered by the interestfor HTML attribute, trigger events and actions on a target element when a user shows interest in the element, through behaviors such as hover, focus, or long-press. Pseudo-elements apply styles to sources and targets of interest.",
+    "ko": "interestfor HTML 속성으로 등록한 관심 트리거는 사용자가 포인터 올리기, 포커스, 길게 누르기 등으로 관심을 보일 때 대상 요소에서 이벤트와 동작을 실행합니다. 의사 요소로 관심을 감지하는 요소와 대상 요소에 스타일을 적용할 수 있습니다."
+  },
+  "interpolate-size": {
+    "source": "The interpolate-size CSS property sets whether animations and transitions interpolate between a numeric value and a keyword value, such as from a fixed length to auto or fit-content.",
+    "ko": "interpolate-size CSS 속성은 애니메이션과 전환에서 숫자 값과 키워드 값 사이를 보간할지 지정합니다. 예를 들어 고정 길이에서 auto나 fit-content로 바뀌는 경우에 사용할 수 있습니다."
+  },
+  "intersection-observer": {
+    "source": "The IntersectionObserver API asynchronously observes changes in the intersection of a target element with an ancestor element or with a top-level document's viewport.",
+    "ko": "IntersectionObserver API는 대상 요소가 조상 요소나 최상위 문서의 뷰포트와 교차하는 영역의 변화를 비동기적으로 관찰합니다."
+  },
+  "intersection-observer-v2": {
+    "source": "The trackVisibility parameter for the IntersectionObserver constructor enables tracking the visibility of an element, to detect if it may be obscured by other content or visual effects. Also known as IntersectionObserver v2.",
+    "ko": "IntersectionObserver 생성자의 trackVisibility 매개변수를 사용하면 다른 콘텐츠나 시각 효과에 요소가 가려졌는지 추적할 수 있습니다. IntersectionObserver v2라고도 합니다."
+  },
+  "intl": {
+    "source": "The Intl API provides language sensitive string comparison, number formatting, date and time formatting, and more.",
+    "ko": "Intl API는 언어에 맞는 문자열 비교, 숫자 서식 지정, 날짜 및 시간 서식 지정 등의 기능을 제공합니다."
+  },
+  "intl-display-names": {
+    "source": "The Intl.DisplayNames API provides localized names of language, region, script, and currency codes.",
+    "ko": "Intl.DisplayNames API는 언어, 지역, 문자 체계, 통화 코드에 대응하는 현지화된 이름을 제공합니다."
+  },
+  "intl-duration-format": {
+    "source": "The Intl.DurationFormat API creates a locale-aware formatter that turns an object representing a duration (such as days, hours, and minutes) into a string.",
+    "ko": "Intl.DurationFormat API는 일, 시간, 분 등 기간을 나타내는 객체를 로캘에 맞는 문자열로 바꾸는 포매터를 만듭니다."
+  },
+  "intl-list-format": {
+    "source": "The Intl.ListFormat API creates a locale-aware formatter that turns iterable objects into localized strings.",
+    "ko": "Intl.ListFormat API는 순회 가능 객체를 로캘에 맞는 목록 문자열로 바꾸는 포매터를 만듭니다."
+  },
+  "intl-locale": {
+    "source": "The Intl.Locale API parses Unicode locale identifiers, with language, region, and script codes, such as zh-Hans-CN or en-GB.",
+    "ko": "Intl.Locale API는 zh-Hans-CN이나 en-GB처럼 언어, 지역, 문자 체계 코드를 사용하는 유니코드 로캘 식별자를 파싱합니다."
+  },
+  "intl-locale-info": {
+    "source": "The getter methods of the Intl.Locale API provide supplemental information about a Unicode locale, such as the locale's calendar (for example, the first day in a week or the weekend start day), writing direction, 12- or 24-hour cycles, and numbering system.",
+    "ko": "Intl.Locale API의 게터 메서드는 유니코드 로캘에 대한 추가 정보를 제공합니다. 한 주의 첫날이나 주말의 시작일 같은 달력 정보, 쓰기 방향, 12시간제 또는 24시간제, 숫자 체계 등을 가져올 수 있습니다."
+  },
+  "intl-plural-rules": {
+    "source": "The Intl.PluralRules API creates a locale-aware object that tells you which of the language's pluralization rules apply based on a given number.",
+    "ko": "Intl.PluralRules API는 주어진 수에 적용할 언어별 복수형 규칙을 알려 주는 로캘 기반 객체를 만듭니다."
+  },
+  "intl-relative-time-format": {
+    "source": "The Intl.RelativeTimeFormat API creates a locale-aware formatter that turns an object representing a relative time (such as '1 day ago') into a localized string.",
+    "ko": "Intl.RelativeTimeFormat API는 ‘1일 전’ 같은 상대 시간을 나타내는 값을 현지화된 문자열로 바꾸는 포매터를 만듭니다."
+  },
+  "intl-segmenter": {
+    "source": "The Intl.Segmenter API creates a locale-aware text splitter that can separate a string into meaningful graphemes, words, or sentences.",
+    "ko": "Intl.Segmenter API는 문자열을 로캘에 맞춰 의미 있는 자소, 단어 또는 문장 단위로 나누는 객체를 만듭니다."
+  },
+  "inverted-colors": {
+    "source": "The inverted-colors CSS media query sets styles based on whether the user has inverted all colors, such as with mobile accessibility settings.",
+    "ko": "inverted-colors CSS 미디어 쿼리는 사용자가 모바일 접근성 설정 등으로 모든 색을 반전했는지에 따라 스타일을 적용합니다."
+  },
+  "invoker-commands": {
+    "source": "The command and commandfor attributes for the <button> HTML element dispatch an action to an element when the button is invoked (by click or keystroke), as a declarative alternative to addEventListener() calls or onclick attribute handlers.",
+    "ko": "<button> HTML 요소의 command와 commandfor 속성은 클릭이나 키 입력으로 버튼을 작동하면 대상 요소에 동작을 전달합니다. addEventListener() 호출이나 onclick 속성 핸들러를 사용하는 동작을 선언적으로 지정할 수 있습니다."
+  },
+  "is": {
+    "source": "The :is() CSS functional pseudo-class takes a selector list as its argument, and matches any element that can be selected by one of the selectors in that list.",
+    "ko": ":is() CSS 함수형 의사 클래스는 선택자 목록을 인수로 받아 목록의 선택자 중 하나라도 일치하는 요소를 선택합니다."
+  },
+  "is-error": {
+    "source": "The Error.isError() static method checks whether a value is an Error object.",
+    "ko": "Error.isError() 정적 메서드는 값이 Error 객체인지 확인합니다."
+  },
+  "is-input-pending": {
+    "source": "The navigator.scheduling.isInputPending() method checks if there are pending input events, such as touch or mouse events. This allows you to yield from long-running scripts that might be blocking user interaction.",
+    "ko": "navigator.scheduling.isInputPending() 메서드는 터치나 마우스 이벤트처럼 처리를 기다리는 입력 이벤트가 있는지 확인합니다. 오래 실행되는 스크립트가 사용자 상호작용을 막을 수 있는 경우 실행을 잠시 양보할 수 있습니다."
+  },
+  "is-secure-context": {
+    "source": "The isSecureContext global property is a boolean for whether the current browsing context is secure. This is primarily a check that the page has been served over an HTTPS URL.",
+    "ko": "isSecureContext 전역 속성은 현재 브라우징 컨텍스트가 보안 컨텍스트인지 나타내는 불리언 값입니다. 주로 페이지가 HTTPS URL을 통해 제공됐는지 확인합니다."
+  },
+  "isolation": {
+    "source": "The isolation CSS property creates a new stacking context, which impacts z-index ordering and blend modes.",
+    "ko": "isolation CSS 속성은 새 쌓임 맥락을 만들어 z-index 순서와 혼합 모드에 영향을 줍니다."
+  },
+  "iterator-concat": {
+    "source": "The Iterator.concat() JavaScript method returns an iterator that yields values from a sequence of iterators, exhausting each iterator before moving on to the next.",
+    "ko": "Iterator.concat() JavaScript 메서드는 여러 이터레이터의 값을 순서대로 내보내는 이터레이터를 반환합니다. 각 이터레이터의 값을 모두 소비한 뒤 다음 이터레이터로 넘어갑니다."
+  },
+  "iterator-includes": {
+    "source": "The includes() method of an Iterator object returns true when an item yielded by the iterator is the same as a given value. It's similar to the includes() method of arrays.",
+    "ko": "Iterator 객체의 includes() 메서드는 이터레이터가 내보낸 항목 중 지정한 값과 같은 값이 있으면 true를 반환합니다. 배열의 includes() 메서드와 비슷합니다."
+  },
+  "iterator-join": {
+    "source": "The join() method of an Iterator object returns a string concatenation of all the iterator's items, separated by commas or a given separator string. It's similar to the join() method of arrays.",
+    "ko": "Iterator 객체의 join() 메서드는 모든 항목을 쉼표나 지정한 구분 문자열로 연결한 문자열을 반환합니다. 배열의 join() 메서드와 비슷합니다."
+  },
+  "iterator-methods": {
+    "source": "The Iterator object is an abstract base for objects that implement the iterator protocol. It provides methods common to built-in iterators, such as filter(), find(), map(), and reduce(). You can also use the static method Iterator.from() to convert an existing iterable into an Iterator.",
+    "ko": "Iterator 객체는 이터레이터 프로토콜을 구현하는 객체의 추상 기반이며, filter(), find(), map(), reduce() 등 내장 이터레이터의 공통 메서드를 제공합니다. Iterator.from() 정적 메서드로 기존 순회 가능 객체를 Iterator로 바꿀 수도 있습니다."
+  },
+  "iterator-zip-zipkeyed": {
+    "source": "The Iterator.zip() and Iterator.zipKeyed() static methods return new iterators that aggregate items from multiple iterables. You can use them to iterate jointly, to get all of the items at the same position in each iterable.",
+    "ko": "Iterator.zip()과 Iterator.zipKeyed() 정적 메서드는 여러 순회 가능 객체의 항목을 모으는 새 이터레이터를 반환합니다. 여러 객체를 함께 순회하면서 같은 위치의 항목을 한꺼번에 가져올 수 있습니다."
+  },
+  "iterators": {
+    "source": "The for...of loop operates on a sequence of values sourced from an iterable object, such as arrays, array-like objects, DOM collections, iterators, generators, and user-defined iterables. All built-in iterators inherit from the Iterator class.",
+    "ko": "for...of 반복문은 배열, 유사 배열 객체, DOM 컬렉션, 이터레이터, 제너레이터, 사용자 정의 순회 가능 객체 등에서 값을 차례로 가져옵니다. 모든 내장 이터레이터는 Iterator 클래스를 상속합니다."
+  },
+  "javascript": {
+    "source": "JavaScript is a programming language that runs in browsers, usually through the <script> element. JavaScript has changed over many years. This feature represents the oldest language features, such as built-in objects, statements, and operators. Also known as ECMAScript.",
+    "ko": "JavaScript는 주로 <script> 요소를 통해 브라우저에서 실행하는 프로그래밍 언어로, ECMAScript라고도 합니다. 이 항목은 오랜 기간 발전해 온 JavaScript에서 내장 객체, 문, 연산자 등 초기에 도입된 기능을 다룹니다."
+  },
+  "jpeg": {
+    "source": "The JPEG image format is a raster graphics file format with lossy compression.",
+    "ko": "JPEG는 손실 압축을 사용하는 래스터 그래픽 파일 형식입니다."
+  },
+  "jpegxl": {
+    "source": "The JPEG XL image format is a raster graphics file format that supports animation, alpha transparency, and lossy as well as lossless compression.",
+    "ko": "JPEG XL은 애니메이션, 알파 투명도, 손실 및 무손실 압축을 지원하는 래스터 그래픽 파일 형식입니다."
+  },
+  "js-modules": {
+    "source": "JavaScript modules allow code to be organized into reusable units. Modules use import to load other modules and export to declare what is available to import from other modules. In HTML, modules are loaded with <script type=\"module\">.",
+    "ko": "JavaScript 모듈은 코드를 재사용 가능한 단위로 구성합니다. import로 다른 모듈을 불러오고 export로 다른 모듈에서 가져갈 대상을 선언하며, HTML에서는 <script type=\"module\">로 모듈을 불러옵니다."
+  },
+  "js-modules-service-workers": {
+    "source": "The navigator.serviceWorker.register() method accepts { type: \"module\" } to load scripts that use import and export. Also known as ECMAScript modules or ESM in service workers.",
+    "ko": "navigator.serviceWorker.register() 메서드는 { type: \"module\" }을 받아 import와 export를 사용하는 스크립트를 불러옵니다. 서비스 워커의 ECMAScript 모듈 또는 ESM이라고도 합니다."
+  },
+  "js-modules-shared-workers": {
+    "source": "The SharedWorker() constructor accepts { type: \"module\" } to load scripts that use import and export. Also known as ECMAScript modules or ESM in shared workers.",
+    "ko": "SharedWorker() 생성자는 { type: \"module\" }을 받아 import와 export를 사용하는 스크립트를 불러옵니다. 공유 워커의 ECMAScript 모듈 또는 ESM이라고도 합니다."
+  },
+  "js-modules-workers": {
+    "source": "The Worker() constructor accepts { type: \"module\" } to load scripts that use import and export. Also known as ECMAScript modules or ESM in workers.",
+    "ko": "Worker() 생성자는 { type: \"module\" }을 받아 import와 export를 사용하는 스크립트를 불러옵니다. 워커의 ECMAScript 모듈 또는 ESM이라고도 합니다."
+  },
+  "json": {
+    "source": "The JSON API provides static methods for parsing values from and converting values to JavaScript Object Notation (JSON), a serialization format for objects, arrays, numbers, strings, Boolean values, and null.",
+    "ko": "JSON API는 JavaScript Object Notation(JSON)을 파싱해 값을 읽거나 값을 JSON으로 바꾸는 정적 메서드를 제공합니다. JSON은 객체, 배열, 숫자, 문자열, 불리언 값, null을 직렬화하는 형식입니다."
+  },
+  "json-modules": {
+    "source": "Module import … with { type: \"json\" } statements load JSON data. Also known as JSON module scripts.",
+    "ko": "모듈의 import … with { type: \"json\" } 문은 JSON 데이터를 불러옵니다. JSON 모듈 스크립트라고도 합니다."
+  },
+  "json-raw": {
+    "source": "To serialize and parse JSON in a lossless way, JSON.stringify() handles rawJSON values and JSON.parse()'s reviver callback takes a source context parameter.",
+    "ko": "JSON을 손실 없이 직렬화하고 파싱할 수 있도록 JSON.stringify()는 rawJSON 값을 처리하고, JSON.parse()의 reviver 콜백은 원본 컨텍스트를 매개변수로 받습니다."
+  },
+  "justify-self-block": {
+    "source": "The justify-self CSS property aligns an item along a container's inline axis in block layouts, like it does in grid layouts. Likewise, the justify-items property sets a default justify-self value for all items in a container in a block layout.",
+    "ko": "justify-self CSS 속성은 그리드 레이아웃과 마찬가지로 블록 레이아웃에서도 항목을 컨테이너의 인라인 축에 맞춰 정렬합니다. justify-items 속성은 블록 레이아웃 컨테이너의 모든 항목에 적용할 기본 justify-self 값을 지정합니다."
+  },
+  "kbd": {
+    "source": "The <kbd> element represents textual user input, such as keyboard or voice input, styling text in monospaced type by default.",
+    "ko": "<kbd> 요소는 키보드나 음성 입력처럼 사용자가 입력한 내용을 텍스트로 나타냅니다. 기본적으로 고정폭 글꼴로 표시합니다."
+  },
+  "keyboard-events": {
+    "source": "The keydown and keyup events fire for each key press (or, with modifier keys, a combination of key presses) on a keyboard.",
+    "ko": "keydown과 keyup 이벤트는 키보드에서 키를 누르거나 뗄 때마다 발생합니다. 보조 키를 누른 경우 키 조합에도 이벤트가 발생합니다."
+  },
+  "keyboard-lock": {
+    "source": "The navigator.keyboard.lock() API allows you to capture keys that are normally reserved by the operating system. It can be used to provide an immersive fullscreen experience such as games.",
+    "ko": "navigator.keyboard.lock() API를 사용하면 일반적으로 운영체제가 예약한 키 입력을 가로챌 수 있습니다. 게임처럼 전체 화면에서 몰입감 있게 조작해야 할 때 사용할 수 있습니다."
+  },
+  "keyboard-map": {
+    "source": "The navigator.keyboard.getLayoutMap() API returns a map from key codes to human readable key names. It can be used to describe buttons to the user when using the keyboard as a set of buttons, such as in games.",
+    "ko": "navigator.keyboard.getLayoutMap() API는 키 코드와 사람이 읽을 수 있는 키 이름을 연결한 맵을 반환합니다. 게임처럼 키보드를 여러 버튼으로 사용하면서 사용자에게 어느 키를 눌러야 할지 안내할 때 사용할 수 있습니다."
+  },
+  "khr-parallel-shader-compile": {
+    "source": "The KHR_parallel_shader_compile extension for WebGL 1.0 and 2.0 contexts checks the status of shader compilation without blocking the runtime.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 KHR_parallel_shader_compile 확장은 런타임을 차단하지 않고 셰이더 컴파일 상태를 확인합니다."
+  },
+  "lab": {
+    "source": "The CIE Lab color space expresses colors in terms of lightness and how red/green and blue/yellow a color is. LCH is a variant of Lab with polar coordinates. These color spaces can be used with the CSS color(), lab(), and lch() functions. Also known as CIELAB and CIELCH.",
+    "ko": "CIE Lab(CIELAB) 색 공간은 명도와 적색·녹색 및 청색·황색 성분으로 색을 표현합니다. LCH(CIELCH)는 Lab을 극좌표로 표현한 형태이며, CSS의 color(), lab(), lch() 함수에서 이 색 공간을 사용할 수 있습니다."
+  },
+  "label": {
+    "source": "The <label> HTML element represents a caption for a form field.",
+    "ko": "<label> HTML 요소는 폼 필드의 레이블을 나타냅니다."
+  },
+  "lang": {
+    "source": "The :lang() CSS functional pseudo-class matches elements based on their content language.",
+    "ko": ":lang() CSS 함수형 의사 클래스는 콘텐츠의 언어에 따라 요소를 선택합니다."
+  },
+  "lang-attr": {
+    "source": "The lang global HTML attribute defines the language of an element. It's used by assistive technology to correctly read the content, translation tools to select the origin language, and other applications.",
+    "ko": "lang HTML 전역 속성은 요소의 언어를 지정합니다. 보조 기술은 이 값에 따라 콘텐츠를 올바르게 읽고, 번역 도구는 원문 언어를 선택하는 데 사용하는 등 다양한 용도로 쓰입니다."
+  },
+  "language": {
+    "source": "The navigator.language property is a string representing the preferred language of the user, usually the language of the browser UI. The navigator.languages property is an array of strings representing the user's preferred languages.",
+    "ko": "navigator.language 속성은 사용자가 선호하는 언어를 나타내는 문자열이며, 보통 브라우저 UI 언어와 같습니다. navigator.languages 속성은 사용자가 선호하는 언어를 문자열 배열로 나타냅니다."
+  },
+  "languagedetector": {
+    "source": "The LanguageDetector API identifies the likely natural language that some text is written in. You can use this API to supplement machine translation when the source source language is not known.",
+    "ko": "LanguageDetector API는 텍스트가 작성된 것으로 추정되는 자연어를 식별합니다. 원문 언어를 모를 때 기계 번역을 보완하는 데 사용할 수 있습니다."
+  },
+  "languagemodel": {
+    "source": "The LanguageModel API prompts an on-device language model. Also known as the Prompt API.",
+    "ko": "LanguageModel API는 기기에서 실행되는 언어 모델에 프롬프트를 전달합니다. Prompt API라고도 합니다."
+  },
+  "largest-contentful-paint": {
+    "source": "A largest-contentful-paint performance entry measures the time it takes for the largest image or text to appear. Largest contentful paint (LCP) is a common metric for perceived loading times.",
+    "ko": "largest-contentful-paint 성능 항목은 가장 큰 이미지나 텍스트가 표시될 때까지 걸린 시간을 측정합니다. 최대 콘텐츠 페인트(LCP)는 체감 로딩 시간을 나타내는 대표 지표입니다."
+  },
+  "layout-direction-override": {
+    "source": "The unicode-bidi and direction CSS properties override the Unicode layout algorithm. They are intended for Document Type Definition (DTD) designers. For HTML documents, you should use the dir global HTML attribute and <bdo> HTML element instead.",
+    "ko": "unicode-bidi와 direction CSS 속성은 유니코드 레이아웃 알고리즘을 재정의하며 문서 유형 정의(DTD) 설계자를 위한 속성입니다. HTML 문서에는 dir HTML 전역 속성과 <bdo> HTML 요소를 사용합니다."
+  },
+  "layout-instability": {
+    "source": "A layout-shift performance entry measures the layout stability of web pages based on movements of the elements on the page. They're used to calculate cumulative layout shift (CLS), a common metric for perceived stability.",
+    "ko": "layout-shift 성능 항목은 페이지 요소의 움직임을 바탕으로 웹 페이지의 레이아웃 안정성을 측정합니다. 체감 안정성을 나타내는 대표 지표인 누적 레이아웃 이동(CLS)을 계산하는 데 사용합니다."
+  },
+  "let-const": {
+    "source": "The let and const declarations define block-scoped variables.",
+    "ko": "let과 const 선언은 블록 스코프 변수를 정의합니다."
+  },
+  "letter-spacing": {
+    "source": "The letter-spacing CSS property controls the amount of space between each letter in an element or block of text.",
+    "ko": "letter-spacing CSS 속성은 요소나 텍스트 블록의 글자 사이 간격을 제어합니다."
+  },
+  "lh": {
+    "source": "The lh CSS length unit corresponds to the requested line height, the computed value of the line-height property. Some lines may be higher than this based on their content.",
+    "ko": "lh CSS 길이 단위는 line-height 속성의 계산값인 지정 줄 높이에 해당합니다. 일부 줄은 콘텐츠에 따라 이보다 높을 수 있습니다."
   }
 }
