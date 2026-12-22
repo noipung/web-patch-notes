@@ -20,7 +20,18 @@ const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news
 const tabs=(choices,active)=>`<div class="tabs">${Object.entries(choices).map(([key,label])=>`<button data-tab="${key}" aria-pressed="${active===key}">${label}</button>`).join('')}</div>`
 const months=[...new Set(all.map(e=>e.d.slice(0,7)))]
 const years=[...new Set(months.map(m=>m.slice(0,4)))]
-let filter='all',stage='all',month=months[0]
+const technologies={all:'전체',css:'CSS 전용',html:'HTML',api:'JavaScript API',svg:'SVG',other:'기타'}
+const selected=new Set()
+function techKeys(id){
+ const extra=data[id].technologies.filter(k=>k!=='css')
+ return extra.length?[...new Set(extra.map(k=>['api','html','svg'].includes(k)?k:'other'))]:['css']
+}
+const techIndex=new Map(ids.map(id=>[id,techKeys(id)]))
+function techFilters(){
+ return `<div class="tabs" role="group" aria-label="기술 필터, 복수 선택 가능">${Object.entries(technologies).map(([k,label])=>
+  `<button data-tab="${k}" aria-pressed="${k==='all'?!selected.size:selected.has(k)}">${label}</button>`).join('')}</div>`
+}
+let stage='all',month=months[0]
 const supportStates={added:['','이번 달 추가'],existing:['✓','기존 지원'],pending:['−','미지원'],unknown:['?','날짜 미확인']}
 const environments=[
  ['Chrome','Chrome','chrome_android','Android'],
@@ -61,7 +72,7 @@ function bars({cells,info}){
  return `<span class="gauge" role="img" aria-label="${info}">${html}</span>`
 }
 function legend(){
- return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="keyNote">아래 점(•) 이번 달 추가　회색 미지원</span></div>`
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}</div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -75,13 +86,13 @@ function calendar(){
  <div class="months">${cells}</div><div class="steps">${step(months[pos+1],'이전 기록 월','m15 6-6 6 6 6')}${step(months[pos-1],'다음 기록 월','m9 6 6 6-6 6')}</div>
  <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
 }
-const sections=['Baseline 도달','브라우저 지원 확대','부분 지원','실험 지원','개발 진행','표준화','제안과 논의']
+const sections=['Baseline','브라우저 지원','부분 지원','실험 지원','개발','표준화','제안과 논의']
 function monthlyRows(){
  const merged=new Map()
  for(const e of all){
-  if(!e.d.startsWith(month)||filter!=='all'&&e.group!==filter)continue
+  if(!e.d.startsWith(month)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
   const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
-  const key=e.id+':'+(priority<2?'support':priority+':'+e.node)
+  const key=priority>=4?[priority,e.id,e.d,e.node].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
   const row=merged.get(key)
   if(priority<row.priority){row.priority=priority;row.main=e}
@@ -106,31 +117,37 @@ function bundles(rows){
  for(const row of rows){
   const {main:e,events}=row
   const chips=[...new Set(events.map(releaseChip).filter(Boolean))].sort()
-  if(e.t==='dev')chips.push('<span class="release Chrome">ChromeStatus</span>')
   const key=JSON.stringify([e.d,e.group,e.node,chips])
   if(!groups.has(key))groups.set(key,{e,chips,items:[]})
   groups.get(key).items.push(row)
  }
  return [...groups.values()]
 }
+function stageTag(e){
+ const [name,description]=stages[e.group][e.node]
+ return `<span class="tag ${e.group} n${e.node}" title="${description}">${icon(milestones[e.group][e.node],15)}${name}</span>`
+}
 function updateGroup({e,chips,items}){
- const tag=e.group==='browser'&&e.node===3?'':`<span class="tag ${e.group} n${e.node}">${icon(milestones[e.group][e.node],15)}${stages[e.group][e.node][0]}</span>`
+ const tag=e.group==='browser'&&e.node===3?'':stageTag(e)
  const day=+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
- const features='<div class="featureLinks">'+items.map(({id,progress})=>link(id,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update')).join('')+'</div>'
- const evidence=items.map(({id,events,progress})=>`<section><b>${data[id].name}</b>${progress?'<p>'+progress.info+'</p>':''}
- ${events.map(x=>`<p><time>${x.d}</time> ${ext(x.url,x.msg)}</p>`).join('')}</section>`).join('')
- return `<div class="entry"><div class="bundle"><div class="shared">${tag}${chips.join('')}<time datetime="${e.d}">${day}</time></div>
- ${features}</div>
- <button class="expand" aria-label="${day} ${data[items[0].id].name} 등 ${items.length}건 변경 근거" aria-expanded="false">${icon('m6 9 6 6 6-6',16)}</button>
- <div class="evidence" hidden>${evidence}</div></div>`
+ const features='<div class="featureLinks">'+items.map(({id,progress})=>feedLink(id,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update')).join('')+'</div>'
+ return `<div class="entry bundle"><div class="shared">${tag}${chips.join('')}<time datetime="${e.d}">${day}</time></div>${features}</div>`
+}
+const feedLink=(id,body,cls='eventName')=>`<a class="${cls}" data-preview="${id}" href="#/features/${id}/${month}">${body}</a>`
+const eventTitle=e=>e.msg.replace(/ (WD|CR|CRD) 발행본에서 문서 식별자 확인$/,(_,type)=>type==='CRD'?' (CRD)':'').replace(/ · ChromeStatus 등록$/,'')
+function textRows(items){
+ return items.map(({main:e,id,events},i)=>{
+  const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
+  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(id,data[id].name)}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
+ }).join('')
 }
 function feed(){
  const rows=monthlyRows()
  const html=sections.map((label,i)=>{
   const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${bundles(items).map(updateGroup).join('')}</div></section>`:''
+  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small>${i===4?'<span class="source">ChromeStatus</span>':''}</h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):bundles(items).map(updateGroup).join('')}</div></section>`:''
  }).join('')
- return `<h1>CSS 패치노트</h1>${calendar()}<div class="filters">${tabs(categories,filter)}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div>
+ return `<h1>웹 패치노트</h1>${calendar()}<div class="filters">${techFilters()}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div><a class="scopeNote" href="#/about">현재 CSS 관련 기능 ${ids.length}개 수록 · 분류 기준 ↗</a>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
 }
 const ext=(url,label)=>!/^https?:\/\/[^\s"<>]+$/.test(url)?label:`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
@@ -157,7 +174,13 @@ function widelyDate(start){
  last.setUTCDate(Math.min(d,last.getUTCDate()))
  return last.toISOString().slice(0,10)
 }
-function feature(id){
+function monthPanel(id,period){
+ const events=all.filter(e=>e.id===id&&e.d.startsWith(period))
+ if(!events.length)return ''
+ return `<section class="monthPanel"><strong>${period.slice(0,4)}년 ${+period.slice(5)}월 변경사항</strong>
+ ${events.map(e=>`<div><time>${e.d.slice(5)}</time>${ext(e.url,e.msg)}</div>`).join('')}</section>`
+}
+function feature(id,period){
  const f=data[id], {history,events}=f
  const specRows=[f.edits[0]?['','편집 초안에서 문서 식별자 확인',f.edits[0]]:null,...[1,2,3].map(n=>history.find(r=>r[3]==='spec'&&r[4]===n))]
  const planRows=[0,1,2].map(n=>history.find(r=>r[3]==='plan'&&r[4]===n))
@@ -188,6 +211,8 @@ function feature(id){
  return `<section class="feature">
  <div class="heading"><h1>${f.name}</h1>${badge(f.status)}</div>
  <p>${f.description}</p>
+ <div class="techList">${f.technologies.map(k=>({css:'CSS',api:'JavaScript API',html:'HTML',svg:'SVG',http:'HTTP',mathml:'MathML',manifests:'Web App Manifest'}[k]||k)).join(' · ')}</div>
+ ${period?monthPanel(id,period):''}
  <section class="journey">
  ${latest(planRows)>=0?track('제안과 논의','plan',planRows):''}
  ${latest(specRows)>=0?track('표준화','spec',specRows,latest(specRows)):''}
@@ -199,7 +224,7 @@ function feature(id){
  <table><thead><tr><th>브라우저</th><th>지원 버전</th><th>WPT 점수</th></tr></thead>
  <tbody>${f.support.map(([b,v,w])=>`<tr><th>${b}</th><td>${v||'—'}</td><td>${w==null?'—':w+'%'}</td></tr>`).join('')}</tbody></table><p>${scope}</p></section>
  <section><h2>Chrome 일일 사용 지표</h2><strong>${f.usage==null?'자료 없음':f.usage+'%'}</strong>
- <p>Chrome 관측값 · ${date} 수집</p><div>${ext(f.spec,'CSS 명세')}　${ext(f.url,'WebStatus')}</div></section></div>
+ <p>Chrome 관측값 · ${date} 수집</p><div>${ext(f.spec,'명세')}　${ext(f.url,'WebStatus')}</div></section></div>
  ${sources(f)}<div class="heading"><h2>변경 이력</h2>${tabs(categories,stage)}</div><div id="log">${timeline(id,stage)}</div></section>`
 }
 $('main').addEventListener('click',e=>{
@@ -239,6 +264,7 @@ function sources(f){
 }
 function about(){
  return `<article><h1>자동 수집 현황</h1><p>${date} 기준 · web-features ${summary.versions[0]} · MDN BCD ${summary.versions[1]}</p>
+ <p>현재는 CSS 관련 기능만 포함합니다. 기술 필터는 MDN 호환성 키 기준이며 CSS 키만 있으면 CSS 전용으로 표시합니다. API와 JavaScript는 JavaScript API로, HTTP·MathML·웹 앱 매니페스트는 기타로 묶습니다. 여러 기술을 선택하면 하나라도 해당하는 기능을 표시합니다.</p>
  <p>css. 호환성 키가 연결된 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a href="#/compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>집계 방법</h2><p>기능별 비율과 데스크톱 브라우저 3종 조합별 비율을 구분했습니다. 실험·부분 지원 수치는 근거가 있는 비율입니다. 기록이 없다고 단계를 건너뛰었다는 뜻은 아닙니다. 실험판 WPT는 테스트 채널의 점수입니다.</p>
@@ -251,10 +277,14 @@ function updateKeys(){
  $('#dictionary').innerHTML='<p>'+hits.length+'개 · 처음 150개 표시</p>'+keyTable(hits.slice(0,150))
 }
 function render(){
- const [,page,key]=location.hash.split('/')
+ hidePreview()
+ const [,page,key,requested]=location.hash.split('/')
  const target=Object.hasOwn(aliases,key)?aliases[key]:key
  const id=['features','process'].includes(page)?(ids.includes(target)?target:ids[0]):null
- if(id&&location.hash!=='#/features/'+id)history.replaceState(null,'','#/features/'+id)
+ const period=id&&months.includes(requested)?requested:null
+ if(period)month=period
+ const path='#/features/'+id+(period?'/'+period:'')
+ if(id&&location.hash!==path)history.replaceState(null,'',path)
  const group=t=>`<details ${(id?data[id].status===t:t==='low')?'open':''}><summary>${labels[t]} · ${summary.counts[t]}</summary>${ids.filter(k=>data[k].status===t).map(k=>link(k,'<i></i>'+data[k].name,t+(k===id?' selected':''))).join('')}</details>`
  if(!$('nav').childElementCount||$('nav').dataset.page!==location.hash){
   $('nav').dataset.page=location.hash
@@ -265,32 +295,66 @@ function render(){
   const selected=$('.groups .selected')
   if(selected)$('.groups').scrollTop=selected.offsetTop-80
  }
- $('main').innerHTML=id?feature(id):page==='about'?about():page==='compat'?`<article><h1>CSS 호환성 사전</h1><p>MDN 세부 문법별 지원 버전입니다. — 표시는 지원 버전 정보가 없는 경우입니다.</p><input type="search" id="keyQuery" placeholder="속성, 선택자, 함수 검색"><label><input type="checkbox" id="unlinked">그룹 미연결 항목만</label><div id="dictionary"></div></article>`:feed()
+ $('main').innerHTML=id?feature(id,period):page==='about'?about():page==='compat'?`<article><h1>CSS 호환성 사전</h1><p>MDN 세부 문법별 지원 버전입니다. — 표시는 지원 버전 정보가 없는 경우입니다.</p><input type="search" id="keyQuery" placeholder="속성, 선택자, 함수 검색"><label><input type="checkbox" id="unlinked">그룹 미연결 항목만</label><div id="dictionary"></div></article>`:feed()
  if(page==='compat'){
   $('#keyQuery').oninput=updateKeys
   $('#unlinked').onchange=updateKeys
   updateKeys()
  }
- document.title=$('h1').textContent+' | CSS Patch Notes'
+ document.title=$('h1').textContent+' | Web Patch Notes'
 }
+const preview=document.createElement('aside')
+preview.className='quick'
+preview.hidden=true
+document.body.append(preview)
+let timer
+function hidePreview(){
+ clearTimeout(timer)
+ preview.hidden=true
+}
+function deferHide(){
+ clearTimeout(timer)
+ timer=setTimeout(hidePreview,180)
+}
+$('main').addEventListener('pointerover',e=>{
+ const a=e.target.closest('[data-preview]')
+ if(!a||a.contains(e.relatedTarget)||e.pointerType!=='mouse')return
+ hidePreview()
+ timer=setTimeout(()=>{
+  const id=a.dataset.preview
+  const rect=a.getBoundingClientRect()
+  preview.innerHTML=`<b>${data[id].name}</b><p>${data[id].description}</p>${monthPanel(id,month)}`
+  preview.hidden=false
+  preview.style.left=Math.max(10,Math.min(rect.left,innerWidth-preview.offsetWidth-12))+'px'
+  preview.style.top=(rect.bottom+preview.offsetHeight+12<innerHeight?rect.bottom+6:Math.max(6,rect.top-preview.offsetHeight-6))+'px'
+ },260)
+})
+$('main').addEventListener('pointerout',e=>{
+ const a=e.target.closest('[data-preview]')
+ if(a&&!a.contains(e.relatedTarget))deferHide()
+})
+preview.onpointerenter=()=>clearTimeout(timer)
+preview.onpointerleave=deferHide
+window.addEventListener('scroll',hidePreview)
+window.addEventListener('resize',hidePreview)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePreview()})
 $('main').onclick=e=>{
- const expand=e.target.closest('.expand')
- if(expand){
-  const panel=expand.nextElementSibling
-  panel.hidden=!panel.hidden
-  expand.setAttribute('aria-expanded',String(!panel.hidden))
-  return
- }
  const change=e.target.closest('[data-month]')
  if(change&&change.dataset.month){month=change.dataset.month;render();return}
  const btn=e.target.closest('[data-tab]')
- if(e.target.hasAttribute('data-reset')){filter='all';render()}
+ if(e.target.hasAttribute('data-reset')){selected.clear();render()}
  if(!btn)return
  if($('#log')){
   stage=btn.dataset.tab
   btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
   $('#log').innerHTML=timeline(location.hash.split('/')[2]||ids[0],stage)
- }else{filter=btn.dataset.tab;render()}
+ }else{
+  const k=btn.dataset.tab
+  if(k==='all')selected.clear()
+  else if(!selected.delete(k))selected.add(k)
+  render()
+  $(`[data-tab="${k}"]`).focus({preventScroll:true})
+ }
 }
 $('main').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];render()}}
 const dlg=$('dialog'), input=$('dialog input')
@@ -316,4 +380,3 @@ theme(localStorage.dark==='true')
 $('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
 onhashchange=()=>{stage='all';toggleMenu(false);render();scrollTo(0,0)}
 render()
-

@@ -146,7 +146,7 @@ for(const [id,f] of Object.entries(features)){
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:old?.description||f.description,category:old?.category||f.group?.join(', ')||'CSS',status,
-  autoCount,history,events,trials,support,usage:ratio,notes,css,spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
+  autoCount,history,events,trials,support,usage:ratio,notes,css,technologies:[...new Set(f.compat_features.map(k=>k.split('.')[0]))],spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date,legacy:!!old}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
