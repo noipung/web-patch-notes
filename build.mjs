@@ -71,7 +71,6 @@ for(const [id,f] of Object.entries(features)){
  const standards=publications(spec)
  const status=f.baseline==null?'unknown':f.baseline||'limited'
  const events=[],notes=[],trials={},history=[...standards]
- const bugLinks=[]
  const support=[],positions=(m.vendor_positions||[]).filter(v=>safe(v.url))
  const chromium=engine.evidence.filter(r=>r.id===id).sort((a,b)=>parseInt(a.version)-parseInt(b.version))
  const article=matches.filter(r=>r.official&&r.feature===id)
@@ -87,7 +86,6 @@ for(const [id,f] of Object.entries(features)){
    const datedIssues=rows.filter(row=>exact(row.date)).sort((a,b)=>a.date.localeCompare(b.date))
    check(name+' 구현 이슈 연결',id,rows.length)
    check(name+' 구현 이슈 등록일',id,datedIssues.length)
-   for(const row of rows)bugLinks.push({...row,browser:name})
    if(datedIssues.length){
     const first=datedIssues[0]
     history.push([first.date,name+' 구현 이슈 등록 · '+first.key,first.url,'dev',0])
@@ -181,12 +179,11 @@ for(const [id,f] of Object.entries(features)){
  const old=legacy[id]
  if(old){
   for(const r of old.history)if(!history.some(e=>e[2]===r[2]||e[0]===r[0]&&e[3]===r[3]))history.push(r)
-  for(const [b,r] of Object.entries(old.trials))if(r&&!trials[b])trials[b]=r
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:old?.description||f.description||'',category:old?.category||f.group?.join(', ')||'기타',status,
-  linkedProposals,bugLinks,tracks,confirmed,signals,discouraged,alternatives,autoCount,history,events,trials,support,usage:ratio,notes,compat:css,technologies:[...new Set(f.compat_features.map(k=>k.split('.')[0]))],spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
-  low:f.baseline_low_date,high:f.baseline_high_date,legacy:!!old}
+  tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],mdn:primaryDoc(id,old?.name||f.name,mdn),misc,url,
+  low:f.baseline_low_date,high:f.baseline_high_date}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
 const detail={}
@@ -210,6 +207,26 @@ const summary={audit,samples:archived.samples.length,chromiumSamples:engine.chec
  counts:Object.fromEntries(['limited','low','high','unknown'].map(t=>[t,Object.values(data).filter(f=>f.status===t).length])),
  autoEvents:Object.values(data).reduce((n,f)=>n+f.autoCount,0),events:allEvents.length,days:new Set(allEvents.map(r=>r[0])).size,stats}
 writeFileSync('coverage.json',JSON.stringify({summary,missing,pairs},null,2)+'\n')
+function primaryDoc(id,name,urls){
+ const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ const names=[id,name].map(normalize).filter(Boolean)
+ function rank(url){
+  const {pathname,hash}=new URL(url)
+  const leaf=normalize(pathname.split('/').pop())
+  const path=normalize(pathname)
+  return Math.max(...names.map(n=>leaf===n?100:path.endsWith(n)?60:leaf.length>2&&n.includes(leaf)?20:0))-(hash?1:0)
+ }
+ return urls.sort((a,b)=>rank(b)-rank(a))[0]||null
+}
+for(const [key,g] of Object.entries(summary.audit.groups)){
+ const rows=Object.values(data).map(f=>f.tracks[key]).filter(Boolean)
+ assert.equal(rows.length,g.total)
+ assert.equal(rows.filter(r=>r.some(Boolean)).length,g.any)
+ assert.equal(rows.filter(r=>r.some(n=>n?.[0])).length,g.dated)
+ for(const [i,n] of g.steps.entries())assert.equal(rows.filter(r=>r[i]).length,n)
+ for(const row of rows)for(const item of row.filter(Boolean))assert.match(item[2],/^https:\/\//)
+}
+for(const f of Object.values(data))delete f.tracks
 writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail})+'\n')
 const lines=[
  '# 웹 패치노트 자동 수집 현황',
@@ -232,7 +249,7 @@ const lines=[
  '|---|---:|---:|---:|---|',
  ...Object.entries(audit.groups).map(([k,g])=>'| '+k+' | '+g.total+' | '+g.any+' ('+(100*g.any/g.total).toFixed(1)+'%) | '+g.dated+' | '+paths[k].map((s,i)=>(/^\d/.test(s)?(k==='TC39'?'Stage ':'Phase '):'')+s+' '+g.steps[i]).join(' · ')+' |'),
  '',
- '- TC39 목록에서 처음 확인된 순서가 단계 순서와 다른 경우가 있다. 해당 기능 상세 화면에서 별도로 안내한다.',
+ '- TC39 목록에서 처음 확인된 순서가 단계 순서와 다른 경우가 있다.',
  '- 추가 원문 대조는 명세의 절 표기, 속성 정의, 제목과 인터페이스 멤버를 사용한다. 커밋 시점은 제안일이나 공식 승인일을 뜻하지 않는다.',
  '- MDN 과거 자료에서 한 기능에 여러 TC39 제안이 연결되면 출처만 표시하고 한 타임라인으로 합치지 않는다.',
  '',

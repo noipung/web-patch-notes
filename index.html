@@ -8,9 +8,14 @@
 <a href="#/" class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#345cff"/><path d="m12 11-7 7 7 7m12-14 7 7-7 7M21 7l-6 22" stroke="white" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Web Patch Notes</a>
 <div class="tools"><button id="search" aria-label="기능 검색"></button><button id="theme" aria-label="테마 변경"></button></div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
-<nav id="navigation"></nav></header>
+<nav id="navigation">
+<a href="#/" class="primary">패치노트</a>
+<a href="#/compat">호환성 사전</a>
+<a href="#/about">자동 수집 현황</a>
+</nav></header>
 <main class="wrap"></main>
 
+<aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
 <dialog><form method="dialog"><input type="search" placeholder="웹 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>
-<script src="data.js"></script><script src="timeline.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="app.js"></script>
 </html>
