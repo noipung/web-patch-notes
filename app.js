@@ -107,9 +107,12 @@ function monthlyRows(){
  return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
 }
 const releaseTime=d=>`<time datetime="${d}">${+d.slice(5,7)}월 ${+d.slice(8)}일</time>`
-function releaseChip([d,name,v]){
+function browserIcon(name,size){
  const paths={Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
- return `<span class="release ${name}">${releaseTime(d)}<span class="version" title="${name} ${v}" aria-label="${name} ${v}" role="img">${icon(paths[name],15)}${v}</span></span>`
+ return icon(paths[name],size)
+}
+function releaseChip([d,name,v]){
+ return `<span class="release ${name}">${releaseTime(d)}<span class="version" title="${name} ${v}" aria-label="${name} ${v}" role="img">${browserIcon(name,15)}${v}</span></span>`
 }
 function bundles(rows){
  const groups=new Map()
@@ -222,33 +225,7 @@ function monthPanel(id,period){
  ${events.map(e=>`<div><time>${e.d.slice(5)}</time>${ext(e.url,e.msg)}</div>`).join('')}</section>`
 }
 function feature(id,period){
- const f=data[id], {history,events}=f
- const tcDates=f.tracks.TC39?.slice(0,6).map(row=>row?.[0]).filter(Boolean)||[]
- const reversed=tcDates.some((d,i)=>i>0&&d<tcDates[i-1])
- const planRows=[0,1,2].map(n=>history.find(r=>r[3]==='plan'&&r[4]===n&&r[2]!==f.tracks.WHATWG?.[0]?.[2]))
- const latest=rows=>rows.findLastIndex(Boolean)
- const low=f.low?[f.low,'Newly available',f.url]:null,high=f.high?[f.high,'Widely available',f.url]:null
- function track(label,type,records=[],current=-1){
-  const nodes=stages[type].map(([name,hint],i)=>{
-   const record=records[i]
-   if(type==='browser'&&(i===1||i===2)&&!record)return ''
-   const inferred=!record && (i<current && type==='baseline' || type==='plan'&&i===1&&records[2] || type==='browser'&&i===0&&records[3])
-   const forecast=type==='baseline'&&i===2&&low&&!high&&!low[0].includes('≤')?widelyDate(low[0]):null
-   const state=forecast?'forecast':i===current?'now':record?'done':inferred?'inferred':''
-   const status=record?.[0]||(forecast?forecast+' 예상':'')
-   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):forecast?'Newly 도달일 '+low[0]+'에서 30개월을 더한 예상일입니다. '+ext('https://web.dev/baseline','Baseline 기준'):inferred?'후속 기록을 근거로 진행을 추정했습니다. 정확한 날짜는 확인되지 않았습니다.':'이 단계의 기록은 확인되지 않았습니다.'
-   return `<button class="point n${i} ${state}" aria-expanded="false"><i>${icon(milestones[type][i],14)}</i><b>${name}</b><small>${status}</small></button><template><b>${label} · ${name}</b><p>${hint}</p>${note}</template>`
-  }).join('')
-  return `<div class="track ${type}"><h3>${label}</h3><div class="points">${nodes}</div><div class="explain" hidden></div></div>`
- }
- const browsers=f.support.map(([b,v])=>{
-  const list=events.filter(e=>e[3]==='browser'&&e[1].startsWith(b+' '))
-  const release=list.find(e=>e[4]===3)||(v?[v,'지원 버전 표기 · 정확한 출시일 미확인',f.url]:null)
-  const dev=history.filter(e=>e[3]==='dev'&&(b==='Chrome'?e[2].includes('chromestatus.com'):e[1].startsWith(b+' '))).sort((a,b)=>a[0].localeCompare(b[0]))[0]
-  const partial=f.notes.filter(r=>r.name===b&&r.node===2).sort((a,b)=>parseFloat(a.version)-parseFloat(b.version))[0]
-  const rows=[dev,f.trials[b],partial?[partial.version,partial.desc,partial.source]:null,release]
-  return track(b,'browser',rows,latest(rows))
- }).join('')
+ const f=data[id]
  const scope='데스크톱 그룹 기준 · ≤는 해당 버전까지 지원 확인, —는 지원 버전 또는 측정값 미확인'
  return `<section class="feature">
  <div class="heading"><h1>${f.name}</h1>${badge(f.status)}</div>
@@ -256,14 +233,7 @@ function feature(id,period){
  <div class="techList">${f.technologies.map(k=>techNames[k]||k).join(' · ')}</div>
  ${f.discouraged?.length?`<p class="monthPanel">사용 비권장 · ${f.discouraged.map((u,i)=>ext(u,'근거 '+(i+1))).join(' ')} ${f.alternatives.map(k=>link(k,'대체 기능 '+data[k].name)).join(' ')}</p>`:''}
  ${period?monthPanel(id,period):''}
- <section class="journey">
- ${latest(planRows)>=0?track('제안과 논의','plan',planRows):''}
- ${Object.entries(f.tracks).map(([k,rows])=>track(pathLabels[k]||k,k,rows,latest(rows))).join('')}
- ${reversed?'<p class="caption">TC39 목록에서 처음 확인한 날짜가 단계 순서와 다릅니다. 실제 승인일은 확인되지 않았습니다.</p>':''}
- ${track('Baseline','baseline',[null,low,high],high?2:low?1:f.status==='unknown'?-1:0)}
- <div class="divider">브라우저 구현 </div>${browsers}
- </section>
- <p class="caption">단계를 누르면 근거를 볼 수 있어요. 실험·부분 지원은 세부 문법 기록을 포함합니다. 빈 단계는 기록 미확인 또는 미도달입니다.</p>
+ ${journeys(f)}
  <div class="stats"><section><h2>브라우저 지원</h2>
  <table><thead><tr><th>브라우저</th><th>지원 버전</th><th>WPT 점수</th></tr></thead>
  <tbody>${f.support.map(([b,v,w])=>`<tr><th>${b}</th><td>${v||'—'}</td><td>${w==null?'—':w+'%'}</td></tr>`).join('')}</tbody></table><p>${scope}</p></section>
