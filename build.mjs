@@ -190,6 +190,7 @@ for(const [id,f] of Object.entries(features)){
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',category:old?.category||f.group?.join(', ')||'기타',status,
+  signals:safe(signals?.link)&&Number.isInteger(signals.upvotes)?{link:signals.link,upvotes:signals.upvotes}:undefined,
   tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],mdn:primaryDoc(id,old?.name||f.name,mdn),misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date}
 }

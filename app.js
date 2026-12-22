@@ -164,13 +164,18 @@ const techMark=k=>`<small class="techMark tech-${k}" title="${techNames[k]||'미
 function marksFor(id){
  return data[id].technologies.length?data[id].technologies:['other']
 }
+function featureName(id){
+ const {name,signals}=data[id]
+ if(!signals||signals.upvotes<50)return name
+ return `<svg class="flame" width="15" height="16" viewBox="0 0 20 22" role="img" aria-label="개발자 관심도 50표 이상"><title>개발자 관심도 ${signals.upvotes}표</title><path fill="#f36522" d="M9 1c1 6-7 8-7 13a8 8 0 0 0 16 0c0-3-1-5-3-7 0 2-1 3-2 4 1-4-1-8-4-10Z"/><path fill="#ffcc59" d="M10 11c0 3-4 4-4 7a4 4 0 0 0 8 0c0-3-2-5-4-7Z"/></svg>${name}`
+}
 function feedLink(main,body,cls='eventName',group){
  const {id,index}=main
  const marks=marksFor(id).filter(k=>k!==group).map(techMark).join('')
  return `<button class="${cls}" data-preview="${id}" data-event="${index}" aria-haspopup="dialog" aria-expanded="false">${marks}${body}</button>`
 }
 function featureList(items){
- const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
@@ -186,7 +191,7 @@ const eventTitle=e=>e.t==='dev'&&e.url.includes('chromestatus.com')?'Chrome · '
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
   const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
-  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,data[id].name)}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
+  return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }
 function releaseRows(items){
@@ -389,8 +394,9 @@ function showPreview(el,id){
   return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
  }).join('')
  const links=[f.mdn&&ext(f.mdn,'MDN'),f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
- preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${f.name}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
+ preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${featureName(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
+ ${f.signals?`<div class="interest" title="${date} 수집 기준">개발자 관심도 <b>${f.signals.upvotes}표</b>${ext(f.signals.link,'Developer Signals')}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
@@ -457,7 +463,7 @@ function search(){
  const hits=ids.filter(i=>[data[i].name,data[i].category,data[i].description,i,...data[i].compat].join(' ').toLowerCase().includes(q))
  const rank=i=>[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
  hits.sort((a,b)=>rank(a)-rank(b))
- $('#matches').innerHTML=hits.map(i=>`<button data-result="${i}">${data[i].name}${arrow}</button>`).join('')||'<p>일치하는 기능이 없습니다.</p>'
+ $('#matches').innerHTML=hits.map(i=>`<button data-result="${i}"><span>${featureName(i)}</span>${arrow}</button>`).join('')||'<p>일치하는 기능이 없습니다.</p>'
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
 $('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';search();dlg.showModal()}
