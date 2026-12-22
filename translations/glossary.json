@@ -1,0 +1,15 @@
+{
+  "element": "요소",
+  "attribute": "속성",
+  "property": "속성",
+  "selector": "선택자",
+  "pseudo-class": "의사 클래스",
+  "pseudo-element": "의사 요소",
+  "viewport": "뷰포트",
+  "event": "이벤트",
+  "method": "메서드",
+  "interface": "인터페이스",
+  "permission": "권한",
+  "request": "요청",
+  "response": "응답"
+}
