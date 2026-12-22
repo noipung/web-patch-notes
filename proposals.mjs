@@ -1,7 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const {matches}=JSON.parse(readFileSync('chromium.json'))
-const issues={},urls=[...new Set(matches.filter(r=>r.official).map(r=>r.proposal?.match(/^https:\/\/github.com\/w3c\/csswg-drafts\/issues\/\d+/)?.[0]).filter(Boolean))]
+const issues=JSON.parse(readFileSync('proposals.json')),urls=[...new Set(matches.filter(r=>r.official).map(r=>r.proposal?.match(/^https:\/\/github.com\/[\w.-]+\/[\w.-]+\/issues\/\d+/)?.[0]).filter(Boolean))]
 for(const url of urls){
+ if(issues[url]?.created)continue
  try{
   const r=await fetch(url,{signal:AbortSignal.timeout(12000)})
   if(!r.ok){issues[url]={error:r.status};if([429,403].includes(r.status))break;continue}
@@ -22,7 +23,7 @@ for(const url of urls){
   visit(data)
   result.created??=html.match(/"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)/)?.[1]
  }catch(e){issues[url]={error:e.message}}
- await new Promise(r=>setTimeout(r,600))
+ await new Promise(r=>setTimeout(r,280))
 }
 writeFileSync('proposals.json',JSON.stringify(issues)+'\n')
 console.log(urls.length,Object.values(issues).filter(r=>r.created).length,Object.values(issues).filter(r=>r.resolutions?.length).length)

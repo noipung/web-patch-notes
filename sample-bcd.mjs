@@ -44,9 +44,9 @@ for(const v of versions.values()){
      records[k].lastSample=v
     }
    }
-   for(const [k,child] of Object.entries(o))if(k!=='__compat')scan(child,path+'.'+k)
+   for(const [k,child] of Object.entries(o))if(k!=='__compat'&&child&&typeof child==='object')scan(child,path+'.'+k)
   }
-  scan(bcd.css,'css')
+  for(const [k,v] of Object.entries(bcd))if(!['browsers','__meta'].includes(k))scan(v,k)
   samples.push(v)
  }catch(e){errors.push([v,e.message])}
 }

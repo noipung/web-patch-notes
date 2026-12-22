@@ -33,9 +33,9 @@ for(const b of ['chrome','firefox','safari','edge','chrome_android','firefox_and
  releases[b]=Object.fromEntries(Object.entries(bcd.browsers[b].releases).filter(([,r])=>r.release_date).map(([v,r])=>[v,r.release_date]))
 }
 for(const [slug,f] of Object.entries(web.features)){
- if(f.kind!=='feature'||!f.compat_features?.some(k=>k.startsWith('css.')))continue
- const {name,description,group,spec,compat_features,status,caniuse}=f
- const {baseline,baseline_low_date,baseline_high_date,support}=status||{}
+ if(f.kind!=='feature')continue
+ const {name,description,group,spec=[],compat_features=[],status,caniuse}=f
+ const {baseline,baseline_low_date,baseline_high_date,support={}}=status||{}
  features[slug]={name,description,group,spec,compat_features,caniuse,baseline,baseline_low_date,baseline_high_date,support}
  for(const url of spec||[]){
   const m=url.match(/^https:\/\/(?:drafts\.csswg\.org\/|www\.w3\.org\/TR\/)([\w-]+)/)
@@ -47,9 +47,9 @@ function walk(v,k){
   const {mdn_url,spec_url,status,support}=v.__compat
   keys[k]={mdn_url,spec_url,status,support:Object.fromEntries(['chrome','firefox','safari'].map(b=>[b,support[b]]))}
  }
- for(const [n,o] of Object.entries(v))if(n!=='__compat')walk(o,k+'.'+n)
+ for(const [n,o] of Object.entries(v))if(n!=='__compat'&&o&&typeof o==='object')walk(o,k+'.'+n)
 }
-walk(bcd.css,'css')
+for(const [k,v] of Object.entries(bcd))if(!['browsers','__meta'].includes(k))walk(v,k)
 const save=(file,obj)=>writeFileSync(file+'.json',JSON.stringify(obj)+'\n')
 save('catalog',{time,versions,features,keys,releases})
 console.log(Object.keys(features).length,specs.size)
@@ -69,6 +69,7 @@ async function stats(){
  }
  console.log('bulk',Object.keys(metrics).length)
  await pool(Object.keys(features).filter(k=>!metrics[k]),async k=>{
+  if(errors.filter(([url])=>url.startsWith('https://api.webstatus.dev/')).length>80)return
   const obj=await probe('https://api.webstatus.dev/v1/features/'+k)
   if(obj?.feature_id===k)metrics[k]=obj
  })
