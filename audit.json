@@ -1,0 +1,315 @@
+[
+  {
+    "id": "has",
+    "browser": "chrome",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "101.0.4951.41",
+        "flag": "name: \"CSSPseudoHas\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/101.0.4951.41/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "102.0.5005.61",
+        "flag": "name: \"CSSPseudoHas\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/102.0.5005.61/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "103.0.5060.53",
+        "flag": "name: \"CSSPseudoHas\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/103.0.5060.53/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "104.0.5112.79",
+        "flag": "name: \"CSSPseudoHas\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/104.0.5112.79/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "has",
+    "browser": "firefox",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "BCD",
+        "version": "103",
+        "flag": "layout.css.has-selector.enabled",
+        "url": "https://github.com/mdn/browser-compat-data/commit/bbd7f7616a622c0326b65bac15ca2e301c46765e"
+      },
+      {
+        "method": "source",
+        "version": "FIREFOX_119_0_RELEASE",
+        "flag": "- name: layout.css.has-selector.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_119_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      },
+      {
+        "method": "source",
+        "version": "FIREFOX_120_0_RELEASE",
+        "flag": "- name: layout.css.has-selector.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_120_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "has",
+    "browser": "safari",
+    "automatic": false,
+    "traces": [
+      {
+        "method": "manual-seed",
+        "url": "https://webkit.org/blog/13096/css-has-pseudo-class/"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "nesting",
+    "browser": "chrome",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "110.0.5481.77",
+        "flag": "name: \"CSSNesting\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "111.0.5563.64",
+        "flag": "name: \"CSSNesting\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/111.0.5563.64/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      }
+    ],
+    "partial": [
+      {
+        "start": "112",
+        "removed": "120",
+        "notes": "Does not support nested rules that start with a type selector.",
+        "source": "https://github.com/mdn/browser-compat-data/commit/69c382b1903d966b089004cf7b97a02b61c82a47"
+      }
+    ]
+  },
+  {
+    "id": "nesting",
+    "browser": "firefox",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "FIREFOX_115_0_RELEASE",
+        "flag": "- name: layout.css.nesting.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_115_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      },
+      {
+        "method": "source",
+        "version": "FIREFOX_116_0_RELEASE",
+        "flag": "- name: layout.css.nesting.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_116_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "nesting",
+    "browser": "safari",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "WebKit-7615.1.21.110.1",
+        "flag": "CSSNestingEnabled:",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7615.1.21.110.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml"
+      },
+      {
+        "method": "manual-seed",
+        "url": "https://webkit.org/blog/13813/try-css-nesting-today-in-safari-technology-preview/"
+      }
+    ],
+    "partial": [
+      {
+        "start": "16.5",
+        "removed": "17.2",
+        "notes": "Does not support nested rules that start with a type selector.",
+        "source": "https://github.com/mdn/browser-compat-data/commit/69c382b1903d966b089004cf7b97a02b61c82a47"
+      }
+    ]
+  },
+  {
+    "id": "balance",
+    "browser": "chrome",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "113.0.5672.63",
+        "flag": "name: \"CSSTextWrap\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "grammar",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/core/css/css_properties.json5#L5910"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "balance",
+    "browser": "firefox",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "FIREFOX_120_0_RELEASE",
+        "flag": "- name: layout.css.text-wrap-balance.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_120_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "balance",
+    "browser": "safari",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "WebKit-7616.1.20.10.3",
+        "flag": "CSSTextWrapNewValuesEnabled:",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7616.1.20.10.3/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml"
+      },
+      {
+        "method": "source",
+        "version": "WebKit-7617.1.17.10.6",
+        "flag": "CSSTextWrapNewValuesEnabled:",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml"
+      },
+      {
+        "method": "grammar",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WebCore/css/CSSProperties.json#L5993"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "sibling",
+    "browser": "chrome",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "137.0.7151.55",
+        "flag": "name: \"CSSSiblingFunctions\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/137.0.7151.55/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "sibling",
+    "browser": "firefox",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "FIREFOX_153_0_RELEASE",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "sibling",
+    "browser": "safari",
+    "automatic": false,
+    "traces": [
+      {
+        "method": "manual-seed",
+        "url": "https://bugs.webkit.org/show_bug.cgi?id=294895"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "anchor",
+    "browser": "chrome",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "110.0.5481.77",
+        "flag": "name: \"CSSAnchorPositioning\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/110.0.5481.77/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "111.0.5563.64",
+        "flag": "name: \"CSSAnchorPositioning\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/111.0.5563.64/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "112.0.5615.49",
+        "flag": "name: \"CSSAnchorPositioning\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/112.0.5615.49/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      },
+      {
+        "method": "source",
+        "version": "113.0.5672.63",
+        "flag": "name: \"CSSAnchorPositioning\",",
+        "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/platform/runtime_enabled_features.json5"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "anchor",
+    "browser": "firefox",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "FIREFOX_145_0_RELEASE",
+        "flag": "- name: layout.css.anchor-positioning.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_145_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      },
+      {
+        "method": "source",
+        "version": "FIREFOX_146_0_RELEASE",
+        "flag": "- name: layout.css.anchor-positioning.enabled",
+        "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_146_0_RELEASE/modules/libpref/init/StaticPrefList.yaml"
+      }
+    ],
+    "partial": []
+  },
+  {
+    "id": "anchor",
+    "browser": "safari",
+    "automatic": true,
+    "traces": [
+      {
+        "method": "source",
+        "version": "WebKit-7620.1.16.111.1",
+        "flag": "CSSAnchorPositioningEnabled:",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7620.1.16.111.1/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml"
+      },
+      {
+        "method": "source",
+        "version": "WebKit-7621.2.5.11.4",
+        "flag": "CSSAnchorPositioningEnabled:",
+        "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7621.2.5.11.4/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml"
+      },
+      {
+        "method": "manual-seed",
+        "url": "https://webkit.org/blog/16458/announcing-interop-2025/"
+      }
+    ],
+    "partial": []
+  }
+]

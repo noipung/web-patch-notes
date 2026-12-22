@@ -1,0 +1,137 @@
+{
+  "chromeValues": {
+    "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/core/css/css_value_keywords.json5",
+    "matches": [
+      {
+        "line": 1107,
+        "snippet": "    \"scale-down\",\n\n    // column-fill\n    \"balance\",\n\n    // -webkit-app-region\n    \"drag\",\n    \"no-drag\","
+      }
+    ]
+  },
+  "chromeParse": {
+    "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/core/css/properties/longhands/longhands_custom.cc",
+    "matches": [
+      {
+        "line": 9758,
+        "snippet": "  return CSSIdentifierValue::Create(style.WhiteSpace());\n}\n\nconst CSSValue* TextWrap::CSSValueFromComputedStyleInternal(\n    const ComputedStyle& style,\n    const LayoutObject*,\n    bool allow_visited_style) const {\n  return CSSIdentifierValue::Create(style.TextWrap());"
+      }
+    ]
+  },
+  "chromeProps": {
+    "url": "https://raw.githubusercontent.com/chromium/chromium/113.0.5672.63/third_party/blink/renderer/core/css/css_properties.json5",
+    "matches": [
+      {
+        "line": 5910,
+        "snippet": "      valid_for_marker: true,\n    },\n    {\n      name: \"text-wrap\",\n      property_methods: [\"CSSValueFromComputedStyleInternal\"],\n      inherited: true,\n      field_template: \"keyword\",\n      keywords: [\"wrap\", \"balance\"],"
+      },
+      {
+        "line": 5919,
+        "snippet": "      typedom_types: [\"Keyword\"],\n      valid_for_cue: true,\n      valid_for_marker: true,\n      runtime_flag: \"CSSTextWrap\",\n    },\n    {\n      name: \"widows\",\n      property_methods: [\"ParseSingleValue\", \"CSSValueFromComputedStyleInternal\"],"
+      }
+    ]
+  },
+  "firefox": {
+    "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/FIREFOX_153_0_RELEASE/modules/libpref/init/StaticPrefList.yaml",
+    "matches": [
+      {
+        "line": 10480,
+        "snippet": "  value: false\n  mirror: always\n\n# Whether to enable CSS tree-counting functions (sibling-index(), sibling-count()).\n# https://drafts.csswg.org/css-values-5/#tree-counting\n- name: layout.css.tree-counting-functions.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@"
+      },
+      {
+        "line": 10481,
+        "snippet": "  mirror: always\n\n# Whether to enable CSS tree-counting functions (sibling-index(), sibling-count()).\n# https://drafts.csswg.org/css-values-5/#tree-counting\n- name: layout.css.tree-counting-functions.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always"
+      },
+      {
+        "line": 10482,
+        "snippet": "\n# Whether to enable CSS tree-counting functions (sibling-index(), sibling-count()).\n# https://drafts.csswg.org/css-values-5/#tree-counting\n- name: layout.css.tree-counting-functions.enabled\n  type: RelaxedAtomicBool\n  value: @IS_NIGHTLY_BUILD@\n  mirror: always\n  rust: true"
+      }
+    ]
+  },
+  "kitParse": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WebCore/css/parser/CSSPropertyParser.cpp",
+    "matches": [
+      {
+        "line": 1144,
+        "snippet": "    case CSSPropertyColorInterpolationFilters:\n        return CSSValueLinearRGB;\n    case CSSPropertyColumnFill:\n        return CSSValueBalance;\n    case CSSPropertyDisplay:\n        return CSSValueInline;\n    case CSSPropertyEmptyCells:\n        return CSSValueShow;"
+      }
+    ]
+  },
+  "kitProps": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WebCore/css/CSSProperties.json",
+    "matches": [
+      {
+        "line": 5993,
+        "snippet": "                \"wrap\",\n                \"nowrap\",\n                {\n                    \"value\": \"balance\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\"\n                },\n                {\n                    \"value\": \"stable\","
+      },
+      {
+        "line": 5994,
+        "snippet": "                \"nowrap\",\n                {\n                    \"value\": \"balance\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\"\n                },\n                {\n                    \"value\": \"stable\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\""
+      },
+      {
+        "line": 5998,
+        "snippet": "                },\n                {\n                    \"value\": \"stable\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\"\n                },\n                {\n                    \"value\": \"pretty\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\""
+      },
+      {
+        "line": 6002,
+        "snippet": "                },\n                {\n                    \"value\": \"pretty\",\n                    \"settings-flag\": \"cssTextWrapNewValuesEnabled\"\n                }\n            ],\n            \"codegen-properties\": {\n                \"settings-flag\": \"cssWhiteSpaceLonghandsEnabled\","
+      },
+      {
+        "line": 6876,
+        "snippet": "        \"column-fill\": {\n            \"values\": [\n                \"auto\",\n                \"balance\"\n            ],\n            \"codegen-properties\": {\n                \"aliases\": [\n                    \"-webkit-column-fill\""
+      }
+    ]
+  },
+  "kitDefinitions": {
+    "url": "https://raw.githubusercontent.com/WebKit/WebKit/WebKit-7617.1.17.10.6/Source/WebCore/css/CSSValueKeywords.in",
+    "matches": [
+      {
+        "line": 834,
+        "snippet": "//\n// wrap\n// nowrap\n// balance\nstable\npretty\n\n//"
+      },
+      {
+        "line": 1497,
+        "snippet": "// hanging\n\n// -webkit-column-fill\nbalance\n\n// -apple-pay-button-style\nwhite-outline enable-if=ENABLE_APPLE_PAY\n"
+      }
+    ]
+  },
+  "has": {
+    "url": "https://webkit.org/blog/13096/css-has-pseudo-class/",
+    "matches": [
+      {
+        "line": 177,
+        "snippet": "The WebKit team shipped :has() in Safari Technology Preview 137 in December 2021, and in Safari 15.4 on March 14, 2022. Igalia did the engineering work to implement :has() in Chromium, which will ship in Chrome 105 on August 30, 2022. Presumably the other browsers built on Chromium won’t be far behind. Mozilla is currently working on the Firefox implementation."
+      }
+    ]
+  },
+  "nesting": {
+    "url": "https://webkit.org/blog/13813/try-css-nesting-today-in-safari-technology-preview/",
+    "matches": [
+      {
+        "line": 174,
+        "snippet": "And so now, both Safari and Chrome have implemented Option 3. Two weeks ago, on January 25th, CSS Nesting shipped in Safari Technology Preview 162, on by default. If you have a Mac, simply download and open Safari Technology Preview, write some nested CSS, and experience how it works!"
+      },
+      {
+        "line": 293,
+        "snippet": "Try out CSS Nesting today and see what you think. Test to your code in both Safari Technology Preview and Chrome Dev (after flipping the “Experimental Web Platform features” flag) to make sure it yields the same results. This is the best time to find bugs — before this new feature has shipped in any browser. You can report issues at bugs.webkit.org or bugs.chromium.org. Also, keep an eye out for the release notes for next several versions of Safari Technology Preview. Each might add polish to our CSS Nesting implementation, including efforts that add support for CSSOM or other updates to match any potential spec changes made by the CSS Working Group."
+      }
+    ]
+  },
+  "sibling": {
+    "url": "https://bugs.webkit.org/show_bug.cgi?id=294895",
+    "matches": [
+      {
+        "line": 531,
+        "snippet": "This is already available behind a feature flag in Safari Technology Preview."
+      }
+    ]
+  },
+  "anchor": {
+    "url": "https://webkit.org/blog/16458/announcing-interop-2025/",
+    "matches": [
+      {
+        "line": 220,
+        "snippet": "Anchor Positioning is currently a work-in-progress in WebKit, available in Safari Technology Preview behind a feature flag. You can test it by turning on support. Once the implementation is close to complete, it will be marked as preview, turning it on by default in Safari Technology Preview, where the tests in the Anchor Positioning focus area will begin to pass."
+      }
+    ]
+  }
+}
