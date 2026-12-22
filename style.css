@@ -15,8 +15,7 @@ p,small,time{color:var(--muted)}
 .filters{border-bottom:1px solid var(--line);padding-bottom:18px;gap:12px}
 .tabs{gap:8px;flex-wrap:wrap}
 .tabs button,label{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 17px;font-size:14px;font-weight:600;letter-spacing:-.018em;color:var(--muted)}
-.tabs button:hover,label:hover{border-color:var(--blue);color:var(--blue)}
-.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+label:hover{border-color:var(--blue);color:var(--blue)}
 label{position:relative;border-radius:9px;gap:9px;color:var(--ink);padding:0}
 label svg{position:absolute;pointer-events:none;left:12px}
 label svg:last-child{right:11px;left:auto}
@@ -214,14 +213,16 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .tech-javascript{--accent:#865800}
 .tech-api{--accent:#165baa}
 .tech-other{--accent:#596679}
-.filters .tabs button[aria-pressed=true]{color:var(--accent,var(--blue));border-color:color-mix(in srgb,currentColor 46%,var(--paper));background:color-mix(in srgb,currentColor 9%,var(--paper))}
-.dark .filters .tabs button[aria-pressed=true]{color:color-mix(in srgb,var(--accent,var(--blue)) 42%,white)}
+.filters .tabs button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--accent,var(--blue));border-color:color-mix(in srgb,currentColor 46%,var(--paper));background:color-mix(in srgb,currentColor 9%,var(--paper))}
+.dark .filters .tabs button:is(:hover,:focus-visible,[aria-pressed=true]){color:color-mix(in srgb,var(--accent,var(--blue)) 42%,white)}
 @media(max-width:740px){
 .stageBlock,.bundle{display:block}
 .stageLabel{padding:9px 12px 0}
 .shared{padding:7px 12px;display:flex;flex-wrap:wrap;gap:4px 18px;border:0}
 .techGroup{grid-template-columns:56px minmax(0,1fr)}
 }
+.filters .tabs button:is(:hover,:focus-visible){border-color:currentColor}
+.filters .tabs button[aria-pressed=false]:is(:hover,:focus-visible){background:var(--paper)}
 .tech-svg{--accent:#00756b}
 .dark .techMark{color:color-mix(in srgb,var(--accent) 40%,white);background:color-mix(in srgb,var(--accent) 30%,var(--paper))}
 .eventName .techMark{margin-right:5px}
