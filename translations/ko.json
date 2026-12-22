@@ -798,5 +798,205 @@
   "constraint-validation": {
     "source": "Methods that validate form controls before submission, such as checkValidity(), reportValidity() and setCustomValidity().",
     "ko": "checkValidity(), reportValidity(), setCustomValidity() 등은 폼을 제출하기 전에 폼 컨트롤의 유효성을 검사하는 메서드입니다."
+  },
+  "constructed-stylesheets": {
+    "source": "The CSSStyleSheet constructor creates a new stylesheet which can be shared between a document and multiple shadow roots using adoptedStyleSheets.",
+    "ko": "CSSStyleSheet 생성자는 새 스타일시트를 만듭니다. adoptedStyleSheets를 사용하면 문서와 여러 섀도 루트가 이 스타일시트를 공유할 수 있습니다."
+  },
+  "contact-picker": {
+    "source": "The navigator.contacts API allows you to ask users to share limited details about entries in their contact list with your application.",
+    "ko": "navigator.contacts API를 사용하면 사용자에게 연락처 목록 항목의 일부 정보를 앱과 공유하도록 요청할 수 있습니다."
+  },
+  "contain": {
+    "source": "The contain CSS property sets limits to the scope of styles, layout, and paint rendering for speed and efficiency. The none keyword value disables containment, strict is equivalent to contain: size layout style paint, and content is equivalent to contain: layout style paint.",
+    "ko": "contain CSS 속성은 스타일, 레이아웃, 페인팅의 적용 범위를 제한해 렌더링을 빠르고 효율적으로 처리합니다. none은 제한을 해제하고, strict는 contain: size layout style paint와 같으며, content는 contain: layout style paint와 같습니다."
+  },
+  "contain-inline-size": {
+    "source": "The contain: inline-size CSS declaration prevents the element's inline dimension from being set by the element's contents. This permits the browser to avoid slower layout calculations.",
+    "ko": "contain: inline-size CSS 선언은 요소의 콘텐츠가 요소의 인라인 방향 크기를 결정하지 않도록 해 브라우저가 시간이 오래 걸리는 레이아웃 계산을 피할 수 있게 합니다."
+  },
+  "contain-intrinsic-size": {
+    "source": "The contain-intrinsic-size CSS property sets the intrinsic size of an element. When using size containment, the browser will lay out the element as if it had a single child of this size.",
+    "ko": "contain-intrinsic-size CSS 속성은 요소의 내재 크기를 지정합니다. 크기 격리를 사용하면 브라우저는 요소에 지정한 크기의 자식이 하나 있는 것처럼 배치합니다."
+  },
+  "contain-layout": {
+    "source": "The contain: layout CSS declaration isolates the inside of an element such that it cannot affect the layout of the rest of the page or be affected by the rest of the page. This permits the browser to avoid slower layout calculations.",
+    "ko": "contain: layout CSS 선언은 요소 내부를 격리해 페이지의 나머지 부분과 서로의 레이아웃에 영향을 주지 않게 합니다. 이렇게 하면 브라우저가 시간이 오래 걸리는 레이아웃 계산을 피할 수 있습니다."
+  },
+  "contain-paint": {
+    "source": "The contain: paint CSS declaration prevents an element's descendants from being drawn outside the boundaries of the containing element, with any overflow clipped. This permits the browser to avoid slower painting calculations.",
+    "ko": "contain: paint CSS 선언은 요소의 하위 요소가 해당 요소의 경계 밖에 그려지지 않도록 넘치는 부분을 잘라냅니다. 이렇게 하면 브라우저가 시간이 오래 걸리는 페인팅 계산을 피할 수 있습니다."
+  },
+  "contain-size": {
+    "source": "The contain: size CSS declaration sets an element's dimensions exclusively by its height and width properties, ignoring its contents and descendants. This permits the browser to avoid slower layout calculations.",
+    "ko": "contain: size CSS 선언은 콘텐츠와 하위 요소의 크기를 계산에서 제외하고 height와 width 속성만으로 요소의 크기를 결정합니다. 이렇게 하면 브라우저가 시간이 오래 걸리는 레이아웃 계산을 피할 수 있습니다."
+  },
+  "contain-style": {
+    "source": "The contain: style CSS declaration permits the browser to avoid slower layout calculations by preventing modification to counter (counter-increment and counter-set) and quotation styles (content property quote values) beyond the element's descendants.",
+    "ko": "contain: style CSS 선언은 카운터(counter-increment와 counter-set) 및 인용 부호 스타일(content 속성의 인용 부호 값) 변경의 영향을 요소와 그 하위 요소로 제한해 브라우저가 시간이 오래 걸리는 레이아웃 계산을 피할 수 있게 합니다."
+  },
+  "container-anchor-position-queries": {
+    "source": "Anchor position container queries with the @container anchored(fallback: …) at-rule apply styles to an element based on the element's anchor position.",
+    "ko": "@container anchored(fallback: …) 앳 규칙으로 작성한 앵커 위치 컨테이너 쿼리는 요소의 앵커 위치에 따라 스타일을 적용합니다."
+  },
+  "container-name-queries": {
+    "source": "Name-only container queries with the @container … at-rule apply styles to an element based on the name of the element's container alone.",
+    "ko": "@container … 앳 규칙으로 작성한 이름 전용 컨테이너 쿼리는 요소의 컨테이너 이름만을 기준으로 스타일을 적용합니다."
+  },
+  "container-queries": {
+    "source": "Container size queries with the @container (…) at-rule apply styles to an element based on a dimension of its container, such as width or height.",
+    "ko": "@container (…) 앳 규칙으로 작성한 컨테이너 크기 쿼리는 컨테이너의 너비나 높이 같은 크기에 따라 요소에 스타일을 적용합니다."
+  },
+  "container-scroll-state-queries": {
+    "source": "Container scroll-state queries with the @container scroll-state(...) at-rule apply styles to an element based on the sticky positioning, snapped, scrollable, and scrolled state of the container.",
+    "ko": "@container scroll-state(...) 앳 규칙으로 작성한 컨테이너 스크롤 상태 쿼리는 컨테이너의 고정 위치 상태, 스냅 상태, 스크롤 가능 여부와 스크롤된 상태에 따라 요소에 스타일을 적용합니다."
+  },
+  "container-style-queries": {
+    "source": "Container style queries with the @container at-rule apply styles to an element based on the values of custom properties of its container.",
+    "ko": "@container 앳 규칙으로 작성한 컨테이너 스타일 쿼리는 컨테이너의 사용자 정의 속성 값에 따라 요소에 스타일을 적용합니다."
+  },
+  "container-timing": {
+    "source": "A container performance entry measures time to render child elements, for container elements that have the containertiming attribute.",
+    "ko": "컨테이너 성능 항목은 containertiming 속성이 있는 컨테이너 요소의 자식 요소를 렌더링하는 데 걸리는 시간을 측정합니다."
+  },
+  "content": {
+    "source": "The content CSS property sets the content inside of an element or pseudo-element, replacing the current value. It's often used with the ::before and ::after pseudo-elements to generate cosmetic content.",
+    "ko": "content CSS 속성은 요소나 의사 요소의 기존 콘텐츠를 지정한 콘텐츠로 바꿉니다. ::before와 ::after 의사 요소와 함께 장식용 콘텐츠를 생성하는 데 자주 사용합니다."
+  },
+  "content-index": {
+    "source": "The Content Index API allows developers to register their offline enabled content with the browser.",
+    "ko": "Content Index API를 사용하면 개발자가 오프라인에서 이용할 수 있는 콘텐츠를 브라우저에 등록할 수 있습니다."
+  },
+  "content-visibility": {
+    "source": "The content-visibility CSS property delays rendering an element, including layout and painting, until it is needed.",
+    "ko": "content-visibility CSS 속성은 요소의 레이아웃과 페인팅을 포함한 렌더링을 필요한 시점까지 미룹니다."
+  },
+  "contenteditable": {
+    "source": "The contenteditable global HTML attribute allows the user to edit the content of an element, such as inserting or deleting text.",
+    "ko": "contenteditable HTML 전역 속성을 사용하면 사용자가 텍스트를 삽입하거나 삭제하는 등 요소의 콘텐츠를 편집할 수 있습니다."
+  },
+  "contenteditable-plaintextonly": {
+    "source": "The contenteditable=\"plaintext-only\" global HTML attribute allows the user to edit the content of an element, but prevents rich-text formatting.",
+    "ko": "contenteditable=\"plaintext-only\" HTML 전역 속성은 사용자가 요소의 콘텐츠를 편집할 수 있게 하면서 서식 있는 텍스트의 적용은 막습니다."
+  },
+  "context-fill-stroke": {
+    "source": "The context-fill and context-stroke CSS values are used with fill and stroke in SVG <marker> or <use> elements to match a color from where they appear.",
+    "ko": "context-fill과 context-stroke CSS 값은 SVG의 <marker> 또는 <use> 요소에서 fill 및 stroke와 함께 사용해 해당 요소가 나타나는 위치의 색상과 일치시킵니다."
+  },
+  "contrast-color": {
+    "source": "The contrast-color() CSS function picks a color that has guaranteed contrast against a specified foreground or background color.",
+    "ko": "contrast-color() CSS 함수는 지정한 전경색이나 배경색과의 대비가 보장되는 색을 고릅니다."
+  },
+  "controls-list": {
+    "source": "The controlslist attribute for <audio> or <video> hides parts of the browser's built-in controls. For example, controlslist=\"nofullscreen\" removes the button to play the video in fullscreen.",
+    "ko": "<audio> 또는 <video> 요소의 controlslist 속성은 브라우저 내장 컨트롤의 일부를 숨깁니다. 예를 들어 controlslist=\"nofullscreen\"은 동영상 전체 화면 재생 버튼을 숨깁니다."
+  },
+  "cookie-enabled": {
+    "source": "The navigator.cookieEnabled property is a boolean for whether the browser accepts or ignores attempts to write cookie data.",
+    "ko": "navigator.cookieEnabled 속성은 쿠키 데이터를 쓰려는 시도를 브라우저가 허용하는지 무시하는지를 나타내는 불리언 값입니다."
+  },
+  "cookie-store": {
+    "source": "The CookieStore API is an asynchronous and promise-based API for managing cookies. It does not rely on document and so is available to service workers as well.",
+    "ko": "CookieStore API는 쿠키를 관리하는 프로미스 기반 비동기 API입니다. document에 의존하지 않아 서비스 워커에서도 사용할 수 있습니다."
+  },
+  "cookie-store-get-metadata": {
+    "source": "The cookieStore.get() method returns cookie metadata, such as the domain, expires, path, sameSite and secure properties.",
+    "ko": "cookieStore.get() 메서드는 domain, expires, path, sameSite, secure 속성 등 쿠키 메타데이터를 반환합니다."
+  },
+  "cookies": {
+    "source": "The Set-Cookie HTTP response header stores limited amounts of data that persist across request and response, creating shared state between the browser and server.",
+    "ko": "Set-Cookie HTTP 응답 헤더는 여러 요청과 응답에 걸쳐 유지되는 소량의 데이터를 저장해 브라우저와 서버가 상태를 공유할 수 있게 합니다."
+  },
+  "corner": {
+    "source": "The corner CSS property sets an element's corner shape and border radius. It's a shorthand for many properties that shape and size single corners (as in corner-top-left or corner-start-start) and corners of a side (as in corner-top or corner-inline-start).",
+    "ko": "corner CSS 속성은 요소의 모서리 모양과 테두리 반경을 지정합니다. corner-top-left나 corner-start-start처럼 개별 모서리에 적용되는 속성과 corner-top이나 corner-inline-start처럼 한쪽 모서리들에 적용되는 속성을 묶은 단축 속성입니다."
+  },
+  "corner-shape": {
+    "source": "The corner-shape CSS property sets the shape of an element's border-radius corners, setting shapes other than round. It's a shorthand for many properties that shape corners (as in corner-top-left-shape or corner-block-start-shape, corner-top-shape, or corner-inline-start-shape).",
+    "ko": "corner-shape CSS 속성은 border-radius로 지정한 요소의 모서리에 둥근 모양 이외의 형태를 지정할 수 있게 합니다. corner-top-left-shape, corner-block-start-shape, corner-top-shape, corner-inline-start-shape 등 모서리 모양을 정하는 여러 속성을 묶은 단축 속성입니다."
+  },
+  "cors": {
+    "source": "Cross-Origin Resource Sharing is an HTTP-header based mechanism that allows a server to indicate any origins (domain, scheme, or port) other than its own from which a browser should permit loading resources. Also known as CORS.",
+    "ko": "교차 출처 리소스 공유(CORS)는 서버가 HTTP 헤더를 사용해 브라우저에서 리소스 로드를 허용할 다른 출처를 지정하는 방식입니다. 출처는 도메인, 스킴 또는 포트가 다를 수 있습니다."
+  },
+  "counter-reset-reversed": {
+    "source": "The reversed() CSS function for counter-reset creates a counter that counts down.",
+    "ko": "counter-reset의 reversed() CSS 함수는 값이 감소하는 카운터를 만듭니다."
+  },
+  "counter-set": {
+    "source": "The counter-set CSS property creates (and optionally sets a value for) a counter, the numbers for a series of headings or ordered list items.",
+    "ko": "counter-set CSS 속성은 연속된 제목이나 순서 있는 목록 항목에 번호를 붙이는 카운터를 만들고, 필요하면 값을 지정합니다."
+  },
+  "counter-style": {
+    "source": "The @counter-style CSS at-rule sets custom counter styles for list items. For example, you can use a sequence of specific symbols instead of numbers for an ordered list.",
+    "ko": "@counter-style CSS 앳 규칙은 목록 항목의 카운터 스타일을 사용자 정의합니다. 예를 들어 순서 있는 목록에서 숫자 대신 지정한 기호를 순서대로 사용할 수 있습니다."
+  },
+  "counters": {
+    "source": "The counter-reset and counter-increment CSS properties and the counter() and counters() functions automatically number headings or ordered list items.",
+    "ko": "counter-reset과 counter-increment CSS 속성 및 counter()와 counters() 함수는 제목이나 순서 있는 목록 항목에 자동으로 번호를 붙입니다."
+  },
+  "createimagebitmap": {
+    "source": "The createImageBitmap() global method creates an ImageBitmap object from a source such as an image, SVG, blob, or canvas. An ImageBitmap object represents pixel data that can be drawn to a canvas with lower latency than other types, such as ImageData.",
+    "ko": "createImageBitmap() 전역 메서드는 이미지, SVG, Blob, 캔버스 등의 소스로 ImageBitmap 객체를 만듭니다. ImageBitmap 객체는 ImageData 같은 다른 타입보다 더 짧은 지연 시간으로 캔버스에 그릴 수 있는 픽셀 데이터를 나타냅니다."
+  },
+  "credential-management": {
+    "source": "The navigator.credentials API provides generic storage for authentication credentials. Other credential APIs represent specific kinds of credentials, such as password or public key credentials, that the credential management API stores.",
+    "ko": "navigator.credentials API는 인증 자격 증명을 저장하는 공통 인터페이스를 제공합니다. 비밀번호나 공개 키 등 이 API에 저장할 개별 자격 증명 유형은 각각의 자격 증명 API에서 정의합니다."
+  },
+  "crisp-edges": {
+    "source": "The image-rendering: crisp-edges CSS declaration scales images to preserve lines without blurring.",
+    "ko": "image-rendering: crisp-edges CSS 선언은 선이 흐려지지 않도록 보존하면서 이미지 크기를 조절합니다."
+  },
+  "cross-document-view-transitions": {
+    "source": "The @view-transition CSS rule sets whether a document opts-in to transitions between documents in a multi-page application. Both the old and new document must opt-in for a transition to be triggered.",
+    "ko": "@view-transition CSS 규칙은 여러 페이지로 구성된 앱에서 문서 간 전환을 사용할지 지정합니다. 이전 문서와 새 문서 모두 전환을 사용하도록 설정해야 효과가 실행됩니다."
+  },
+  "cross-fade": {
+    "source": "The cross-fade() CSS function generates an image by mixing two images.",
+    "ko": "cross-fade() CSS 함수는 이미지 두 개를 섞어 하나의 이미지를 만듭니다."
+  },
+  "csp": {
+    "source": "Content Security Policy (CSP) helps to mitigate certain security threats, including cross-site scripting (XSS) and clickjacking attacks. It consists of a set of directives from a website to a browser, which instruct the browser to restrict the things that the site is allowed to do.",
+    "ko": "콘텐츠 보안 정책(CSP)은 교차 사이트 스크립팅(XSS)과 클릭재킹 등 일부 보안 위협을 완화합니다. 웹사이트가 브라우저에 전달하는 지시어로 구성되며, 브라우저는 이를 바탕으로 사이트에서 허용되는 동작을 제한합니다."
+  },
+  "css-escape": {
+    "source": "The CSS.escape() static method escapes a string so that it can be used in a valid CSS selector.",
+    "ko": "CSS.escape() 정적 메서드는 문자열을 유효한 CSS 선택자에 사용할 수 있도록 이스케이프 처리합니다."
+  },
+  "css-modules": {
+    "source": "Module import … with { type: \"css\" } statements load CSS modules as constructable stylesheets. Also known as CSS module scripts.",
+    "ko": "모듈의 import … with { type: \"css\" } 문은 CSS 모듈을 생성 가능한 스타일시트로 불러옵니다. CSS 모듈 스크립트라고도 합니다."
+  },
+  "css-object-model": {
+    "source": "The CSS object model API reads, creates, and modifies CSS stylesheets and inline styles. Also known as CSSOM.",
+    "ko": "CSS 객체 모델 API는 CSS 스타일시트와 인라인 스타일을 읽고 만들고 수정합니다. CSSOM이라고도 합니다."
+  },
+  "css-object-model-csspseudoelement": {
+    "source": "A CSSPseudoElement object represents a pseudo-element and its context in the document tree. You get an instance through the pseudo() method of Element or CSSPseudoElement objects or the pseudoTarget property of some events.",
+    "ko": "CSSPseudoElement 객체는 의사 요소와 문서 트리에서의 문맥을 나타냅니다. Element나 CSSPseudoElement 객체의 pseudo() 메서드 또는 일부 이벤트의 pseudoTarget 속성에서 인스턴스를 가져올 수 있습니다."
+  },
+  "css-object-model-discouraged": {
+    "source": "The DOM level 2 style specification defined interfaces to access and modify CSS styles, such as CSSValue and CSSPrimitiveValue, that were later excluded from the CSS object model.",
+    "ko": "DOM Level 2 Style 명세는 CSSValue, CSSPrimitiveValue처럼 CSS 스타일에 접근하고 수정하는 인터페이스를 정의했습니다. 이 인터페이스들은 이후 CSS 객체 모델에서 제외됐습니다."
+  },
+  "css-supports": {
+    "source": "The CSS.supports() static method returns whether the browser supports a CSS declaration (given by two arguments, a property and value) or an @supports at-rule condition string.",
+    "ko": "CSS.supports() 정적 메서드는 속성과 값을 두 인수로 전달한 CSS 선언이나 문자열로 전달한 @supports 앳 규칙 조건을 브라우저가 지원하는지 반환합니다."
+  },
+  "css-typed-om": {
+    "source": "The CSSStyleValue and its subclasses represent CSS values as distinct types instead of only strings. Also known as typed OM.",
+    "ko": "CSSStyleValue와 그 하위 클래스는 CSS 값을 문자열에 한정하지 않고 서로 다른 타입으로 표현합니다. 타입이 지정된 객체 모델(typed OM)이라고도 합니다."
+  },
+  "cubic-bezier-easing": {
+    "source": "The cubic-bezier() CSS easing function interpolates along a smooth curve, creating animations and transitions with continuous changes in speed. The ease, ease-in, ease-out, and ease-in-out keyword values are presets for common Bézier curves.",
+    "ko": "cubic-bezier() CSS 이징 함수는 부드러운 곡선을 따라 값을 보간해 애니메이션과 전환의 속도를 연속적으로 변화시킵니다. ease, ease-in, ease-out, ease-in-out 키워드는 자주 쓰는 베지어 곡선을 미리 정의한 값입니다."
+  },
+  "currentcolor": {
+    "source": "The currentColor CSS value allows you to reuse an element's computed text color for other properties.",
+    "ko": "currentColor CSS 값은 요소의 계산된 텍스트 색상을 다른 속성에서 재사용할 수 있게 합니다."
+  },
+  "cursor": {
+    "source": "The cursor CSS property styles the pointer, allowing you to provide hints to the user on how to interact with the hovered element.",
+    "ko": "cursor CSS 속성은 포인터의 모양을 바꿔 사용자가 포인터를 올린 요소와 어떻게 상호작용할 수 있는지 알려 줍니다."
   }
 }
