@@ -2398,5 +2398,405 @@
   "lh": {
     "source": "The lh CSS length unit corresponds to the requested line height, the computed value of the line-height property. Some lines may be higher than this based on their content.",
     "ko": "lh CSS 길이 단위는 line-height 속성의 계산값인 지정 줄 높이에 해당합니다. 일부 줄은 콘텐츠에 따라 이보다 높을 수 있습니다."
+  },
+  "light-dark": {
+    "source": "The light-dark() CSS function accepts two colors and uses one depending on the current color scheme.",
+    "ko": "light-dark() CSS 함수는 색 두 개를 받아 현재 색 구성표에 맞는 색 하나를 사용합니다."
+  },
+  "light-dark-image": {
+    "source": "The light-dark() CSS function accepts, in addition to colors, two <image> values, such as a gradient or URL, and uses one depending on the current color scheme.",
+    "ko": "light-dark() CSS 함수는 색뿐 아니라 그라데이션이나 URL 같은 <image> 값 두 개도 받을 수 있습니다. 현재 색 구성표에 맞는 이미지 하나를 사용합니다."
+  },
+  "line-break": {
+    "source": "The line-break CSS property sets how strictly to apply rules for wrapping text to new lines, especially for symbols and punctuation.",
+    "ko": "line-break CSS 속성은 텍스트의 줄바꿈 규칙을 얼마나 엄격하게 적용할지 지정하며, 특히 기호와 문장 부호의 줄바꿈에 영향을 줍니다."
+  },
+  "line-clamp": {
+    "source": "The line-clamp CSS property limits the text in a block container to a certain number of lines. The prefixed -webkit-line-clamp is widely supported but only works with -webkit-box-orient: vertical in combination with display: -webkit-box or display: -webkit-inline-box.",
+    "ko": "line-clamp CSS 속성은 블록 컨테이너의 텍스트를 지정한 줄 수로 제한합니다. 널리 지원되는 -webkit-line-clamp는 -webkit-box-orient: vertical과 함께 display: -webkit-box 또는 display: -webkit-inline-box를 지정해야 동작합니다."
+  },
+  "line-height": {
+    "source": "The line-height CSS property sets the spacing between text baselines, oriented to the horizontal or vertical writing mode.",
+    "ko": "line-height CSS 속성은 가로 또는 세로 쓰기 모드에 따라 텍스트 기준선 사이의 간격을 지정합니다."
+  },
+  "linear-easing": {
+    "source": "The linear() easing function for animations and transitions interpolates linearly between the control points, and can be used to approximate complex easing functions, such as a bounce effect.",
+    "ko": "애니메이션과 전환의 linear() 이징 함수는 제어점 사이의 값을 선형으로 보간합니다. 튕기는 효과처럼 복잡한 이징 함수에 가까운 동작을 만들 수 있습니다."
+  },
+  "link": {
+    "source": "The <link> element creates a relationship between the current document and an external resource, such as a stylesheet or favicon.",
+    "ko": "<link> 요소는 현재 문서와 스타일시트나 파비콘 같은 외부 리소스 사이의 관계를 설정합니다."
+  },
+  "link-parameters": {
+    "source": "The link-parameters CSS property, param() modifier for the url() CSS function, and the #:~:param(…) URL fragment set custom CSS environment variables on an external resource, such as an SVG image, allowing the external resource to adapt its presentation based on the variables.",
+    "ko": "link-parameters CSS 속성, url() CSS 함수의 param() 수정자, #:~:param(…) URL 프래그먼트는 SVG 이미지 등의 외부 리소스에 사용자 정의 CSS 환경 변수를 설정합니다. 외부 리소스는 이 변수를 기준으로 표시 방식을 바꿀 수 있습니다."
+  },
+  "link-rel-dns-prefetch": {
+    "source": "The rel=\"dns-prefetch\" attribute for the <link> HTML element is a hint to the browser that the page or user is likely to request resources from another domain, so the browser should preemptively resolve DNS for the href value's domain.",
+    "ko": "<link> HTML 요소의 rel=\"dns-prefetch\" 속성은 페이지나 사용자가 다른 도메인의 리소스를 요청할 가능성이 높다는 힌트를 줍니다. 브라우저는 href 값에 지정된 도메인의 DNS를 미리 조회할 수 있습니다."
+  },
+  "link-rel-expect": {
+    "source": "The rel=\"expect\" attribute for the <link> HTML element is a hint to the browser to block rendering until the element that the href value references is connected to the document and fully parsed.",
+    "ko": "<link> HTML 요소의 rel=\"expect\" 속성은 href 값이 가리키는 요소가 문서에 연결되고 파싱이 끝날 때까지 렌더링을 보류하도록 브라우저에 힌트를 줍니다."
+  },
+  "link-rel-preconnect": {
+    "source": "The rel=\"preconnect\" attribute for the <link> HTML element is a hint to the browser that the page or user is likely to request resources from another origin, so the browser should preemptively start a connection to the href value's origin.",
+    "ko": "<link> HTML 요소의 rel=\"preconnect\" 속성은 페이지나 사용자가 다른 출처의 리소스를 요청할 가능성이 높으므로 href 값의 출처에 미리 연결하도록 브라우저에 힌트를 줍니다."
+  },
+  "link-rel-prefetch": {
+    "source": "The rel=\"prefetch\" attribute for the <link> HTML element is a hint to the browser that the user is likely to navigate to a resource, so the browser should preemptively fetch and cache the resource.",
+    "ko": "<link> HTML 요소의 rel=\"prefetch\" 속성은 사용자가 해당 리소스로 이동할 가능성이 높으므로 미리 내려받아 캐시하도록 브라우저에 힌트를 줍니다."
+  },
+  "link-rel-preload": {
+    "source": "The rel=\"preload\" attribute for the <link> HTML element requests resources, such as images or style sheets, that the page needs soon, so the browser may prioritize them for loading before rendering begins.",
+    "ko": "<link> HTML 요소의 rel=\"preload\" 속성은 이미지나 스타일시트처럼 페이지에서 곧 사용할 리소스를 요청합니다. 브라우저는 렌더링이 시작되기 전에 해당 리소스를 우선해서 불러올 수 있습니다."
+  },
+  "link-selectors": {
+    "source": "The :link CSS pseudo-class matches unvisited links, :visited matches visited links, and :any-link matches both.",
+    "ko": ":link CSS 의사 클래스는 방문하지 않은 링크, :visited는 방문한 링크, :any-link는 두 종류의 링크 모두와 일치합니다."
+  },
+  "link-to": {
+    "source": "The :link-to() CSS pseudo-class matches links to a certain URL or pattern.",
+    "ko": ":link-to() CSS 의사 클래스는 특정 URL이나 패턴을 가리키는 링크와 일치합니다."
+  },
+  "list-elements": {
+    "source": "The <ol>, <ul>, and <li> HTML elements represent ordered and unordered lists.",
+    "ko": "<ol>, <ul>, <li> HTML 요소는 순서가 있는 목록과 순서가 없는 목록 및 그 항목을 나타냅니다."
+  },
+  "list-style": {
+    "source": "The list-style shorthand CSS property and the list-style-image, list-style-position, and list-style-type longhand properties set the position and appearance of a list item's marker.",
+    "ko": "list-style CSS 단축 속성과 list-style-image, list-style-position, list-style-type 개별 속성은 목록 항목 표지의 위치와 모양을 지정합니다."
+  },
+  "loading-lazy": {
+    "source": "The loading=\"lazy\" attribute for <img> and <iframe> elements blocks loading the external resource until the user scrolls to that element's part of the page.",
+    "ko": "<img>와 <iframe> 요소의 loading=\"lazy\" 속성은 사용자가 해당 요소가 있는 페이지 영역으로 스크롤할 때까지 외부 리소스 로드를 미룹니다."
+  },
+  "loading-lazy-media": {
+    "source": "The loading=\"lazy\" attribute for <video> and <audio> elements defers loading the media resource until the element is near the viewport. This matches the lazy-loading behavior for <img> and <iframe> elements.",
+    "ko": "<video>와 <audio> 요소의 loading=\"lazy\" 속성은 요소가 뷰포트에 가까워질 때까지 미디어 리소스 로드를 미룹니다. <img>와 <iframe>에 적용되는 지연 로드와 같은 방식입니다."
+  },
+  "local-fonts": {
+    "source": "The window.queryLocalFonts() method returns an array of locally-installed fonts, each represented by a FontData object.",
+    "ko": "window.queryLocalFonts() 메서드는 기기에 설치된 글꼴을 배열로 반환하며, 각 글꼴은 FontData 객체로 표현됩니다."
+  },
+  "local-network-access": {
+    "source": "The \"local-network-access\" user permission (and certain actions that imply this permission, such as a fetch() request with { targetAddressSpace: \"local\" }) allows a site to send requests to servers on a user's local network.",
+    "ko": "\"local-network-access\" 사용자 권한 또는 { targetAddressSpace: \"local\" }을 사용한 fetch() 요청과 같이 이 권한을 전제로 하는 특정 동작으로 사이트가 사용자의 로컬 네트워크에 있는 서버에 요청을 보낼 수 있습니다."
+  },
+  "localstorage": {
+    "source": "The localStorage and sessionStorage APIs store data as key-value pairs. While localStorage persists across sessions, sessionStorage data is discarded when the page is closed.",
+    "ko": "localStorage와 sessionStorage API는 데이터를 키-값 쌍으로 저장합니다. localStorage 데이터는 세션이 바뀌어도 유지되고, sessionStorage 데이터는 페이지를 닫으면 삭제됩니다."
+  },
+  "location": {
+    "source": "The location global object represents the current page's address. You can use it to get the parts of the address (such as location.hostname or location.pathname) or navigate to another URL.",
+    "ko": "location 전역 객체는 현재 페이지의 주소를 나타냅니다. location.hostname이나 location.pathname처럼 주소의 일부를 가져오거나 다른 URL로 이동할 수 있습니다."
+  },
+  "logical-assignments": {
+    "source": "The logical AND assignment (&&=) and the logical OR assignment (||=) operators short-circuit the respective binary logical operators.",
+    "ko": "논리 AND 할당(&&=)과 논리 OR 할당(||=) 연산자는 각각 대응하는 이항 논리 연산과 같이 단락 평가를 사용합니다."
+  },
+  "logical-properties": {
+    "source": "CSS logical properties control borders, size, margin, and padding with directions and dimensions relative to the writing mode. For example, in a left to right, top to bottom writing mode, block-end refers to the bottom. Also known as flow relative.",
+    "ko": "CSS 논리 속성은 쓰기 모드를 기준으로 한 방향과 크기를 사용해 테두리, 크기, 바깥 여백, 안쪽 여백을 제어합니다. 흐름 상대 속성이라고도 하며, 예를 들어 왼쪽에서 오른쪽, 위에서 아래로 쓰는 모드에서 block-end는 아래쪽입니다."
+  },
+  "long-animation-frames": {
+    "source": "A long-animation-frame performance entry measures rendering updates that take longer than 50 milliseconds. Also known as LoAFs.",
+    "ko": "long-animation-frame 성능 항목은 50밀리초를 초과하는 렌더링 업데이트를 측정합니다. LoAF라고도 합니다."
+  },
+  "longtasks": {
+    "source": "A longtask performance entry measures tasks that occupy the UI thread for 50 milliseconds or more, a metric for input latency, delayed animations, and other sources of \"jank.\"",
+    "ko": "longtask 성능 항목은 UI 스레드를 50밀리초 이상 점유하는 작업을 측정합니다. 입력 지연, 애니메이션 지연, 그 밖의 끊김 현상을 살피는 데 쓰이는 지표입니다."
+  },
+  "magnetometer": {
+    "source": "The Magnetometer API reads magnetic field sensor data from the device's magnetometer.",
+    "ko": "Magnetometer API는 기기의 자기장 센서에서 자기장 데이터를 읽습니다."
+  },
+  "main": {
+    "source": "The <main> element represents the dominant content of a document. It is commonly used together with <header> and <footer>.",
+    "ko": "<main> 요소는 문서의 주요 콘텐츠를 나타냅니다. 일반적으로 <header>와 <footer> 요소와 함께 사용합니다."
+  },
+  "managed-media-source": {
+    "source": "The ManagedMediaSource API is a MediaSource where the browser manages the memory of source buffers and may evict data if needed.",
+    "ko": "ManagedMediaSource API는 브라우저가 소스 버퍼의 메모리를 관리하고 필요할 때 데이터를 제거할 수 있는 MediaSource입니다."
+  },
+  "manifest": {
+    "source": "A web app manifest file provides metadata about the site. The browser can use the metadata to install the site as a standalone application on the user's device. The metadata usually includes the app's name, icon, description, and ways in which the app wishes to integrate with the device.",
+    "ko": "웹 앱 매니페스트 파일은 브라우저가 사이트를 사용자 기기에 독립 실행형 앱으로 설치할 때 사용할 메타데이터를 제공합니다. 보통 앱의 이름, 아이콘, 설명, 기기와 연동하고자 하는 방식이 포함됩니다."
+  },
+  "manifest-localization": {
+    "source": "The _localized suffixed members of the web app manifest set translated names, descriptions, icons, and shortcuts. The browser automatically selects resources based on the user's language and region settings.",
+    "ko": "웹 앱 매니페스트에서 이름이 _localized로 끝나는 멤버는 현지화된 이름, 설명, 아이콘, 바로가기를 설정합니다. 브라우저는 사용자의 언어 및 지역 설정에 따라 리소스를 자동으로 선택합니다."
+  },
+  "map": {
+    "source": "Map objects hold key-value pairs and remember the original insertion order of the keys.",
+    "ko": "Map 객체는 키-값 쌍을 저장하며 키가 삽입된 순서를 유지합니다."
+  },
+  "margin": {
+    "source": "The margin CSS property sets space around an element. It is a shorthand for margin-top, margin-right, margin-bottom, and margin-left.",
+    "ko": "margin CSS 속성은 요소의 바깥 여백을 지정합니다. margin-top, margin-right, margin-bottom, margin-left를 묶은 단축 속성입니다."
+  },
+  "margin-trim": {
+    "source": "The margin-trim CSS property removes the margins of child elements when they meet the edges of the container.",
+    "ko": "margin-trim CSS 속성은 자식 요소의 바깥 여백이 컨테이너 가장자리에 닿을 때 해당 여백을 제거합니다."
+  },
+  "mark": {
+    "source": "The <mark> element represents text which is marked or highlighted for reference or notation purposes.",
+    "ko": "<mark> 요소는 참조하거나 표시할 목적으로 강조한 텍스트를 나타냅니다."
+  },
+  "marker": {
+    "source": "The ::marker CSS pseudo-element selects list item markers for styling numbers or bullets.",
+    "ko": "::marker CSS 의사 요소는 숫자나 글머리 기호에 스타일을 적용할 수 있도록 목록 항목의 표지를 선택합니다."
+  },
+  "mask-border": {
+    "source": "The mask-border CSS property sets how the edges of an element are masked. It is a shorthand for mask-border-outset, mask-border-repeat, mask-border-slice, mask-border-source, and mask-border-width.",
+    "ko": "mask-border CSS 속성은 요소 가장자리에 마스크를 적용하는 방식을 지정합니다. mask-border-outset, mask-border-repeat, mask-border-slice, mask-border-source, mask-border-width를 묶은 단축 속성입니다."
+  },
+  "mask-type": {
+    "source": "The mask-type CSS property on an SVG <mask> element sets whether the mask is a luminance or alpha mask.",
+    "ko": "SVG <mask> 요소의 mask-type CSS 속성은 휘도 마스크와 알파 마스크 중 어떤 방식을 사용할지 지정합니다."
+  },
+  "masks": {
+    "source": "The mask CSS property (and several longhand properties) partially or completely hides an element according to the shape and depth of an image.",
+    "ko": "mask CSS 속성과 해당 개별 속성은 이미지의 모양과 깊이에 따라 요소를 일부 또는 완전히 가립니다."
+  },
+  "matchmedia": {
+    "source": "The window.matchMedia() method checks whether a media query applies to the document.",
+    "ko": "window.matchMedia() 메서드는 미디어 쿼리가 문서에 적용되는지 확인합니다."
+  },
+  "math-sum-precise": {
+    "source": "The Math.sumPrecise() static method returns the sum of an iterable of numbers. It avoids the precision loss of intermediate partial sums, as found using reduce() or a loop to add together an array of values.",
+    "ko": "Math.sumPrecise() 정적 메서드는 순회 가능한 숫자 값들의 합을 반환합니다. reduce()나 반복문으로 배열의 값을 더할 때 중간 합계에서 생길 수 있는 정밀도 손실을 방지합니다."
+  },
+  "mathml": {
+    "source": "MathML, or the Mathematical Markup Language, describes mathematical notation, such as expressions and formulas. Also known as MathML Core.",
+    "ko": "MathML(Mathematical Markup Language)은 수식과 공식 같은 수학 표기법을 기술합니다. MathML Core라고도 합니다."
+  },
+  "mathml-a": {
+    "source": "The <a> MathML element creates a hyperlink like the <a> HTML element. As a MathML element, it groups sub-expressions equivalently to the <mrow> element.",
+    "ko": "MathML의 <a> 요소는 HTML의 <a> 요소처럼 하이퍼링크를 만듭니다. MathML에서는 <mrow> 요소와 같은 방식으로 하위 수식을 묶습니다."
+  },
+  "mathml-full": {
+    "source": "MathML specifies several elements and attributes that are not included in MathML Core. Math applications outside of browsers may implement these features, but they are discouraged for web use.",
+    "ko": "MathML 명세는 MathML Core에 포함되지 않은 요소와 속성도 정의합니다. 브라우저 외부의 수학 애플리케이션은 이러한 기능을 구현할 수 있으며 웹에서의 사용은 권장되지 않습니다."
+  },
+  "measure-memory": {
+    "source": "The measureUserAgentSpecificMemory() method estimates the memory usage of a web application including all its iframes and workers.",
+    "ko": "measureUserAgentSpecificMemory() 메서드는 모든 iframe과 워커를 포함한 웹 앱의 메모리 사용량을 추정합니다."
+  },
+  "media-capabilities": {
+    "source": "The navigator.mediaCapabilities API queries the encoding and decoding abilities of the device, such as supported codecs, resolutions, and bitrates.",
+    "ko": "navigator.mediaCapabilities API는 지원 코덱, 해상도, 비트 전송률 등 기기의 인코딩 및 디코딩 기능을 조회합니다."
+  },
+  "media-capture": {
+    "source": "The navigator.mediaDevices.getUserMedia() API requests access to devices that produce audio or video streams, such as microphones or video cameras.",
+    "ko": "navigator.mediaDevices.getUserMedia() API는 마이크나 비디오 카메라처럼 오디오 또는 동영상 스트림을 생성하는 기기에 대한 접근 권한을 요청합니다."
+  },
+  "media-playback-quality": {
+    "source": "The getVideoPlaybackQuality() method of HTMLVideoElement returns metrics that can be used to determine the playback quality of a video, such as how many frames were dropped.",
+    "ko": "HTMLVideoElement의 getVideoPlaybackQuality() 메서드는 누락된 프레임 수 등 동영상 재생 품질을 판단하는 데 사용할 지표를 반환합니다."
+  },
+  "media-pseudos": {
+    "source": "The :playing, :paused, :seeking, :buffering, :stalled, :muted, and :volume-locked CSS pseudo-classes match <audio> and <video> elements based on their state.",
+    "ko": ":playing, :paused, :seeking, :buffering, :stalled, :muted, :volume-locked CSS 의사 클래스는 <audio>와 <video> 요소의 상태에 따라 일치하는 요소를 선택합니다."
+  },
+  "media-queries": {
+    "source": "The @media CSS rule conditionally applies styles based on the output device type, its capabilities, and the user's preferences. Media queries are composed of an optional media type such as screen or print, and one or more mandatory media features, such as prefers-reduced-animations.",
+    "ko": "@media CSS 규칙은 출력 기기의 유형과 기능, 사용자 설정에 따라 조건부로 스타일을 적용합니다. 미디어 쿼리는 screen이나 print와 같은 선택적 미디어 유형과 prefers-reduced-animations처럼 하나 이상 필요한 미디어 기능으로 구성됩니다."
+  },
+  "media-query-range-syntax": {
+    "source": "The range syntax of CSS media queries allows you to use mathematical comparison operators such as <, >, <=, and >= to define a range of values for a media query. For example, (400px < width < 1000px) returns true if the viewport width is between 400px and 1000px.",
+    "ko": "CSS 미디어 쿼리의 범위 구문은 <, >, <=, >= 등의 비교 연산자로 값의 범위를 정의합니다. 예를 들어 (400px < width < 1000px)는 뷰포트 너비가 400px보다 크고 1000px보다 작을 때 true를 반환합니다."
+  },
+  "media-session": {
+    "source": "The navigator.mediaSession API integrates with platform UI for media playback. It can be used to set metadata such as title and artwork, and to handle user actions like playing, pausing, or seeking.",
+    "ko": "navigator.mediaSession API는 미디어 재생을 플랫폼 UI와 연동합니다. 제목이나 아트워크 같은 메타데이터를 설정하고 재생, 일시 정지, 재생 위치 이동 등의 사용자 동작을 처리할 수 있습니다."
+  },
+  "media-source": {
+    "source": "The MediaSource API is a custom data source for media elements commonly used for adaptive streaming. Also known as Media Source Extensions (MSE).",
+    "ko": "MediaSource API는 미디어 요소에 사용자 정의 데이터 소스를 제공하며, 주로 적응형 스트리밍에 사용합니다. Media Source Extensions(MSE)라고도 합니다."
+  },
+  "mediacontroller": {
+    "source": "The playback of multiple <video> or <audio> elements can be coordinated by a MediaController instance, for example to synchronize a sign-language interpreter track with the main video track.",
+    "ko": "MediaController 인스턴스는 여러 <video> 또는 <audio> 요소의 재생을 조율합니다. 예를 들어 수어 통역 트랙을 주 동영상 트랙과 동기화할 수 있습니다."
+  },
+  "mediastream-recording": {
+    "source": "The MediaRecorder API captures data generated by MediaStream or HTMLMediaElement objects for analysis, processing, or saving to disk. Also known as the Media Recording API.",
+    "ko": "MediaRecorder API는 MediaStream이나 HTMLMediaElement 객체가 생성한 데이터를 분석, 처리하거나 디스크에 저장할 수 있도록 캡처합니다. Media Recording API라고도 합니다."
+  },
+  "menu": {
+    "source": "The <menu> element represents an unordered list of action items (<li>), such as a toolbar. It is a semantic alternative to the <ul> element.",
+    "ko": "<menu> 요소는 도구 모음처럼 순서가 없는 동작 항목(<li>) 목록을 나타냅니다. <ul>과 같은 목록 구조에 메뉴의 의미를 부여할 수 있습니다."
+  },
+  "messageerror": {
+    "source": "The messageerror event fires on a target, such as a window or worker, when an incoming message cannot be deserialized. This event can fire for many types of messages, such as cross-document messages or broadcast channel messages.",
+    "ko": "messageerror 이벤트는 수신 메시지를 역직렬화할 수 없을 때 창이나 워커 같은 대상에서 발생합니다. 문서 간 메시지나 브로드캐스트 채널 메시지 등 여러 메시지 유형에서 발생할 수 있습니다."
+  },
+  "meta": {
+    "source": "The <meta> element represents metadata about the page used by the browser or search engines, including description, keywords, and character sets.",
+    "ko": "<meta> 요소는 설명, 키워드, 문자 집합처럼 브라우저나 검색 엔진에서 사용하는 페이지의 메타데이터를 나타냅니다."
+  },
+  "meta-application-title": {
+    "source": "The name=\"application-title\" attribute for the <meta> HTML element sets an installed web application's title bar text.",
+    "ko": "<meta> HTML 요소의 name=\"application-title\" 속성은 설치된 웹 앱의 제목 표시줄에 나올 텍스트를 설정합니다."
+  },
+  "meta-refresh": {
+    "source": "The <meta http-equiv=\"refresh\"> HTML element and the equivalent Refresh HTTP response header trigger a page reload or redirect. They apply only when the page is fully loaded, after other HTTP redirects or scripted redirects that might execute before the page is fully loaded.",
+    "ko": "<meta http-equiv=\"refresh\"> HTML 요소와 이에 대응하는 Refresh HTTP 응답 헤더는 페이지를 새로 불러오거나 다른 주소로 이동시킵니다. 페이지를 모두 불러온 뒤에만 적용되며, 그 전에 실행되는 HTTP 또는 스크립트 리디렉션이 우선합니다."
+  },
+  "meta-text-scale": {
+    "source": "The <meta name=\"text-scale\" content=\"scale\" /> HTML element allows the browser's initial font size to be affected by the operating system text scale settings. The <meta name=\"text-scale\" content=\"legacy\" /> element is the default behavior that respects only browser font-size settings.",
+    "ko": "<meta name=\"text-scale\" content=\"scale\" /> HTML 요소를 사용하면 운영체제의 텍스트 배율 설정을 브라우저의 초기 글꼴 크기에 반영할 수 있습니다. <meta name=\"text-scale\" content=\"legacy\" />는 브라우저의 글꼴 크기 설정만 따르는 기본 동작입니다."
+  },
+  "meta-theme-color": {
+    "source": "The name=\"theme-color\" attribute for the <meta> HTML element suggests a color that the browser can use to customize the display of the page or the browser user interface.",
+    "ko": "<meta> HTML 요소의 name=\"theme-color\" 속성은 페이지의 표시나 브라우저 UI를 꾸밀 때 사용할 색상을 브라우저에 제안합니다."
+  },
+  "meter": {
+    "source": "The <meter> element represents a scalar value within a known range or a fractional value, typically shown as a progress bar.",
+    "ko": "<meter> 요소는 범위가 정해진 수치나 비율 값을 나타내며, 일반적으로 진행률 표시줄처럼 표시합니다."
+  },
+  "min-max-clamp": {
+    "source": "The min() and max() CSS functions return the minimum or maximum of the arguments, while clamp() clamps a value to a given range.",
+    "ko": "CSS 함수 min()과 max()는 인수 중 최솟값과 최댓값을 각각 반환하며, clamp()는 값이 지정된 범위를 벗어나지 않도록 제한합니다."
+  },
+  "min-max-content": {
+    "source": "The min-content and max-content CSS keywords represent the smallest and largest intrinsic sizes of an element.",
+    "ko": "min-content와 max-content CSS 키워드는 각각 요소의 가장 작은 내재 크기와 가장 큰 내재 크기를 나타냅니다."
+  },
+  "min-max-width-height": {
+    "source": "The min-width, min-height, max-width, and max-height CSS properties set the minimum and maximum size of an element.",
+    "ko": "min-width, min-height, max-width, max-height CSS 속성은 요소의 최소 및 최대 너비와 높이를 지정합니다."
+  },
+  "mix-blend-mode": {
+    "source": "The mix-blend-mode CSS property blends an element's content with its background or parent elements using blend modes like multiply, difference, or color.",
+    "ko": "mix-blend-mode CSS 속성은 multiply, difference, color 등의 혼합 모드로 요소의 콘텐츠를 배경이나 부모 요소와 섞습니다."
+  },
+  "mixed-content": {
+    "source": "When a document is loaded over HTTPS, browsers ensure that none of the document's resources are loaded over an insecure protocol. Instead, resources that the document attempts to load over an insecure protocol are either loaded over HTTPS or are blocked.",
+    "ko": "문서를 HTTPS로 불러오면 브라우저는 문서의 리소스가 안전하지 않은 프로토콜로 로드되지 않도록 합니다. 문서가 안전하지 않은 프로토콜로 요청하는 리소스는 HTTPS로 불러오거나 차단합니다."
+  },
+  "mixin": {
+    "source": "The @mixin and @apply CSS at-rules define reusable style declaration fragments and apply them inside rules, optionally passing arguments.",
+    "ko": "@mixin과 @apply CSS 앳 규칙은 재사용할 스타일 선언 묶음을 정의하고 이를 규칙 안에 적용합니다. 필요하면 인수를 전달할 수 있습니다."
+  },
+  "modal": {
+    "source": "The :modal pseudo-class selects elements that put other elements into a non-interactive state, such as a fullscreen element or a <dialog> element used with showModal().",
+    "ko": ":modal 의사 클래스는 전체 화면 요소나 showModal()로 표시한 <dialog>처럼 다른 요소와 상호작용할 수 없게 만드는 요소를 선택합니다."
+  },
+  "modulepreload": {
+    "source": "The rel=\"modulepreload\" attribute for the <link> HTML element indicates that a module script should be fetched, parsed, and compiled preemptively, and stored for later execution.",
+    "ko": "<link> HTML 요소의 rel=\"modulepreload\" 속성은 모듈 스크립트를 미리 가져와 파싱하고 컴파일한 뒤 나중에 실행할 수 있도록 저장하라고 브라우저에 알립니다."
+  },
+  "motion-path": {
+    "source": "The offset CSS property animates an element along a defined motion path.",
+    "ko": "offset CSS 속성은 지정한 이동 경로를 따라 요소에 애니메이션을 적용합니다."
+  },
+  "mouse-events": {
+    "source": "Mouse events, such as click, mousedown, or mousemove, fire when users interact with an input or pointing device such as a mouse, trackpad, or touchscreen.",
+    "ko": "click, mousedown, mousemove 같은 마우스 이벤트는 사용자가 마우스, 트랙패드, 터치스크린 등의 입력 또는 포인팅 기기로 상호작용할 때 발생합니다."
+  },
+  "move-before": {
+    "source": "The moveBefore() DOM method relocates a node while preserving its state. For example, you can move the active element without losing focus, move an animated element without resetting the animation, or move an iframe without reloading its content.",
+    "ko": "moveBefore() DOM 메서드는 노드의 상태를 유지한 채 위치를 옮깁니다. 활성 요소의 포커스를 유지하거나, 애니메이션을 초기화하지 않거나, iframe 콘텐츠를 새로 불러오지 않고 옮길 수 있습니다."
+  },
+  "multi-column": {
+    "source": "Multi-column layout flows an element's content across one or more columns in a single row, without affecting the display property of its children.",
+    "ko": "다단 레이아웃은 자식 요소의 display 속성에 영향을 주지 않고 요소의 콘텐츠를 한 행의 하나 이상의 열에 걸쳐 배치합니다."
+  },
+  "mutation-events": {
+    "source": "Mutation events like DOMSubtreeModified, DOMNodeInserted, or DOMNodeRemoved fire when DOM changes occur.",
+    "ko": "DOMSubtreeModified, DOMNodeInserted, DOMNodeRemoved 같은 변경 이벤트는 DOM이 바뀔 때 발생합니다."
+  },
+  "mutationobserver": {
+    "source": "The MutationObserver API watches for changes to the DOM tree and calls a callback function when DOM changes occur.",
+    "ko": "MutationObserver API는 DOM 트리의 변경을 감시하고 변경이 발생하면 콜백 함수를 호출합니다."
+  },
+  "named-color": {
+    "source": "Some CSS color values can be referenced by name, such as red or limegreen. They stand in for specific RGB color values.",
+    "ko": "일부 CSS 색상 값은 red나 limegreen처럼 이름으로 지정할 수 있습니다. 각 이름은 특정 RGB 색상 값에 대응합니다."
+  },
+  "namespace": {
+    "source": "The @namespace CSS rule sets a default namespace or namespace prefix. Namespace prefixes allow CSS selectors to distinguish elements with the same name but different document types, such as the HTML <a> element and the SVG <a> element.",
+    "ko": "@namespace CSS 규칙은 기본 네임스페이스나 네임스페이스 접두사를 설정합니다. 접두사를 사용하면 CSS 선택자에서 HTML의 <a> 요소와 SVG의 <a> 요소처럼 이름은 같지만 문서 유형이 다른 요소를 구분할 수 있습니다."
+  },
+  "nav": {
+    "source": "The <nav> element represents a section of a page whose purpose is to provide navigation links, either within the current document or to other documents.",
+    "ko": "<nav> 요소는 현재 문서 내의 다른 위치나 다른 문서로 이동하는 링크를 제공하는 페이지 영역을 나타냅니다."
+  },
+  "navigation": {
+    "source": "The navigation API initiates, intercepts, or modifies browser navigation actions. Not to be confused with the navigator API.",
+    "ko": "Navigation API는 브라우저 탐색을 시작하거나 가로채거나 변경합니다. navigator API와는 별개의 기능입니다."
+  },
+  "navigation-precommit-handlers": {
+    "source": "The precommitHandler callback option to NavigateEvent's intercept() method returns a promise that defers navigation until the promise resolves. You can use this to change the navigation's URL, state, and history before navigation occurs.",
+    "ko": "NavigateEvent의 intercept() 메서드에 전달하는 precommitHandler 콜백은 프로미스를 반환하며, 이 프로미스가 이행될 때까지 탐색을 미룹니다. 탐색이 일어나기 전에 URL, 상태, 기록을 바꿀 수 있습니다."
+  },
+  "navigation-source": {
+    "source": "The :navigation-source CSS pseudo-class matches the element that triggered the current navigation, such as a link, form, or button.",
+    "ko": ":navigation-source CSS 의사 클래스는 링크, 폼, 버튼 등 현재 탐색을 시작한 요소와 일치합니다."
+  },
+  "navigation-timing": {
+    "source": "A navigation performance entry measures navigation events, such as loading time or the number of redirects.",
+    "ko": "탐색 성능 항목은 로드 시간이나 리디렉션 횟수 같은 탐색 이벤트를 측정합니다."
+  },
+  "navigation-timing-confidence": {
+    "source": "The confidence property of a navigation performance entry describes whether the navigation metric is likely to be representative the page's performance (high confidence) or affected by transient conditions, such as browser startup (low confidence).",
+    "ko": "탐색 성능 항목의 confidence 속성은 탐색 지표가 페이지의 일반적인 성능을 나타낼 가능성이 높은지, 브라우저 시작 같은 일시적인 조건의 영향을 받았을 가능성이 높은지 알려 줍니다."
+  },
+  "navigator": {
+    "source": "The window.navigator API is a generic global object, under which many other, more interesting APIs are located. It doesn't do anything interesting on its own.",
+    "ko": "window.navigator API는 여러 브라우저 API에 접근할 때 사용하는 전역 객체입니다. 기능은 이 객체 아래의 개별 API가 제공합니다."
+  },
+  "navigator-install": {
+    "source": "The navigator.install() method triggers a request to install a progressive web app.",
+    "ko": "navigator.install() 메서드는 프로그레시브 웹 앱 설치 요청을 시작합니다."
+  },
+  "nesting": {
+    "source": "CSS nesting allows for shorter selectors, easier reading, and more modularity by nesting rules inside others.",
+    "ko": "CSS 중첩을 사용하면 규칙 안에 다른 규칙을 넣어 선택자를 줄이고 스타일을 읽기 쉽고 모듈화하기 쉬운 형태로 구성할 수 있습니다."
+  },
+  "network-information": {
+    "source": "The navigator.connection API provides information about the network connection a device is using and fires events when the connection type changes.",
+    "ko": "navigator.connection API는 기기가 사용하는 네트워크 연결 정보를 제공하고 연결 유형이 바뀌면 이벤트를 발생시킵니다."
+  },
+  "non-cookie-storage-access": {
+    "source": "Non-cookie storage access extends the requestStorageAccess() API to let content in cross-site iframes request access to first-party data beyond cookies.",
+    "ko": "비쿠키 저장소 접근 기능은 requestStorageAccess() API를 확장해 교차 사이트 iframe의 콘텐츠가 쿠키 외의 자사 데이터에도 접근을 요청할 수 있게 합니다."
+  },
+  "not": {
+    "source": "The :not() functional pseudo-class matches elements that do not match the selectors in its argument.",
+    "ko": ":not() 함수형 의사 클래스는 인수로 전달한 선택자에 일치하지 않는 요소를 선택합니다."
+  },
+  "notifications": {
+    "source": "The Notification() constructor shows a message to the user, typically using the notification system of the host operating system.",
+    "ko": "Notification() 생성자는 일반적으로 호스트 운영체제의 알림 시스템을 사용해 사용자에게 메시지를 표시합니다."
+  },
+  "notifications-apps": {
+    "source": "Notifications via service worker registration's showNotification() method, sent from installed web applications (for example, saved to the Home Screen on Safari for iOS), show a message to the user, typically using the notification system of the host operating system.",
+    "ko": "설치된 웹 앱은 서비스 워커 등록 객체의 showNotification() 메서드로 사용자에게 메시지를 표시할 수 있으며, 주로 운영체제의 알림 시스템을 사용합니다. iOS의 Safari에서 홈 화면에 저장한 웹 앱이 예입니다."
+  },
+  "nth-child": {
+    "source": "The :nth-child() and :nth-last-child() CSS functional pseudo-classes match elements based on their index within a list of elements. The :first-child and :last-child pseudo-classes match the first and last element in a list, and the :only-child pseudo-class matches an element with no siblings.",
+    "ko": ":nth-child()와 :nth-last-child() CSS 함수형 의사 클래스는 형제 요소 목록에서의 위치를 기준으로 요소를 선택합니다. :first-child와 :last-child는 각각 첫 번째와 마지막 요소를, :only-child는 형제가 없는 요소를 선택합니다."
+  },
+  "nth-child-of": {
+    "source": "The of syntax for the :nth-child() and :nth-last-child() CSS functional pseudo-classes match elements by the relative position of elements, counted from the first or last sibling matching a selector list.",
+    "ko": ":nth-child()와 :nth-last-child() CSS 함수형 의사 클래스의 of 구문은 선택자 목록과 일치하는 형제만 세어 처음이나 끝에서부터 지정한 위치의 요소를 선택합니다."
+  },
+  "nth-of-type": {
+    "source": "The :nth-of-type() and :nth-last-of-type() CSS functional pseudo-classes match elements based on their position among siblings of the same type. The :first-of-type, :last-of-type, and :only-of-type pseudo-classes match the first, last, and only elements of its type.",
+    "ko": ":nth-of-type()과 :nth-last-of-type() CSS 함수형 의사 클래스는 같은 유형의 형제 중 위치를 기준으로 요소를 선택합니다. :first-of-type, :last-of-type, :only-of-type은 같은 유형 중 처음, 마지막, 유일한 요소를 각각 선택합니다."
+  },
+  "nullish-coalescing": {
+    "source": "The nullish coalescing (??) and nullish coalescing assignment (??=) operators return (or assign) its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand.",
+    "ko": "널 병합(??)과 널 병합 할당(??=) 연산자는 왼쪽 피연산자가 null 또는 undefined일 때 오른쪽 피연산자를 반환하거나 할당합니다. 그 외에는 왼쪽 피연산자를 반환합니다."
+  },
+  "number": {
+    "source": "The number type (and Number object) represents floating-point numbers, such as 42 or -4.201, while the Math API contains mathematical functions and constants. JavaScript can also represent boundless negative and positive values as Infinity or not-a-number as NaN (as in 0 * Infinity).",
+    "ko": "number 타입과 Number 객체는 42나 -4.201 같은 부동 소수점 수를 표현하고, Math API는 수학 함수와 상수를 제공합니다. JavaScript에서는 양의 무한대와 음의 무한대를 Infinity와 -Infinity로 나타내며, 0 * Infinity처럼 숫자가 아닌 결과는 NaN으로 나타냅니다."
+  },
+  "numeric-factory-functions": {
+    "source": "The numeric factory functions, such as CSS.px() or CSS.kHz(), return a CSSUnitValue representing a CSS number value (as in 12px or 440kHz).",
+    "ko": "CSS.px()나 CSS.kHz() 같은 숫자 팩터리 함수는 12px나 440kHz 같은 CSS 수치 값을 나타내는 CSSUnitValue를 반환합니다."
   }
 }
