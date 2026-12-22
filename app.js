@@ -93,8 +93,8 @@ function processPage(id){
    const inferred=!record && (i<current && type!=='browser' || type==='plan'&&i===1&&records[2] || type==='browser'&&i===0&&records[3])
    const forecast=type==='baseline'&&i===2&&low&&!high?widelyDate(low[0]):null
    const state=!f?'sample':forecast?'forecast':i===current?'now':record?'done':inferred?'inferred':''
-   const status=record?.[0]||(forecast?forecast+' 예상':inferred?'?':type==='spec'?'미도달':'기록 미확인')
-   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):!f?'':forecast?'Newly 도달일 '+low[0]+'에서 30개월을 더한 예상일입니다. '+ext('https://web.dev/baseline','Baseline 기준'):inferred?'후속 기록을 근거로 진행을 추정했습니다. 정확한 날짜는 확인되지 않았습니다.':status
+   const status=record?.[0]||(forecast?forecast+' 예상':'')
+   const note=record?'<span>'+record[1]+'</span> '+ext(record[2],'출처'):!f?'':forecast?'Newly 도달일 '+low[0]+'에서 30개월을 더한 예상일입니다. '+ext('https://web.dev/baseline','Baseline 기준'):inferred?'후속 기록을 근거로 진행을 추정했습니다. 정확한 날짜는 확인되지 않았습니다.':type==='spec'?'미도달':'이 단계의 기록은 확인되지 않았습니다.'
    return `<button class="point ${state}" aria-expanded="false"><i>${icon(milestones[type][i],17)}</i><b>${name}</b>${f?'<small>'+status+'</small>':''}</button><template><b>${label} · ${name}</b><p>${hint}</p>${note}</template>`
   }).join('')
   return `<div class="track ${type}"><h3>${label}</h3><div class="points">${nodes}</div><div class="explain" hidden></div></div>`
@@ -109,12 +109,12 @@ function processPage(id){
  tabs({all:'전체 과정',...Object.fromEntries(ids.map(i=>[i,data[i].name]))},id||'all')+
  `<section class="journey">
  <div class="journeyTitle"><h2>${f?f.name:'단계별 안내'}</h2>${f?link(id,'전체 이력 보기 →'):''}</div>
- <p>${f?'수집 기준 '+date+' · ?는 후속 기록으로 추정한 단계이며 날짜는 미확인입니다.':'기능을 선택하면 단계별 기록과 출처를 볼 수 있습니다.'} 간격은 기간과 무관합니다.</p>
+ <p>${f?'수집 기준 '+date+' · 날짜가 없는 색칠된 단계는 후속 기록을 바탕으로 추정했습니다.':'기능을 선택하면 단계별 기록과 출처를 볼 수 있습니다.'} 간격은 기간과 무관합니다.</p>
  ${track('제안과 논의','plan',id?plan[id].map(i=>history[i]):[])}
  ${track('표준화','spec',[null,draft],draft?1:-1)}
  ${track('Baseline','baseline',[null,low,high],high?2:low?1:-1)}
- <details class="implement"><summary>브라우저 구현 <span>${id==='anchor'?'anchor-name 기준 · ':''}Chrome · Firefox · Safari</span></summary>
- ${browsers}</details></section>
+ <section class="implement"><h2>브라우저 구현 <span>${id==='anchor'?'anchor-name 기준 · ':''}Chrome · Firefox · Safari</span></h2>
+ ${browsers}</section></section>
  <p class="footnote">표준화는 명세 모듈을, Baseline은 기능 그룹을 기준으로 표시합니다. ${id==='anchor'?'Anchor Positioning 그룹에는 anchor-name 이후에 지원된 문법도 포함됩니다. ':''}실제 사용률과 테스트 점수는 ${id?link(id,'기능 상세'):'각 기능의 상세 페이지'}에서 확인할 수 있습니다.</p>`
 }
 $('main').addEventListener('click',e=>{
