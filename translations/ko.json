@@ -1198,5 +1198,405 @@
   "document-modelcontext": {
     "source": "The document.modelContext API registers page actions that can be called by in-browser AI agents or browser extensions. Also known as WebMCP.",
     "ko": "document.modelContext API는 브라우저 내 AI 에이전트나 브라우저 확장 프로그램이 호출할 수 있는 페이지 작업을 등록합니다. WebMCP라고도 합니다."
+  },
+  "document-picture-in-picture": {
+    "source": "The document picture-in-picture API creates an always-on-top window from arbitrary HTML content.",
+    "ko": "문서 화면 속 화면 API는 임의의 HTML 콘텐츠를 항상 위에 표시되는 창으로 엽니다."
+  },
+  "document-write": {
+    "source": "The document.open(), document.write(), document.writeln(), and document.close() methods write content to a document, possibly while that document is still loading.",
+    "ko": "document.open(), document.write(), document.writeln(), document.close() 메서드는 문서에 콘텐츠를 씁니다. 문서를 불러오는 중에도 사용할 수 있습니다."
+  },
+  "dom": {
+    "source": "The DOM (Document Object Model) API represents HTML and XML documents as trees of nodes. You can use the API to inspect and modify the structure and content of a document.",
+    "ko": "DOM(Document Object Model) API는 HTML과 XML 문서를 노드 트리로 표현합니다. 이 API로 문서의 구조와 내용을 검사하고 수정할 수 있습니다."
+  },
+  "dom-geometry": {
+    "source": "The DOMMatrix, DOMPoint, DOMQuad and DOMRect APIs represent points, rectangles, quadrilaterals and transformation matrices within JavaScript. They can be used in transformations in CSS, <canvas>, and SVG.",
+    "ko": "DOMMatrix, DOMPoint, DOMQuad, DOMRect API는 JavaScript에서 각각 변환 행렬, 점, 사각형, 직사각형을 표현합니다. CSS, <canvas>, SVG에서 변환에 사용할 수 있습니다."
+  },
+  "dominant-baseline": {
+    "source": "The dominant-baseline CSS property sets the specific baseline used to align an elements's text and inline-level contents.",
+    "ko": "dominant-baseline CSS 속성은 요소의 텍스트와 인라인 수준 콘텐츠를 정렬할 때 사용할 기준선을 지정합니다."
+  },
+  "domparser": {
+    "source": "The DOMParser API parses XML or HTML source code from a string into a DOM Document.",
+    "ko": "DOMParser API는 문자열로 된 XML 또는 HTML 소스 코드를 파싱해 DOM Document 객체를 만듭니다."
+  },
+  "download": {
+    "source": "The download attribute for <a> elements loads the target URL as a file to be saved, instead of navigating to it. An optional attribute value sets a default file name.",
+    "ko": "<a> 요소의 download 속성은 대상 URL로 이동하는 대신 저장할 파일로 내려받습니다. 속성 값을 지정하면 기본 파일 이름으로 사용합니다."
+  },
+  "draganddrop": {
+    "source": "The Drag and Drop API lets users drag and drop elements and external files such as images onto web pages. Developers can customize which elements can become draggable, the type of feedback the draggable elements produce, and the droppable elements.",
+    "ko": "Drag and Drop API는 사용자가 요소나 이미지 같은 외부 파일을 웹 페이지로 끌어다 놓을 수 있게 합니다. 개발자는 어떤 요소를 끌 수 있는지, 끄는 동안 어떤 피드백을 표시할지, 어디에 놓을 수 있는지 지정할 수 있습니다."
+  },
+  "dynamic-range": {
+    "source": "The dynamic-range CSS media query sets styles based on whether a device can display at least standard range colors or at least high range colors. Non-visual devices will match neither.",
+    "ko": "dynamic-range CSS 미디어 쿼리는 기기가 적어도 표준 범위 또는 높은 범위의 색을 표시할 수 있는지에 따라 스타일을 적용합니다. 시각 출력이 없는 기기는 어느 쪽에도 일치하지 않습니다."
+  },
+  "dynamic-range-limit": {
+    "source": "The dynamic-range-limit CSS property controls the peak luminance of high dynamic range content. You can use this to coordinate the apparent brightness of HDR and SDR content.",
+    "ko": "dynamic-range-limit CSS 속성은 높은 동적 범위 콘텐츠의 최대 휘도를 제어합니다. HDR과 SDR 콘텐츠의 체감 밝기를 조율하는 데 사용할 수 있습니다."
+  },
+  "early-data": {
+    "source": "TLS 1.3 sessions may be resumed more quickly by sending so-called early data to servers before the TLS handshake has finished. Also known as zero round-trip time resumption or 0-RTT.",
+    "ko": "TLS 1.3 핸드셰이크가 끝나기 전에 초기 데이터를 서버로 전송하면 세션을 더 빠르게 재개할 수 있습니다. 왕복 시간이 없는 재개 또는 0-RTT라고도 합니다."
+  },
+  "edit-context": {
+    "source": "The EditContext API allows you to build rich text editors that support advanced text input, such as Input Method Editor (IME) composition, an emoji picker, or other platform-specific editing UI.",
+    "ko": "EditContext API를 사용하면 입력기(IME)의 문자 조합, 이모지 선택기 등 플랫폼별 편집 UI를 지원하는 서식 있는 텍스트 편집기를 만들 수 있습니다."
+  },
+  "element": {
+    "source": "The element() CSS function creates a live-updating image from an HTML element that can be used as an image or background image.",
+    "ko": "element() CSS 함수는 HTML 요소의 변경 사항을 실시간으로 반영하는 이미지를 만듭니다. 일반 이미지나 배경 이미지로 사용할 수 있습니다."
+  },
+  "element-capture": {
+    "source": "The restrictTo() method on screen capture media tracks limits capture to a specific element, excluding content which might occlude the element itself, such as video conferencing controls.",
+    "ko": "화면 캡처 미디어 트랙의 restrictTo() 메서드는 캡처 범위를 특정 요소로 제한하고, 화상 회의 컨트롤처럼 해당 요소를 가릴 수 있는 콘텐츠를 제외합니다."
+  },
+  "element-from-point": {
+    "source": "The document.elementFromPoint() and document.elementsFromPoint() methods find the top-most element at a given point in the viewport, or all elements at a given point in the viewport, respectively.",
+    "ko": "document.elementFromPoint()와 document.elementsFromPoint() 메서드는 각각 뷰포트에서 지정한 지점의 맨 위 요소와 해당 지점의 모든 요소를 찾습니다."
+  },
+  "element-timing": {
+    "source": "An element performance entry measures the time to render elements that have the elementtiming attribute.",
+    "ko": "요소 성능 항목은 elementtiming 속성이 있는 요소를 렌더링하는 데 걸리는 시간을 측정합니다."
+  },
+  "em": {
+    "source": "The <em> HTML element emphasizes or stresses the content, styling text as italic by default.",
+    "ko": "<em> HTML 요소는 콘텐츠에 강조나 강세를 주며, 기본적으로 텍스트를 이탤릭체로 표시합니다."
+  },
+  "em-unit": {
+    "source": "The em CSS length unit is a font-relative length equal to the specified font size. In an element with a 2 inch font, 1em equals 2 inches.",
+    "ko": "em CSS 길이 단위는 지정된 글꼴 크기와 같은 상대 길이입니다. 글꼴 크기가 2인치인 요소에서 1em은 2인치입니다."
+  },
+  "embed": {
+    "source": "The <embed> element represents an external resource such as a PDF or SVG document. It was historically used for plugins such as Shockwave Flash.",
+    "ko": "<embed> 요소는 PDF나 SVG 문서 같은 외부 리소스를 나타냅니다. 과거에는 Shockwave Flash 같은 플러그인에 사용됐습니다."
+  },
+  "empty": {
+    "source": "The :empty CSS pseudo-class matches elements without child elements.",
+    "ko": ":empty CSS 의사 클래스는 자식 요소가 없는 요소와 일치합니다."
+  },
+  "encrypted-media-extensions": {
+    "source": "The mediaKeys property of HTMLMediaElement and the navigator.requestMediaKeySystemAccess() method control the playback of content subject to digital rights management. Also known as EME.",
+    "ko": "HTMLMediaElement의 mediaKeys 속성과 navigator.requestMediaKeySystemAccess() 메서드는 디지털 권리 관리가 적용된 콘텐츠의 재생을 제어합니다. EME라고도 합니다."
+  },
+  "enterkeyhint": {
+    "source": "The enterkeyhint global HTML attribute sets the label for a virtual keyboard's Enter key. For example, enterkeyhint=\"search\" may label the key with a magnifying glass icon.",
+    "ko": "enterkeyhint HTML 전역 속성은 가상 키보드의 Enter 키 레이블을 지정합니다. 예를 들어 enterkeyhint=\"search\"를 사용하면 키에 돋보기 아이콘을 표시할 수 있습니다."
+  },
+  "error-cause": {
+    "source": "The cause property of errors records the specific original cause of the error, particularly for errors that have been re-thrown.",
+    "ko": "오류의 cause 속성은 오류의 구체적인 최초 원인을 기록합니다. 특히 오류를 다시 던질 때 사용할 수 있습니다."
+  },
+  "escape-unescape": {
+    "source": "The escape() and unescape() built-in Javascript methods encode and unencode strings using percent encoding, where certain characters are replaced by hexadecimal escape sequences.",
+    "ko": "JavaScript 내장 메서드인 escape()와 unescape()는 퍼센트 인코딩으로 문자열을 인코딩하고 디코딩합니다. 이때 특정 문자는 16진수 이스케이프 시퀀스로 바뀝니다."
+  },
+  "event-timing": {
+    "source": "An event or first-input performance entry measures the latency of user input events, such as mouse clicks or keypresses. They're used to calculate interaction to next paint (INP), a common metric for perceived responsiveness.",
+    "ko": "event 또는 first-input 성능 항목은 마우스 클릭이나 키 입력 등 사용자 입력 이벤트의 지연 시간을 측정합니다. 체감 응답성을 나타내는 대표 지표인 다음 페인트까지의 상호작용 시간(INP)을 계산하는 데 사용합니다."
+  },
+  "events": {
+    "source": "The Event API and the addEventListener() method on objects that receive events (event targets) represent and handle significant things happening on a page. Many APIs fire events for a wide range of situations relating to those APIs, such as an image loading, a user clicking, or a value changing.",
+    "ko": "Event API와 이벤트 대상 객체의 addEventListener() 메서드는 페이지에서 발생하는 주요 동작을 나타내고 처리합니다. 여러 API가 이미지 로드, 사용자 클릭, 값 변경 등 각 API와 관련된 상황에서 이벤트를 발생시킵니다."
+  },
+  "ex": {
+    "source": "The ex CSS length unit is a font-relative length equal to the used x-height of the first available font. X-height is often equal to the height of the lowercase x.",
+    "ko": "ex CSS 길이 단위는 사용 가능한 첫 번째 글꼴의 실제 x 높이를 기준으로 하는 상대 길이입니다. x 높이는 흔히 소문자 x의 높이와 같습니다."
+  },
+  "execcommand": {
+    "source": "The document.execCommand() method reads and writes from the clipboard and performs editing commands on editable text, such as changing the font name or style. Related methods check whether commands are supported, enabled, or applied.",
+    "ko": "document.execCommand() 메서드는 클립보드를 읽고 쓰며, 편집 가능한 텍스트의 글꼴 이름이나 스타일을 바꾸는 등의 편집 명령을 실행합니다. 관련 메서드로 명령이 지원되는지, 활성화됐는지, 적용됐는지 확인할 수 있습니다."
+  },
+  "exp-functions": {
+    "source": "The pow(), sqrt(), hypot(), log(), and exp() CSS functions compute various exponential functions.",
+    "ko": "pow(), sqrt(), hypot(), log(), exp() CSS 함수는 거듭제곱, 제곱근, 빗변 길이, 로그, 지수 값을 계산합니다."
+  },
+  "explicit-resource-management": {
+    "source": "The using and await using declarations and the dispose and asyncDispose symbols manage the lifecycle of resources such as file handles and streams. The DisposableStack and AsyncDisposableStack objects can group, dispose, and coordinate dependencies between multiple disposable resources.",
+    "ko": "using 및 await using 선언과 dispose 및 asyncDispose 심벌은 파일 핸들과 스트림 같은 리소스의 수명 주기를 관리합니다. DisposableStack과 AsyncDisposableStack 객체는 해제 가능한 리소스를 묶어 해제하고 리소스 간 종속성을 조율합니다."
+  },
+  "exponentiation": {
+    "source": "The exponentiation (**) operator returns the result of raising the first operand to the power of the second operand.",
+    "ko": "거듭제곱(**) 연산자는 첫 번째 피연산자를 두 번째 피연산자만큼 거듭제곱한 결과를 반환합니다."
+  },
+  "ext-blend-minmax": {
+    "source": "The EXT_blend_minmax extension for WebGL 1.0 contexts adds two blend equations, the minimum and maximum color components of the source and destination colors.",
+    "ko": "WebGL 1.0 컨텍스트의 EXT_blend_minmax 확장은 소스와 대상 색상의 성분별 최솟값과 최댓값을 구하는 혼합 방정식 두 개를 추가합니다."
+  },
+  "ext-color-buffer-float": {
+    "source": "The EXT_color_buffer_float extension for WebGL 2.0 contexts adds color-renderable floating point formats to renderbufferStorage().",
+    "ko": "WebGL 2.0 컨텍스트의 EXT_color_buffer_float 확장은 renderbufferStorage()에 색상 렌더링이 가능한 부동 소수점 형식을 추가합니다."
+  },
+  "ext-color-buffer-half-float": {
+    "source": "The EXT_color_buffer_half_float extension for WebGL 1.0 and 2.0 contexts renders 16-bit floating-point color buffers.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_color_buffer_half_float 확장은 16비트 부동 소수점 색상 버퍼를 렌더링합니다."
+  },
+  "ext-disjoint-timer-query": {
+    "source": "The EXT_disjoint_timer_query extension for WebGL 1.0 contexts measures the duration of a set of GL commands, without stalling the rendering pipeline.",
+    "ko": "WebGL 1.0 컨텍스트의 EXT_disjoint_timer_query 확장은 렌더링 파이프라인을 멈추지 않고 GL 명령 집합의 실행 시간을 측정합니다."
+  },
+  "ext-float-blend": {
+    "source": "The EXT_float_blend extension for WebGL 1.0 and 2.0 contexts adds 32-bit floating-point components to blending and draw buffers.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_float_blend 확장은 혼합 연산과 그리기 버퍼에 32비트 부동 소수점 성분을 추가합니다."
+  },
+  "ext-frag-depth": {
+    "source": "The EXT_frag_depth extension for WebGL 1.0 and 2.0 contexts adds setting the depth value of a fragment from within the fragment shader.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_frag_depth 확장은 프래그먼트 셰이더에서 프래그먼트의 깊이 값을 지정할 수 있게 합니다."
+  },
+  "ext-shader-texture-lod": {
+    "source": "The EXT_shader_texture_lod extension for WebGL 1.0 and 2.0 contexts adds texture functions to the OpenGL ES Shading Language such that the shader writer explicitly controls the level of detail (LOD).",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_shader_texture_lod 확장은 OpenGL ES 셰이딩 언어에 텍스처 함수를 추가해 셰이더 코드에서 세부 수준(LOD)을 명시적으로 제어할 수 있게 합니다."
+  },
+  "ext-srgb": {
+    "source": "The EXT_sRGB extension for WebGL 1.0 contexts adds sRGB support to textures and framebuffer objects.",
+    "ko": "WebGL 1.0 컨텍스트의 EXT_sRGB 확장은 텍스처와 프레임버퍼 객체에 sRGB 지원을 추가합니다."
+  },
+  "ext-texture-compression-bptc": {
+    "source": "The EXT_texture_compression_bptc extension for WebGL 1.0 and 2.0 contexts adds the BPTC compressed texture formats to compressedTexImage2D() and compressedTexSubImage2D().",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_texture_compression_bptc 확장은 compressedTexImage2D()와 compressedTexSubImage2D()에 BPTC 압축 텍스처 형식을 추가합니다."
+  },
+  "ext-texture-compression-rgtc": {
+    "source": "The EXT_texture_compression_rgtc extension for WebGL 1.0 and 2.0 contexts adds RGTC compressed texture formats. RGTC is a block-based texture compression format suited for unsigned and signed red and red-green textures. Also known as Red-Green Texture Compression.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_texture_compression_rgtc 확장은 RGTC(Red-Green Texture Compression) 압축 텍스처 형식을 추가합니다. RGTC는 부호 유무에 관계없이 적색 및 적색·녹색 텍스처에 적합한 블록 기반 압축 형식입니다."
+  },
+  "ext-texture-filter-anisotropic": {
+    "source": "The EXT_texture_filter_anisotropic extension for WebGL 1.0 and 2.0 contexts adds anisotropic filtering (AF). AF improves the quality of mipmapped texture access when viewing a textured primitive at an oblique angle.",
+    "ko": "WebGL 1.0 및 2.0 컨텍스트의 EXT_texture_filter_anisotropic 확장은 이방성 필터링(AF)을 추가합니다. 텍스처가 있는 기본 도형을 비스듬히 볼 때 밉맵 텍스처를 샘플링하는 품질을 높입니다."
+  },
+  "ext-texture-norm16": {
+    "source": "The EXT_texture_norm16 extension to WebGL 2.0 contexts adds 16 bit signed normalized and unsigned normalized fixed-point texture, renderbuffer, and texture buffer formats.",
+    "ko": "WebGL 2.0 컨텍스트의 EXT_texture_norm16 확장은 텍스처, 렌더버퍼, 텍스처 버퍼에 부호 있는 정규화 및 부호 없는 정규화 16비트 고정 소수점 형식을 추가합니다."
+  },
+  "external": {
+    "source": "The window.external.AddSearchProvider() and window.external.IsSearchProviderInstalled() do nothing. Historically, they added external search providers to the browser.",
+    "ko": "window.external.AddSearchProvider()와 window.external.IsSearchProviderInstalled()는 실행해도 아무 동작을 하지 않습니다. 과거에는 브라우저에 외부 검색 서비스 공급자를 추가하는 데 사용됐습니다."
+  },
+  "eyedropper": {
+    "source": "The EyeDropper API opens an eyedropper tool, a color picker that allows users to select a color from their screen.",
+    "ko": "EyeDropper API는 사용자가 화면에서 색상을 고를 수 있는 스포이트 도구를 엽니다."
+  },
+  "fast-seek": {
+    "source": "The fastSeek() method seeks an <audio> or <video> element as fast as possible, by seeking to a keyframe instead of exactly the requested time.",
+    "ko": "fastSeek() 메서드는 요청한 시각 대신 키프레임으로 이동해 <audio> 또는 <video> 요소의 재생 위치를 최대한 빠르게 바꿉니다."
+  },
+  "feature-policy": {
+    "source": "The Feature-Policy HTTP response header sets whether a policy-controlled feature, such as an API, may be used in a document. Not to be confused with permissions policy.",
+    "ko": "Feature-Policy HTTP 응답 헤더는 API처럼 정책으로 제어하는 기능을 문서에서 사용할 수 있는지 설정합니다. Permissions Policy와는 다른 기능입니다."
+  },
+  "fedcm": {
+    "source": "The IdentityCredential API delegates authentication to a third-party identity provider, instead of using third-party cookies. Also known as FedCM.",
+    "ko": "IdentityCredential API는 서드 파티 쿠키를 사용하는 대신 인증을 서드 파티 ID 공급자에 위임합니다. FedCM이라고도 합니다."
+  },
+  "federated-credentials": {
+    "source": "The FederatedCredential API represents the details required to authenticate a user using a third-party identity provider. Not to be confused with federated credential management (FedCM).",
+    "ko": "FederatedCredential API는 서드 파티 ID 공급자를 통해 사용자를 인증하는 데 필요한 정보를 나타냅니다. 연합 자격 증명 관리(FedCM)와는 다른 기능입니다."
+  },
+  "fencedframe": {
+    "source": "The <fencedframe> element embeds another HTML page into the current page in a more secure and privacy-preserving way than <iframe> elements.",
+    "ko": "<fencedframe> 요소는 <iframe>보다 보안과 개인정보 보호를 강화한 방식으로 현재 페이지에 다른 HTML 페이지를 삽입합니다."
+  },
+  "fetch": {
+    "source": "The fetch() method makes asynchronous HTTP requests.",
+    "ko": "fetch() 메서드는 비동기 HTTP 요청을 보냅니다."
+  },
+  "fetch-formdata": {
+    "source": "The Request.formData() and Response.formData() methods read a request or response body and return a FormData promise. You can use it to access the fields of a form submission.",
+    "ko": "Request.formData()와 Response.formData() 메서드는 요청 또는 응답의 본문을 읽고 FormData로 이행되는 프로미스를 반환합니다. 이를 사용해 제출된 폼의 필드에 접근할 수 있습니다."
+  },
+  "fetch-metadata": {
+    "source": "The Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site, and Sec-Fetch-User HTTP request headers provide extra information about the way a request was made, to help servers reject certain kinds of malicious requests.",
+    "ko": "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site, Sec-Fetch-User HTTP 요청 헤더는 요청이 이루어진 방식에 대한 추가 정보를 제공해 서버가 특정 유형의 악성 요청을 거부할 수 있게 합니다."
+  },
+  "fetch-priority": {
+    "source": "The fetch() priority option and the fetchpriority HTML attribute give hints to the browser about which requests to do before other requests of the same type.",
+    "ko": "fetch()의 priority 옵션과 fetchpriority HTML 속성은 브라우저에 같은 유형의 요청 중 무엇을 먼저 처리할지 알려 줍니다."
+  },
+  "fetch-request-streams": {
+    "source": "The fetch() method and Request() constructor accept a ReadableStream object as the request's body option, to stream upload data to the server.",
+    "ko": "fetch() 메서드와 Request() 생성자는 요청의 body 옵션으로 ReadableStream 객체를 받아 서버에 업로드하는 데이터를 스트리밍합니다."
+  },
+  "fetchlater": {
+    "source": "The fetchLater() method requests a deferred fetch sent at an unknown time. The browser chooses a reliable time to send the request, ideally when the document is unloaded, and ignores the response. This API is useful for sending beacons to a server without expecting a particular response.",
+    "ko": "fetchLater() 메서드는 브라우저가 신뢰할 수 있는 시점에 요청을 보내도록 예약하며, 브라우저는 가능하면 문서를 언로드할 때 요청을 보내고 응답은 무시합니다. 특정 응답을 기대하지 않고 서버에 비콘을 보낼 때 사용할 수 있습니다."
+  },
+  "field-content": {
+    "source": "The ::field-content CSS pseudo-element selects the portion of an <input> element that contains editable text.",
+    "ko": "::field-content CSS 의사 요소는 <input> 요소에서 편집 가능한 텍스트를 담는 부분을 선택합니다."
+  },
+  "field-sizing": {
+    "source": "The field-sizing CSS property allows form controls such as <textarea> to be sized based on their content.",
+    "ko": "field-sizing CSS 속성을 사용하면 <textarea> 같은 폼 컨트롤의 크기를 콘텐츠에 맞출 수 있습니다."
+  },
+  "fieldset": {
+    "source": "The <fieldset> and <legend> elements group several form control elements within a web form.",
+    "ko": "<fieldset>과 <legend> 요소는 웹 폼의 여러 폼 컨트롤을 묶어 그룹으로 만듭니다."
+  },
+  "figure": {
+    "source": "The <figure> and <figcaption> HTML elements represent an illustration, diagram, text, or other self-contained reference content, with an optional caption.",
+    "ko": "<figure>와 <figcaption> HTML 요소는 그림, 도표, 텍스트 등 독립적으로 이해할 수 있는 참조 콘텐츠를 나타내며, 필요에 따라 캡션을 덧붙일 수 있습니다."
+  },
+  "file": {
+    "source": "The File API represents and reads from file data and metadata. Typically, you get files through other APIs, such as the <input type=\"file\"> element or drag-and-drop events. You may also send file data to other APIs, such as creating images or drawing on canvases.",
+    "ko": "File API는 파일 데이터와 메타데이터를 나타내고 읽으며, 파일은 보통 <input type=\"file\"> 요소나 끌어다 놓기 이벤트 같은 다른 API로 가져옵니다. 파일 데이터를 다른 API로 전달해 이미지를 만들거나 캔버스에 그릴 수도 있습니다."
+  },
+  "file-selector-button": {
+    "source": "The ::file-selector-button CSS pseudo-element selects the button of a <input type=\"file\"> element.",
+    "ko": "::file-selector-button CSS 의사 요소는 <input type=\"file\"> 요소의 버튼을 선택합니다."
+  },
+  "file-system-access": {
+    "source": "The showOpenFilePicker(), showDirectoryPicker(), and showSaveFilePicker() methods request access to files and directories on the user's device and returns a handle for reading and writing to them.",
+    "ko": "showOpenFilePicker(), showDirectoryPicker(), showSaveFilePicker() 메서드는 사용자 기기의 파일과 디렉터리에 대한 접근 권한을 요청하고, 읽기와 쓰기에 사용할 핸들을 반환합니다."
+  },
+  "filter": {
+    "source": "The filter CSS property applies one or more graphic effects to an element. You can use filter functions, such as blur() and drop-shadow(), alone or combined to produce different effects. For instance, filter: blur(2px).",
+    "ko": "filter CSS 속성은 요소에 하나 이상의 그래픽 효과를 적용합니다. 예를 들어 filter: blur(2px)처럼 필터 함수를 하나만 쓰거나 blur()와 drop-shadow() 등을 조합해 여러 효과를 낼 수 있습니다."
+  },
+  "filter-function": {
+    "source": "The filter() CSS function applies one or more graphic effects to a CSS image, such as a background image. You can use functions, such as blur() and drop-shadow(), alone or combined to produce different effects. For instance, background: filter(url(image.png), blur(2px)).",
+    "ko": "filter() CSS 함수는 배경 이미지 같은 CSS 이미지에 하나 이상의 그래픽 효과를 적용합니다. background: filter(url(image.png), blur(2px))처럼 blur()나 drop-shadow() 등의 함수를 하나만 쓰거나 여러 개 조합할 수 있습니다."
+  },
+  "first-letter": {
+    "source": "The ::first-letter CSS pseudo-element selects the first letter in an element for styling.",
+    "ko": "::first-letter CSS 의사 요소는 스타일을 적용할 요소의 첫 글자를 선택합니다."
+  },
+  "first-line": {
+    "source": "The ::first-line CSS pseudo-element selects the first line of text in an element for styling.",
+    "ko": "::first-line CSS 의사 요소는 스타일을 적용할 요소 내 텍스트의 첫 줄을 선택합니다."
+  },
+  "fit-content": {
+    "source": "The fit-content CSS keyword expands a box as needed to fit its contents until the maximum size is reached, preserving the content's preferred aspect ratio.",
+    "ko": "fit-content CSS 키워드는 콘텐츠가 선호하는 가로세로 비율을 유지하면서, 최대 크기 안에서 콘텐츠가 들어가도록 상자를 늘립니다."
+  },
+  "fit-content-function": {
+    "source": "The fit-content() CSS function, used outside of a grid layout property, clamps a length between min-content and max-content.",
+    "ko": "그리드 레이아웃 속성 밖에서 쓰이는 fit-content() CSS 함수는 길이를 min-content와 max-content 사이로 제한합니다."
+  },
+  "fixed-positioning": {
+    "source": "The position: fixed CSS declaration removes an element from the normal flow and positions it relative to the viewport or page.",
+    "ko": "position: fixed CSS 선언은 요소를 일반 흐름에서 제외하고 뷰포트 또는 페이지를 기준으로 배치합니다."
+  },
+  "flexbox": {
+    "source": "Flexbox is a one-dimensional layout system, which places content either horizontally or vertically, with optional wrapping.",
+    "ko": "플렉스박스는 콘텐츠를 가로 또는 세로 한 방향으로 배치하는 1차원 레이아웃 방식입니다. 필요하면 여러 줄로 나눠 배치할 수 있습니다."
+  },
+  "flexbox-flex-wrap-balance": {
+    "source": "The flex-wrap: balance CSS declaration distributes items in a multi-line flex container such that each line has about the same number of items.",
+    "ko": "flex-wrap: balance CSS 선언은 여러 줄로 나뉜 플렉스 컨테이너에서 각 줄의 항목 수가 비슷하도록 항목을 배분합니다."
+  },
+  "flexbox-gap": {
+    "source": "The gap CSS property in a flexbox layout sets the size of the space between items.",
+    "ko": "플렉스박스 레이아웃에서 gap CSS 속성은 항목 사이의 간격을 지정합니다."
+  },
+  "float-clear": {
+    "source": "The float CSS property aligns an element to either side of its container, allowing text and inline elements to flow around it. The clear CSS property sets whether an element is moved below floating elements that proceed it.",
+    "ko": "float CSS 속성은 요소를 컨테이너의 한쪽에 배치해 텍스트와 인라인 요소가 그 주위를 흐르게 합니다. clear CSS 속성은 요소를 앞선 플로트 요소 아래로 이동할지 지정합니다."
+  },
+  "float16array": {
+    "source": "Float16Array is a typed array of 16-bit floating point numbers.",
+    "ko": "Float16Array는 16비트 부동 소수점 수를 담는 형식화 배열입니다."
+  },
+  "flow-start-flow-end": {
+    "source": "The flow-start and flow-end CSS alignment values (as in justify-items: flow-start or align-self: flow-end) align items to the stacking axis (in grid lanes layouts) or the flex direction (in flexbox layouts), where placement begins and ends. In other contexts, the values behave as start and end.",
+    "ko": "flow-start와 flow-end CSS 정렬 값은 justify-items: flow-start나 align-self: flow-end처럼 항목을 그리드 레인 레이아웃의 쌓임 축 또는 플렉스박스의 플렉스 방향에서 배치가 시작하고 끝나는 쪽에 각각 맞춥니다. 다른 맥락에서는 start 및 end와 동일하게 동작합니다."
+  },
+  "focus-events": {
+    "source": "Focus events, such as focus and blur, fire when an element gets or loses focus.",
+    "ko": "focus 및 blur 같은 포커스 이벤트는 요소가 포커스를 얻거나 잃을 때 발생합니다."
+  },
+  "focus-visible": {
+    "source": "The :focus-visible CSS pseudo-class selects elements that match the :focus pseudo-class and meets the browser's criteria for visually emphasizing focused elements.",
+    "ko": ":focus-visible CSS 의사 클래스는 :focus 의사 클래스에 일치하며 브라우저가 포커스를 시각적으로 강조할 조건을 충족한 요소를 선택합니다."
+  },
+  "focus-within": {
+    "source": "The :focus-within CSS pseudo-class matches an element if the element or any of its children are focused.",
+    "ko": ":focus-within CSS 의사 클래스는 요소 자체나 그 자식 요소 중 하나에 포커스가 있을 때 일치합니다."
+  },
+  "focus-without-user-activation": {
+    "source": "The focus-without-user-activation permissions policy controls whether embedded documents can take focus programmatically without a user gesture. When the policy is disabled to prevent unwanted focus stealing, embedded focusing, such as autofocus or window.focus(), is blocked.",
+    "ko": "focus-without-user-activation 권한 정책은 삽입된 문서가 사용자 동작 없이 코드로 포커스를 가져갈 수 있는지 제어합니다. 원치 않는 포커스 이동을 막기 위해 정책을 비활성화하면 autofocus나 window.focus() 등을 통한 삽입 문서의 포커스 이동이 차단됩니다."
+  },
+  "focusgroup": {
+    "source": "The focusgroup global HTML attribute combines descendant elements into a single tab stop, with arrow-key navigation between them, for toolbars, tabs, menus, radio groups, and other composite controls. It's an alternative to the sequential navigation of tabindex.",
+    "ko": "focusgroup HTML 전역 속성은 도구 모음, 탭, 메뉴, 라디오 그룹 같은 복합 컨트롤의 하위 요소를 하나의 탭 정지점으로 묶어 내부에서 방향키로 이동할 수 있게 합니다. tabindex를 통한 순차 탐색을 대신할 수 있습니다."
+  },
+  "font-display": {
+    "source": "The font-display CSS descriptor sets whether to show a substitute font or nothing while a font face loads. The property manages what's known as a flash of unstyled text or flash of invisible text.",
+    "ko": "font-display CSS 설명자는 글꼴을 불러오는 동안 대체 글꼴을 표시할지 텍스트를 숨길지 지정합니다. 스타일이 적용되지 않은 텍스트나 보이지 않는 텍스트가 잠깐 나타나는 현상을 제어합니다."
+  },
+  "font-face": {
+    "source": "The @font-face CSS at-rule creates a custom font-family value. The at-rule's descriptors set the font's name, source, and various display settings.",
+    "ko": "@font-face CSS 앳 규칙은 사용자 정의 font-family 값을 만듭니다. 규칙의 설명자는 글꼴 이름과 출처, 표시 설정 등을 지정합니다."
+  },
+  "font-family": {
+    "source": "The font-family CSS property sets the desired font face for text, along with optional fallback font faces.",
+    "ko": "font-family CSS 속성은 텍스트에 사용할 글꼴과 선택적인 대체 글꼴을 지정합니다."
+  },
+  "font-family-math": {
+    "source": "The font-family: math CSS declaration uses the browser default font face for displaying mathematical expressions.",
+    "ko": "font-family: math CSS 선언은 수식을 표시하는 브라우저의 기본 글꼴을 사용합니다."
+  },
+  "font-family-system": {
+    "source": "The font-family: system-ui CSS declaration uses the operating system default font for text.",
+    "ko": "font-family: system-ui CSS 선언은 운영체제 기본 글꼴로 텍스트를 표시합니다."
+  },
+  "font-family-ui": {
+    "source": "The ui-serif, ui-sans-serif, ui-monospace and ui-rounded values for the font-family CSS property use device-default user interface fonts for text.",
+    "ko": "font-family CSS 속성의 ui-serif, ui-sans-serif, ui-monospace, ui-rounded 값은 기기의 기본 사용자 인터페이스 글꼴로 텍스트를 표시합니다."
+  },
+  "font-feature-settings": {
+    "source": "The font-feature-settings CSS property sets low-level OpenType feature tags for a font. When possible, use font-variant instead.",
+    "ko": "font-feature-settings CSS 속성은 글꼴의 저수준 OpenType 기능 태그를 설정합니다. 가능하면 font-variant를 사용합니다."
+  },
+  "font-kerning": {
+    "source": "The font-kerning CSS property sets whether kerning data from a font is used to adjust the space between letters.",
+    "ko": "font-kerning CSS 속성은 글꼴의 커닝 데이터를 사용해 글자 사이의 간격을 조정할지 설정합니다."
+  },
+  "font-language-override": {
+    "source": "The font-language-override CSS property sets which language-specific glyphs are displayed.",
+    "ko": "font-language-override CSS 속성은 어느 언어에 맞는 글리프를 표시할지 지정합니다."
+  },
+  "font-loading": {
+    "source": "The document.fonts API dynamically loads custom fonts and tracks when fonts are loading or ready to use.",
+    "ko": "document.fonts API는 사용자 정의 글꼴을 동적으로 불러오고, 글꼴을 불러오는 중인지 사용할 준비가 끝났는지 추적합니다."
+  },
+  "font-metric-overrides": {
+    "source": "The ascent-override, descent-override, and line-gap-override descriptors adjust the display of a font declared in an @font-face statement. This can help make fallback fonts look the same size.",
+    "ko": "ascent-override, descent-override, line-gap-override 설명자는 @font-face 규칙에 선언한 글꼴의 표시를 조정합니다. 대체 글꼴이 같은 크기로 보이게 하는 데 사용할 수 있습니다."
+  },
+  "font-optical-sizing": {
+    "source": "The font-optical-sizing CSS property sets whether text rendering is optimized for viewing at different sizes.",
+    "ko": "font-optical-sizing CSS 속성은 각 글자 크기에 맞춰 텍스트 렌더링을 최적화할지 지정합니다."
+  },
+  "font-palette": {
+    "source": "The font-palette CSS property selects a color palette from the font, optionally overriding individual colors in the @font-palette-values at-rule.",
+    "ko": "font-palette CSS 속성은 글꼴의 색상 팔레트를 선택합니다. @font-palette-values 앳 규칙에서 개별 색상을 재정의할 수도 있습니다."
+  },
+  "font-palette-animation": {
+    "source": "You can animate color fonts between two font-palette values.",
+    "ko": "색상 글꼴에 두 font-palette 값 사이를 전환하는 애니메이션을 적용할 수 있습니다."
+  },
+  "font-shorthand": {
+    "source": "The font CSS property shorthand sets multiple font properties, including style, weight, size, and font family.",
+    "ko": "font CSS 단축 속성은 글꼴 스타일, 굵기, 크기, 글꼴 모음 등 여러 속성을 한 번에 설정합니다."
+  },
+  "font-size": {
+    "source": "The font-size CSS property sets the text height.",
+    "ko": "font-size CSS 속성은 텍스트의 높이를 설정합니다."
+  },
+  "font-size-adjust": {
+    "source": "The font-size-adjust CSS property preserves apparent text size, regardless of the font used, by scaling fonts to the same size with respect to a specific metric, such as x-height. This can help make fallback fonts look the same size.",
+    "ko": "font-size-adjust CSS 속성은 x 높이 같은 특정 기준이 동일하도록 글꼴 크기를 조정해 어떤 글꼴을 사용하든 텍스트가 같은 크기로 보이게 합니다. 대체 글꼴의 크기를 맞출 때 사용할 수 있습니다."
+  },
+  "font-stretch": {
+    "source": "The font-stretch CSS property selects a font face from a font family based on width, either by a keyword such as condensed or a percentage.",
+    "ko": "font-stretch CSS 속성은 글꼴 모음에서 너비에 따라 글꼴을 고릅니다. condensed 같은 키워드나 백분율을 지정할 수 있습니다."
+  },
+  "font-style": {
+    "source": "The font-style CSS property sets the text style, with normal, italic, and oblique options.",
+    "ko": "font-style CSS 속성은 normal, italic, oblique 값으로 텍스트의 스타일을 지정합니다."
   }
 }
