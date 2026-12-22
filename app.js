@@ -133,7 +133,13 @@ function updateGroup({e,chips,items}){
  const features='<div class="featureLinks">'+items.map(({id,progress})=>feedLink(id,'<b>'+data[id].name+'</b>'+(progress?bars(progress):''),'update')).join('')+'</div>'
  return `<div class="entry bundle"><div class="shared">${tag}${chips.join('')}<time datetime="${e.d}">${day}</time></div>${features}</div>`
 }
-const feedLink=(id,body,cls='eventName')=>`<a class="${cls}" data-preview="${id}" href="#/features/${id}/${month}">${body}</a>`
+const techNames={css:'CSS',api:'JavaScript API',html:'HTML',svg:'SVG',http:'HTTP',mathml:'MathML',manifests:'Web App Manifest'}
+const techShort={api:'JS',manifests:'Manifest'}
+function techMarks(id){
+ return Object.keys(techNames).filter(k=>data[id].technologies.includes(k)).map(k=>
+  `<small class="techMark tech-${k}" title="${techNames[k]}">${techShort[k]||techNames[k]}</small>`).join('')
+}
+const feedLink=(id,body,cls='eventName')=>`<a class="${cls}" data-preview="${id}" href="#/features/${id}/${month}">${techMarks(id)}${body}</a>`
 const eventTitle=e=>e.msg.replace(/ (WD|CR|CRD) 발행본에서 문서 식별자 확인$/,(_,type)=>type==='CRD'?' (CRD)':'').replace(/ · ChromeStatus 등록$/,'')
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
@@ -211,7 +217,7 @@ function feature(id,period){
  return `<section class="feature">
  <div class="heading"><h1>${f.name}</h1>${badge(f.status)}</div>
  <p>${f.description}</p>
- <div class="techList">${f.technologies.map(k=>({css:'CSS',api:'JavaScript API',html:'HTML',svg:'SVG',http:'HTTP',mathml:'MathML',manifests:'Web App Manifest'}[k]||k)).join(' · ')}</div>
+ <div class="techList">${f.technologies.map(k=>techNames[k]||k).join(' · ')}</div>
  ${period?monthPanel(id,period):''}
  <section class="journey">
  ${latest(planRows)>=0?track('제안과 논의','plan',planRows):''}

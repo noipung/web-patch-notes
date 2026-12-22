@@ -207,7 +207,7 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .shared time{width:100%;font-size:12px}
 .featureLinks{gap:8px}
 .update{display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--bg);max-width:100%}
-.update b{font-weight:600;min-width:0}
+.update b{overflow-wrap:anywhere;font-weight:600;min-width:0}
 .update:hover{background:var(--soft);color:var(--blue)}
 .update:hover{border-color:var(--blue)}
 
@@ -271,3 +271,12 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .eventRow:is(.spec,.plan){grid-template-columns:63px 1fr;gap:5px 8px}
 .eventRow:is(.spec,.plan) .eventName{grid-column:2}
 }
+.techMark{--accent:#596679;display:inline-block;vertical-align:middle;white-space:nowrap;font:700 10px/17px system-ui;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+.tech-css{--accent:#6443ba}
+.tech-html{--accent:#b33b14}
+.tech-api{--accent:#865800}
+.tech-svg{--accent:#00756b}
+.dark .techMark{color:color-mix(in srgb,var(--accent) 40%,white);background:color-mix(in srgb,var(--accent) 30%,var(--paper))}
+.eventName .techMark{margin-right:5px}
+.update{column-gap:6px}
+.update .techMark+.techMark{margin-left:-3px}
