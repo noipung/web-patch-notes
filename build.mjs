@@ -1,4 +1,4 @@
-import {timelines,paths,audit} from './tracks.mjs'
+import {timelines,paths,audit,archive,localProposals} from './tracks.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
@@ -22,7 +22,11 @@ function check(field,id,ok,applicable=true){
  if(ok)stats[field].count++
  else (missing[field]??=[]).push(id)
 }
-const sampleMap=Map.groupBy(archived.records,r=>r.key)
+const sampleMap=Map.groupBy([...archived.records,...(archive.bcd?.records||[])],r=>r.key)
+const byBrowser={}
+for(const [browser,items] of Object.entries(archive.bugs?.entries||{})){
+ byBrowser[browser]=Map.groupBy(Object.values(items).flatMap(({keys,date,url})=>keys.map(key=>({key,date,url}))),r=>r.key)
+}
 function evidence(css,b,type){
  const found=[]
  for(const key of css){
@@ -67,6 +71,7 @@ for(const [id,f] of Object.entries(features)){
  const standards=publications(spec)
  const status=f.baseline==null?'unknown':f.baseline||'limited'
  const events=[],notes=[],trials={},history=[...standards]
+ const bugLinks=[]
  const support=[],positions=(m.vendor_positions||[]).filter(v=>safe(v.url))
  const chromium=engine.evidence.filter(r=>r.id===id).sort((a,b)=>parseInt(a.version)-parseInt(b.version))
  const article=matches.filter(r=>r.official&&r.feature===id)
@@ -77,6 +82,17 @@ for(const [id,f] of Object.entries(features)){
  let dated=0
  for(const [b,name] of Object.entries(desktop)){
   const version=f.support[b],d=releases[b][version]
+  if(byBrowser[b]){
+   const rows=[...new Map(css.flatMap(key=>byBrowser[b].get(key)||[]).map(row=>[row.url,row])).values()]
+   const datedIssues=rows.filter(row=>exact(row.date)).sort((a,b)=>a.date.localeCompare(b.date))
+   check(name+' 구현 이슈 연결',id,rows.length)
+   check(name+' 구현 이슈 등록일',id,datedIssues.length)
+   for(const row of rows)bugLinks.push({...row,browser:name})
+   if(datedIssues.length){
+    const first=datedIssues[0]
+    history.push([first.date,name+' 구현 이슈 등록 · '+first.key,first.url,'dev',0])
+   }
+  }
   const pair=id+'/'+b
   const flags=evidence(css,b,'flags'),partial=evidence(css,b,'partial')
   const wpt=score(m.wpt?.stable?.[b]?.score)
@@ -87,7 +103,7 @@ for(const [id,f] of Object.entries(features)){
   }
   for(const [rows,node,title] of [[flags,1,'실험 지원'],[partial,2,'부분 지원']]){
    for(const r of rows){
-    const source='https://www.npmjs.com/package/@mdn/browser-compat-data/v/'+r.version
+    const source=r.source||'https://www.npmjs.com/package/@mdn/browser-compat-data/v/'+r.version
     const msg=name+' '+r.start+' · '+r.key+' '+title
     const desc=[msg,r.stop&&r.stop+'부터 이 기록 종료',r.flags?.map(x=>x.name).join(', '),r.notes].filter(Boolean).join(' · ')
     const at=releases[b][r.start]
@@ -141,7 +157,7 @@ for(const [id,f] of Object.entries(features)){
  'BCD 연결':css.some(k=>keys[k]),'WebStatus 응답':m.feature_id===id,'Baseline 상태':f.baseline!=null,
  '데스크톱 1종 이상 출시일':dated>0,'데스크톱 3종 출시일':dated===3,
  'W3C 모듈 발행 이력':modules.length,'편집 초안 ID 일치':edits.length,'W3C 발행본 ID 일치':standards.length,
- 'ChromeStatus 공식 연결':article.length,'ChromeStatus 등록일':history.some(r=>r[3]==='dev'),
+ 'ChromeStatus 공식 연결':article.length,'ChromeStatus 등록일':history.some(r=>r[3]==='dev'&&r[2].includes('chromestatus.com')),
  'ChromeStatus 제안 링크':proposals.length,'GitHub 제안 이슈 등록일':history.some(r=>r[3]==='plan'),
  'CSSWG 의결 댓글':history.some(r=>r[3]==='plan'&&r[4]===2),
  '개발사 입장 논의 링크':positions.length,'개발사 입장 표기':positions.some(p=>p.position),'Chromium 실험 설정 일치':chromium.length,'Chrome 일일 사용 지표':ratio!=null,
@@ -152,7 +168,15 @@ for(const [id,f] of Object.entries(features)){
  check('Newly 정확한 날짜',id,exact(f.baseline_low_date),!!f.baseline)
  check('Widely 정확한 날짜',id,exact(f.baseline_high_date),status==='high')
  // Only use pre-existing editorial material after measuring the automated results.
- const tracks=timelines(spec,proposals,standards,history)
+ const linkedProposals=localProposals(id,f)
+ const tracks=timelines(spec,proposals,standards,history,linkedProposals,id)
+ check('WebAssembly 제안 회의록',id,history.some(r=>r[2].includes('WebAssembly/meetings/')),!!tracks.Wasm)
+ check('MDN 세부 문법으로 확인한 ED',id,tracks.W3C?.[0]?.[1].startsWith('MDN 세부 문법'),!!tracks.W3C)
+ check('MDN 과거 TC39 제안 연결',id,linkedProposals.length,!!tracks.TC39)
+ for(const [k,label] of [['tc39','TC39 단계 목록'],['whatwg','WHATWG 원문 대조'],['w3c','W3C 원문 대조']]){
+  if(archive[k])check(label+' Git 기록',id,history.some(r=>r[3]==='spec'&&r[2].includes('/commit/')&&r[5]?.toLowerCase()===k),!!tracks[k.toUpperCase()])
+ }
+ if(archive.bcd)check('BCD Git 실험·부분 기록 추가',id,notes.some(n=>n.source.includes('/commit/')))
  const autoCount=history.length+events.length
  const old=legacy[id]
  if(old){
@@ -161,7 +185,7 @@ for(const [id,f] of Object.entries(features)){
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:old?.description||f.description||'',category:old?.category||f.group?.join(', ')||'기타',status,
-  tracks,confirmed,signals,discouraged,alternatives,autoCount,history,events,trials,support,usage:ratio,notes,compat:css,technologies:[...new Set(f.compat_features.map(k=>k.split('.')[0]))],spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
+  linkedProposals,bugLinks,tracks,confirmed,signals,discouraged,alternatives,autoCount,history,events,trials,support,usage:ratio,notes,compat:css,technologies:[...new Set(f.compat_features.map(k=>k.split('.')[0]))],spec:spec[0],specs:spec,mdn,edits,modules,positions,proposals,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date,legacy:!!old}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
@@ -176,6 +200,7 @@ audit.multiple=Object.values(data).filter(f=>Object.keys(f.tracks).length>1).len
 audit.paths=paths
 writeFileSync('standards-coverage.json',JSON.stringify(audit,null,2))
 const summary={audit,samples:archived.samples.length,chromiumSamples:engine.checked.length,errors:{
+ ...Object.fromEntries(Object.entries(archive).filter(([,v])=>v).map(([k,v])=>['이력 '+k,(v.errors?.length||0)+(v.invalid||0)])),
  'WebStatus':load('harvest-log').errors.filter(([u])=>u.includes('api.webstatus.dev')).length,
  'W3C 목록':load('harvest-log').errors.filter(([u])=>u.includes('www.w3.org')).length,
  'Chromium 소스':engine.errors.length,'ChromeStatus':load('chromium').errors.length,
@@ -206,6 +231,10 @@ const lines=[
  '| 경로 | 대상 | 근거 확인 | 시점 확인 | 단계별 확인 건수 |',
  '|---|---:|---:|---:|---|',
  ...Object.entries(audit.groups).map(([k,g])=>'| '+k+' | '+g.total+' | '+g.any+' ('+(100*g.any/g.total).toFixed(1)+'%) | '+g.dated+' | '+paths[k].map((s,i)=>(/^\d/.test(s)?(k==='TC39'?'Stage ':'Phase '):'')+s+' '+g.steps[i]).join(' · ')+' |'),
+ '',
+ '- TC39 목록에서 처음 확인된 순서가 단계 순서와 다른 경우가 있다. 해당 기능 상세 화면에서 별도로 안내한다.',
+ '- 추가 원문 대조는 명세의 절 표기, 속성 정의, 제목과 인터페이스 멤버를 사용한다. 커밋 시점은 제안일이나 공식 승인일을 뜻하지 않는다.',
+ '- MDN 과거 자료에서 한 기능에 여러 TC39 제안이 연결되면 출처만 표시하고 한 타임라인으로 합치지 않는다.',
  '',
  '## 해석',
  '',

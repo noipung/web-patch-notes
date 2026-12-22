@@ -1,25 +1,58 @@
 {
-  "full": false,
-  "years": 0,
-  "errors": [],
+  "full": true,
+  "years": 16,
+  "errors": [
+    [
+      "https://tc39.es/ecma262/2015/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2015/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2016/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2017/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2018/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2019/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2020/",
+      "404"
+    ],
+    [
+      "https://tc39.es/ecma402/2021/",
+      "404"
+    ]
+  ],
   "groups": {
     "WHATWG": {
       "total": 305,
-      "any": 94,
-      "dated": 41,
+      "any": 304,
+      "dated": 264,
       "steps": [
         41,
         11,
-        3,
-        49
+        7,
+        294
       ]
     },
     "W3C": {
       "total": 678,
-      "any": 486,
-      "dated": 388,
+      "any": 525,
+      "dated": 502,
       "steps": [
-        479,
+        524,
         374,
         89,
         8
@@ -27,39 +60,39 @@
     },
     "TC39": {
       "total": 125,
-      "any": 8,
-      "dated": 0,
+      "any": 122,
+      "dated": 122,
       "steps": [
-        0,
         1,
-        0,
-        0,
-        2,
-        5,
-        0
+        20,
+        34,
+        10,
+        49,
+        51,
+        110
       ]
     },
     "WICG": {
       "total": 66,
-      "any": 10,
+      "any": 61,
       "dated": 0,
       "steps": [
         2,
-        8
+        59
       ]
     },
     "RFC": {
       "total": 13,
-      "any": 7,
-      "dated": 7,
+      "any": 13,
+      "dated": 13,
       "steps": [
-        7,
-        7
+        13,
+        13
       ]
     },
     "Wasm": {
       "total": 12,
-      "any": 8,
+      "any": 11,
       "dated": 0,
       "steps": [
         0,
@@ -68,7 +101,7 @@
         0,
         2,
         0,
-        6
+        9
       ]
     }
   },

@@ -17,10 +17,11 @@ const jobs=[
  ['proposals','GitHub 제안 이슈','proposals'],
  ['match-spec','W3C 발행본','anchors']
 ]
+const historyJobs=['tc39','whatwg','w3c','bcd','bugs'].map((k,i)=>['history-'+k,['TC39 단계','WHATWG 원문','W3C 원문','MDN 변경 기록','Firefox · WebKit 이슈'][i],'history-'+k])
 const args=process.argv.slice(2)
 if(args[0]==='--child'){
  const job=args[1]
- if(!jobs.some(j=>j[0]===job))throw Error('unknown job')
+ if(![...jobs,...historyJobs].some(j=>j[0]===job))throw Error('unknown job')
  const request=globalThis.fetch
  let count=0
  globalThis.fetch=async(url,options={})=>{
@@ -35,7 +36,7 @@ if(args[0]==='--child'){
   }
  }
  if(job==='current')process.argv.push('--current')
- await import('./'+(job==='current'?'platform':job)+'.mjs')
+ await import('./'+(job.startsWith('history-')?'history-scan':job==='current'?'platform':job)+'.mjs')
 }else{
  try{main()}catch(e){console.error('중단 · '+e.message);process.exitCode=1}
 }
@@ -43,15 +44,15 @@ function main(){
  if(+process.versions.node.split('.')[0]<22)throw Error('Node.js 22 이상이 필요합니다.')
  const mode=args.includes('--only')?args[args.indexOf('--only')+1]:'all'
  if(args.includes('--help')){
-  console.log('node collect-all.mjs [--check] [--force] [--only tc39|'+jobs.map(j=>j[0]).join('|')+']')
+  console.log('node collect-all.mjs [--check] [--force] [--only tc39|history|'+[...jobs,...historyJobs].map(j=>j[0]).join('|')+']')
   return
  }
  const check=args.includes('--check'),force=args.includes('--force')
- const tasks=jobs.filter(([k])=>mode==='all'||mode===k||mode==='tc39'&&['editions','standards'].includes(k))
+ const tasks=mode==='history'?historyJobs:mode?.startsWith('history-')?historyJobs.filter(([k])=>k===mode):jobs.filter(([k])=>mode==='all'||mode===k||mode==='tc39'&&['editions','standards'].includes(k))
  if(!tasks.length||args.some(k=>!['--check','--only','--force',mode].includes(k)))throw Error('옵션 확인 · node collect-all.mjs --help')
  const outputs=['coverage.json','standards-coverage.json','web-coverage.md','data.js']
  const files=job=>job[2].split(' ').map(k=>k+'.json')
- const sources=jobs.flatMap(files)
+ const sources=[...jobs,...historyJobs].flatMap(files)
  const json=(path)=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
  const old=json(join(root,'coverage.json')).summary
  const base=join(root,'.collection')
@@ -63,7 +64,7 @@ function main(){
  const dir=join(base,state.dir)
  const save=()=>writeFileSync(marker,JSON.stringify(state))
  if(!resume){
-  for(const name of [...sources,'legacy.json','registry-cache.json']){
+  for(const name of [...sources,'history-local.json','legacy.json','registry-cache.json']){
    const src=join(root,name)
    if(existsSync(src))copyFileSync(src,join(dir,name))
   }
@@ -109,6 +110,10 @@ function main(){
  if(check){console.log('오프라인 검사 완료 · 사이트 변경 없음');return}
  if(next.features<old.features||next.keys<old.keys||next.events<old.events){
   state.done=[];save();throw Error('기존보다 데이터가 줄어 사이트 적용을 보류했습니다. '+dir)
+ }
+ if(mode.startsWith('history')){
+  console.table(Object.fromEntries(Object.entries(next.stats).filter(([k])=>/Git 기록|구현 이슈|BCD Git/.test(k))))
+  console.log('단계별 통계 · standards-coverage.json')
  }
  const backup=mkdtempSync(join(base,'backup-'))
  const published=[]

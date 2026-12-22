@@ -1,5 +1,10 @@
 import {readFileSync,existsSync} from 'node:fs'
 const read=file=>JSON.parse(readFileSync(file+'.json','utf8').replace(/^\uFEFF/,''))
+export const archive=Object.fromEntries(['tc39','whatwg','w3c','bcd','bugs'].map(k=>[k,existsSync('history-'+k+'.json')?read('history-'+k):null]))
+const local=existsSync('history-local.json')?read('history-local'):{matches:{},proposals:{}}
+export function localProposals(id,feature){
+ return Object.entries(local.proposals[id]||{}).filter(([,v])=>feature.compat_features.includes(v.key)).map(([repo,v])=>({...v,repo}))
+}
 const cache=read('registry-cache')
 const {records:live={},errors=[]}=existsSync('standards.json')?read('standards'):{}
 const records={...cache.records,...live}
@@ -28,8 +33,10 @@ for(const [url,md] of Object.entries(records)){
   for(const m of expanded.matchAll(/github\.com\/tc39\/(proposal-[\w-]+)/gi))tcIndex.set(m[1].toLowerCase(),{stage,url})
  }
 }
-export function timelines(spec,proposals,standards,history){
+export function timelines(spec,proposals,standards,history,links=[],id){
  const out={}
+ const linked=links.length===1&&!spec.some(u=>/\/proposal-[\w-]+/.test(u))?links[0]:null
+ const git={}
  const group=k=>out[k]??=Array(paths[k].length).fill(null)
  const put=(k,i,d,msg,url)=>{
   const rows=group(k)
@@ -61,7 +68,26 @@ export function timelines(spec,proposals,standards,history){
     break
    }
   }
+  if(h==='tc39.es'||org==='tc39'){
+   const repo=p.match(/\/(proposal-[\w-]+)/i)?.[1]?.toLowerCase()||linked?.repo
+   for(const [stage,[d,url]] of Object.entries(archive.tc39?.entries[repo]||{})){
+    const i=paths.TC39.indexOf(stage)
+    if(i<0)continue
+    const msg=(linked?linked.key+' · ':'')+repo+' · Stage '+stage+' 목록에서 처음 확인'
+    put('TC39',i,d,msg,url)
+    if(!history.some(e=>e[2]===url&&e[1]===msg))history.push([d,msg,url,'spec',i,'TC39'])
+   }
+  }
   if(!spec.includes(u))continue
+  const extra=local.matches[u]
+  if(extra){
+   const k=extra.repo.split('/')[0]
+   if(!git[k]||extra.date<git[k][0])git[k]=[extra.date,'https://github.com/'+extra.repo+'/commit/'+extra.sha,extra.file,extra.reason+' · '+u.split('#')[1]]
+  }
+  for(const k of ['whatwg','w3c']){
+   const row=archive[k]?.entries[u]
+   if(row&&(!git[k]||row[0]<=git[k][0]))git[k]=row
+  }
   if(['drafts.csswg.org','drafts.css-houdini.org','w3c.github.io','www.w3.org','svgwg.org','webassembly.github.io','gpuweb.github.io','immersive-web.github.io','webaudio.github.io','webmachinelearning.github.io'].includes(h)||org==='w3c'){
    group('W3C')
    if(match&&h!=='www.w3.org'&&!/Community Group/i.test(doc?.type||''))put('W3C',0,'','편집 문서에서 같은 ID 확인',u)
@@ -76,7 +102,10 @@ export function timelines(spec,proposals,standards,history){
    const key=p.match(/\/proposals\/([^/]+)/)?.[1]
    const url='https://raw.githubusercontent.com/WebAssembly/proposals/main/proposals.json'
    const wasm=records[url]?.proposals||{}
-   const w=wasm[key]||Object.values(wasm).find(v=>v.url===u||u.startsWith(v.url+'/')&&v.url!=='https://github.com/WebAssembly/spec')
+   const w=wasm[key]||Object.values(wasm).find(v=>v.url===u||u.startsWith(v.url+'/')&&v.url!=='https://github.com/WebAssembly/spec'||key&&v.url?.toLowerCase()==='https://github.com/webassembly/'+key.toLowerCase())
+   const meeting=w?.meeting_notes
+   if(/^\d{4}-\d\d-\d\d$/.test(meeting?.date)&&meeting.url?.startsWith('https://github.com/WebAssembly/meetings/')&&!history.some(r=>r[2]===meeting.url))
+    history.push([meeting.date,w.name+' · WebAssembly 공식 제안 목록에 연결된 회의록',meeting.url,'plan',1])
    if(w?.phase==='finished')put('Wasm',6,'',w.name+' · Finished',url)
    if(Number.isInteger(w?.phase)&&w.phase<=5)put('Wasm',w.phase,'',w.name+' · Phase '+w.phase,url)
   }
@@ -88,6 +117,10 @@ export function timelines(spec,proposals,standards,history){
    if(r?.pub_date)put('RFC',1,r.pub_date,'RFC '+rfc[1]+' · '+r.status,url)
   }
  }
+ const part=local.components?.[id]
+ if(!git.w3c&&part&&spec.includes(part.spec))put('W3C',0,part.date,'MDN 세부 문법 대조 · '+part.key+' · '+part.reason+' · '+part.path,'https://github.com/w3c/csswg-drafts/commit/'+part.sha)
+ if(git.w3c)put('W3C',0,git.w3c[0],(git.w3c[3]||'편집 원문에서 ID 추가를 처음 확인')+' · '+git.w3c[2],git.w3c[1])
+ if(git.whatwg)put('WHATWG',3,git.whatwg[0],(git.whatwg[3]||'명세 원문에서 ID 추가를 처음 확인')+' · '+git.whatwg[2],git.whatwg[1])
  for(const r of standards)put('W3C',r[4],...r.slice(0,3))
  for(const [name,rows] of Object.entries(out)){
   const stat=audit.groups[name]??={total:0,any:0,dated:0,steps:paths[name].map(()=>0)}
@@ -97,7 +130,7 @@ export function timelines(spec,proposals,standards,history){
   rows.forEach((r,i)=>{
    if(!r)return
    stat.steps[i]++
-   if(name==='WHATWG'&&i>0&&/^\d{4}-\d\d-\d\d$/.test(r[0]))history.push([...r,'spec',i,name])
+   if((name==='WHATWG'&&i>0||name==='W3C'&&i===0)&&/^\d{4}-\d\d-\d\d$/.test(r[0]))history.push([...r,'spec',i,name])
   })
  }
  return out

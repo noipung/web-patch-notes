@@ -160,7 +160,7 @@ function featureList(items){
  return '<div class="techGroups">'+[...groups].sort(([a],[b])=>rank(a)-rank(b)).map(([key,rows])=>
   `<div class="techGroup">${techMark(key)}${links(rows,key)}</div>`).join('')+'</div>'
 }
-const eventTitle=e=>e.msg.replace(/ (WD|CR|CRD) 발행본에서 문서 식별자 확인$/,(_,type)=>type==='CRD'?' (CRD)':'').replace(/ · ChromeStatus 등록$/,'')
+const eventTitle=e=>e.t==='dev'&&e.url.includes('chromestatus.com')?'Chrome · '+e.msg.replace(/ · ChromeStatus 등록$/,''):e.msg.replace(/ (WD|CR|CRD) 발행본에서 문서 식별자 확인$/,(_,type)=>type==='CRD'?' (CRD)':'').replace(/ · ChromeStatus 등록$/,'')
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
   const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
@@ -181,7 +181,7 @@ function feed(){
  const rows=monthlyRows()
  const html=sections.map((label,i)=>{
   const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small>${i===4?'<span class="source">ChromeStatus</span>':''}</h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
+  return items.length?`<section class="bucket"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
  }).join('')
  return `<h1>웹 패치노트</h1>${calendar()}<div class="filters">${techFilters()}<b>${month.slice(0,4)}년 ${+month.slice(5)}월 · ${rows.length}건</b></div><a class="scopeNote" href="#/about">웹 기능 ${ids.length}개 수록 · 분류 기준 ↗</a>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
@@ -223,6 +223,8 @@ function monthPanel(id,period){
 }
 function feature(id,period){
  const f=data[id], {history,events}=f
+ const tcDates=f.tracks.TC39?.slice(0,6).map(row=>row?.[0]).filter(Boolean)||[]
+ const reversed=tcDates.some((d,i)=>i>0&&d<tcDates[i-1])
  const planRows=[0,1,2].map(n=>history.find(r=>r[3]==='plan'&&r[4]===n&&r[2]!==f.tracks.WHATWG?.[0]?.[2]))
  const latest=rows=>rows.findLastIndex(Boolean)
  const low=f.low?[f.low,'Newly available',f.url]:null,high=f.high?[f.high,'Widely available',f.url]:null
@@ -242,7 +244,7 @@ function feature(id,period){
  const browsers=f.support.map(([b,v])=>{
   const list=events.filter(e=>e[3]==='browser'&&e[1].startsWith(b+' '))
   const release=list.find(e=>e[4]===3)||(v?[v,'지원 버전 표기 · 정확한 출시일 미확인',f.url]:null)
-  const dev=b==='Chrome'?history.filter(e=>e[3]==='dev').sort((a,b)=>a[0].localeCompare(b[0]))[0]:null
+  const dev=history.filter(e=>e[3]==='dev'&&(b==='Chrome'?e[2].includes('chromestatus.com'):e[1].startsWith(b+' '))).sort((a,b)=>a[0].localeCompare(b[0]))[0]
   const partial=f.notes.filter(r=>r.name===b&&r.node===2).sort((a,b)=>parseFloat(a.version)-parseFloat(b.version))[0]
   const rows=[dev,f.trials[b],partial?[partial.version,partial.desc,partial.source]:null,release]
   return track(b,'browser',rows,latest(rows))
@@ -257,6 +259,7 @@ function feature(id,period){
  <section class="journey">
  ${latest(planRows)>=0?track('제안과 논의','plan',planRows):''}
  ${Object.entries(f.tracks).map(([k,rows])=>track(pathLabels[k]||k,k,rows,latest(rows))).join('')}
+ ${reversed?'<p class="caption">TC39 목록에서 처음 확인한 날짜가 단계 순서와 다릅니다. 실제 승인일은 확인되지 않았습니다.</p>':''}
  ${track('Baseline','baseline',[null,low,high],high?2:low?1:f.status==='unknown'?-1:0)}
  <div class="divider">브라우저 구현 </div>${browsers}
  </section>
@@ -295,6 +298,8 @@ function keyTable(keys){
 }
 function sources(f){
  const references=[
+ ...(f.linkedProposals||[]).flatMap(r=>[ext('https://github.com/tc39/'+r.repo,r.repo),ext('https://github.com/mdn/browser-compat-data/commit/'+r.sha,'MDN 연결 근거 · '+r.key)]),
+ ...(f.bugLinks||[]).map(r=>ext(r.url,r.browser+' 구현 이슈 · '+r.key+(r.date?' · '+r.date:''))),
  ...(f.confirmed||[]).map((u,i)=>ext(u,'현행 명세 ID 확인 '+(i+1))),
  ...(f.signals?.link?[ext(f.signals.link,'개발자 관심도 · '+f.signals.upvotes+'표')]:[]),
  ...f.specs.map((u,i)=>ext(u,'명세 '+(i+1))),...f.modules.map(m=>ext('https://www.w3.org/standards/history/'+m+'/',m+' 발행 이력')),
@@ -311,7 +316,7 @@ function about(){
  <p>web-features의 개별 기능 ${ids.length}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 ${'<a href="#/compat">호환성 사전</a>'}에서 확인할 수 있습니다.</p>
  <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
  <h2>표준화 경로별 자동 수집</h2>
- <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
+ <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. CSS 세부 문법과 TC39 제안은 MDN에 연결된 하위 기능의 기록을 포함합니다. Git 날짜는 기본 브랜치에서 처음 확인한 커밋 시점이며 공식 승인일과 다를 수 있습니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
  <table><thead><tr><th>경로</th><th>근거 / 대상</th><th>시점 확인</th></tr></thead><tbody>${Object.entries(summary.audit.groups).map(([k,g])=>`<tr><th>${pathLabels[k]||k}</th><td>${g.any} / ${g.total} · ${(100*g.any/g.total).toFixed(1)}%</td><td>${g.dated}</td></tr><tr><td colspan="3">${summary.audit.paths[k].map((n,i)=>n+' '+g.steps[i]+'건').join(' · ')}</td></tr>`).join('')}</tbody></table>
  <p>${summary.audit.full?`표준화 추가 조회 오류 ${summary.audit.errors.length}건`:"공식 목록 및 저장된 문서 표본 기준 · 추가 원문 조회 미완료"} · TC39 대조 연도판 ${summary.audit.years}개</p><h2>요청 실패 기록</h2><p>${Object.entries(summary.errors||{}).map(([k,n])=>k+' '+n+'건').join(' · ')}</p><h2>집계 방법</h2><p>기능별 또는 기능과 데스크톱 브라우저 3종의 조합별로 계산했습니다. Newly와 Widely 날짜는 각각 해당 단계에 도달한 기능 기준입니다. W3C 발행본과 CSSWG 의결 등은 해당 절차가 없는 기술도 전체 분모에 포함합니다. 실험·부분 지원 수치는 근거가 있는 비율입니다. 기록이 없다고 단계를 건너뛰었다는 뜻은 아닙니다. MDN 분기별 표본 ${summary.samples}개와 Chromium 소스 표본 ${summary.chromiumSamples}개를 대조했습니다. 실험판 WPT는 테스트 채널의 점수입니다.</p>
  <p>W3C 발행 단계는 발행본의 동일한 문서 식별자가 확인된 경우만 단계에 표시합니다. 과거 발행본 ${summary.failed}건은 요청 오류로 확인하지 못했습니다. 의결은 관련 이슈의 의결 댓글 게시일이며 기능 전체의 채택일과 다를 수 있습니다.</p>
