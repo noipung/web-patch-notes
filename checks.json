@@ -1,0 +1,767 @@
+{
+  "time": "2026-12-22T03:52:26.410Z",
+  "checks": {
+    "has": {
+      "history": "https://www.w3.org/standards/history/selectors-4/",
+      "publications": [
+        [
+          "https://www.w3.org/TR/2011/WD-selectors4-20110929/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2012/WD-selectors4-20120823/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2013/WD-selectors4-20130502/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2018/WD-selectors-4-20180201/",
+          ") 4.5 The Relational Pseudo-class: :has() 5 Elemental selectors 5.1 Type (tag name) selector 5.2 Universal selector"
+        ],
+        [
+          "https://www.w3.org/TR/2018/WD-selectors-4-20180202/",
+          ") 4.5 The Relational Pseudo-class: :has() 5 Elemental selectors 5.1 Type (tag name) selector 5.2 Universal selector"
+        ],
+        [
+          "https://www.w3.org/TR/2018/WD-selectors-4-20181121/",
+          ") 4.5 The Relational Pseudo-class: :has() 5 Elemental selectors 5.1 Type (tag name) selector 5.2 Universal selector"
+        ],
+        [
+          "https://www.w3.org/TR/2022/WD-selectors-4-20220507/",
+          "r the :read-write pseudo-class the :has() pseudo-class “At-risk” is a W3C Process term-of-art, and does not necessa"
+        ],
+        [
+          "https://www.w3.org/TR/2022/WD-selectors-4-20221111/",
+          "r the :read-write pseudo-class the :has() pseudo-class “At-risk” is a W3C Process term-of-art, and does not necessa"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-selectors-4-20260122/",
+          ") 4.5 The Relational Pseudo-class: :has() 5 Elemental selectors 5.1 Type (tag name) selector 5.2 Universal selector"
+        ]
+      ],
+      "tests": {
+        "count": 98,
+        "truncated": false,
+        "sample": [
+          "class-prefix-selector-has-invalidation.tentative.html",
+          "class-prefix-selector-has-matching.tentative.html",
+          "crashtests/has-sibling-shadow-root-crash.html",
+          "has-argument-with-explicit-scope.html"
+        ]
+      },
+      "statusURL": "https://api.webstatus.dev/v1/features/has",
+      "status": {
+        "keys": [
+          "baseline",
+          "browser_implementations",
+          "feature_id",
+          "name",
+          "spec",
+          "system_managed_saved_search_id",
+          "usage",
+          "vendor_positions",
+          "wpt"
+        ],
+        "baseline": {
+          "high_date": "2026-06-19",
+          "low_date": "2023-12-19",
+          "status": "widely"
+        },
+        "wpt": {
+          "experimental": {
+            "chrome": {
+              "score": 0.957894737
+            },
+            "chrome_android": {
+              "score": 0.884210526
+            },
+            "edge": {
+              "score": 0.957894737
+            },
+            "firefox": {
+              "score": 1
+            },
+            "firefox_android": {
+              "score": 0.989247312
+            },
+            "safari": {
+              "score": 1
+            }
+          },
+          "stable": {
+            "chrome": {
+              "score": 0.947368421
+            },
+            "chrome_android": {
+              "score": 0.915789474
+            },
+            "edge": {
+              "score": 0.947368421
+            },
+            "firefox": {
+              "score": 0.989247312
+            },
+            "firefox_android": {
+              "score": 0.989247312
+            },
+            "safari": {
+              "score": 0.894736842
+            }
+          }
+        },
+        "usage": {
+          "chrome": {
+            "daily": 0.57547537
+          }
+        }
+      },
+      "chrome": [
+        [
+          6312849499619328,
+          "Web haptics CSS API"
+        ],
+        [
+          5191615202328576,
+          "CSS calc-mix() function"
+        ],
+        [
+          5119192056070144,
+          "Preserve invalid selectors when serializing :is() and :where()"
+        ],
+        [
+          4833693634527232,
+          "Preserve invalid selectors when serializing :is() and :where()"
+        ],
+        [
+          5137293731037184,
+          "CSS border-shape rendering adjustments"
+        ]
+      ],
+      "review": [
+        [
+          "https://lists.w3.org/Archives/Public/www-style/2014Feb/0617.html",
+          [
+            " [CSSWG] Minutes Telecon 2014-02-19 from Dael Jackson on 2014-02-20 (www-style@w3.org from February 2014) W3C home Mailing lists Public www-style@w3.org February 2014 [CSSWG] Minut",
+            [
+              "scussion. plinss: Thinking about nested :has(). You can ignore the nested, but I'm not sure if that's relevant. plinss: Any objections ",
+              "to adopting :has() as the subject selector? * Bert No strong objection, but I think '!A &gt; B' looks bette",
+              "r than 'A:has(&gt; B)' though... * glazou is with Bert here but will not object. * fantasai too * leaver",
+              "e here, agreed with Bert. RESOLVED: Use :has() as subject selector TabAtkins: For aliases you can remove psuedo-class and use :has() fo"
+            ]
+          ]
+        ],
+        [
+          "https://lists.w3.org/Archives/Public/www-style/2014Jan/0607.html",
+          [
+            " [CSSWG] Minutes Seattle F2F Mon 2014-01-27 PM III: Selectors, Display from fantasai on 2014-01-30 (www-style@w3.org from January 2014) W3C home Mailing lists Public www-style@w3.o",
+            [
+              " !, but :ancestor() can't. fantasai: If :has() is equivalent to !, then why different? fantasai: ! on the rightmost compounds selector ",
+              "n-CSS person, I'd be able to guess what :has() means, whereas for ! can't do that * gsnedders agrees with shepazu here for all nothing ",
+              " &lt;dbaron&gt; for the record, I'm for :has() &lt;smfr&gt; http://dev.w3.org/csswg/selectors4/ TabAtkins goes through the Selectors sp",
+              "nts out that with some new things, like parent selector, would need to do hard things dbaron: I think if the syntax makes sense to allow combinat"
+            ]
+          ]
+        ],
+        [
+          "https://lists.w3.org/Archives/Public/www-style/1999Nov/0241.html",
+          [
+            " Re: Why no Parent Selector? from Ian Hickson on 1999-11-30 (www-style@w3.org from November 1999) W3C home Mailing lists Public www-style@w3.org November 1999 Re: Why no Parent Sel",
+            [
+              "- it is somewhat limited to acting as a parent selector and as an inverse sibling selector, for which much simpler syntaxes could be used, namely",
+              "t way of explaining things, so: 1. As A Parent Selector Proposed syntax: x:matches(&gt; y) WD syntax: x:subject &gt; y matches: &lt;x MATCHED&gt;",
+              "us message: L. David Baron: \"RE: Why no Parent Selector?\" In reply to: Daniel Glazman: \"Re: Why no Parent Selector?\" Next in thread: Matthew Brea",
+              "ley: \"Re: Why no Parent Selector?\" Mail actions: respond to this message mail a new topic Contemporary messages sorted: by"
+            ]
+          ]
+        ]
+      ]
+    },
+    "nesting": {
+      "history": "https://www.w3.org/standards/history/css-nesting-1/",
+      "publications": [
+        [
+          "https://www.w3.org/TR/2021/WD-css-nesting-1-20210831/",
+          "g Nesting Rules and Declarations 3 Nesting Selector: the &amp; selector 4 CSSOM 4.1 Modifications to CSSStyleRule 4"
+        ],
+        [
+          "https://www.w3.org/TR/2023/WD-css-nesting-1-20230214/",
+          "g Nesting Rules and Declarations 3 Nesting Selector: the &amp; selector 4 CSSOM 4.1 Modifications to CSSStyleRule C"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-css-nesting-1-20260122/",
+          "g Nesting Rules and Declarations 4 Nesting Selector: the &amp; selector 5 The Nested Declarations Rule 6 CSSOM 6.1 "
+        ]
+      ],
+      "tests": {
+        "count": 17,
+        "truncated": false,
+        "sample": [
+          "has-nesting-ref.html",
+          "has-nesting.html",
+          "host-nesting-001.html",
+          "host-nesting-002.html"
+        ]
+      },
+      "statusURL": "https://api.webstatus.dev/v1/features/nesting",
+      "status": {
+        "keys": [
+          "baseline",
+          "browser_implementations",
+          "feature_id",
+          "name",
+          "spec",
+          "system_managed_saved_search_id",
+          "usage",
+          "vendor_positions",
+          "wpt"
+        ],
+        "baseline": {
+          "high_date": "2026-06-11",
+          "low_date": "2023-12-11",
+          "status": "widely"
+        },
+        "wpt": {
+          "experimental": {
+            "chrome": {
+              "score": 0.980392157
+            },
+            "chrome_android": {
+              "score": 0.960784314
+            },
+            "edge": {
+              "score": 0.980392157
+            },
+            "firefox": {
+              "score": 1
+            },
+            "firefox_android": {
+              "score": 1
+            },
+            "safari": {
+              "score": 0.960784314
+            }
+          },
+          "stable": {
+            "chrome": {
+              "score": 0.980392157
+            },
+            "chrome_android": {
+              "score": 0.960784314
+            },
+            "edge": {
+              "score": 0.980392157
+            },
+            "firefox": {
+              "score": 1
+            },
+            "firefox_android": {
+              "score": 1
+            },
+            "safari": {
+              "score": 0.960784314
+            }
+          }
+        },
+        "usage": {
+          "chrome": {
+            "daily": 0.09612482
+          }
+        }
+      },
+      "chrome": [
+        [
+          5084403030818816,
+          "CSS Nesting: The Nested Declarations Rule"
+        ],
+        [
+          5181544611446784,
+          "CSS Nesting: Stable Bare Declarations (CSSNestingDeclarations)"
+        ],
+        [
+          5123929441304576,
+          "CSS Nesting: Stable Bare Declarations (@nest)"
+        ],
+        [
+          5070369895743488,
+          "Relaxed CSS Nesting"
+        ],
+        [
+          5800613594529792,
+          "CSS Nesting"
+        ]
+      ],
+      "review": [
+        [
+          "https://lists.w3.org/Archives/Public/www-style/2012Jan/0382.html",
+          [
+            " Re: &#64;with -- DRY syntax for nesting selectors from Tab Atkins Jr. on 2012-01-09 (www-style@w3.org from January 2012) W3C home Mailing lists Public www-style@w3.org January 201",
+            [
+              "ry 2012 Re: &#64;with -- DRY syntax for nesting selectors This message: Message body Respond More options Related messages: Next message Previous m",
+              " demanded by web developers is grouping/nesting selectors DRY way. &gt; &gt; Current CSS syntax is far from being DRY since it forces web developer",
+              "| tanalin.com: \"@with -- DRY syntax for nesting selectors\" Next in thread: Marat Tanalin | tanalin.com: \"Re: @with -- DRY syntax for nesting select",
+              "nalin.com: \"Re: @with -- DRY syntax for nesting selectors\" Mail actions: respond to this message mail a new topic Contemporary messages sorted: by "
+            ]
+          ]
+        ]
+      ]
+    },
+    "balance": {
+      "history": "https://www.w3.org/standards/history/css-text-4/",
+      "publications": [
+        [
+          "https://www.w3.org/TR/2015/WD-css-text-4-20150922/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2018/WD-css-text-4-20180920/",
+          "from text-space-collapse. Redefine text-wrap: balance in terms of remaining space. Note various issues on ''text-wr"
+        ],
+        [
+          "https://www.w3.org/TR/2019/WD-css-text-4-20191113/",
+          "from text-space-collapse. Redefine text-wrap: balance in terms of remaining space. Note various issues on ''text-wr"
+        ],
+        [
+          "https://www.w3.org/TR/2022/WD-css-text-4-20220318/",
+          "ing: the white-space property (2) #valdef-text-wrap-balanceReferenced in: 6.1. Text Wrap Settings: the text-wrap pr"
+        ],
+        [
+          "https://www.w3.org/TR/2022/WD-css-text-4-20220505/",
+          "ing: the white-space property (2) #valdef-text-wrap-balanceReferenced in: 6.1. Text Wrap Settings: the text-wrap pr"
+        ],
+        [
+          "https://www.w3.org/TR/2022/WD-css-text-4-20221231/",
+          " Settings: the text-wrap property #valdef-text-wrap-balanceReferenced in: 6.1. Text Wrap Settings: the text-wrap pr"
+        ],
+        [
+          "https://www.w3.org/TR/2023/WD-css-text-4-20230301/",
+          " Settings: the text-wrap property #valdef-text-wrap-balanceReferenced in: 6.1. Text Wrap Settings: the text-wrap pr"
+        ],
+        [
+          "https://www.w3.org/TR/2023/WD-css-text-4-20230329/",
+          "fo about the 'balance' definition.#valdef-text-wrap-balanceReferenced in: 6.1. Text Wrap Settings: the text-wrap pr"
+        ],
+        [
+          "https://www.w3.org/TR/2023/WD-css-text-4-20231020/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-text-4-20240219/",
+          false
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-text-4-20240529/",
+          "ement about not changing lines for text-wrap-style: balance for cases with large numbers of lines. (Issue 10186) De"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-css-text-4-20260608/",
+          "ement about not changing lines for text-wrap-style: balance for cases with large numbers of lines. (Issue 10186) De"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-css-text-4-20260814/",
+          "ement about not changing lines for text-wrap-style: balance for cases with large numbers of lines. (Issue 10186) De"
+        ]
+      ],
+      "tests": {
+        "count": 73,
+        "truncated": false,
+        "sample": [
+          "crashtests/text-wrap-balance-float-crash.html",
+          "crashtests/text-wrap-balance-nested-blocks-crash.html",
+          "white-space/reference/text-wrap-balance-002-ref.html",
+          "white-space/reference/text-wrap-balance-003-ref.html"
+        ]
+      },
+      "statusURL": "https://api.webstatus.dev/v1/features/text-wrap-balance",
+      "status": {
+        "keys": [
+          "baseline",
+          "browser_implementations",
+          "feature_id",
+          "name",
+          "spec",
+          "system_managed_saved_search_id",
+          "usage",
+          "vendor_positions",
+          "wpt"
+        ],
+        "baseline": {
+          "high_date": "2026-11-13",
+          "low_date": "2024-05-13",
+          "status": "widely"
+        },
+        "wpt": {
+          "experimental": {
+            "chrome": {
+              "score": 0.756756757
+            },
+            "chrome_android": {
+              "score": 0.756756757
+            },
+            "edge": {
+              "score": 0.756756757
+            },
+            "firefox": {
+              "score": 0.756756757
+            },
+            "firefox_android": {
+              "score": 0.756756757
+            },
+            "safari": {
+              "score": 0.702702703
+            }
+          },
+          "stable": {
+            "chrome": {
+              "score": 0.675675676
+            },
+            "chrome_android": {
+              "score": 0.756756757
+            },
+            "edge": {
+              "score": 0.675675676
+            },
+            "firefox": {
+              "score": 0.72972973
+            },
+            "firefox_android": {
+              "score": 0.72972973
+            },
+            "safari": {
+              "score": 0.594594595
+            }
+          }
+        },
+        "usage": {
+          "chrome": {
+            "daily": 0.04097196
+          }
+        }
+      },
+      "chrome": [
+        [
+          4547107962486784,
+          "flex-wrap:balance"
+        ],
+        [
+          5793719555719168,
+          " Update the syntax of `text-wrap` to match the new spec"
+        ],
+        [
+          5145771917180928,
+          "CSS text-wrap: pretty"
+        ],
+        [
+          5196960707903488,
+          "CSS headline balancing"
+        ]
+      ],
+      "review": [
+        [
+          "https://lists.w3.org/Archives/Public/www-style/2013Jan/0597.html",
+          [
+            " [css3-text] Balance Text proposal from Randy Edmunds on 2013-01-30 (www-style@w3.org from January 2013) W3C home Mailing lists Public www-style@w3.org January 2013 [css3-text] Bal",
+            [
+              "w-style@w3.org January 2013 [css3-text] Balance Text proposal This message: Message body Respond More options Related messages: Next message P",
+              "re provides the option to automatically balance text across the same number of lines. The intended usage for balance text algorithm is for sho",
+              "thread: Scott Johnson: \"Re: [css3-text] Balance Text proposal\" Reply: Scott Johnson: \"Re: [css3-text] Balance Text proposal\" Reply: Peter Moul",
+              "der: \"Re: [css3-text] Balance Text proposal: &#0060;br&#0062; handling\" Mail actions: respond to this message mail a new top"
+            ]
+          ]
+        ]
+      ]
+    },
+    "sibling": {
+      "history": "https://www.w3.org/standards/history/css-values-5/",
+      "publications": [
+        [
+          "https://www.w3.org/TR/2024/WD-css-values-5-20240903/",
+          "Functions: the sibling-count() and sibling-index() notations 9 Calculating With Intrinsic Sizes: the calc-size() fu"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-values-5-20240913/",
+          "Functions: the sibling-count() and sibling-index() notations 9 Calculating With Intrinsic Sizes: the calc-size() fu"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-values-5-20240917/",
+          "Functions: the sibling-count() and sibling-index() notations 10 Calculating With Intrinsic Sizes: the calc-size() f"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-values-5-20241111/",
+          "Functions: the sibling-count() and sibling-index() notations 10 Calculating With Intrinsic Sizes: the calc-size() f"
+        ]
+      ],
+      "tests": {
+        "count": 12,
+        "truncated": false,
+        "sample": [
+          "tree-counting/sibling-index-keyframe-font-style-dynamic.html",
+          "tree-counting/sibling-index-keyframe-font-variation-settings-dynamic.html",
+          "tree-counting/sibling-index-keyframe-font-weight-dynamic.html",
+          "tree-counting/sibling-index-keyframe-length-value-dynamic.html"
+        ]
+      },
+      "statusURL": "https://api.webstatus.dev/v1/features/sibling-count",
+      "status": {
+        "keys": [
+          "baseline",
+          "browser_implementations",
+          "feature_id",
+          "name",
+          "spec",
+          "system_managed_saved_search_id",
+          "usage",
+          "vendor_positions",
+          "wpt"
+        ],
+        "baseline": {
+          "low_date": "2026-08-18",
+          "status": "newly"
+        },
+        "wpt": {
+          "experimental": {
+            "chrome": {
+              "score": 0.956521739
+            },
+            "chrome_android": {
+              "score": 0.913043478
+            },
+            "edge": {
+              "score": 0.956521739
+            },
+            "firefox": {
+              "score": 0.391304348
+            },
+            "firefox_android": {
+              "score": 0.391304348
+            },
+            "safari": {
+              "score": 0.695652174
+            }
+          },
+          "stable": {
+            "chrome": {
+              "score": 0.913043478
+            },
+            "chrome_android": {
+              "score": 0.913043478
+            },
+            "edge": {
+              "score": 0.913043478
+            },
+            "firefox": {
+              "score": 0.347826087
+            },
+            "firefox_android": {
+              "score": 0.347826087
+            },
+            "safari": {
+              "score": 0.608695652
+            }
+          }
+        },
+        "usage": {
+          "chrome": {
+            "daily": 0.000913
+          }
+        }
+      },
+      "chrome": [
+        [
+          5191615202328576,
+          "CSS calc-mix() function"
+        ],
+        [
+          6230159413477376,
+          "The ident() function"
+        ],
+        [
+          6225478530367488,
+          "CSS sibling-index() and sibling-count()"
+        ]
+      ],
+      "review": [
+        [
+          "https://api.github.com/repos/w3c/csswg-drafts/issues/1869",
+          [
+            "2017-10-13T22:28:05Z",
+            "[css-values] Function to retrieve index of element among siblings, or counter on element as integer",
+            "Currently you can write the following with the `:nth-child` or similar style selectors\r\n```css\r\n.foobar>*:nth-child(2n) {\r\n    background-color: lime;\r\n}\r\n```\r\n\r\nWhich means that every second child has a background colour of lime. However y"
+          ]
+        ],
+        [
+          "https://api.github.com/repos/w3c/csswg-drafts/issues/4559",
+          [
+            "2019-12-04T17:54:54Z",
+            "[css-values] Proposal: add sibling-count() and sibling-index()",
+            "#### Problem\r\nCurrently **we can query** a child based on it's [child index position](https://www.w3.org/TR/selectors-4/#the-nth-child-pseudo) or query on children length (with some [complex syntax](https://github.com/w3c/csswg-drafts/issue"
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "history": "https://www.w3.org/standards/history/css-anchor-position-1/",
+      "publications": [
+        [
+          "https://www.w3.org/TR/2023/WD-css-anchor-position-1-20230629/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-anchor-position-1-20240314/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-anchor-position-1-20240326/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2024/WD-css-anchor-position-1-20241004/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2025/WD-css-anchor-position-1-20250509/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2025/WD-css-anchor-position-1-20251007/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don’t need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2025/WD-css-anchor-position-1-20251222/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don't need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-css-anchor-position-1-20260130/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don't need to worry abou"
+        ],
+        [
+          "https://www.w3.org/TR/2026/WD-css-anchor-position-1-20260327/",
+          " with the following CSS: .anchor { anchor-name: --tooltip; } .tooltip { /* Fixpos means we don't need to worry abou"
+        ]
+      ],
+      "tests": {
+        "count": 495,
+        "truncated": false,
+        "sample": [
+          "anchor-abspos-to-fixedpos-001.html",
+          "anchor-abspos-to-fixedpos-002.html",
+          "anchor-abspos-to-fixedpos-003.html",
+          "anchor-animation-dynamic-default.html"
+        ]
+      },
+      "statusURL": "https://api.webstatus.dev/v1/features/anchor-positioning",
+      "status": {
+        "keys": [
+          "baseline",
+          "browser_implementations",
+          "feature_id",
+          "name",
+          "spec",
+          "system_managed_saved_search_id",
+          "usage",
+          "vendor_positions",
+          "wpt"
+        ],
+        "baseline": {
+          "low_date": "2026-12-08",
+          "status": "newly"
+        },
+        "wpt": {
+          "experimental": {
+            "chrome": {
+              "score": 0.972118959
+            },
+            "chrome_android": {
+              "score": 0.659851301
+            },
+            "edge": {
+              "score": 0.972118959
+            },
+            "firefox": {
+              "score": 1
+            },
+            "firefox_android": {
+              "score": 0.877094972
+            },
+            "safari": {
+              "score": 1
+            }
+          },
+          "stable": {
+            "chrome": {
+              "metadata": {
+                "status": "C"
+              },
+              "score": 0.962825279
+            },
+            "chrome_android": {
+              "score": 0.657992565
+            },
+            "edge": {
+              "metadata": {
+                "status": "C"
+              },
+              "score": 0.962825279
+            },
+            "firefox": {
+              "score": 0.82527881
+            },
+            "firefox_android": {
+              "score": 0.82122905
+            },
+            "safari": {
+              "score": 0.925512104
+            }
+          }
+        },
+        "usage": {
+          "chrome": {
+            "daily": 0.1104137
+          }
+        }
+      },
+      "chrome": [
+        [
+          5201048700583936,
+          "CSS anchor positioning with transforms"
+        ],
+        [
+          4710507824807936,
+          "CSS anchor positioning remembered scroll offset"
+        ],
+        [
+          5203950077476864,
+          "CSS Anchor Positioning: allow anchor-size() in inset and margin Properties"
+        ],
+        [
+          5944933945704448,
+          "Deprecation of CSS Anchor Positioning property `inset-area` "
+        ],
+        [
+          5116199771045888,
+          "CSS Anchor Positioning: Unwrapped inset-area()"
+        ]
+      ],
+      "review": [
+        [
+          "https://api.github.com/repos/w3c/csswg-drafts/issues/5952",
+          [
+            "2021-02-08T14:09:22Z",
+            "[css-position] Ability to set a positioned element's containing block to another element",
+            "The need to anchor a positioned element based on another element's position comes up very frequently in things like menus, popups, tooltips etc, and the current solutions are rather messy, involving copious amounts of flimsy JS code to moni"
+          ]
+        ],
+        [
+          "https://api.github.com/repos/w3c/csswg-drafts/issues/7282",
+          [
+            "2022-05-17T18:22:21Z",
+            "[css-anchor-1] Introduce CSS Anchor Positioning",
+            "This is a placeholder issue to introduce CSS Anchor Positioning to the CSSWG.\r\n\r\nExplainer: https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/CSSAnchoredPositioning/explainer.md\r\nSee - https://tabatkins.github.io/specs/css-anchor-"
+          ]
+        ]
+      ]
+    }
+  },
+  "errors": []
+}
