@@ -125,7 +125,7 @@ function monthlyRows(period=month){
  }
  return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
 }
-const releaseTime=d=>`<time datetime="${d}">${+d.slice(5,7)}월 ${+d.slice(8)}일</time>`
+const releaseTime=d=>`<time datetime="${d}">${+d.slice(8)}일</time>`
 function browserIcon(name,size){
  const paths={Edge:'M2 12a10 10 0 0 1 20-1c0 3-2 5-5 5-3 0-5-2-5-4 2 0 3-1 3-2 0-2-2-3-4-3-4 0-7 2-9 5Zm0 0c0 6 4 10 10 10 4 0 7-2 9-5-6 3-14 0-14-5 0-2 2-4 4-5',Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
  return icon(paths[name],size)
@@ -209,7 +209,7 @@ function featureList(items){
 const eventTitle=e=>e.t==='dev'&&e.url.includes('chromestatus.com')?'Chrome · '+e.msg.replace(/ · ChromeStatus 등록$/,''):e.msg.replace(/ (WD|CR|CRD) 발행본에서 문서 식별자 확인$/,(_,type)=>type==='CRD'?' (CRD)':'').replace(/ · ChromeStatus 등록$/,'')
 function textRows(items){
  return items.map(({main:e,id,events},i)=>{
-  const day=items[i-1]?.main.d===e.d?'':+e.d.slice(5,7)+'월 '+ +e.d.slice(8)+'일'
+  const day=items[i-1]?.main.d===e.d?'':+e.d.slice(8)+'일'
   return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id,e.d))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }

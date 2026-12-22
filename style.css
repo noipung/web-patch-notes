@@ -143,14 +143,14 @@ header{padding-block:10px}
 .stageBlock{display:grid;grid-template-columns:100px minmax(0,1fr)}
 .stageBlock+.stageBlock{border-top:1px solid var(--line)}
 .stageLabel{padding:12px 0 12px 14px;background:var(--bg)}
-.bundle{display:grid;grid-template-columns:184px minmax(0,1fr)}
+.bundle{display:grid;grid-template-columns:154px minmax(0,1fr)}
 .releaseDate,.featureLinks,.release,.version{display:flex;align-items:center;gap:6px}
 .version{gap:4px;white-space:nowrap}
 .version small{font-size:11px;color:var(--muted)}
 .release .version{flex-wrap:wrap}
 .jump .version{color:var(--ink)}
 .shared{display:grid;align-content:start;gap:3px;padding:13px 10px 12px 14px;background:var(--bg);border-right:1px solid var(--line)}
-.shared time{font-size:12px;color:var(--muted);font-weight:500;min-width:60px;white-space:nowrap}
+.shared time{font-size:12px;color:var(--muted);font-weight:500;min-width:30px;text-align:right;white-space:nowrap}
 .releaseDate,.release{min-height:22px}
 .releaseDate small{color:var(--muted)}
 .techGroups{padding:10px 16px;display:grid;align-content:start;gap:4px;min-width:0}
@@ -200,18 +200,19 @@ header{padding-block:10px}
 
 @media(max-width:600px){.supportKey{gap:5px 10px;font-size:11px}.gauge{gap:3px}}
 .source,.eventRow time,.monthPanel time{color:var(--muted);font-size:12px;font-weight:400}
-.eventRow{display:grid;grid-template-columns:80px 28% 1fr;gap:12px;align-items:baseline;padding:11px 18px;font-size:14px;overflow-wrap:anywhere}
+.eventRow time{text-align:right;white-space:nowrap}
+.eventRow{display:grid;grid-template-columns:36px 28% 1fr;gap:12px;align-items:baseline;padding:11px 18px;font-size:14px;overflow-wrap:anywhere}
 .eventName{font-weight:650;justify-self:start}
 .eventRow span:not(.tag){color:var(--muted);font-size:13px}
 .eventRow :is(a,button):hover{color:var(--blue);text-decoration:underline}
 @media(max-width:680px){
-.eventRow{grid-template-columns:64px 1fr;gap:2px 8px;padding:9px 12px}
+.eventRow{grid-template-columns:30px 1fr;gap:2px 8px;padding:9px 12px}
 .eventRow span{grid-column:2}
 }
-.eventRow:is(.spec,.plan){grid-template-columns:76px 108px minmax(0,28%) minmax(0,1fr)}
+.eventRow:is(.spec,.plan){grid-template-columns:36px 108px minmax(0,28%) minmax(0,1fr)}
 .eventRow .tag{align-self:center;white-space:nowrap}
 @media(max-width:900px){
-.eventRow:is(.spec,.plan){grid-template-columns:63px 1fr;gap:5px 8px}
+.eventRow:is(.spec,.plan){grid-template-columns:30px 1fr;gap:5px 8px}
 .eventRow:is(.spec,.plan) .eventName{grid-column:2}
 }
 .techMark{--accent:#596679;display:inline-block;vertical-align:middle;white-space:nowrap;font-weight:700;font-size:10px;line-height:17px;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
