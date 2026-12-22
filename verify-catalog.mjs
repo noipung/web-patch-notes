@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
-const {features,keys}=load('catalog')
+const {features,keys,releases}=load('catalog')
 const {summary,missing,pairs}=load('coverage')
 const {data,detail,date}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
 assert.deepEqual(Object.keys(data),Object.keys(features))
@@ -16,6 +16,11 @@ for(const [id,f] of Object.entries(data)){
  assert.equal(f.status,features[id].baseline==null?'unknown':features[id].baseline||'limited')
  assert.ok(f.name&&typeof f.description==='string'&&Array.isArray(f.compat))
  assert.equal(f.support.length,3)
+ const edge=features[id].support.edge
+ const released=releases.edge[edge]
+ const starts=f.events.filter(r=>r[3]==='browser'&&r[4]===3&&r[1].startsWith('Edge '))
+ assert.equal(starts.length,released&&released<=date?1:0,id)
+ if(starts.length)assert.equal(starts[0][0],released,id)
  assert.deepEqual(Array.from(f.compat),features[id].compat_features)
  assert.deepEqual(Array.from(f.technologies),[...new Set(f.compat.map(k=>k.split('.')[0]))])
  if(f.mdn)assert.equal(new URL(f.mdn).hostname,'developer.mozilla.org')

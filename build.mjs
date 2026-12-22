@@ -79,6 +79,11 @@ for(const [id,f] of Object.entries(features)){
  for(const r of article)if(exact(r.created?.slice(0,10)))history.push([r.created.slice(0,10),r.name+' · ChromeStatus 등록','https://chromestatus.com/feature/'+r.id,'dev',0])
  for(const [d,t] of [[f.baseline_low_date,'low'],[f.baseline_high_date,'high']])
   if(exact(d))events.push([d,'Baseline '+(t==='low'?'Newly':'Widely')+' available 도달',api,t])
+ function addRelease(name,version,d){
+  if(exact(d))events.push([d,name+' '+version+'에서 기능 그룹 지원 시작',api,'browser',3])
+ }
+ // Edge release dates are available independently of the three-browser evidence audit.
+ addRelease('Edge',f.support.edge,releases.edge[f.support.edge])
  let dated=0
  for(const [b,name] of Object.entries(desktop)){
   const version=f.support[b],d=releases[b][version]
@@ -96,10 +101,8 @@ for(const [id,f] of Object.entries(features)){
   const flags=evidence(css,b,'flags'),partial=evidence(css,b,'partial')
   const wpt=score(m.wpt?.stable?.[b]?.score)
   support.push([name,version||null,wpt,score(m.wpt?.experimental?.[b]?.score)])
-  if(exact(d)){
-   dated++
-   events.push([d,name+' '+version+'에서 기능 그룹 지원 시작',api,'browser',3])
-  }
+  if(exact(d))dated++
+  addRelease(name,version,d)
   for(const [rows,node,title] of [[flags,1,'실험 지원'],[partial,2,'부분 지원']]){
    for(const r of rows){
     const source=r.source||'https://www.npmjs.com/package/@mdn/browser-compat-data/v/'+r.version

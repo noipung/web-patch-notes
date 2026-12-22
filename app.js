@@ -116,6 +116,7 @@ function browserIcon(name,size){
 function releaseChip([d,name,v]){
  return `<span class="release ${name}">${releaseTime(d)}<span class="version" title="${name} ${v}" aria-label="${name} ${v}" role="img">${browserIcon(name,15)}${v}</span></span>`
 }
+const browserVersion=/^(Chrome|Edge|Firefox|Safari) ([^에 ·]+)/
 function bundles(rows){
  const groups=new Map()
  for(const row of rows){
@@ -123,7 +124,7 @@ function bundles(rows){
   const releases=new Map()
   for(const event of events){
    if(event.group!=='browser')continue
-   const match=event.msg.match(/^(Chrome|Firefox|Safari) ([^에 ·]+)/)
+   const match=event.msg.match(browserVersion)
    if(match)releases.set(event.d+'/'+match[1]+'/'+match[2],[event.d,match[1],match[2]])
   }
   const chips=[...releases.values()].sort(([d,a],[t,b])=>d.localeCompare(t)||a.localeCompare(b))
@@ -278,7 +279,7 @@ function positionPreview(){
 function historySteps(id){
  const groups=new Map()
  for(const e of histories.get(id)||[]){
-  const match=e.group==='browser'&&e.msg.match(/^(Chrome|Safari|Firefox) ([^에 ·]+)/)
+  const match=e.group==='browser'&&e.msg.match(browserVersion)
   const release=match&&e.node===3
   const key=[e.d,release||e.t==='low'?'release':[e.group,e.body,e.node,match?.[1]].join(':')].join('/')
   if(!groups.has(key))groups.set(key,{main:e,events:[],versions:new Set()})
@@ -299,7 +300,7 @@ function setupHistory(id,start){
   const {main:e,versions}=steps[pos]
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
-  const label=versions.size&&e.group==='browser'?[...versions].join(' · '):stageTag(e)
+  const label=[e.group==='browser'&&versions.size?'':stageTag(e),...versions].filter(Boolean).join(' · ')
   jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
   jump.title='해당 월 패치노트로 이동 · '+[...versions].join(' · ')+(!versions.size?e.msg:'')
   box.querySelector('.positions').innerHTML=steps.length>12?(pos+1)+' / '+steps.length:steps.map((_,i)=>`<i class="${i===pos?'current':''}"></i>`).join('')
