@@ -194,7 +194,9 @@ function feedLink(main,body,cls='eventName',group){
  return `<button class="${cls}" data-preview="${id}" data-event="${index}" aria-haspopup="dialog" aria-expanded="false">${marks}${body}</button>`
 }
 function featureList(items){
- const links=(rows,group)=>'<div class="featureLinks">'+rows.map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
+ const votes=id=>data[id].signals?.upvotes??-1
+ const byInterest=(a,b)=>votes(b.id)-votes(a.id)||data[a.id].name.localeCompare(data[b.id].name)
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.sort(byInterest).map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
