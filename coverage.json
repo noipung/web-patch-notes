@@ -168,7 +168,7 @@
       "제안 이슈": 10
     },
     "failed": 0,
-    "date": "2026-12-22",
+    "date": "2026-12-27",
     "versions": [
       "3.51.0",
       "8.1.14"
@@ -283,11 +283,11 @@
         "total": 1244
       },
       "현행 명세 ID 일치": {
-        "count": 383,
+        "count": 382,
         "total": 1244
       },
       "명세 ID 일치 (초안·현행·발행본)": {
-        "count": 873,
+        "count": 872,
         "total": 1244
       },
       "원문 설명": {
@@ -363,7 +363,7 @@
         "total": 1244
       },
       "개발사 입장 표기": {
-        "count": 186,
+        "count": 187,
         "total": 1244
       },
       "Chromium 실험 설정 일치": {
@@ -25838,7 +25838,6 @@
       "scroll-markers",
       "scroll-promises",
       "scroll-snap",
-      "scroll-snap-events",
       "scroll-snap-type-pair",
       "scroll-target-group",
       "scroll-triggered-animations",
@@ -36005,6 +36004,7 @@
       "storage-manager",
       "streams",
       "stretch",
+      "string-substr",
       "style-query-range-syntax",
       "subgrid",
       "subresource-integrity",
@@ -36471,6 +36471,7 @@
       "storage-buckets",
       "storage-manager",
       "streams",
+      "string-substr",
       "subresource-integrity",
       "summarizer",
       "svg",
@@ -42229,7 +42230,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 39.2
+      "wpt": 40.3
     },
     {
       "id": "alignment-baseline",
@@ -42247,7 +42248,7 @@
       "date": "2011-07-20",
       "flags": 0,
       "partial": 0,
-      "wpt": 28.4
+      "wpt": 28.6
     },
     {
       "id": "all",
@@ -43424,7 +43425,7 @@
       "date": "2020-03-24",
       "flags": 0,
       "partial": 0,
-      "wpt": 55.6
+      "wpt": 51.9
     },
     {
       "id": "async-generators",
@@ -45283,7 +45284,7 @@
       "date": "2023-02-07",
       "flags": 0,
       "partial": 0,
-      "wpt": 83.3
+      "wpt": 66.7
     },
     {
       "id": "calc-constants",
@@ -45378,7 +45379,7 @@
       "date": "2005-04-29",
       "flags": 1,
       "partial": 1,
-      "wpt": 84.8
+      "wpt": 84.7
     },
     {
       "id": "canvas-2d-alpha",
@@ -47297,7 +47298,7 @@
       "date": "2026-01-13",
       "flags": 0,
       "partial": 0,
-      "wpt": 85.5
+      "wpt": 80
     },
     {
       "id": "container-scroll-state-queries",
@@ -47416,7 +47417,7 @@
       "date": "2022-11-29",
       "flags": 0,
       "partial": 0,
-      "wpt": 92.6
+      "wpt": 92.2
     },
     {
       "id": "content-visibility",
@@ -47999,7 +48000,7 @@
       "date": "2013-10-22",
       "flags": 0,
       "partial": 3,
-      "wpt": 77
+      "wpt": 76.9
     },
     {
       "id": "css-escape",
@@ -48259,7 +48260,7 @@
       "date": "2017-09-19",
       "flags": 0,
       "partial": 0,
-      "wpt": 80
+      "wpt": 60
     },
     {
       "id": "custom-ellipses",
@@ -48341,7 +48342,7 @@
       "date": "2025-04-01",
       "flags": 2,
       "partial": 0,
-      "wpt": 79.9
+      "wpt": 79.6
     },
     {
       "id": "customizable-select",
@@ -48357,7 +48358,7 @@
       "date": "2026-09-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 37.5
+      "wpt": 37.1
     },
     {
       "id": "customized-built-in-elements",
@@ -49032,7 +49033,7 @@
       "date": "2022-03-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.8
+      "wpt": 94.6
     },
     {
       "id": "dialog-closedby",
@@ -49389,7 +49390,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 92.6
+      "wpt": 92.7
     },
     {
       "id": "display-table",
@@ -49406,7 +49407,7 @@
       "version": "≤4",
       "flags": 0,
       "partial": 0,
-      "wpt": 80.7
+      "wpt": 79.5
     },
     {
       "id": "div",
@@ -49517,21 +49518,21 @@
       "b": "chrome",
       "flags": 0,
       "partial": 0,
-      "wpt": 5.1
+      "wpt": 5
     },
     {
       "id": "document-modelcontext",
       "b": "firefox",
       "flags": 0,
       "partial": 0,
-      "wpt": 5.1
+      "wpt": 5.4
     },
     {
       "id": "document-modelcontext",
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 5.1
+      "wpt": 5
     },
     {
       "id": "document-picture-in-picture",
@@ -50014,7 +50015,7 @@
       "version": "≤4",
       "flags": 0,
       "partial": 0,
-      "wpt": 86.4
+      "wpt": 87
     },
     {
       "id": "empty",
@@ -50158,7 +50159,7 @@
       "date": "2019-07-30",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.3
+      "wpt": 92.1
     },
     {
       "id": "event-timing",
@@ -50176,7 +50177,7 @@
       "date": "2025-12-12",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.3
+      "wpt": 93.4
     },
     {
       "id": "events",
@@ -50203,7 +50204,7 @@
       "date": "2003-06-23",
       "flags": 0,
       "partial": 0,
-      "wpt": 89.3
+      "wpt": 90.2
     },
     {
       "id": "ex",
@@ -50846,7 +50847,7 @@
       "date": "2017-03-27",
       "flags": 0,
       "partial": 0,
-      "wpt": 84.8
+      "wpt": 84.5
     },
     {
       "id": "fetch-formdata",
@@ -50959,7 +50960,7 @@
       "date": "2025-04-01",
       "flags": 1,
       "partial": 0,
-      "wpt": 89.4
+      "wpt": 87.5
     },
     {
       "id": "fetchlater",
@@ -50973,7 +50974,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 4.3
+      "wpt": 4.2
     },
     {
       "id": "field-content",
@@ -51085,7 +51086,7 @@
       "date": "2014-10-07",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.2
+      "wpt": 94
     },
     {
       "id": "file",
@@ -51239,7 +51240,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.9
+      "wpt": 88.2
     },
     {
       "id": "first-line",
@@ -51257,7 +51258,7 @@
       "date": "2003-06-23",
       "flags": 0,
       "partial": 0,
-      "wpt": 75.8
+      "wpt": 76.5
     },
     {
       "id": "fit-content",
@@ -51291,7 +51292,7 @@
       "b": "chrome",
       "flags": 0,
       "partial": 0,
-      "wpt": 4.8
+      "wpt": 4.5
     },
     {
       "id": "fit-content-function",
@@ -51305,7 +51306,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 4.8
+      "wpt": 4.5
     },
     {
       "id": "fixed-positioning",
@@ -51341,7 +51342,7 @@
       "date": "2013-08-20",
       "flags": 0,
       "partial": 6,
-      "wpt": 98.7
+      "wpt": 98.8
     },
     {
       "id": "flexbox",
@@ -51359,7 +51360,7 @@
       "date": "2015-09-30",
       "flags": 0,
       "partial": 1,
-      "wpt": 88.8
+      "wpt": 88.7
     },
     {
       "id": "flexbox-flex-wrap-balance",
@@ -51540,7 +51541,7 @@
       "date": "2022-03-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 86.7
+      "wpt": 88.9
     },
     {
       "id": "focus-within",
@@ -51567,7 +51568,7 @@
       "date": "2017-03-27",
       "flags": 0,
       "partial": 0,
-      "wpt": 84
+      "wpt": 76
     },
     {
       "id": "focus-without-user-activation",
@@ -51649,7 +51650,7 @@
       "date": "2014-07-16",
       "flags": 0,
       "partial": 1,
-      "wpt": 90.6
+      "wpt": 93.8
     },
     {
       "id": "font-face",
@@ -52692,7 +52693,7 @@
       "date": "2023-03-27",
       "flags": 0,
       "partial": 0,
-      "wpt": 48.1
+      "wpt": 46.9
     },
     {
       "id": "function",
@@ -52701,7 +52702,7 @@
       "date": "2025-08-05",
       "flags": 1,
       "partial": 0,
-      "wpt": 67.9
+      "wpt": 64.5
     },
     {
       "id": "function",
@@ -52717,7 +52718,7 @@
       "date": "2026-12-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 67.9
+      "wpt": 61.3
     },
     {
       "id": "functions",
@@ -52901,7 +52902,7 @@
       "date": "2026-06-02",
       "flags": 0,
       "partial": 0,
-      "wpt": 69.1
+      "wpt": 69
     },
     {
       "id": "gap-decorations",
@@ -52915,7 +52916,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 10.7
+      "wpt": 10.6
     },
     {
       "id": "generators",
@@ -53461,7 +53462,7 @@
       "date": "2022-09-02",
       "flags": 0,
       "partial": 0,
-      "wpt": 94.7
+      "wpt": 93.8
     },
     {
       "id": "has",
@@ -53479,7 +53480,7 @@
       "date": "2022-03-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 89.5
+      "wpt": 89.7
     },
     {
       "id": "has-slotted",
@@ -54052,7 +54053,7 @@
       "date": "2026-11-03",
       "flags": 25,
       "partial": 0,
-      "wpt": 77.5
+      "wpt": 75.6
     },
     {
       "id": "html-streaming-setters",
@@ -54066,7 +54067,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 2.5
+      "wpt": 2.4
     },
     {
       "id": "html-wrapper-methods",
@@ -54466,7 +54467,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.7
+      "wpt": 91.2
     },
     {
       "id": "iframe",
@@ -54483,7 +54484,7 @@
       "version": "≤4",
       "flags": 0,
       "partial": 0,
-      "wpt": 88.9
+      "wpt": 89.5
     },
     {
       "id": "iframe-credentialless",
@@ -54748,7 +54749,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 91
+      "wpt": 92.5
     },
     {
       "id": "img",
@@ -54981,7 +54982,7 @@
       "date": "2022-05-24",
       "flags": 1,
       "partial": 0,
-      "wpt": 96.6
+      "wpt": 96.7
     },
     {
       "id": "inert",
@@ -54999,7 +55000,7 @@
       "date": "2022-05-16",
       "flags": 1,
       "partial": 0,
-      "wpt": 79.3
+      "wpt": 80
     },
     {
       "id": "inherit-value",
@@ -55257,7 +55258,7 @@
       "date": "2021-04-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 79.2
+      "wpt": 75
     },
     {
       "id": "input-date-time-month",
@@ -55582,7 +55583,7 @@
       "date": "2010-01-25",
       "flags": 0,
       "partial": 1,
-      "wpt": 94.4
+      "wpt": 95
     },
     {
       "id": "input-range",
@@ -55600,7 +55601,7 @@
       "date": "2008-03-18",
       "flags": 0,
       "partial": 1,
-      "wpt": 94.4
+      "wpt": 95
     },
     {
       "id": "input-reset",
@@ -55935,7 +55936,7 @@
       "date": "2019-04-23",
       "flags": 0,
       "partial": 0,
-      "wpt": 69.4
+      "wpt": 66.7
     },
     {
       "id": "intersection-observer-v2",
@@ -55949,7 +55950,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 4.1
+      "wpt": 3.9
     },
     {
       "id": "intl",
@@ -56224,7 +56225,7 @@
       "date": "2025-04-01",
       "flags": 9,
       "partial": 0,
-      "wpt": 100
+      "wpt": 96.3
     },
     {
       "id": "invoker-commands",
@@ -56677,7 +56678,7 @@
       "date": "2020-02-04",
       "flags": 0,
       "partial": 0,
-      "wpt": 81.8
+      "wpt": 72.7
     },
     {
       "id": "js-modules-shared-workers",
@@ -57158,7 +57159,7 @@
       "date": "2025-12-12",
       "flags": 0,
       "partial": 0,
-      "wpt": 88.2
+      "wpt": 89.7
     },
     {
       "id": "layout-direction-override",
@@ -57607,7 +57608,7 @@
       "date": "2016-04-13",
       "flags": 0,
       "partial": 1,
-      "wpt": 85.4
+      "wpt": 85.7
     },
     {
       "id": "link-rel-preload",
@@ -57625,7 +57626,7 @@
       "date": "2018-04-12",
       "flags": 0,
       "partial": 0,
-      "wpt": 70.8
+      "wpt": 71.4
     },
     {
       "id": "link-selectors",
@@ -57753,7 +57754,7 @@
       "date": "2023-03-27",
       "flags": 0,
       "partial": 0,
-      "wpt": 77.5
+      "wpt": 76.3
     },
     {
       "id": "loading-lazy-media",
@@ -58485,7 +58486,7 @@
       "date": "2016-08-31",
       "flags": 1,
       "partial": 0,
-      "wpt": 55.2
+      "wpt": 55.9
     },
     {
       "id": "media-capture",
@@ -58503,7 +58504,7 @@
       "date": "2017-09-19",
       "flags": 0,
       "partial": 0,
-      "wpt": 50
+      "wpt": 50.8
     },
     {
       "id": "media-playback-quality",
@@ -58665,7 +58666,7 @@
       "date": "2014-10-16",
       "flags": 0,
       "partial": 10,
-      "wpt": 76.1
+      "wpt": 75
     },
     {
       "id": "mediacontroller",
@@ -59199,14 +59200,14 @@
       "date": "2025-10-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 95.2
+      "wpt": 96.2
     },
     {
       "id": "move-before",
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 13.3
+      "wpt": 14.3
     },
     {
       "id": "multi-column",
@@ -59371,7 +59372,7 @@
       "date": "2022-05-24",
       "flags": 1,
       "partial": 0,
-      "wpt": 96.1
+      "wpt": 95.9
     },
     {
       "id": "navigation",
@@ -59389,7 +59390,7 @@
       "date": "2025-12-12",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.7
+      "wpt": 90.5
     },
     {
       "id": "navigation-precommit-handlers",
@@ -59546,7 +59547,7 @@
       "date": "2023-12-05",
       "flags": 0,
       "partial": 1,
-      "wpt": 98
+      "wpt": 98.1
     },
     {
       "id": "nesting",
@@ -59564,7 +59565,7 @@
       "date": "2023-12-11",
       "flags": 0,
       "partial": 1,
-      "wpt": 96.1
+      "wpt": 96.2
     },
     {
       "id": "network-information",
@@ -59887,7 +59888,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 92.6
+      "wpt": 92.9
     },
     {
       "id": "object",
@@ -59905,7 +59906,7 @@
       "date": "2007-10-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 79.2
+      "wpt": 80
     },
     {
       "id": "object-fit",
@@ -60336,7 +60337,7 @@
       "date": "2018-09-04",
       "flags": 1,
       "partial": 0,
-      "wpt": 88.9
+      "wpt": 89
     },
     {
       "id": "offscreen-canvas",
@@ -60354,7 +60355,7 @@
       "date": "2023-03-27",
       "flags": 0,
       "partial": 1,
-      "wpt": 80
+      "wpt": 80.1
     },
     {
       "id": "oklab",
@@ -60860,7 +60861,7 @@
       "date": "2012-11-06",
       "flags": 0,
       "partial": 0,
-      "wpt": 96.8
+      "wpt": 96.9
     },
     {
       "id": "overflow-wrap",
@@ -60878,7 +60879,7 @@
       "date": "2013-10-22",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.5
+      "wpt": 89.1
     },
     {
       "id": "overlay",
@@ -61133,7 +61134,7 @@
       "date": "2011-10-25",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.9
+      "wpt": 90
     },
     {
       "id": "page-setup",
@@ -61285,7 +61286,7 @@
       "date": "2017-07-25",
       "flags": 2,
       "partial": 0,
-      "wpt": 93.2
+      "wpt": 89.8
     },
     {
       "id": "paint-timing",
@@ -61503,7 +61504,7 @@
       "date": "2014-10-16",
       "flags": 0,
       "partial": 0,
-      "wpt": 86.9
+      "wpt": 86.1
     },
     {
       "id": "performancetiming",
@@ -61844,7 +61845,7 @@
       "date": "2019-09-19",
       "flags": 0,
       "partial": 0,
-      "wpt": 65.4
+      "wpt": 66.3
     },
     {
       "id": "pointer-lock",
@@ -61853,7 +61854,7 @@
       "date": "2014-08-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 75
+      "wpt": 76.2
     },
     {
       "id": "pointer-lock",
@@ -61871,7 +61872,7 @@
       "date": "2017-03-27",
       "flags": 0,
       "partial": 0,
-      "wpt": 55
+      "wpt": 52.4
     },
     {
       "id": "popover",
@@ -62228,7 +62229,7 @@
       "date": "2023-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 0
+      "wpt": 100
     },
     {
       "id": "print",
@@ -62255,7 +62256,7 @@
       "date": "2003-10-24",
       "flags": 0,
       "partial": 0,
-      "wpt": 100
+      "wpt": 75
     },
     {
       "id": "print-color-adjust",
@@ -64434,7 +64435,7 @@
       "date": "2026-12-08",
       "flags": 5,
       "partial": 0,
-      "wpt": 84.3
+      "wpt": 84.6
     },
     {
       "id": "sanitizer",
@@ -64450,7 +64451,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 3.9
+      "wpt": 5.8
     },
     {
       "id": "savedata",
@@ -64615,7 +64616,7 @@
       "date": "2019-01-29",
       "flags": 1,
       "partial": 0,
-      "wpt": 69.2
+      "wpt": 71.4
     },
     {
       "id": "screen-capture",
@@ -64633,7 +64634,7 @@
       "date": "2019-09-19",
       "flags": 0,
       "partial": 1,
-      "wpt": 15.4
+      "wpt": 14.3
     },
     {
       "id": "screen-orientation",
@@ -64737,7 +64738,7 @@
       "date": "2007-10-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 87.6
+      "wpt": 88
     },
     {
       "id": "scripting",
@@ -64846,7 +64847,7 @@
       "date": "2023-07-18",
       "flags": 10,
       "partial": 3,
-      "wpt": 87.3
+      "wpt": 86.1
     },
     {
       "id": "scroll-driven-animations",
@@ -64864,7 +64865,7 @@
       "date": "2025-09-15",
       "flags": 0,
       "partial": 0,
-      "wpt": 90
+      "wpt": 88.3
     },
     {
       "id": "scroll-elements",
@@ -64891,7 +64892,7 @@
       "date": "2020-09-16",
       "flags": 0,
       "partial": 0,
-      "wpt": 77.8
+      "wpt": 81.5
     },
     {
       "id": "scroll-initial-target",
@@ -64923,7 +64924,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.6
+      "wpt": 90.9
     },
     {
       "id": "scroll-into-view",
@@ -64941,7 +64942,7 @@
       "date": "2007-10-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.8
+      "wpt": 90.9
     },
     {
       "id": "scroll-into-view-container",
@@ -65400,7 +65401,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 1,
-      "wpt": 91.3
+      "wpt": 91.4
     },
     {
       "id": "select",
@@ -65418,7 +65419,7 @@
       "date": "2003-06-23",
       "flags": 0,
       "partial": 2,
-      "wpt": 83.7
+      "wpt": 83.8
     },
     {
       "id": "selection",
@@ -65481,7 +65482,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 96.6
+      "wpt": 97
     },
     {
       "id": "selectors",
@@ -65499,7 +65500,7 @@
       "date": "2007-10-26",
       "flags": 0,
       "partial": 0,
-      "wpt": 96.6
+      "wpt": 97
     },
     {
       "id": "serial",
@@ -65630,7 +65631,7 @@
       "date": "2018-04-12",
       "flags": 0,
       "partial": 1,
-      "wpt": 79.3
+      "wpt": 79
     },
     {
       "id": "service-workers-static-routes",
@@ -65790,7 +65791,7 @@
       "date": "2016-09-20",
       "flags": 0,
       "partial": 0,
-      "wpt": 91.3
+      "wpt": 91.8
     },
     {
       "id": "shadow-parts",
@@ -66281,7 +66282,7 @@
       "date": "2012-05-15",
       "flags": 0,
       "partial": 3,
-      "wpt": 94.1
+      "wpt": 94.2
     },
     {
       "id": "smil-svg-animations",
@@ -66299,7 +66300,7 @@
       "date": "2012-07-25",
       "flags": 0,
       "partial": 3,
-      "wpt": 80.1
+      "wpt": 80.2
     },
     {
       "id": "smooth",
@@ -66495,7 +66496,7 @@
       "date": "2026-12-14",
       "flags": 13,
       "partial": 0,
-      "wpt": 27.3
+      "wpt": 27.1
     },
     {
       "id": "speech-recognition",
@@ -67632,7 +67633,7 @@
       "date": "2015-09-30",
       "flags": 0,
       "partial": 0,
-      "wpt": 97.6
+      "wpt": 96.9
     },
     {
       "id": "supports-at-rule",
@@ -68128,7 +68129,7 @@
       "date": "2026-06-30",
       "flags": 0,
       "partial": 0,
-      "wpt": 82.9
+      "wpt": 85.5
     },
     {
       "id": "template-for",
@@ -69249,7 +69250,7 @@
       "date": "2025-09-02",
       "flags": 0,
       "partial": 0,
-      "wpt": 100
+      "wpt": 75
     },
     {
       "id": "toggleevent-source",
@@ -69267,7 +69268,7 @@
       "date": "2026-05-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 75
+      "wpt": 50
     },
     {
       "id": "top-level-await",
@@ -69403,7 +69404,7 @@
       "date": "2020-11-17",
       "flags": 0,
       "partial": 0,
-      "wpt": 85.7
+      "wpt": 75
     },
     {
       "id": "transferable-streams",
@@ -69419,7 +69420,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 92.9
+      "wpt": 93.8
     },
     {
       "id": "transform-box",
@@ -69455,7 +69456,7 @@
       "date": "2014-07-16",
       "flags": 0,
       "partial": 0,
-      "wpt": 99.4
+      "wpt": 99.3
     },
     {
       "id": "transforms2d",
@@ -69473,7 +69474,7 @@
       "date": "2015-09-30",
       "flags": 0,
       "partial": 0,
-      "wpt": 97.4
+      "wpt": 97.3
     },
     {
       "id": "transforms3d",
@@ -69557,7 +69558,7 @@
       "date": "2013-03-26",
       "flags": 0,
       "partial": 1,
-      "wpt": 92.7
+      "wpt": 91.9
     },
     {
       "id": "transitions",
@@ -69575,7 +69576,7 @@
       "date": "2015-09-30",
       "flags": 0,
       "partial": 3,
-      "wpt": 90
+      "wpt": 89.2
     },
     {
       "id": "translate",
@@ -69979,7 +69980,7 @@
       "date": "2015-07-21",
       "flags": 0,
       "partial": 0,
-      "wpt": 79.6
+      "wpt": 79.1
     },
     {
       "id": "upgrade-insecure-requests",
@@ -70151,7 +70152,7 @@
       "date": "2025-09-15",
       "flags": 0,
       "partial": 0,
-      "wpt": 94.7
+      "wpt": 95
     },
     {
       "id": "user-action-pseudos",
@@ -70516,7 +70517,7 @@
       "date": "2024-09-16",
       "flags": 0,
       "partial": 1,
-      "wpt": 92.3
+      "wpt": 92.1
     },
     {
       "id": "view-transitions-element-scoped",
@@ -70525,7 +70526,7 @@
       "date": "2026-04-07",
       "flags": 0,
       "partial": 0,
-      "wpt": 88.8
+      "wpt": 87.6
     },
     {
       "id": "view-transitions-element-scoped",
@@ -70721,7 +70722,7 @@
       "date": "2017-09-05",
       "flags": 0,
       "partial": 3,
-      "wpt": 90.5
+      "wpt": 95.2
     },
     {
       "id": "visual-viewport",
@@ -71471,7 +71472,7 @@
       "date": "2020-07-27",
       "flags": 11,
       "partial": 4,
-      "wpt": 82.4
+      "wpt": 82.8
     },
     {
       "id": "web-animations",
@@ -71523,7 +71524,7 @@
       "date": "2014-05-20",
       "flags": 0,
       "partial": 3,
-      "wpt": 89.7
+      "wpt": 89.8
     },
     {
       "id": "web-audio",
@@ -71618,7 +71619,7 @@
       "date": "2022-03-14",
       "flags": 0,
       "partial": 0,
-      "wpt": 80.2
+      "wpt": 79
     },
     {
       "id": "web-midi",
@@ -71802,7 +71803,7 @@
       "b": "chrome",
       "flags": 0,
       "partial": 0,
-      "wpt": 74.6
+      "wpt": 73.2
     },
     {
       "id": "webdriver",
@@ -71818,7 +71819,7 @@
       "b": "safari",
       "flags": 0,
       "partial": 0,
-      "wpt": 48.4
+      "wpt": 47.5
     },
     {
       "id": "webdriver-bidi",
@@ -71827,7 +71828,7 @@
       "date": "2024-06-11",
       "flags": 0,
       "partial": 1,
-      "wpt": 77
+      "wpt": 76.2
     },
     {
       "id": "webdriver-bidi",
@@ -71836,7 +71837,7 @@
       "date": "2023-08-29",
       "flags": 0,
       "partial": 20,
-      "wpt": 75
+      "wpt": 74.9
     },
     {
       "id": "webdriver-bidi",
@@ -71852,7 +71853,7 @@
       "date": "2011-02-03",
       "flags": 0,
       "partial": 1,
-      "wpt": 83.9
+      "wpt": 84.4
     },
     {
       "id": "webgl",
@@ -71870,7 +71871,7 @@
       "date": "2011-07-20",
       "flags": 0,
       "partial": 0,
-      "wpt": 83.9
+      "wpt": 84.4
     },
     {
       "id": "webgl-color-buffer-float",
@@ -72474,7 +72475,7 @@
       "b": "chrome",
       "flags": 312,
       "partial": 0,
-      "wpt": 88.3
+      "wpt": 88.5
     },
     {
       "id": "webnn",
@@ -72524,7 +72525,7 @@
       "date": "2017-01-25",
       "flags": 0,
       "partial": 0,
-      "wpt": 69.3
+      "wpt": 69.7
     },
     {
       "id": "webrtc",
@@ -72542,7 +72543,7 @@
       "date": "2017-09-19",
       "flags": 0,
       "partial": 0,
-      "wpt": 72.8
+      "wpt": 73.6
     },
     {
       "id": "webrtc-diagnostic-logging",
@@ -72949,7 +72950,7 @@
       "date": "2019-12-10",
       "flags": 0,
       "partial": 0,
-      "wpt": 93.5
+      "wpt": 94.6
     },
     {
       "id": "webxr-device",
@@ -73738,7 +73739,7 @@
       "date": "2007-10-26",
       "flags": 0,
       "partial": 1,
-      "wpt": 96.2
+      "wpt": 95.7
     },
     {
       "id": "xml-serializer",
@@ -73855,7 +73856,7 @@
       "date": "2008-12-11",
       "flags": 0,
       "partial": 0,
-      "wpt": 97.4
+      "wpt": 96.8
     },
     {
       "id": "zoom",
@@ -73873,7 +73874,7 @@
       "date": "2008-03-18",
       "flags": 0,
       "partial": 0,
-      "wpt": 90.3
+      "wpt": 89.7
     },
     {
       "id": "zstd",

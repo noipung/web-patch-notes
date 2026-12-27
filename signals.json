@@ -203,7 +203,7 @@
   },
   "border-shape": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/555",
-    "upvotes": 111,
+    "upvotes": 113,
     "closed": false,
     "threshold": "2026-12-08T17:14:40Z"
   },
@@ -214,7 +214,7 @@
   },
   "calc-size": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/252",
-    "upvotes": 65,
+    "upvotes": 66,
     "closed": false,
     "threshold": "2026-10-05T09:41:18Z"
   },
@@ -240,7 +240,7 @@
   },
   "canvas-html": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/569",
-    "upvotes": 39,
+    "upvotes": 40,
     "closed": false
   },
   "capture-handle": {
@@ -557,7 +557,7 @@
   },
   "document-picture-in-picture": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/260",
-    "upvotes": 30,
+    "upvotes": 31,
     "closed": false
   },
   "dynamic-range-limit": {
@@ -694,7 +694,7 @@
   },
   "flexbox-flex-wrap-balance": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/906",
-    "upvotes": 73,
+    "upvotes": 75,
     "closed": false,
     "threshold": "2026-12-10T05:04:13Z"
   },
@@ -710,7 +710,7 @@
   },
   "focusgroup": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/546",
-    "upvotes": 74,
+    "upvotes": 76,
     "closed": false,
     "threshold": "2026-12-09T15:43:25Z"
   },
@@ -798,7 +798,7 @@
   },
   "gap-decorations": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/362",
-    "upvotes": 97,
+    "upvotes": 98,
     "closed": false,
     "threshold": "2026-10-11T16:40:01Z"
   },
@@ -835,7 +835,7 @@
   },
   "hanging-punctuation": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/302",
-    "upvotes": 26,
+    "upvotes": 28,
     "closed": false
   },
   "has-slotted": {
@@ -845,7 +845,7 @@
   },
   "heading-offset": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/876",
-    "upvotes": 12,
+    "upvotes": 13,
     "closed": false
   },
   "heading-selectors": {
@@ -951,7 +951,7 @@
   },
   "input-date-time-month": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/925",
-    "upvotes": 12,
+    "upvotes": 13,
     "closed": false
   },
   "input-date-time-week": {
@@ -987,7 +987,7 @@
   },
   "interpolate-size": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/253",
-    "upvotes": 105,
+    "upvotes": 106,
     "closed": false,
     "threshold": "2026-04-28T02:29:33Z"
   },
@@ -1095,7 +1095,7 @@
   },
   "line-clamp": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/267",
-    "upvotes": 65,
+    "upvotes": 66,
     "closed": false,
     "threshold": "2026-10-06T04:39:55Z"
   },
@@ -1132,7 +1132,7 @@
   },
   "local-fonts": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/174",
-    "upvotes": 11,
+    "upvotes": 12,
     "closed": false
   },
   "local-network-access": {
@@ -1172,7 +1172,7 @@
   },
   "margin-trim": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/201",
-    "upvotes": 80,
+    "upvotes": 81,
     "closed": false,
     "threshold": "2026-12-08T15:54:58Z"
   },
@@ -1368,7 +1368,7 @@
   },
   "paint": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/80",
-    "upvotes": 7,
+    "upvotes": 8,
     "closed": false
   },
   "paint-order": {
@@ -1701,7 +1701,7 @@
   },
   "scroll-triggered-animations": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/961",
-    "upvotes": 37,
+    "upvotes": 38,
     "closed": false
   },
   "scrollbar-color": {
@@ -1812,7 +1812,7 @@
   },
   "speculation-rules": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/186",
-    "upvotes": 36,
+    "upvotes": 37,
     "closed": false
   },
   "speech-recognition": {
@@ -2201,7 +2201,7 @@
   },
   "webhid": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/1003",
-    "upvotes": 0,
+    "upvotes": 1,
     "closed": false
   },
   "webnn": {
