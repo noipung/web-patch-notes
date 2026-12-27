@@ -581,14 +581,16 @@ const themePicker=$('#theme')
 const systemDark=matchMedia('(prefers-color-scheme: dark)')
 function applyTheme(){
  const mode=themePicker.value
- document.documentElement.classList.toggle('dark',mode==='system'?systemDark.matches:mode==='dark')
+ const dark=mode==='system'?systemDark.matches:mode==='dark'
+ document.documentElement.classList.toggle('dark',dark)
  const paths={
-  system:'M3 4h18v13H3zM12 17v4M8 21h8',
   light:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
   dark:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'
  }
- themePicker.previousElementSibling.innerHTML=icon(paths[mode])
- themePicker.title='테마 변경 · '+themePicker.selectedOptions[0].text
+ themePicker.previousElementSibling.innerHTML=icon(dark?paths.dark:paths.light)
+ const current=dark?'다크':'라이트'
+ themePicker.title='테마 변경 · '+(mode==='system'?'시스템 설정 ('+current+')':current)
+ themePicker.setAttribute('aria-label',mode==='system'?'테마 선택 · 현재 '+current:'테마 선택')
 }
 function restoreTheme(){
  let value
