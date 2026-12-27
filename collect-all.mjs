@@ -72,7 +72,7 @@ function main(){
  }):mode==='history'?historyJobs:mode?.startsWith('history-')?historyJobs.filter(([k])=>k===mode):jobs.filter(([k])=>mode==='all'||mode===k||mode==='tc39'&&['editions','standards'].includes(k))
  if(period&&(args.includes('--only')||args.includes('--daily')&&args.includes('--weekly')))throw Error('수집 주기는 한 번에 하나만 선택하세요.')
  if(!tasks.length||args.some(k=>!['--check','--only','--force',mode,'--daily','--weekly'].includes(k)))throw Error('옵션 확인 · node collect-all.mjs --help')
- const outputs=['coverage.json','standards-coverage.json','web-coverage.md','data.js']
+ const outputs=['coverage.json','standards-coverage.json','web-coverage.md','data.js','link-queue.json']
  const files=job=>job[2].split(' ').map(k=>k+'.json')
  const sources=[...jobs,...historyJobs].flatMap(files)
  const json=(path)=>JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
@@ -83,7 +83,7 @@ function main(){
  const stamp=join(base,mode+'-last.json')
  const fingerprint=()=>{
   const h=createHash('sha256')
-  for(const name of [...new Set([...tasks.flatMap(files).filter(name=>name!=='chromium.json'),'catalog.json','chromium.json','translations/ko.json'])]){
+  for(const name of [...new Set([...tasks.flatMap(files).filter(name=>name!=='chromium.json'),'catalog.json','chromium.json','translations/ko.json','translations/links.json','link-review.mjs','documentation.mjs'])]){
    const path=join(root,name)
    if(existsSync(path))h.update(readFileSync(path))
   }

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>번역 검수 · Web Patch Notes</title>
+<title>통합 검수 · Web Patch Notes</title>
 <style>
 @font-face{font-family:P;src:url(/font.woff2)}
 *{box-sizing:border-box}
@@ -48,112 +48,165 @@ footer{position:fixed;bottom:0;width:100%;border-top:1px solid var(--line);paddi
 #notice{color:#284aca;font-weight:600}
 #more{display:block;margin:18px auto}
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:14px}.wrap,main{padding-inline:15px}article{padding:16px}input[type=search]{width:100%}footer{padding:10px 0}.wrap{gap:8px}main{padding-bottom:165px}}
+section{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+section .row{border:none;padding-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+em{font-size:12px;background:#fff3df;color:#93520c;padding:3px 9px;border-radius:6px;font-style:normal}
+select,#reload{font:inherit;font-size:13px;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--muted)}
+.field{display:grid;grid-template-columns:minmax(120px,1fr) minmax(200px,3fr) auto auto;align-items:center;gap:10px;margin:8px 0}
+.field input{width:100%;min-width:0;padding:8px 10px;font-size:14px;background:#fafbff}
+.field a{font-size:14px;text-decoration:none;color:var(--blue)}
+.field a:not([href]){color:var(--muted)}
+.field button{padding:5px 10px}
+#notice:not(:empty){margin-top:12px}
+@media(max-width:720px){.field{grid-template-columns:1fr auto auto}.field input:first-child{grid-column:1/-1}.row label{margin-left:0}nav{margin:14px 0}nav button{padding:8px;font-size:13px}}
 </style>
 <header><div class="wrap"><span class="logo">&lt;/&gt;</span><strong>Web Patch Notes</strong><small class="right">로컬 전용</small></div></header>
-<main><h1>번역 검수</h1>
-<p class="meta">원문과 비교한 뒤 검수 완료에 체크하세요. 저장하면 로컬 사이트 데이터도 갱신됩니다.</p>
-<nav><button id="pending">미검수</button><button id="library">기존 번역</button><input id="search" class="right" type="search" aria-label="번역 검색" placeholder="피처 이름, 원문, 번역 검색"></nav>
+<main><h1>통합 검수</h1>
+<p class="meta">번역과 문서 링크를 따로 확인하고, 저장할 항목에 체크하세요.</p>
+<nav><button id="todo">검수 대기</button><button id="translations">번역</button><button id="links">링크</button><button id="all">전체</button><input id="search" class="right" type="search" aria-label="검색" placeholder="피처, 번역, URL 검색"></nav>
+<div class="row"><select id="reason" aria-label="링크 검수 사유"></select><small id="results"></small><button id="reload" class="right">새로고침</button></div>
 <p id="notice" role="status"></p><div id="list"></div><button hidden id="more">더 보기</button>
 </main>
-<footer hidden><div class="wrap"><span id="count"></span><small>선택한 항목만 저장됩니다</small><button id="save" class="primary right">검수 결과 저장</button></div></footer>
+<footer><div class="wrap"><span id="count"></span><small>체크한 항목만 저장됩니다</small><button id="save" class="primary right">검수 결과 저장</button></div></footer>
 <template id="card"><article>
-<div class="row"><h2></h2><small></small><label class="right"><input type="checkbox">검수 완료</label></div>
+<div class="row"><h2></h2><small></small><div class="tags right"></div></div>
 <div class="grid"><div><span class="meta">영어 원문</span><p></p></div>
 <div><span class="meta">한국어 번역</span><div class="target"></div></div></div>
-</article></template>
+<section><div class="row"><b>문서 링크</b><small class="state"></small><label class="right"><input class="approve" type="checkbox">링크 검수 완료</label></div>
+<div class="fields"></div>
+<div class="actions"><button class="add">+ 링크 추가</button><button class="reset">자동 연결로 복원</button><button class="undo">수정 취소</button></div>
+</section></article></template>
 <script>
 const $=s=>document.querySelector(s)
-let rows=[],pending=true,limit=25,busy=false
-const edits=new Map(),selected=new Set()
+const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node}
+let rows=[],mode='todo',limit=15,busy=false
+const edits=new Map(),urls=new Map(),koDone=new Set(),linkDone=new Set()
+const filters={todo:['검수 대기',r=>r.pending||r.reasons.length],translations:['번역',r=>r.pending],links:['링크',r=>r.reasons.length],all:['전체',()=>true]}
+const dirty=()=>edits.size+urls.size+koDone.size+linkDone.size
 function stats(){
- $('footer').hidden=!rows.some(r=>r.pending)
- $('#count').textContent='선택 '+selected.size+'개 · 수정 '+edits.size+'개'
- $('#save').disabled=busy||!selected.size
+ $('#count').textContent='번역 '+koDone.size+'개 · 링크 '+linkDone.size+'개 선택'
+ $('#save').disabled=busy||!koDone.size&&!linkDone.size
 }
-function tab(value){
- pending=value
- $('#search').value=''
- limit=25
- render()
+function tab(key){
+ mode=key;limit=15;$('#reason').value='';render()
+}
+function card(r){
+ const id=r.id,node=$('#card').content.firstElementChild.cloneNode(true)
+ const find=s=>node.querySelector(s)
+ find('h2').textContent=r.title
+ find('small').textContent=[id,r.translator,r.variant].filter(Boolean).join(' · ')
+ if(r.pending)find('.tags').append(el('em','번역 대기'))
+ for(const reason of r.reasons)find('.tags').append(el('em',reason))
+ find('p').textContent=r.source
+ const target=find('.target')
+ if(r.pending){
+  target.innerHTML='<textarea maxlength="10000" rows="4"></textarea><div class="actions"><button>수정 취소</button><label><input type="checkbox">번역 검수 완료</label></div>'
+  const field=target.querySelector('textarea'),check=target.querySelector('input'),undo=target.querySelector('button')
+  field.value=edits.get(id)??r.ko
+  field.setAttribute('aria-label',r.name+' 번역')
+  check.checked=koDone.has(id);undo.disabled=!edits.has(id)
+  check.onchange=()=>{check.checked?koDone.add(id):koDone.delete(id);stats()}
+  field.oninput=()=>{
+   if(field.value===r.ko)edits.delete(id);else edits.set(id,field.value)
+   undo.disabled=!edits.has(id);check.checked=false;check.onchange()
+  }
+  undo.onclick=()=>{field.value=r.ko;field.oninput()}
+ }else target.append(el('p',r.ko||'번역 대기 중'))
+ const check=find('.approve'),fields=find('.fields')
+ find('.state').textContent=r.approved?'검수 완료':r.reasons.length?'확인 필요':'자동 연결'
+ check.checked=linkDone.has(id)
+ check.onchange=()=>{check.checked?linkDone.add(id):linkDone.delete(id);stats()}
+ let draft=structuredClone(urls.get(id)??r.links)
+ function changed(){
+  if(JSON.stringify(draft)===JSON.stringify(r.links))urls.delete(id);else urls.set(id,draft)
+  find('.undo').disabled=!urls.has(id)
+  check.checked=false;check.onchange()
+ }
+ function draw(){
+  fields.replaceChildren()
+  find('.undo').disabled=!urls.has(id)
+  if(draft.length>1)fields.append(el('small','왼쪽에 제목의 일부를 순서대로 입력하세요. 나머지 문구는 일반 텍스트로 표시됩니다.'))
+  const choices=el('datalist','')
+  choices.id='choices-'+id
+  for(const url of r.candidates)choices.append(el('option',url))
+  fields.append(choices)
+  draft.forEach((pair,i)=>{
+   const box=el('div','');box.className='field'
+   box.innerHTML='<input placeholder="제목 문구"><input type="url" placeholder="https://"><a target="_blank" rel="noopener noreferrer">열기 ↗</a><button aria-label="링크 제거">×</button>'
+   const [label,url]=box.querySelectorAll('input'),open=box.querySelector('a'),remove=box.querySelector('button')
+   label.setAttribute('aria-label',id+' 문구 '+(i+1));url.setAttribute('aria-label',id+' 주소 '+(i+1))
+   label.value=pair[0];url.value=pair[1];url.setAttribute('list',choices.id)
+   function preview(){
+    open.removeAttribute('href')
+    try{const u=new URL(pair[1]);if(u.protocol==='https:'&&!u.username&&!u.password)open.href=u.href}catch{}
+   }
+   preview()
+   label.oninput=()=>{pair[0]=label.value;changed()}
+   url.oninput=()=>{pair[1]=url.value.trim();preview();changed()}
+   remove.disabled=draft.length===1
+   remove.onclick=()=>{draft.splice(i,1);changed();draw()}
+   fields.append(box)
+  })
+ }
+ find('.add').onclick=()=>{draft.push(['','']);changed();draw();fields.lastElementChild.querySelector('input').focus()}
+ find('.reset').onclick=()=>{draft=structuredClone(r.auto);changed();draw()}
+ find('.undo').onclick=()=>{draft=structuredClone(r.links);changed();draw()}
+ draw()
+ return node
 }
 function render(){
- const n=rows.filter(r=>r.pending).length
- $('#pending').textContent='미검수 '+n
- $('#library').textContent='기존 번역 '+(rows.length-n)
- $('#pending').setAttribute('aria-pressed',pending)
- $('#library').setAttribute('aria-pressed',!pending)
+ for(const [id,[label,filter]] of Object.entries(filters)){
+  $('#'+id).textContent=label+' '+rows.filter(filter).length
+  $('#'+id).setAttribute('aria-pressed',mode===id)
+ }
  const q=$('#search').value.trim().toLowerCase()
- const matches=rows.filter(r=>r.pending===pending&&[r.id,r.name,r.source,edits.get(r.id)??r.ko].some(t=>t.toLowerCase().includes(q)))
- const list=$('#list')
- list.replaceChildren()
- if(!matches.length){
-  if(q||!pending)list.innerHTML='<div class="empty">검색 결과가 없어요.</div>'
-  else{
-   list.innerHTML='<div class="empty"><span class="check">✓</span><b>검수할 번역이 없어요</b><p>다음 수집에서 자동 번역된 피처가 생기면 여기에 표시됩니다.</p><button>기존 번역 살펴보기</button></div>'
-   list.querySelector('button').onclick=()=>tab(false)
-  }
- }
- for(const r of matches.slice(0,limit)){
-  const card=$('#card').content.firstElementChild.cloneNode(true)
-  const find=s=>card.querySelector(s)
-  find('h2').textContent=r.name
-  find('small').textContent=[r.id,r.translator,r.variant].filter(Boolean).join(' · ')
-  find('p').textContent=r.source
-  const target=find('.target')
-  if(pending){
-   const check=find('input')
-   check.checked=selected.has(r.id)
-   check.onchange=()=>{check.checked?selected.add(r.id):selected.delete(r.id);stats()}
-   target.innerHTML='<textarea maxlength="10000" rows="4"></textarea><div class="actions"><button>수정 취소</button></div>'
-   const field=find('textarea'),undo=find('button')
-   field.value=edits.get(r.id)??r.ko
-   field.setAttribute('aria-label',r.name+' 한국어 번역')
-   undo.disabled=!edits.has(r.id)
-   field.oninput=()=>{
-    if(field.value===r.ko)edits.delete(r.id)
-    else edits.set(r.id,field.value)
-    undo.disabled=!edits.has(r.id)
-    selected.delete(r.id);check.checked=false;stats()
-   }
-   undo.onclick=()=>{field.value=r.ko;field.oninput()}
-  }else{
-   find('label').remove()
-   const p=document.createElement('p')
-   p.textContent=r.ko
-   target.append(p)
-  }
-  list.append(card)
- }
- $('#more').hidden=matches.length<=limit
+ const reason=$('#reason').value
+ $('#reason').hidden=mode==='translations'
+ const found=rows.filter(r=>filters[mode][1](r)&&(!reason||r.reasons.includes(reason))&&
+  (!q||[r.id,r.title,r.source,edits.get(r.id)??r.ko,...(urls.get(r.id)??r.links).flat()].some(t=>t.toLowerCase().includes(q))))
+ $('#results').textContent=found.length+'개 피처'
+ $('#list').replaceChildren(...found.slice(0,limit).map(card))
+ if(!found.length)$('#list').innerHTML='<div class="empty">조건에 맞는 피처가 없어요.</div>'
+ $('#more').hidden=found.length<=limit
  stats()
 }
-$('#pending').onclick=()=>tab(true)
-$('#library').onclick=()=>tab(false)
-$('#search').oninput=()=>{limit=25;render()}
-$('#more').onclick=()=>{limit+=25;render()}
-window.onbeforeunload=e=>{if(edits.size||selected.size){e.preventDefault();e.returnValue=true}}
+async function load(){
+ const res=await fetch('/api/review'),data=await res.json()
+ if(!res.ok)throw Error(data.error)
+ rows=data.sort((a,b)=>Number(b.pending)-Number(a.pending)||Number(b.reasons.includes('자동 연결 변경'))-Number(a.reasons.includes('자동 연결 변경')))
+ const menu=$('#reason'),old=menu.value
+ menu.replaceChildren(new Option('모든 검수 사유',''))
+ for(const reason of new Set(rows.flatMap(r=>r.reasons)))menu.add(new Option(reason+' · '+rows.filter(r=>r.reasons.includes(reason)).length,reason))
+ menu.value=old
+ if(menu.selectedIndex<0)menu.selectedIndex=0
+ render()
+}
+for(const key in filters)$('#'+key).onclick=()=>tab(key)
+$('#search').oninput=$('#reason').onchange=()=>{limit=15;render()}
+$('#more').onclick=()=>{limit+=15;render()}
+$('#reload').onclick=()=>location.reload()
+window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=true}}
 $('#save').onclick=async()=>{
- if(busy||!selected.size)return
- const batch=rows.filter(r=>selected.has(r.id)).map(r=>({id:r.id,source:r.source,before:r.ko,ko:edits.get(r.id)??r.ko}))
- if(!confirm(batch.length+'개를 검수 완료로 저장할까요? 검색 결과에 보이지 않는 선택 항목도 포함됩니다.'))return
+ if(busy||!confirm('번역 '+koDone.size+'개와 링크 검수 '+linkDone.size+'건을 저장할까요? 검색 결과 밖의 선택 항목도 포함됩니다.'))return
+ const batch=rows.filter(r=>koDone.has(r.id)||linkDone.has(r.id)).map(r=>({
+  id:r.id,source:r.source,
+  ...(koDone.has(r.id)?{before:r.ko,ko:edits.get(r.id)??r.ko}:{}),
+  ...(linkDone.has(r.id)?{version:r.version,links:urls.get(r.id)??r.links}:{})
+ }))
  busy=true;stats();$('main').inert=true
- const note=$('#notice')
- note.textContent='저장하고 있습니다…'
+ const note=$('#notice');note.textContent='저장하고 있습니다…'
  try{
   const res=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(batch)})
   const data=await res.json()
   if(!res.ok)throw Error(data.error)
-  for(const r of rows)if(selected.has(r.id)){
-   r.ko=(edits.get(r.id)??r.ko).trim();r.pending=false;edits.delete(r.id)
-  }
-  selected.clear();tab(true)
-  note.textContent=data.warning||data.saved+'개를 저장하고 로컬 사이트 데이터를 갱신했어요.'
+  for(const id of koDone)edits.delete(id)
+  for(const id of linkDone)urls.delete(id)
+  koDone.clear();linkDone.clear()
+  note.textContent=data.warning||data.saved+'개 피처를 저장하고 로컬 사이트를 갱신했어요.'
+  await load()
  }catch(e){note.textContent=e.message}
  finally{busy=false;$('main').inert=false;stats();window.scrollTo(0,0)}
 }
-fetch('/api/review').then(async res=>{
- const data=await res.json()
- if(!res.ok)throw Error(data.error)
- rows=data;render()
-}).catch(e=>$('#notice').textContent=e.message)
+load().catch(e=>$('#notice').textContent=e.message)
 </script></html>

@@ -1,8 +1,9 @@
-import {documentation} from './documentation.mjs'
+import {inspectLinks} from './link-review.mjs'
 import {korean} from './translation-status.mjs'
 import {timelines,paths,audit,archive,localProposals} from './tracks.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+const linkReviews=JSON.parse(readFileSync(new URL('./translations/links.json',import.meta.url),'utf8')),queue={}
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
 const {features,keys,releases,versions,time}=load('catalog')
 const date=time.slice(0,10)
@@ -62,7 +63,8 @@ function publications(spec){
 for(const [id,f] of Object.entries(features)){
  const m=metrics[id]||{},spec=f.spec.filter(safe),css=f.compat_features
  css.forEach(k=>allKeys.add(k))
- const docs=documentation(id,legacy[id]?.name||f.name,css,keys)
+ const {docs,reasons,links}=inspectLinks(id,legacy[id]?.name||f.name,f,keys,linkReviews[id])
+ if(reasons.length)queue[id]={reasons,links}
  const url='https://webstatus.dev/features/'+id
  const api='https://api.webstatus.dev/v1/features/'+id
  const modules=[...new Set(spec.map(modOf).filter(k=>pub[k]))]
@@ -227,6 +229,7 @@ for(const [key,g] of Object.entries(summary.audit.groups)){
  for(const row of rows)for(const item of row.filter(Boolean))assert.match(item[2],/^https:\/\//)
 }
 for(const f of Object.values(data))delete f.tracks
+writeFileSync('link-queue.json',JSON.stringify(queue,null,2)+'\n')
 writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail})+'\n')
 const lines=[
  '# 웹 패치노트 자동 수집 현황',

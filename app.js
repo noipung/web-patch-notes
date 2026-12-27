@@ -420,6 +420,11 @@ function previewTitle(id){
   const badge=source==='MDN'?'':'<small>'+source+'</small>'
   return '<a target="_blank" rel="noopener" href="'+url+'" title="'+source+' 열기 (새 탭)">'+label+'<span>'+badge+'↗</span></a>'
  }
+ if(data[id].reviewedLinks)return data[id].reviewedLinks.map(([text,url])=>{
+  if(!url)return text
+  const host=new URL(url).hostname
+  return link(text,url,host==='developer.mozilla.org'?'MDN':host==='github.com'?'GitHub':url===spec?'명세':'문서')
+ }).join('')
  if(titleLinks)return titleLinks.map(([text,url])=>link(text,url)).join('')
  if(mdn)return link(name,mdn)
  const target=draftHeading&&spec?.includes('#')?spec+':~:text='+encodeURIComponent(draftHeading):spec
@@ -486,7 +491,7 @@ function showPreview(el,id,initial=all[el.dataset.event]){
   const label=name+' '+(v||'지원 버전 미확인')
   return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
  }).join('')
- const links=[f.mdn&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
+ const links=[(f.reviewedLinks?!f.reviewedLinks.some(([,u])=>u===f.spec):f.mdn)&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}

@@ -1,9 +1,13 @@
+import {inspectLinks} from './link-review.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
 const {features,keys,releases}=load('catalog')
 const signals=load('signals')
+const linkReviews=JSON.parse(readFileSync(new URL('./translations/links.json',import.meta.url),'utf8'))
+const linkQueue=load('link-queue')
+assert.ok(Object.keys(linkQueue).every(id=>Object.hasOwn(features,id)))
 const {summary,missing,pairs}=load('coverage')
 const {data,detail,date}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
 assert.deepEqual(Object.keys(data),Object.keys(features))
@@ -34,6 +38,9 @@ for(const [id,f] of Object.entries(data)){
  }
  assert.deepEqual(Array.from(f.compat),features[id].compat_features)
  assert.deepEqual(Array.from(f.technologies),[...new Set(f.compat.map(k=>k.split('.')[0]))])
+ const check=inspectLinks(id,f.name,features[id],keys,linkReviews[id])
+ assert.deepEqual(linkQueue[id],check.reasons.length?{reasons:check.reasons,links:check.links}:undefined,id)
+ assert.equal(JSON.stringify(f.reviewedLinks),JSON.stringify(check.docs.reviewedLinks),id)
  if(f.mdn)assert.equal(new URL(f.mdn).hostname,'developer.mozilla.org')
  if(f.titleLinks){
   assert.equal(f.titleLinks.map(([label])=>label).join(''),id==='min-max-width-height'?'min-width, max-width, min-height and max-height':f.name)
