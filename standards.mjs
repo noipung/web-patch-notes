@@ -2,8 +2,13 @@ import {readFileSync,writeFileSync} from 'node:fs'
 const {features}=JSON.parse(readFileSync('catalog.json'))
 const links=Object.values(features).flatMap(f=>f.spec).concat(JSON.parse(readFileSync('chromium.json')).matches.filter(r=>r.official&&r.proposal?.startsWith('https://github.com/whatwg/')).map(r=>r.proposal))
 const records={},errors=[]
+const prev=process.argv.includes('--weekly')?JSON.parse(readFileSync('standards.json')).records:{}
 const tasks=[]
 const add=(url,parse)=>tasks.push(async()=>{
+ if(prev[url]?.merged_at||prev[url]&&url.startsWith('https://www.rfc-editor.org/')){
+  records[url]=prev[url]
+  return
+ }
  try{
   const r=await fetch(url,{signal:AbortSignal.timeout(25000)})
   if(!r.ok)throw Error(r.status)

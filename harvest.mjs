@@ -1,5 +1,5 @@
 import {gunzipSync} from 'node:zlib'
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 const errors=[]
 async function request(url,mode='json'){
   const r=await fetch(url,{signal:AbortSignal.timeout(30000)})
@@ -22,24 +22,29 @@ async function data(name,version){
   throw Error(name)
 }
 
+const weekly=process.argv.includes('--weekly')
+const daily=process.argv.includes('--daily')
+const prev=(daily||weekly)&&existsSync('catalog.json')?JSON.parse(readFileSync('catalog.json')):null
 const time=new Date().toISOString()
 const latest=async n=>(await request('https://registry.npmjs.org/'+n+'/latest')).version
 const names=['web-features','@mdn/browser-compat-data']
-const versions=await Promise.all(names.map(latest))
+const versions=weekly?prev.versions:await Promise.all(names.map(latest))
 console.log(versions)
-const [web,bcd]=await Promise.all(names.map((n,i)=>data(n,versions[i])))
-const features={},keys={},releases={},specs=new Set()
-for(const b of ['chrome','firefox','safari','edge','chrome_android','firefox_android','safari_ios']){
+const [web,bcd]=await Promise.all(names.map((n,i)=>prev?.versions[i]===versions[i]?null:data(n,versions[i])))
+const features=web?{}:prev.features,keys=bcd?{}:prev.keys,releases=bcd?{}:prev.releases,specs=new Set()
+if(bcd)for(const b of ['chrome','firefox','safari','edge','chrome_android','firefox_android','safari_ios']){
  releases[b]=Object.fromEntries(Object.entries(bcd.browsers[b].releases).filter(([,r])=>r.release_date).map(([v,r])=>[v,r.release_date]))
 }
-for(const [slug,f] of Object.entries(web.features)){
+if(web)for(const [slug,f] of Object.entries(web.features)){
  if(f.kind!=='feature')continue
  const {name,description,group,spec=[],compat_features=[],status,caniuse}=f
  const {baseline,baseline_low_date,baseline_high_date,support={}}=status||{}
  features[slug]={name,description,group,spec,compat_features,caniuse,baseline,baseline_low_date,baseline_high_date,support}
+}
+for(const {spec} of Object.values(features)){
  for(const url of spec||[]){
   const m=url.match(/^https:\/\/(?:drafts\.csswg\.org\/|www\.w3\.org\/TR\/)([\w-]+)/)
-  if(m)specs.add(m[1])
+  if(m&&!/^\d{4}$/.test(m[1]))specs.add(m[1])
  }
 }
 function walk(v,k){
@@ -49,9 +54,14 @@ function walk(v,k){
  }
  for(const [n,o] of Object.entries(v))if(n!=='__compat'&&o&&typeof o==='object')walk(o,k+'.'+n)
 }
-for(const [k,v] of Object.entries(bcd))if(!['browsers','__meta'].includes(k))walk(v,k)
+if(bcd)for(const [k,v] of Object.entries(bcd))if(!['browsers','__meta'].includes(k))walk(v,k)
 const save=(file,obj)=>writeFileSync(file+'.json',JSON.stringify(obj)+'\n')
-save('catalog',{time,versions,features,keys,releases})
+if(!weekly){
+ const due=d=>d>prev?.time.slice(0,10)&&d<=time.slice(0,10)
+ if(web||bcd||Object.values(features).some(f=>due(f.baseline_low_date)||due(f.baseline_high_date))||
+    Object.values(releases).some(r=>Object.values(r).some(due)))save('catalog',{time,versions,features,keys,releases})
+ console.log('npm 다운로드',Number(!!web)+Number(!!bcd))
+}
 console.log(Object.keys(features).length,specs.size)
 async function pool(items,fn,n=4){
  const queue=[...items]
@@ -83,6 +93,10 @@ async function standards(){
  })
  save('publications',publications)
 }
-await Promise.all([stats(),standards()])
-save('harvest-log',{time,errors})
-console.log(Object.keys(metrics).length,Object.keys(publications).length,errors.length,errors.slice(0,2))
+if(!daily){
+ await Promise.all([stats(),standards()])
+ if(!Object.keys(metrics).length||!Object.keys(publications).length)throw Error('WebStatus/W3C 수집 결과 없음')
+ errors.sort(([a],[b])=>a.localeCompare(b))
+ save('harvest-log',{time,errors})
+ console.log(Object.keys(metrics).length,Object.keys(publications).length,errors.length,errors.slice(0,2))
+}

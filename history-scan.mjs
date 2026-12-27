@@ -147,7 +147,12 @@ async function bugs(){
     if(!item.keys.includes(k))item.keys.push(k)
    }
   }
-  const queue=[...ids]
+  const prior=process.argv.includes('--weekly')&&existsSync('history-bugs.json')?load('history-bugs').entries[browser]:{}
+  const queue=[...ids].filter(id=>{
+   if(!prior?.[id]?.date)return true
+   entries[browser][id].date=prior[id].date
+   return false
+  })
   console.log('  '+host+' · '+queue.length+'건')
   while(queue.length){
    const batch=queue.splice(0,30)
