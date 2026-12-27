@@ -159,13 +159,13 @@
       "이력 bcd": 0,
       "이력 bugs": 0,
       "WebStatus": 0,
-      "W3C 목록": 10,
+      "W3C 목록": 7,
       "Chromium 소스": 0,
       "ChromeStatus": 0,
       "호환성 표본": 1,
       "초안": 0,
       "현행 명세": 0,
-      "제안 이슈": 10
+      "제안 이슈": 9
     },
     "failed": 0,
     "date": "2026-12-27",
@@ -182,9 +182,9 @@
       "high": 664,
       "unknown": 0
     },
-    "autoEvents": 13379,
-    "events": 13391,
-    "days": 2348,
+    "autoEvents": 13380,
+    "events": 13392,
+    "days": 2349,
     "stats": {
       "지원 버전 표기": {
         "count": 3021,
@@ -351,7 +351,7 @@
         "total": 1244
       },
       "GitHub 제안 이슈 등록일": {
-        "count": 140,
+        "count": 141,
         "total": 1244
       },
       "CSSWG 의결 댓글": {
@@ -407,7 +407,7 @@
         "total": 1244
       },
       "연결된 GitHub 이슈 중 등록일": {
-        "count": 140,
+        "count": 141,
         "total": 145
       },
       "MDN 세부 문법으로 확인한 ED": {
@@ -22771,7 +22771,6 @@
       "webp",
       "webrtc-sctp",
       "webrtc-stats",
-      "webusb",
       "webvr",
       "webvtt",
       "webvtt-cue-alignment",
@@ -41756,8 +41755,7 @@
       "compression-streams",
       "device-memory",
       "web-bluetooth",
-      "webhid",
-      "webusb"
+      "webhid"
     ],
     "Newly 정확한 날짜": [
       "opacity-svg",

@@ -2,7 +2,7 @@
 
 2026-12-27 기준 · web-features 3.51.0 · MDN BCD 8.1.14
 
-웹 기능 1244개, 호환성 키 21477개 중 16433개 연결. 정확한 날짜가 있는 자동 기록 13379건. 기존 편집 기록은 통계에서 제외.
+웹 기능 1244개, 호환성 키 21477개 중 16433개 연결. 정확한 날짜가 있는 자동 기록 13380건. 기존 편집 기록은 통계에서 제외.
 
 | 항목 | 확보 | 대상 | 비율 |
 |---|---:|---:|---:|
@@ -47,7 +47,7 @@
 | ChromeStatus 공식 연결 | 743 | 1244 | 59.7% |
 | ChromeStatus 등록일 | 743 | 1244 | 59.7% |
 | ChromeStatus 제안 링크 | 211 | 1244 | 17.0% |
-| GitHub 제안 이슈 등록일 | 140 | 1244 | 11.3% |
+| GitHub 제안 이슈 등록일 | 141 | 1244 | 11.3% |
 | CSSWG 의결 댓글 | 22 | 1244 | 1.8% |
 | 개발사 입장 논의 링크 | 225 | 1244 | 18.1% |
 | 개발사 입장 표기 | 187 | 1244 | 15.0% |
@@ -61,7 +61,7 @@
 | Widely 정확한 날짜 | 662 | 664 | 99.7% |
 | WHATWG 원문 대조 Git 기록 | 243 | 305 | 79.7% |
 | BCD Git 실험·부분 기록 추가 | 136 | 1244 | 10.9% |
-| 연결된 GitHub 이슈 중 등록일 | 140 | 145 | 96.6% |
+| 연결된 GitHub 이슈 중 등록일 | 141 | 145 | 97.2% |
 | MDN 세부 문법으로 확인한 ED | 32 | 678 | 4.7% |
 | W3C 원문 대조 Git 기록 | 490 | 678 | 72.3% |
 | MDN 과거 TC39 제안 연결 | 57 | 125 | 45.6% |
@@ -105,13 +105,13 @@
 - 이력 bcd 0건
 - 이력 bugs 0건
 - WebStatus 0건
-- W3C 목록 10건
+- W3C 목록 7건
 - Chromium 소스 0건
 - ChromeStatus 0건
 - 호환성 표본 1건
 - 초안 0건
 - 현행 명세 0건
-- 제안 이슈 10건
+- 제안 이슈 9건
 - W3C 발행본 0건
 
 [항목별 누락 목록과 브라우저별 근거 수](coverage.json) · [web-features](https://github.com/web-platform-dx/web-features) · [MDN BCD](https://github.com/mdn/browser-compat-data) · [WebStatus](https://webstatus.dev/) · [ChromeStatus](https://chromestatus.com/) · [W3C](https://www.w3.org/TR/)
