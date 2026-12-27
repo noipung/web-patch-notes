@@ -10,6 +10,7 @@ on:
       - 'app.js'
       - 'style.css'
       - 'data.js'
+      - 'prepare-pages.mjs'
       - 'Pretendard*'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -41,10 +42,7 @@ jobs:
         run: |
           node --check app.js
           node verify-catalog.mjs
-          mkdir -p _site/{compat,about}
-          cp index.html app.js data.js style.css PretendardVariable.woff2 Pretendard-LICENSE.txt _site/
-          cp compat/index.html _site/compat/
-          cp about/index.html _site/about/
+          node prepare-pages.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
