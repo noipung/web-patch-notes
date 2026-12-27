@@ -24,6 +24,8 @@ concurrency:
 jobs:
   collect:
     if: github.ref == 'refs/heads/main'
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
@@ -61,6 +63,7 @@ jobs:
           node translation-status.mjs >> "$GITHUB_STEP_SUMMARY"
           node -e "const s=require('./coverage.json').summary; console.log('\n기능 '+s.features+'개 · 이벤트 '+s.events+'건');for(const [k,n] of Object.entries(s.errors))if(n)console.log('- '+k+' 조회 오류 '+n+'건')" >> "$GITHUB_STEP_SUMMARY"
       - name: 변경된 수집 결과만 커밋하고 푸시
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -77,3 +80,13 @@ jobs:
           git commit -m "웹 기능 데이터 갱신 ($MODE)"
           gh auth setup-git
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

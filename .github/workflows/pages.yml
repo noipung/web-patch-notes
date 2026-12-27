@@ -1,0 +1,52 @@
+name: Web Patch Notes 배포
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'about/index.html'
+      - 'compat/index.html'
+      - 'app.js'
+      - 'style.css'
+      - 'data.js'
+      - 'Pretendard*'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-patch-notes-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: 사이트 파일 검증 및 준비
+        run: |
+          node --check app.js
+          node verify-catalog.mjs
+          mkdir -p _site/{compat,about}
+          cp index.html app.js data.js style.css PretendardVariable.woff2 Pretendard-LICENSE.txt _site/
+          cp compat/index.html _site/compat/
+          cp about/index.html _site/about/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

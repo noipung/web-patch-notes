@@ -1,3 +1,9 @@
+# [Web Patch Notes](https://noipung.github.io/web-patch-notes/)
+
+웹 플랫폼의 새 기능과 브라우저 지원 변화를 월별로 확인할 수 있습니다. [수집과 배포 방법](collection.md)
+
+---
+
 # CSS 기능 5종의 이력 복원 실험
 
 2026-12-22에 공개 데이터를 조회했다. 기능마다 대표 BCD 키, 영문 검색어, 명세 모듈, WPT 폴더는 사람이 지정했다. 전체 CSS에서 기능을 자동 발견하는 실험은 아니다.
