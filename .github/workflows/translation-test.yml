@@ -12,15 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - model: Qwen3-8B
-            file: Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf
-            sha256: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
-          - model: TranslateGemma-4B
-            file: mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q4_K_M.gguf
-            sha256: 81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330
+        variant: [B, C]
     env:
-      MODEL: ${{ matrix.model }}
+      MODEL: Qwen3-8B
+      VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,9 +33,9 @@ jobs:
           mkdir runtime
           tar -xzf llama.tar.gz -C runtime --strip-components=1
           start=$SECONDS
-          curl -fsSL --retry 3 -o model.gguf https://huggingface.co/${{ matrix.file }}
+          curl -fsSL --retry 3 -o model.gguf https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf
           echo "DOWNLOAD_SECONDS=$((SECONDS-start))" >> "$GITHUB_ENV"
-          echo '${{ matrix.sha256 }}  model.gguf' | sha256sum -c -
+          echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  model.gguf' | sha256sum -c -
       - name: 20개 번역 후 기존 번역과 비교
         run: |
           export LD_LIBRARY_PATH="$RUNNER_TEMP/runtime"
@@ -51,6 +46,6 @@ jobs:
           git diff --exit-code
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: comparison-${{ matrix.model }}
+          name: comparison-${{ matrix.variant }}
           path: comparison.json
           retention-days: 14
