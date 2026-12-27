@@ -12,7 +12,7 @@ on:
         required: true
         type: choice
         default: daily
-        options: [daily, weekly, both]
+        options: [daily, weekly, both, translation-test]
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
     outputs:
       changed: ${{ steps.publish.outputs.changed }}
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 80
     env:
       MODE: ${{ inputs.mode || (github.event.schedule == '17 21 * * 0' && 'both' || 'daily') }}
     steps:
@@ -45,17 +45,41 @@ jobs:
           key: public-http-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: public-http-v1-
       - name: 수집 전 검사
-        run: node test-periodic.mjs
+        run: |
+          node test-periodic.mjs
+          node translations/test-auto.mjs
       - name: 일간 수집
-        if: env.MODE != 'weekly'
+        if: env.MODE == 'daily' || env.MODE == 'both'
         env:
           COLLECTION_TOKEN: ${{ github.token }}
         run: node collect-all.mjs --daily
       - name: 주간 수집
-        if: env.MODE != 'daily'
+        if: env.MODE == 'weekly' || env.MODE == 'both'
         env:
           COLLECTION_TOKEN: ${{ github.token }}
         run: node collect-all.mjs --weekly
+      - name: 자동 번역 점검 (저장하지 않음)
+        if: env.MODE == 'translation-test'
+        run: |
+          bash translations/run.sh --smoke
+          git diff --exit-code
+      - name: 신규 및 변경 피처 자동 번역
+        if: env.MODE != 'translation-test'
+        timeout-minutes: 19
+        continue-on-error: true
+        run: |
+          count=$(node translations/auto.mjs --count)
+          if [ "$count" -gt 0 ]; then
+            bash translations/run.sh
+          else
+            echo '자동 번역 대상 없음' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 번역 반영
+        if: env.MODE != 'translation-test'
+        run: |
+          if ! git diff --quiet -- translations/ko.json; then
+            node build.mjs
+          fi
       - name: 데이터 검증 및 결과 요약
         run: |
           node verify-catalog.mjs
@@ -63,13 +87,14 @@ jobs:
           node translation-status.mjs >> "$GITHUB_STEP_SUMMARY"
           node -e "const s=require('./coverage.json').summary; console.log('\n기능 '+s.features+'개 · 이벤트 '+s.events+'건');for(const [k,n] of Object.entries(s.errors))if(n)console.log('- '+k+' 조회 오류 '+n+'건')" >> "$GITHUB_STEP_SUMMARY"
       - name: 변경된 수집 결과만 커밋하고 푸시
+        if: env.MODE != 'translation-test'
         id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -u -- catalog.json signals.json chromium.json metrics.json publications.json harvest-log.json \
             standards.json editions.json platform.json current-specs.json proposals.json anchors.json history-bugs.json \
-            coverage.json standards-coverage.json web-coverage.md data.js
+            coverage.json standards-coverage.json web-coverage.md data.js translations/ko.json
           if git diff --cached --quiet; then
             echo "변경 없음" >> "$GITHUB_STEP_SUMMARY"
             exit 0
