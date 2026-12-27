@@ -1,1 +1,2976 @@
-{}
+{
+  "accessor-methods": {
+    "signature": "9b8b41f8e36cd14e96096f4a021a5f51a8a5d215e6fd5886e29c6aa5e1ef5a01",
+    "title": "Accessor methods",
+    "links": [
+      [
+        "Accessor methods",
+        "https://tc39.es/ecma262/multipage/fundamental-objects.html#sec-object.prototype-legacy-accessor-methods"
+      ]
+    ]
+  },
+  "ad-selection": {
+    "signature": "18074058cb6809df2af1fd31383207325a2f9bee63889ea9405929818fa64cc4",
+    "title": "Ad selection",
+    "links": [
+      [
+        "Ad selection",
+        "https://github.com/WICG/privacy-preserving-ads/blob/main/Ad%20Selection%20Overview.md"
+      ]
+    ]
+  },
+  "alerts": {
+    "signature": "96258d265f9ebd8e2879be05e8343cfba305a4413f5d7677885619ad3687df60",
+    "title": "Alerts",
+    "links": [
+      [
+        "Alerts",
+        "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#user-prompts"
+      ]
+    ]
+  },
+  "align-content-block": {
+    "signature": "bcee9dcc65cbae1ec2fdfccae45f19de22b5e21e3af0dac62bb31bec39958670",
+    "title": "align-content in block layouts"
+  },
+  "alt-text-generated-content": {
+    "signature": "1adffbb9f969af0f1e5653c8d6fa38da684722df404133393478ab1b1000d62c",
+    "title": "Alt text for generated content",
+    "links": [
+      [
+        "Alt text for generated content",
+        "https://drafts.csswg.org/css-content-3/#alt"
+      ]
+    ]
+  },
+  "anchor-positioning": {
+    "signature": "6babb02548e70bed94c2bb9ad350651609e57c8bfaa9761322e70de1ed142519",
+    "title": "CSS Anchor Positioning",
+    "links": [
+      [
+        "CSS Anchor Positioning",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning"
+      ]
+    ]
+  },
+  "anchor-positioning-animations": {
+    "signature": "1d99f8f60f80667e17c0ac5a13dfd4b8c514375e1294634b258f41f4ce9d1535",
+    "title": "Anchor positioning animations and transitions",
+    "links": [
+      [
+        "Anchor positioning animations and transitions",
+        "https://drafts.csswg.org/css-anchor-position-1/#resolvable-anchor-function"
+      ]
+    ]
+  },
+  "animations-css": {
+    "signature": "7643af69c706f846a886e9e71509e83de9395589404f12996ccefdb649be88fa",
+    "title": "Animations (CSS)",
+    "links": [
+      [
+        "Animations (CSS)",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations"
+      ]
+    ]
+  },
+  "animations-css-animation-accessors": {
+    "signature": "44b3ada7c978b121d662e0decffbceebb7bba124964feab2130debf7d7fe66c0",
+    "title": "Animation accessors"
+  },
+  "app-migration": {
+    "signature": "8bd71fd4656c14f5713c4bf7b760ece18e4661d9d44921b34c0380b9e0d72890",
+    "title": "Web app origin migration"
+  },
+  "aria-attribute-reflection": {
+    "signature": "3502335ab8118269755755edbd872d020e00261734586b04d60a5d24bb36e685",
+    "title": "ARIA attribute reflection",
+    "links": [
+      [
+        "ARIA attribute reflection",
+        "https://w3c.github.io/aria/#accessibilityroleandproperties-correspondence"
+      ]
+    ]
+  },
+  "array-by-copy": {
+    "signature": "a142de44c5c22bd325677f49225c6f4d6e760a084054e2a9c52ef7ccce935684",
+    "title": "Array by copy",
+    "links": [
+      [
+        "Array by copy",
+        "https://github.com/tc39/proposal-change-array-by-copy"
+      ]
+    ]
+  },
+  "array-group": {
+    "signature": "c75601a3245b8c0ee73c166dd986ce9d494b599478ee531dc38c89ee12277984",
+    "title": "Array grouping",
+    "links": [
+      [
+        "Array grouping",
+        "https://github.com/tc39/proposal-array-grouping"
+      ]
+    ]
+  },
+  "array-iteration-methods": {
+    "signature": "6660b5dee6bab2f2578aab134b0cb453cc6de54ae05576c6302463ac310edba0",
+    "title": "Array iteration methods",
+    "links": [
+      [
+        "Array iteration methods",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#iterative_methods"
+      ]
+    ]
+  },
+  "array-iterators": {
+    "signature": "226486b1f8a59c1ccd049f2797f39e8cd45624722f666c722bba42b0ece74658",
+    "title": "Array iterators",
+    "links": [
+      [
+        "Array iterators",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods"
+      ]
+    ]
+  },
+  "async-await": {
+    "signature": "f765e443f27652884619391d5aa03895de224af64b82d2516a3e22d2a74de69d",
+    "title": "Async functions",
+    "links": [
+      [
+        "Async functions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+      ]
+    ]
+  },
+  "async-clipboard": {
+    "signature": "97ad13187cf4ce5c599bf775bb8f8888cb3cc7d9042353cefc065b306f4812b8",
+    "title": "Async clipboard",
+    "links": [
+      [
+        "Async clipboard",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API"
+      ]
+    ]
+  },
+  "async-generators": {
+    "signature": "3eb2817de8a0fbb370229fd046ed0cb4a6c25c8b86e914ce8c24d9c7d4508099",
+    "title": "Async generators",
+    "links": [
+      [
+        "Async generators",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function*"
+      ]
+    ]
+  },
+  "autonomous-custom-elements": {
+    "signature": "e1a3823326ce87bfac28e6ea6b7023c5c1f402319f0dfe9a452d25863eeab5d2",
+    "title": "Autonomous custom elements",
+    "links": [
+      [
+        "Autonomous custom elements",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#types_of_custom_element"
+      ]
+    ]
+  },
+  "background-sync": {
+    "signature": "b90ccfa8a3281990819f2d4ac327d19a7ae47177e43195b00741042f490add11",
+    "title": "Background sync",
+    "links": [
+      [
+        "Background sync",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API"
+      ]
+    ]
+  },
+  "badging": {
+    "signature": "247eaa2e71ae22d2b6af484590af121c752e03ef239fdaadd61026f122b968de",
+    "title": "Badging",
+    "links": [
+      [
+        "Badging",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Badging_API"
+      ]
+    ]
+  },
+  "beforeinstallprompt": {
+    "signature": "cee1ab1446edc91284d48c1c294f19cbe583337f4dac9e09f4c492f59e7e9167",
+    "title": "beforeinstallprompt",
+    "links": [
+      [
+        "beforeinstallprompt",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeinstallprompt_event"
+      ]
+    ]
+  },
+  "beforeunload": {
+    "signature": "1721c4f030db12b0b261d653b38d01e176e32359a3e723d8b6e5b4e4b47207f2",
+    "title": "beforeunload",
+    "links": [
+      [
+        "beforeunload",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event"
+      ]
+    ]
+  },
+  "bfcache-blocking-reasons": {
+    "signature": "160103692d10d2f66ef946bb32cf85663aa8182f0f30ff110b01fda1081224b7",
+    "title": "Back/forward cache blocking reasons",
+    "links": [
+      [
+        "Back/forward cache blocking reasons",
+        "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming/notRestoredReasons"
+      ]
+    ]
+  },
+  "bigint-math": {
+    "signature": "59259c57762cb7322c4a6a79ccff901df6fdd0b58054d6943036bea9657421c7",
+    "title": "BigInt math methods"
+  },
+  "blocking-render": {
+    "signature": "8ac9f303afb73849498cbc7245f494e34da525472d9a7f15a1da7aeb62ad2e4d",
+    "title": "blocking=\"render\"",
+    "links": [
+      [
+        "blocking=\"render\"",
+        "https://html.spec.whatwg.org/multipage/urls-and-fetching.html#blocking-attributes"
+      ]
+    ]
+  },
+  "borders": {
+    "signature": "a6780e2c01b29acfb8184ec2d7d86f3b6d4288867c95d874a1c0c73260f11d03",
+    "title": "Borders"
+  },
+  "brotli": {
+    "signature": "0cb1dd520e9644a42380dc946c6b823543e951e2145def23fcf40c8f5d31a594",
+    "title": "Brotli compression"
+  },
+  "canvas-html": {
+    "signature": "2dc5c9ac4550148a51013ecdff1756097ed9795993e8eb4b4535703773611b5b",
+    "title": "HTML-in-canvas"
+  },
+  "capture-handle": {
+    "signature": "4febc735a16db4d6b310f4a49d0c1e8bfc01bf02600e2ace7543ab8a25ab7957",
+    "title": "Capture Handle"
+  },
+  "capture-stream-audio-video": {
+    "signature": "8331ec81d8cc9b3e7641f8a7132954d75e95669f005e321b53cf181b61d72fa2",
+    "title": "captureStream() for <audio> and <video>"
+  },
+  "capture-stream-canvas": {
+    "signature": "ab5915f8288deff715ec138ef0b47b6ecdcfbf996431bfacd5c3596f0db080d1",
+    "title": "captureStream() for <canvas>",
+    "links": [
+      [
+        "captureStream() for <canvas>",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/captureStream"
+      ]
+    ]
+  },
+  "cascade-layers": {
+    "signature": "6e49ca7951906e7d85bf134c09ec13b3c2c8b8571a6975d945e175ce44ed892d",
+    "title": "Cascade layers"
+  },
+  "channel-messaging": {
+    "signature": "ff3aeed6d5b1e6f409469754b4fc260f96e7e33de63ba96394884cadaa4e909f",
+    "title": "Channel messaging",
+    "links": [
+      [
+        "Channel messaging",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Channel_Messaging_API"
+      ]
+    ]
+  },
+  "clip-path-animatable": {
+    "signature": "cd0b3dc2ecc4a83d1468df7c846483260b60df64c260e0c8d7a1c97935db4b9c",
+    "title": "Animatable clipping paths",
+    "links": [
+      [
+        "Animatable clipping paths",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path#formal_definition"
+      ]
+    ]
+  },
+  "clip-path-boxes": {
+    "signature": "f9a21381420e316be248a1a32dfe975b17ffe2c14f7be412f095eeab9ee22cc3",
+    "title": "Clip path boxes",
+    "links": [
+      [
+        "Clip path boxes",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path#values"
+      ]
+    ]
+  },
+  "clipboard-custom-format": {
+    "signature": "321f0720b937b933b343a26a83e38a1edff58ff070ffbe83ef8e8cad56a4d500",
+    "title": "Custom formats for clipboard items",
+    "links": [
+      [
+        "Custom formats for clipboard items",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API#custom_clipboard_formats"
+      ]
+    ]
+  },
+  "clipboard-events": {
+    "signature": "ccc0d7da809f15b926c1b4e50cbcd25f72a0232074629f55a64a3a540a02339d",
+    "title": "Clipboard events",
+    "links": [
+      [
+        "Clipboard events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API#clipboard_and_cutcopypaste_events"
+      ]
+    ]
+  },
+  "clipboard-svg": {
+    "signature": "a5653b20313cc7e124f449ac01a9e5fc1be917c708d50a52eb368c7deb826847",
+    "title": "SVG clipboard items",
+    "links": [
+      [
+        "SVG clipboard items",
+        "https://w3c.github.io/clipboard-apis/#optional-data-types-x"
+      ]
+    ]
+  },
+  "clipboardchange": {
+    "signature": "48ae3a86962bddd17b5b0768d8558e821a694748e0d17741813d6bbf9d572c0f",
+    "title": "clipboardchange",
+    "links": [
+      [
+        "clipboardchange",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/clipboardchange_event"
+      ]
+    ]
+  },
+  "color-adjust": {
+    "signature": "a866ff0491704dac67f0c5738dc642f458e8c92e63e1f4de5cd8849adca246c5",
+    "title": "color-adjust"
+  },
+  "color-contrast": {
+    "signature": "54f207bd84c6a38766a251c2a28226fe0fe7d513dcc68401490b7afe2e47fde1",
+    "title": "color-contrast()",
+    "links": [
+      [
+        "color-contrast()",
+        "https://www.w3.org/TR/2021/WD-css-color-5-20210601/#colorcontrast"
+      ]
+    ]
+  },
+  "color-mix-variadic": {
+    "signature": "9209017ec535193511c55e9d07b12565fcd6bcdc8651dfb23b0727cdfe0b0f4a",
+    "title": "color-mix() with three or more colors",
+    "links": [
+      [
+        "color-mix() with three or more colors",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/color-mix#mixing_a_list_of_colors"
+      ]
+    ]
+  },
+  "colrv0": {
+    "signature": "4f6f1ffba1d63092309d629627311fc4ef3069cffb590e92f59721e0dcba6684",
+    "title": "COLRv0",
+    "links": [
+      [
+        "COLRv0",
+        "https://learn.microsoft.com/en-us/typography/opentype/spec/colr#colr_v0"
+      ]
+    ]
+  },
+  "colrv1": {
+    "signature": "8e8a298b6ecaeb6c7004b663e96170d3e51b3b142f483db23e4353c1a047c9d1",
+    "title": "COLRv1",
+    "links": [
+      [
+        "COLRv1",
+        "https://learn.microsoft.com/en-us/typography/opentype/spec/colr#colr_v1"
+      ]
+    ]
+  },
+  "composition-events": {
+    "signature": "a625366e49bbacc413a3d5a3bc124993c8c3406f71b420bede6748ec56d644ba",
+    "title": "Composition events"
+  },
+  "compression-dictionary-transport": {
+    "signature": "93c4db6a1dc8454d2bae88f8127ecc4ead37a7678336f2ed5ec9fc41f04eaf1a",
+    "title": "Compression Dictionary Transport",
+    "links": [
+      [
+        "Compression Dictionary Transport",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport"
+      ]
+    ]
+  },
+  "compression-streams": {
+    "signature": "7b55cb7e16755e1793da901082182e1f8e10cc97f8688512eefd90d0cb73f565",
+    "title": "Compression streams",
+    "links": [
+      [
+        "Compression streams",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API"
+      ]
+    ]
+  },
+  "conic-gradients": {
+    "signature": "f969e7f861f0e933f73c07acb793ba2f75284d0f007ceb2c147041e9559a7225",
+    "title": "Conic gradients"
+  },
+  "connection-allowlists": {
+    "signature": "1bb64db7169fa64b058b93966dd17c41577b5c316e906340d29c737dc9268900",
+    "title": "Connection allowlists"
+  },
+  "constraint-validation": {
+    "signature": "3e65e285a343fe531032c3f453df3d15fb51ca11f65323d87b4790b4f37ea076",
+    "title": "Constraint validation API",
+    "links": [
+      [
+        "Constraint validation API",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation"
+      ]
+    ]
+  },
+  "constructed-stylesheets": {
+    "signature": "3bd515339a0053bf654ab70e8e089eaf2dc6daa12ed9a70936c38b8bb072b2e5",
+    "title": "Constructed stylesheets"
+  },
+  "contact-picker": {
+    "signature": "61516ccc22a52a5b696139f2b7949037151b6f94d9176607c403146f02648aca",
+    "title": "Contact picker",
+    "links": [
+      [
+        "Contact picker",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Contact_Picker_API"
+      ]
+    ]
+  },
+  "container-name-queries": {
+    "signature": "5810b86a40c42b27df5e292d70cd1803c9edb12ea27fb57750705efb28b77193",
+    "title": "Name-only container queries",
+    "links": [
+      [
+        "Name-only container queries",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@container#container-name"
+      ]
+    ]
+  },
+  "container-queries": {
+    "signature": "c545fd9b9069bbcdd7414b34d25e4efc5f7d772ef79465d7fc26492b194b1a79",
+    "title": "Container queries (size)",
+    "links": [
+      [
+        "Container queries (size)",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
+      ]
+    ]
+  },
+  "contenteditable-plaintextonly": {
+    "signature": "9ebd78bd377389135d756aca07149e3ca54334dce5bf8957c9b63b11eea869c2",
+    "title": "contenteditable=\"plaintext-only\""
+  },
+  "cookie-store-get-metadata": {
+    "signature": "81ba7dec38f3576259a5f710905673477e29fb5953fe41f93a4d71232adbbdf7",
+    "title": "cookieStore.get() metadata",
+    "links": [
+      [
+        "cookieStore.get() metadata",
+        "https://developer.mozilla.org/docs/Web/API/CookieStore/get#return_value"
+      ]
+    ]
+  },
+  "cookies": {
+    "signature": "9c5ebd5ee1649176bc2ecb6d1f9a2abf34a26d100f8cc6cdf80b5fb3b1b8d183",
+    "title": "Cookies",
+    "links": [
+      [
+        "Cookies",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+      ]
+    ]
+  },
+  "corner": {
+    "signature": "495bc0c3c554b13f9d03681c0d501d0dd7597c2b6941f9f50693547f29deac2d",
+    "title": "corner"
+  },
+  "cors": {
+    "signature": "267ee500d3df34e95ed1d8969e4a5e4c9d7916bb18fa829c12fed4ec3f565758",
+    "title": "CORS",
+    "links": [
+      [
+        "CORS",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      ]
+    ]
+  },
+  "counter-reset-reversed": {
+    "signature": "9ea07b5815fe4bcb93018e1808f2bf3c68954610913815af2536780b9f054fe1",
+    "title": "Reversed counter-reset",
+    "links": [
+      [
+        "Reversed counter-reset",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-reset#using_a_reverse_counter"
+      ]
+    ]
+  },
+  "credential-management": {
+    "signature": "6f4546b0965f429b7178b4176a885b0c2b73c2f154137ab46a30e73c90e2a943",
+    "title": "Credential management",
+    "links": [
+      [
+        "Credential management",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API"
+      ]
+    ]
+  },
+  "cross-document-view-transitions": {
+    "signature": "1d38aab525e5f694f8d8fe113d14da342f4288c6f08e150aa0d12297a9dfb6d1",
+    "title": "Cross-document view transitions"
+  },
+  "css-object-model": {
+    "signature": "0a3a29c51b81b9a374a1262451e0571955e2db0faaee1c5af4b02458199384b8",
+    "title": "CSS object model",
+    "links": [
+      [
+        "CSS object model",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Object_Model"
+      ]
+    ]
+  },
+  "css-object-model-discouraged": {
+    "signature": "fb836952b6867b572ceda02080ced19ecb369f40b7a5937625c02f4fd5054bfb",
+    "title": "CSS object model (DOM level 2)",
+    "links": [
+      [
+        "CSS object model (DOM level 2)",
+        "https://www.w3.org/TR/DOM-Level-2-Style/"
+      ]
+    ]
+  },
+  "css-typed-om": {
+    "signature": "09eb55d9bcd84ffdf8d8b734bd9017810e45b2ff276574f4d31e4b8bd63f8c4c",
+    "title": "CSS typed object model",
+    "links": [
+      [
+        "CSS typed object model",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API"
+      ]
+    ]
+  },
+  "cubic-bezier-easing": {
+    "signature": "808f8da705db6fa1750e11d8915639583bd2d160d121f026ffba78369a0db470",
+    "title": "cubic-bezier() easing"
+  },
+  "custom-ellipses": {
+    "signature": "34f09639bb6919212ac7bfcb58f0dfcaca1c50c2b64f4ca23390dfa19c50bd4d",
+    "title": "Custom ellipses",
+    "links": [
+      [
+        "Custom ellipses",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow#string"
+      ]
+    ]
+  },
+  "custom-properties": {
+    "signature": "5665c829fd3ac74e81081b95c82eb75e7a0926e91546e5260abfaf2fa57eb4ea",
+    "title": "Custom properties"
+  },
+  "customizable-select": {
+    "signature": "3b1ac7d33ce3c169dff2f2bd9df08480636cdcd13928764552d432654e5aa119",
+    "title": "Customizable <select>",
+    "links": [
+      [
+        "Customizable <select>",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select"
+      ]
+    ]
+  },
+  "customized-built-in-elements": {
+    "signature": "b3248c166c1cfaf4c919ad6acb707f9b7262ec5163fe46339e9fa8976792da8e",
+    "title": "Customized built-in elements",
+    "links": [
+      [
+        "Customized built-in elements",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#types_of_custom_element"
+      ]
+    ]
+  },
+  "declarative-shadow-dom": {
+    "signature": "a80f9d46a3dadfe6d519a76422ad935ecaf78d4d986e79b2995597fba26f14b4",
+    "title": "Declarative shadow DOM",
+    "links": [
+      [
+        "Declarative shadow DOM",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM#declaratively_with_html"
+      ]
+    ]
+  },
+  "declarative-webmcp": {
+    "signature": "177d797bf6fc7823849ac633ce7a9cf46ad38f4d67a9e032ffa3d35efae6d59a",
+    "title": "Form-associated WebMCP attributes",
+    "links": [
+      [
+        "Form-associated WebMCP attributes",
+        "https://developer.chrome.com/docs/ai/webmcp/declarative-api"
+      ]
+    ]
+  },
+  "dedicated-workers": {
+    "signature": "67763e7fba167bc85251fdcc74eca83d296df17eb5a373ef422b57dd2ee7e9d7",
+    "title": "Dedicated workers",
+    "links": [
+      [
+        "Dedicated workers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker"
+      ]
+    ]
+  },
+  "description-list": {
+    "signature": "534c995aa9e9702fdbf8349e170300a551f1ae3d84a7a8735615dd2368ad42b1",
+    "title": "Description list",
+    "links": [
+      [
+        "Description list",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl"
+      ]
+    ]
+  },
+  "device-bound-session-credentials": {
+    "signature": "f184e077735a9377acf8bcf45cdd2584391f34bb8d4ebd6d7370f1c57cee8abf",
+    "title": "Device-bound session credentials"
+  },
+  "device-orientation-events": {
+    "signature": "3eb8413ba652daeebf08a962f06a4b23735bc269120eb683b5fa66684cb66b6b",
+    "title": "Device orientation events",
+    "links": [
+      [
+        "Device orientation events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Device_orientation_events"
+      ]
+    ]
+  },
+  "device-queries": {
+    "signature": "3a4de824789fb689e253abf56ef4541ddaf510c54d8e620ace38a25d1c79fa43",
+    "title": "Device media queries",
+    "links": [
+      [
+        "Device media queries",
+        "https://drafts.csswg.org/mediaqueries-5/#mf-deprecated"
+      ]
+    ]
+  },
+  "digital-credentials": {
+    "signature": "d3281652eb2ed87ca6260f430dfc9f99034c32a1b6c07b2b9c6894b4c00e75e9",
+    "title": "Digital credentials"
+  },
+  "digital-goods": {
+    "signature": "e8a9cb2ce2a71e4ac1b20a22f7341fa9410944e9a9b0df9cb679c3f6e3c2a4a6",
+    "title": "Digital goods"
+  },
+  "display-state": {
+    "signature": "34e0ead51a5eec3cbcb8502b5078f2d21bb885992c438c7853ad8a22909a1d63",
+    "title": "display-state media query"
+  },
+  "document-colors": {
+    "signature": "c0e3c06d4c53f562d5657b0191bfe88c8eed27520b3c50c563458064c97312d7",
+    "title": "Document colors",
+    "links": [
+      [
+        "Document colors",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document#deprecated_properties"
+      ]
+    ]
+  },
+  "document-isolation-policy": {
+    "signature": "1160d76a8595230f4dbb9a2cfdf0339c028b0c593b79a99e9014c21671fc45d3",
+    "title": "Document-Isolation-Policy"
+  },
+  "document-modelcontext": {
+    "signature": "c361cb5ad455737e6f15cd10db9601b14047b844fff066d7e4ba0f0ccd0e1859",
+    "title": "document.modelContext",
+    "links": [
+      [
+        "document.modelContext",
+        "https://developer.chrome.com/docs/ai/webmcp/imperative-api"
+      ]
+    ]
+  },
+  "dom": {
+    "signature": "f829f8addc94c578abdb4643b86649d1e1e9882524a6d90399ee0334afbdc9cd",
+    "title": "DOM",
+    "links": [
+      [
+        "DOM",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+      ]
+    ]
+  },
+  "dom-geometry": {
+    "signature": "b1080166cbe6630bb1e34aeb7f90c6e3facc571c5287f73f8ee45eabd7af538a",
+    "title": "DOM Geometry",
+    "links": [
+      [
+        "DOM Geometry",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Geometry_interfaces"
+      ]
+    ]
+  },
+  "draganddrop": {
+    "signature": "908c38585e7bd1c37d18435f95dce83c9732a81d19cd1b87a52845a9e4808ee2",
+    "title": "Drag and Drop"
+  },
+  "element-capture": {
+    "signature": "23bb1881d55afb93a0813283d4bb47a91f007f6decd9f27a083f279cb45f38cc",
+    "title": "Element capture"
+  },
+  "encrypted-media-extensions": {
+    "signature": "40297139e7f729725b4d6e1ed01bba7a9da45698b7811e011d20321d7097ea06",
+    "title": "Encrypted media extensions",
+    "links": [
+      [
+        "Encrypted media extensions",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Encrypted_Media_Extensions_API"
+      ]
+    ]
+  },
+  "events": {
+    "signature": "6faa049fe75f98bb49183d2465985d84a0ad48b08dca55342afbdd4e284e8224",
+    "title": "Events",
+    "links": [
+      [
+        "Events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events"
+      ]
+    ]
+  },
+  "exp-functions": {
+    "signature": "fd541896a62422301143c80ac21635cfc6c73b15473e37dd9ab1a010320936e8",
+    "title": "Exponential functions (CSS)",
+    "links": [
+      [
+        "Exponential functions (CSS)",
+        "https://drafts.csswg.org/css-values-4/#exponent-funcs"
+      ]
+    ]
+  },
+  "explicit-resource-management": {
+    "signature": "3d2a695b88b78e75ad98e2952410dcec1ba9fc41921a5e16ae0342a8ba8e2043",
+    "title": "Explicit resource management",
+    "links": [
+      [
+        "Explicit resource management",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Resource_management"
+      ]
+    ]
+  },
+  "fedcm": {
+    "signature": "a8d1d9332c869de8c0a3c99945a9ae1261deef39c9b2e76c5fc9b5adb3235f37",
+    "title": "Federated credential management",
+    "links": [
+      [
+        "Federated credential management",
+        "https://developer.mozilla.org/en-US/docs/Web/API/FedCM_API"
+      ]
+    ]
+  },
+  "federated-credentials": {
+    "signature": "748e1b0490030aad45209a2c187a9aadefccead3478373ec6f9da638c1fd097b",
+    "title": "Federated credentials"
+  },
+  "fetch-formdata": {
+    "signature": "6a30cb14e85c9b9c526dfdbbd133b1d71dc3b49f73345f13c414f31f7fb54c6f",
+    "title": "Fetch form data",
+    "links": [
+      [
+        "Fetch form data",
+        "https://fetch.spec.whatwg.org/#dom-body-formdata"
+      ]
+    ]
+  },
+  "fetch-metadata": {
+    "signature": "df031cb740ab8be4694363934708b5463df8f0662b4f95024cec407db5f1d6a2",
+    "title": "Fetch metadata request headers",
+    "links": [
+      [
+        "Fetch metadata request headers",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Fetch_metadata"
+      ]
+    ]
+  },
+  "field-content": {
+    "signature": "b8e7bf72db409b2efe985ccda44292c36cf082f1ba0a6184323cf76bb33d5364",
+    "title": "::field-content"
+  },
+  "file-system-access": {
+    "signature": "957369191bf60f0dec9f975ba42b656e9ad47cbf63165b788bc46fc45cb094f9",
+    "title": "File system access",
+    "links": [
+      [
+        "File system access",
+        "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API"
+      ]
+    ]
+  },
+  "filter-function": {
+    "signature": "0555c4cd598c730af684cb447d5cb7ac1282efebba70dffb2db08bfa847c1391",
+    "title": "filter()"
+  },
+  "flexbox": {
+    "signature": "41b6afd0c92c9588a5d17acdb810d11af1415945308e8fa9751c89a1bad383c1",
+    "title": "Flexbox",
+    "links": [
+      [
+        "Flexbox",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout"
+      ]
+    ]
+  },
+  "flexbox-gap": {
+    "signature": "8c12ec8749f916ec7df70b32ea5e2b1cc69db7f779345396c4ec45b3f7e69d65",
+    "title": "Flexbox gap",
+    "links": [
+      [
+        "Flexbox gap",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap#in_flexbox"
+      ]
+    ]
+  },
+  "flow-start-flow-end": {
+    "signature": "b043512b68849c38d26c495f3aa1f2e8c79574a11158d8ab31f44a614f999d4b",
+    "title": "flow-start and flow-end",
+    "links": [
+      [
+        "flow-start",
+        "https://drafts.csswg.org/css-align-3/#valdef-self-position-flow-start"
+      ],
+      [
+        "flow-end",
+        "https://drafts.csswg.org/css-align-3/#valdef-self-position-flow-end"
+      ]
+    ]
+  },
+  "focus-events": {
+    "signature": "f6d6d6dd45e597e7a601580340d001f5a9aa6237e63835f5d00d97e6859e3d33",
+    "title": "Focus events",
+    "links": [
+      [
+        "Focus events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent"
+      ]
+    ]
+  },
+  "focus-without-user-activation": {
+    "signature": "e7c7eae42ddcba85b8a1e632de42fcc2f0d85c6dcfc79794e3be50c745f118ed",
+    "title": "focus-without-user-activation permissions policy"
+  },
+  "focusgroup": {
+    "signature": "ad2719e558249f657aca44795c22adf6d43c6d4a2f0140c6971b1b24d02367e8",
+    "title": "focusgroup"
+  },
+  "font-family-ui": {
+    "signature": "5120fbe8cc6586545ba8d53330ad51c9c2d43a1907277823be6a48922b620f7b",
+    "title": "UI fonts",
+    "links": [
+      [
+        "UI fonts",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-family#ui-serif"
+      ]
+    ]
+  },
+  "font-loading": {
+    "signature": "f8e18222cf9f12b5e011fe70ceb78b11386085a12b7e685c0a588d56d08c3646",
+    "title": "Font loading",
+    "links": [
+      [
+        "Font loading",
+        "https://developer.mozilla.org/en-US/docs/Web/API/CSS_Font_Loading_API"
+      ]
+    ]
+  },
+  "font-metric-overrides": {
+    "signature": "75b59abc85fb58be6a4aa8eb9fce41a947d26f1bcc7f5334ae8adbecf7a7a84e",
+    "title": "Font metric overrides",
+    "links": [
+      [
+        "Font metric overrides",
+        "https://drafts.csswg.org/css-fonts-4/#font-metrics-override-desc"
+      ]
+    ]
+  },
+  "form-associated-custom-elements": {
+    "signature": "5d01f437155c46a1d6649f1ada576a1616415cd2acaf45b5a6ff04aa3a95af99",
+    "title": "Form-associated custom elements",
+    "links": [
+      [
+        "Form-associated custom elements",
+        "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals"
+      ]
+    ]
+  },
+  "form-validity-pseudos": {
+    "signature": "b3aea0de8f65e1cb68eb024f47b2ac436f62b7142d2bf6ec43a39a68c650fcc3",
+    "title": "Form validity pseudo-classes",
+    "links": [
+      [
+        "Form validity pseudo-classes",
+        "https://drafts.csswg.org/selectors-4/#ui-validity"
+      ]
+    ]
+  },
+  "gamepad-haptics": {
+    "signature": "3f4d1324f34bcf1dd8741b2391797894682ce159f0b5d84b3485952c4d0aa42e",
+    "title": "Gamepad haptic feedback",
+    "links": [
+      [
+        "Gamepad haptic feedback",
+        "https://developer.mozilla.org/en-US/docs/Web/API/GamepadHapticActuator"
+      ]
+    ]
+  },
+  "gamut-mapping": {
+    "signature": "8014de8361f05a6238aad6be90e11d5816524b60f96021e71dd9e6b620db7ebd",
+    "title": "Gamut mapping"
+  },
+  "gap-decorations": {
+    "signature": "9f4c61418fdeb31c2b66132a5992aea6cb0cddeb2372bc994abbffd72fe93fe8",
+    "title": "Gap decorations",
+    "links": [
+      [
+        "Gap decorations",
+        "https://drafts.csswg.org/css-gaps-1/"
+      ]
+    ]
+  },
+  "generators": {
+    "signature": "71f69c5205549a783cea4d2e38fda061517988f566a908a56d27dd3809286318",
+    "title": "Generators",
+    "links": [
+      [
+        "Generators",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function*"
+      ]
+    ]
+  },
+  "getboxquads": {
+    "signature": "bff334b4f44c34aa04423e360fb98d8119f948f1331b656d13d4195135c965d6",
+    "title": "getBoxQuads()",
+    "links": [
+      [
+        "getBoxQuads()",
+        "https://drafts.csswg.org/cssom-view-1/#dom-geometryutils-getboxquads"
+      ]
+    ]
+  },
+  "glyph-orientation-vertical": {
+    "signature": "743157dcbf53ec68a330ae4774f637e6c496610d33b9a7d71a35a2e64473b081",
+    "title": "glyph-orientation-vertical"
+  },
+  "gradient-interpolation": {
+    "signature": "1fa309a22f471a740f0c63df9f930908c1fcb2b94d0facedc08df31cef047255",
+    "title": "Gradient interpolation",
+    "links": [
+      [
+        "Gradient interpolation",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color-interpolation-method"
+      ]
+    ]
+  },
+  "gradients": {
+    "signature": "720242582ee3ef1559a9b87db8d3f143832f58dcb3164147abba8874f2f97f69",
+    "title": "Gradients"
+  },
+  "grid-animation": {
+    "signature": "6f2da8986891a3837a62360f947ef4fd345c3a36e2e6447c7423b9ecb12a2bda",
+    "title": "Grid animation",
+    "links": [
+      [
+        "Grid animation",
+        "https://web.dev/articles/css-animated-grid-layouts?hl=en"
+      ]
+    ]
+  },
+  "hashchange": {
+    "signature": "f9f2dd6983e8d9d065011f05ec4922c10a74e6e5442f246fee1516c1ce528efb",
+    "title": "hashchange",
+    "links": [
+      [
+        "hashchange",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/hashchange_event"
+      ]
+    ]
+  },
+  "headings": {
+    "signature": "38bfa3e2f0ad5d5f9504f5d2ff015ef21424c080a98411f0e3130fbd37cf32bd",
+    "title": "<h1> through <h6>",
+    "links": [
+      [
+        "<h1> through <h6>",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements"
+      ]
+    ]
+  },
+  "html-media-capture": {
+    "signature": "012f115623aaacab52d099e348ca4e336094eed54a7540e8c06ee11a94ca4fed",
+    "title": "HTML media capture",
+    "links": [
+      [
+        "HTML media capture",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/capture"
+      ]
+    ]
+  },
+  "html-processing-instructions": {
+    "signature": "3980efedd3ab51a05eccb77897d7f2280201eb6e46573da63d9cba88b56ecd33",
+    "title": "HTML processing instructions",
+    "links": [
+      [
+        "HTML processing instructions",
+        "https://html.spec.whatwg.org/multipage/syntax.html#processing-instructions"
+      ]
+    ]
+  },
+  "html-setters": {
+    "signature": "faf7e2be19486329f13acda7420d32d4f41eec6c092da569a36230c2e14b06c0",
+    "title": "HTML setter methods",
+    "links": [
+      [
+        "HTML setter methods",
+        "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-parsing-and-serialization"
+      ]
+    ]
+  },
+  "html-streaming-setters": {
+    "signature": "dc49f5fdda0b020dae01ee75f978478652d574d2222bcc974129758bd7265ef8",
+    "title": "HTML streaming setters",
+    "links": [
+      [
+        "HTML streaming setters",
+        "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-streamhtml"
+      ]
+    ]
+  },
+  "html-wrapper-methods": {
+    "signature": "435531320ae2dd8e6a351fb2ffd3d0d80e1558294b37fdd38871e75e020e5e51",
+    "title": "HTML wrapper methods",
+    "links": [
+      [
+        "HTML wrapper methods",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#html_wrapper_methods"
+      ]
+    ]
+  },
+  "http-authentication": {
+    "signature": "886251d90179daf9b06ed059e84f320d74c1bdaf5c6fb0033a8d7e69c6dc5675",
+    "title": "HTTP authentication",
+    "links": [
+      [
+        "HTTP authentication",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
+      ]
+    ]
+  },
+  "http11": {
+    "signature": "433e169fc75d613d67fd4093d0741de7a6cd0caae4190c7ef0357fc3104c69cd",
+    "title": "HTTP/1.1",
+    "links": [
+      [
+        "HTTP/1.1",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP#http1.1_–_the_standardized_protocol"
+      ]
+    ]
+  },
+  "ident-function": {
+    "signature": "0f8b1c429497e01286952406c95fd2c52674bf4b0d3140cebb5f5d1bd6f34e6c",
+    "title": "ident()"
+  },
+  "image-function": {
+    "signature": "fe938d090f01976c3933106cd4cb7e1b985392e0367ccaad37a5f2086dfbd670",
+    "title": "image()"
+  },
+  "image-maps": {
+    "signature": "d38222074ed1e1ac8562003773636b63187cb398ec35088d9824b1a73747dccc",
+    "title": "Image maps"
+  },
+  "ime-mode": {
+    "signature": "b73f0d4e80626e34cde80abc6b5e4e57e9f9a073676369ead442bafa4f12cdf8",
+    "title": "ime-mode"
+  },
+  "import-assertions": {
+    "signature": "d6984c6f4161533107c3320cbb4a6949969ca480d3d030edbe5be24e9eab657a",
+    "title": "Import assertions",
+    "links": [
+      [
+        "Import assertions",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with"
+      ]
+    ]
+  },
+  "individual-transforms": {
+    "signature": "71894c2c5dfd234b0c88e787337001ea2599bf2d16042ab6a209c1f454c4f803",
+    "title": "Individual transform properties",
+    "links": [
+      [
+        "Individual transform properties",
+        "https://drafts.csswg.org/css-transforms-2/#individual-transforms"
+      ]
+    ]
+  },
+  "input-file-multiple": {
+    "signature": "b8ec0d9aee3c7fa570f7c0c3b7a2f1c254440bf69f80c108a1157095f08faea6",
+    "title": "<input type=\"file\" multiple>",
+    "links": [
+      [
+        "<input type=\"file\" multiple>",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file#multiple"
+      ]
+    ]
+  },
+  "input-file-webkitdirectory": {
+    "signature": "bd56aa844f433d1be8d6d0279941712d9a6a2c799b2300382052d4f62af00997",
+    "title": "<input type=\"file\" webkitdirectory>"
+  },
+  "input-selectors": {
+    "signature": "353b0a3463ad7a2289984deb71421c9b5da4a9c7d7886405a506660f08634973",
+    "title": "Input selectors",
+    "links": [
+      [
+        "Input selectors",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes#input_pseudo-classes"
+      ]
+    ]
+  },
+  "insertable-streams": {
+    "signature": "728b7bcc4a15fb7e1be1e9b22e7a08124144cb9b08a5c393263e49536fa2ff1e",
+    "title": "Insertable streams for MediaStreamTrack",
+    "links": [
+      [
+        "Insertable streams for MediaStreamTrack",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Insertable_Streams_for_MediaStreamTrack_API"
+      ]
+    ]
+  },
+  "interaction": {
+    "signature": "37a8f40e7cd647f7f7a785a14410d8ab840ab5d1735e34b1bd26fe984aac8f78",
+    "title": "Interaction media queries",
+    "links": [
+      [
+        "Interaction media queries",
+        "https://drafts.csswg.org/mediaqueries-5/#mf-interaction"
+      ]
+    ]
+  },
+  "interest-invokers": {
+    "signature": "3ce5f4e14acf8c0c9e879c8fc9f30d54dcae4bbdca463316a618121baec05b59",
+    "title": "Interest invokers",
+    "links": [
+      [
+        "Interest invokers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers"
+      ]
+    ]
+  },
+  "intl-locale-info": {
+    "signature": "cfabd3cf27a6f83edeceaf6fa8deacb67f6de5547a9e3ac31740bb4d2e381423",
+    "title": "Intl.Locale info",
+    "links": [
+      [
+        "Intl.Locale info",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale#instance_methods"
+      ]
+    ]
+  },
+  "invoker-commands": {
+    "signature": "fa0a524c384a96af5ff7bdc9995abafc7ffcf5ed24b87e0f70c0695b3e24304c",
+    "title": "Invoker commands",
+    "links": [
+      [
+        "Invoker commands",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API"
+      ]
+    ]
+  },
+  "iterator-methods": {
+    "signature": "125233d402056994835d5dd4f060e6ea2b18ac4f0c26b2135fdc4640473804bf",
+    "title": "Iterator methods",
+    "links": [
+      [
+        "Iterator methods",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator#iterator_helper_methods"
+      ]
+    ]
+  },
+  "javascript": {
+    "signature": "c12b89134f35b78a7a98e0ed770f78f88cb679ffba74c4012128414790eca5ca",
+    "title": "JavaScript (initial core language support)",
+    "links": [
+      [
+        "JavaScript (initial core language support)",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+      ]
+    ]
+  },
+  "js-modules": {
+    "signature": "49ed6171ae2f276a11beeac168503bd828de48be7cb68e07a7c80d1091939a21",
+    "title": "JavaScript modules",
+    "links": [
+      [
+        "JavaScript modules",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+      ]
+    ]
+  },
+  "json-raw": {
+    "signature": "06ea59765f2544f78389b83a700b640be0aa0534997427286b6a0b6532377f3f",
+    "title": "JSON source text access",
+    "links": [
+      [
+        "JSON source text access",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON#lossless_number_serialization"
+      ]
+    ]
+  },
+  "justify-self-block": {
+    "signature": "4ddcdc5ad8db1a319336752df81a217a55928815112a6f77c438aae8520a8fea",
+    "title": "justify-self in block layouts"
+  },
+  "keyboard-events": {
+    "signature": "3940b803ca75e2319fc0bb71e719ed80c66a229d08f07fcb912a3d6850257397",
+    "title": "Keyboard events"
+  },
+  "keyboard-map": {
+    "signature": "887b5633d86ec864f254f23a4644a2ba7c500ca6eb45368bc50cad2992bb2bb4",
+    "title": "Keyboard map"
+  },
+  "layout-direction-override": {
+    "signature": "0fa2d02845e2bff8e384c2bba46c3af465933a220d214d48bdbfaef5c5cfa257",
+    "title": "Layout direction override",
+    "links": [
+      [
+        "Layout direction override",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/unicode-bidi"
+      ]
+    ]
+  },
+  "layout-instability": {
+    "signature": "9bcc9d27458355cf1806b5433394ee391496334c0765cba410a98a7f81eeba6f",
+    "title": "Layout instability performance entries"
+  },
+  "light-dark-image": {
+    "signature": "1a9bfa2c38a8edbee2fd32f51c99ce36e3e630daf238a9ab3f3073f11337619c",
+    "title": "light-dark() image values",
+    "links": [
+      [
+        "light-dark() image values",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark#setting_gradient_background_based_on_a_color_scheme"
+      ]
+    ]
+  },
+  "link-rel-prefetch": {
+    "signature": "0e2819f0795d33f16330ae7e4753c519b879d60bf03f22499d53717f77f038aa",
+    "title": "<link rel=\"prefetch\">"
+  },
+  "link-selectors": {
+    "signature": "450d6d1f75b1f394a3e245035071198d01843f8d19b50e8f9bbfd9c29ed51453",
+    "title": "Link selectors",
+    "links": [
+      [
+        "Link selectors",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes#location_pseudo-classes"
+      ]
+    ]
+  },
+  "link-to": {
+    "signature": "5142745f07043408dabf02dc3bee10c957531adf1509ff1d335369262e3db1a4",
+    "title": ":link-to()"
+  },
+  "logical-assignments": {
+    "signature": "0ccf220fd32b9ba8d943a0ba67e3dd58c21915b230c01a2d57cd39040fb58c37",
+    "title": "Logical assignments",
+    "links": [
+      [
+        "Logical assignments",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators#assignment_operators"
+      ]
+    ]
+  },
+  "logical-properties": {
+    "signature": "9d07d304d4da45850aa76c455056d47f181d48f99fa3fbd8e92e135a3f8af47c",
+    "title": "Logical properties",
+    "links": [
+      [
+        "Logical properties",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values"
+      ]
+    ]
+  },
+  "long-animation-frames": {
+    "signature": "0de37cac7280b703f2bac6df128d00780271a2351fb703ac35861c5ee79fd742",
+    "title": "Long animation frames performance entries",
+    "links": [
+      [
+        "Long animation frames performance entries",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Long_animation_frame_timing"
+      ]
+    ]
+  },
+  "longtasks": {
+    "signature": "9b5a45f47a9712694e0cd57a12ea0a8c80d8b602bab0b4e2bfb1167a6108e356",
+    "title": "Long task performance entries"
+  },
+  "manifest-localization": {
+    "signature": "54dab08bd9eb637d41d32c70ac9202f6bac85d008bded7737fb1996f4105a59e",
+    "title": "Web app manifest localization"
+  },
+  "masks": {
+    "signature": "906725aa2004fbf59142c79b6bd0ffcca1908a1b857eb0940dbb4083e578ddcb",
+    "title": "Masks"
+  },
+  "mathml": {
+    "signature": "39b40fa293cf466056d5e19fb0213531f84e90be9b3af05b32b5f0c8258b0be9",
+    "title": "MathML",
+    "links": [
+      [
+        "MathML",
+        "https://developer.mozilla.org/en-US/docs/Web/MathML"
+      ]
+    ]
+  },
+  "mathml-a": {
+    "signature": "6427ac1e64da9eef67211e966a9fad738d01b931059f97f77b0acace553969b9",
+    "title": "<a> (MathML)",
+    "links": [
+      [
+        "<a> (MathML)",
+        "https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Element/a"
+      ]
+    ]
+  },
+  "mathml-full": {
+    "signature": "a43914b3946cf9533ed55b3420b4c7ed891b57ae39e46826c454ed21c961430e",
+    "title": "MathML Full",
+    "links": [
+      [
+        "MathML Full",
+        "https://w3c.github.io/mathml/#full-mathml"
+      ]
+    ]
+  },
+  "media-capture": {
+    "signature": "ce59cf8e8b6244f74e9b585b4697e8ec11c28da5e85602139b88256e12f86a8f",
+    "title": "Media capture",
+    "links": [
+      [
+        "Media capture",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
+      ]
+    ]
+  },
+  "media-playback-quality": {
+    "signature": "22e4c3653876607ccb9f9db0aecdad8e160037bb0c0675780bd702cfc385c65d",
+    "title": "Media playback quality"
+  },
+  "media-pseudos": {
+    "signature": "71fae77d0bb47ddcaefd3d4635745e92415174959e77c4606b27d57fdca1e221",
+    "title": "Media element pseudo-classes",
+    "links": [
+      [
+        "Media element pseudo-classes",
+        "https://drafts.csswg.org/selectors-4/#resource-pseudos"
+      ]
+    ]
+  },
+  "media-queries": {
+    "signature": "0f9e4e86517396938ab271db2e8896d5f30e019a752b88444de01aad665fe784",
+    "title": "Media queries"
+  },
+  "mediastream-recording": {
+    "signature": "a2551032c15715adb2554ab0cb9bd1baff972e60a73e0e0d1b1d504d1cca30e3",
+    "title": "MediaStream recording",
+    "links": [
+      [
+        "MediaStream recording",
+        "https://developer.mozilla.org/en-US/docs/Web/API/MediaStream_Recording_API"
+      ]
+    ]
+  },
+  "messageerror": {
+    "signature": "64e9f8bfba83b088cae82df5032a7c9b027f0dc616718805e3391bfa8834c84c",
+    "title": "messageerror",
+    "links": [
+      [
+        "messageerror",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/messageerror_event"
+      ]
+    ]
+  },
+  "meta-application-title": {
+    "signature": "4f81c67fd93634b1e92c84cac0887f10409d643496f1d5d67b624e62d3ee11f7",
+    "title": "<meta name=\"application-title\">",
+    "links": [
+      [
+        "<meta name=\"application-title\">",
+        "https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/DocumentSubtitle/explainer.md"
+      ]
+    ]
+  },
+  "mixin": {
+    "signature": "ac6df9656daa4f5ac093dbe671deaa631c11c3dd906890adbf4283be35c63b63",
+    "title": "@mixin"
+  },
+  "motion-path": {
+    "signature": "168275834421b58ef76fcf824e4f00f06cc3fa74fe00ca1a6db402c90a953edd",
+    "title": "Motion path"
+  },
+  "mouse-events": {
+    "signature": "e2d0c69039cca4180f4712f8c7728f594905506cce952d68dc22c484ea61675d",
+    "title": "Mouse events"
+  },
+  "multi-column": {
+    "signature": "5d3c53b02a93e23ad6c9c4dcb26583a1be812ca0f747018ea77fa7e322de2dca",
+    "title": "Multi-column layout",
+    "links": [
+      [
+        "Multi-column layout",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout"
+      ]
+    ]
+  },
+  "mutation-events": {
+    "signature": "91e11d7471569f1b782becdbbc094252a1125a2ac2baf2e2e6a8d95dfcc4aeec",
+    "title": "Mutation events"
+  },
+  "navigation-precommit-handlers": {
+    "signature": "f81ecf657c611f44e3d35bbe1814d0fbf1f6c4f83a91dcd4594ace802d02cfe1",
+    "title": "Navigation precommit handlers",
+    "links": [
+      [
+        "Navigation precommit handlers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/NavigateEvent/intercept#precommithandler"
+      ]
+    ]
+  },
+  "navigation-source": {
+    "signature": "0017f1809ba04e6480e736b1846d907fc9a14f09ded98d9f7892edc09304cef5",
+    "title": ":navigation-source"
+  },
+  "navigator-install": {
+    "signature": "f068e350a89e08b561d6425e1885151fbd83a2c5e44e528d43a27b22800efd0f",
+    "title": "navigator.install()"
+  },
+  "nesting": {
+    "signature": "395cd3bdb0b887b9557767171dfd04b674aa2cf430fe3b36bec12fe493011779",
+    "title": "CSS Nesting",
+    "links": [
+      [
+        "CSS Nesting",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting"
+      ]
+    ]
+  },
+  "non-cookie-storage-access": {
+    "signature": "d4acc97f80fd7565c2a5cbb4989cc797bc90a5b79711e4d985ef1b6eb3bbc68f",
+    "title": "Non-cookie storage access",
+    "links": [
+      [
+        "Non-cookie storage access",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document/requestStorageAccess#types"
+      ]
+    ]
+  },
+  "notifications-apps": {
+    "signature": "81be07eef3108d1f07c5e490fbc2679aea33f4859557bd3785fdc4985d94f384",
+    "title": "Notifications from service workers and installed apps"
+  },
+  "offline-audio-context-incremental-rendering": {
+    "signature": "1e89e360e9ac7ace17f194135fec51da4710e22614f076c4c38378960dc9831b",
+    "title": "OfflineAudioContext incremental rendering",
+    "links": [
+      [
+        "OfflineAudioContext incremental rendering",
+        "https://webaudio.github.io/web-audio-api/#dom-offlineaudiocontext-startrendering"
+      ]
+    ]
+  },
+  "opacity-svg": {
+    "signature": "2bc1a38ef9165e9fc7a0f046b615626b4761d7fe40d04d2a00a435e8b74632bd",
+    "title": "Opacity (SVG)",
+    "links": [
+      [
+        "Opacity (SVG)",
+        "https://w3c.github.io/svgwg/svg2-draft/render.html#ObjectAndGroupOpacityProperties"
+      ]
+    ]
+  },
+  "opaquerange": {
+    "signature": "b379f50569efd79f7aee6bbe2b5f1d35e73e12f1f7385ae3800b23a30e60c7aa",
+    "title": "OpaqueRange"
+  },
+  "optional-catch-binding": {
+    "signature": "e512fa3792eea66232654781d7842c796ac1c9f84fa1107be04fea083ab63006",
+    "title": "Optional catch binding",
+    "links": [
+      [
+        "Optional catch binding",
+        "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/try...catch#catch_binding"
+      ]
+    ]
+  },
+  "origin": {
+    "signature": "ab8f98bf0cb191c13f1b09aad2b3e88947566e862e9a6398df4853481dbb1a9e",
+    "title": "Origin"
+  },
+  "origin-private-file-system": {
+    "signature": "1fbe2da96557b33e3867042d66c35bfb84ce98d7e6a71411eaea62b1030e8fe5",
+    "title": "Origin private file system",
+    "links": [
+      [
+        "Origin private file system",
+        "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system"
+      ]
+    ]
+  },
+  "outlines": {
+    "signature": "b6f962e79a20a690b8cee191ff086b70a4aec3d7cfb99d5bb6c2e017cf99a7d4",
+    "title": "Outlines",
+    "links": [
+      [
+        "Outlines",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline"
+      ]
+    ]
+  },
+  "overflow": {
+    "signature": "dea1c9f76cbca9377ee0b04046db3493390d90e968b6e885b9ffd86f7ae95703",
+    "title": "Overflow media queries",
+    "links": [
+      [
+        "Overflow media queries",
+        "https://drafts.csswg.org/mediaqueries-5/#mf-overflow-block"
+      ]
+    ]
+  },
+  "page-break-aliases": {
+    "signature": "b8a908e209522242303a81de665e1cf397b8d4340953f6940c72926ba3f31ed4",
+    "title": "Page break aliases",
+    "links": [
+      [
+        "Page break aliases",
+        "https://drafts.csswg.org/css-break-4/#page-break-properties"
+      ]
+    ]
+  },
+  "page-breaks": {
+    "signature": "a93a44219eff19ee290417c5296b9ef695cac729d11ceef16255d726dd1f3ae9",
+    "title": "Page breaks",
+    "links": [
+      [
+        "Page breaks",
+        "https://drafts.csswg.org/css-break-4/#breaking-controls"
+      ]
+    ]
+  },
+  "page-lifecycle": {
+    "signature": "8b8d95b735fceeae9decb33bd070adc253ff326da3cfcfa5ab8a525d467007e9",
+    "title": "Page lifecycle"
+  },
+  "page-selectors": {
+    "signature": "94cb947a72ba8e55c43ab035e7e72114004779d42915fb09b8265a543944a054",
+    "title": "Page selectors",
+    "links": [
+      [
+        "Page selectors",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@page#page_pseudo-class_examples"
+      ]
+    ]
+  },
+  "page-setup": {
+    "signature": "7427ac7dca3a68d963c84f5e9a05d10a2481db796c49128801e17f153397e2c1",
+    "title": "Page setup"
+  },
+  "page-transition-events": {
+    "signature": "adf9def0c11710daeaba449665068d3c3c36664cd8158235827c32ca615d59ef",
+    "title": "Page transition events"
+  },
+  "page-visibility": {
+    "signature": "a56a79dadd7fc3f53274eef90e10a6fbc12960c5cc202bde73ed2834363b80d3",
+    "title": "Page visibility",
+    "links": [
+      [
+        "Page visibility",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API"
+      ]
+    ]
+  },
+  "password-credentials": {
+    "signature": "b4883e7e7f9a5ff0b4c9520c7b0c97f164e1012e8a51a5f2f3e6e4cb091346c6",
+    "title": "Password credentials"
+  },
+  "payment-handler": {
+    "signature": "641ce358e83469677632895f40f39980616beee303798ca3fbf4ab2028f27930",
+    "title": "Payment handler",
+    "links": [
+      [
+        "Payment handler",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Payment_Handler_API"
+      ]
+    ]
+  },
+  "periodic-background-sync": {
+    "signature": "12b3651b8576e81d025759ce65984a7c963373d2359b46726276759f37816633",
+    "title": "Periodic background sync",
+    "links": [
+      [
+        "Periodic background sync",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API"
+      ]
+    ]
+  },
+  "physical-properties": {
+    "signature": "1258811b8f6dce24530e1702863b4898d8f2e0f19a0921cae6caceebd8c0526a",
+    "title": "Physical properties",
+    "links": [
+      [
+        "Physical properties",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset"
+      ]
+    ]
+  },
+  "pointer-events-api": {
+    "signature": "947c0f92c087bd25ed0f9fab74d4ba1ed5d7f5adb5083f1fb2babb9189c8fb45",
+    "title": "Pointer Events",
+    "links": [
+      [
+        "Pointer Events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+      ]
+    ]
+  },
+  "portal": {
+    "signature": "eb89400883c9fb16c31bb0c3d4ed8fd6f8a9d822800737809cd862fa3a2631d5",
+    "title": "Portals"
+  },
+  "preloading-responsive-images": {
+    "signature": "a919440ad9da4b1bf969fac6f72ac4bb36e578eee7ca30d37081dfb830e22aad",
+    "title": "Preloading responsive images",
+    "links": [
+      [
+        "Preloading responsive images",
+        "https://web.dev/articles/preload-responsive-images?hl=en#imagesrcset-imagesizes"
+      ]
+    ]
+  },
+  "presentation-api": {
+    "signature": "53a4256fef17aca2ad3ac69fdedae5d00be3acc226748e9a826aca5511e0e437",
+    "title": "Presentation API",
+    "links": [
+      [
+        "Presentation API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Presentation_API"
+      ]
+    ]
+  },
+  "print-events": {
+    "signature": "2a1d1bc532bca1c1bae07516f21d1e6a1eef3f276f687cc07079c15d0ec3225b",
+    "title": "Print events",
+    "links": [
+      [
+        "Print events",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing#detecting_print_requests"
+      ]
+    ]
+  },
+  "private-network-access": {
+    "signature": "6e5910ce8223fc0bca85481fa0081f6688b0473f45df5ffd33107994facd5cee",
+    "title": "Private network access"
+  },
+  "protected-audience": {
+    "signature": "a5af13d1ea2f217aa217d7dd8a84b1104a0989ab3d8da731de311e9a9e7409b9",
+    "title": "Protected audience"
+  },
+  "push": {
+    "signature": "f90bb76e5c005edd94dffbc63b8d8013ffd6f7596b4e36301ebd63683f761a0f",
+    "title": "Push messages",
+    "links": [
+      [
+        "Push messages",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Push_API"
+      ]
+    ]
+  },
+  "readable-byte-streams": {
+    "signature": "2bcba0927be0660c4e6980e927a0cb9e310a1635f7d5127e5a6b11730e35f808",
+    "title": "Readable byte streams",
+    "links": [
+      [
+        "Readable byte streams",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_byte_streams"
+      ]
+    ]
+  },
+  "referencetarget": {
+    "signature": "b82474a2434bf9a1c3676b9031c8eeede7969daf61642d5f399280d11391b089",
+    "title": "Reference target"
+  },
+  "regexp-static-properties": {
+    "signature": "fae737ab0feef1dbcb0d98ee905f2434661ab79d09eb221996bdf562dd48f0e3",
+    "title": "RegExp static properties",
+    "links": [
+      [
+        "RegExp static properties",
+        "https://github.com/tc39/proposal-regexp-legacy-features"
+      ]
+    ]
+  },
+  "region-capture": {
+    "signature": "b10eed52d7d8e40e419f6d8ee5a6a78d188b54c533508ca2b83840a21d732d1f",
+    "title": "Region capture",
+    "links": [
+      [
+        "Region capture",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Screen_Capture_API/Element_Region_Capture#the_region_capture_api"
+      ]
+    ]
+  },
+  "registered-custom-properties": {
+    "signature": "58fc21db59d47b2e51e994e23bc8f58b9613c710694e8231ec4458a115fab9aa",
+    "title": "Registered custom properties",
+    "links": [
+      [
+        "Registered custom properties",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Properties_and_values_API"
+      ]
+    ]
+  },
+  "reporting": {
+    "signature": "50737ba97fb8ae7724501614c7e38e284bef5f0abff33e4cddd7ff4a0fad727e",
+    "title": "Reporting API",
+    "links": [
+      [
+        "Reporting API",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Reporting_API"
+      ]
+    ]
+  },
+  "reporting-coep-violations": {
+    "signature": "57cf7ae5152ee12086e014ee9593d88ea21a349dafd01b949615d54595c29504",
+    "title": "COEP violation reports",
+    "links": [
+      [
+        "COEP violation reports",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy#violation_reports"
+      ]
+    ]
+  },
+  "reporting-crashes": {
+    "signature": "d135c46b014a05a1e3a841d256621114dfa2563b0125dccf5d2de1b30ca7462f",
+    "title": "Crash reporting",
+    "links": [
+      [
+        "Crash reporting",
+        "https://wicg.github.io/crash-reporting/"
+      ]
+    ]
+  },
+  "reporting-crashes-storage": {
+    "signature": "ffd2b3d909936da613f73d7b90dd055f1190458e42f27c77f6f53867cd370cca",
+    "title": "Crash report storage"
+  },
+  "reporting-csp-violations": {
+    "signature": "f0f9f221a8544928887667cbc6ce83c6873d8134617ee33045a893c419663437",
+    "title": "CSP violation reports"
+  },
+  "reporting-integrity-violations": {
+    "signature": "be1101aaee3749bed49b44f186a83e45be921b2bde67aa176aa5b5938a276f41",
+    "title": "Integrity violation reports"
+  },
+  "reporting-permissions-policy-violations": {
+    "signature": "01ab75fc999ced2a137fcf80c0bca3b80743387433ea1e1b1f7eb0d43eb10884",
+    "title": "Permissions policy violation reporting"
+  },
+  "request-animation-frame-workers": {
+    "signature": "66d8a985b34debc84045b883fc960dc4acec0a2d099ee2a3aaa7950f553153f6",
+    "title": "requestAnimationFrame() in workers"
+  },
+  "resizable": {
+    "signature": "b16b65ceb253dde10b23a9726710cdea8fe92c96f07373301495a8119e7dd18d",
+    "title": "resizable media query"
+  },
+  "resizable-buffers": {
+    "signature": "f4d573f49a083fc55eb9806ad12fd4a4576379e7f0d773d3440885ea5a8a02a5",
+    "title": "Resizable buffers",
+    "links": [
+      [
+        "Resizable buffers",
+        "https://github.com/tc39/proposal-resizablearraybuffer"
+      ]
+    ]
+  },
+  "resource-size": {
+    "signature": "7bb53631c575b677bd83210ba89078f7a028dcb65e9f1da18c7c9972ef5165c6",
+    "title": "Resource size",
+    "links": [
+      [
+        "Resource size",
+        "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming#instance_properties"
+      ]
+    ]
+  },
+  "retriable-module-loading": {
+    "signature": "045786428e18958dfb906479c29be2e6e819a98e4f44654474326a2f763c6360",
+    "title": "Retriable module loading"
+  },
+  "rhythmic-sizing": {
+    "signature": "70354a03190fe75cb0cd2e0cb130c772c28d2f43542357adfaa11445c0937e76",
+    "title": "Rhythmic sizing",
+    "links": [
+      [
+        "Rhythmic sizing",
+        "https://drafts.csswg.org/css-rhythm-1/#line-height-step"
+      ]
+    ]
+  },
+  "scoped-custom-element-registries": {
+    "signature": "83afa6f753cc79d9172ecea1dfbdb4e5d42f3cea2b4a2812f273a2cecb515c9d",
+    "title": "Scoped custom element registries",
+    "links": [
+      [
+        "Scoped custom element registries",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements#scoped_custom_element_registries"
+      ]
+    ]
+  },
+  "scroll-axis-lock": {
+    "signature": "5dcd2fe901ca787fe56a3ad0e58806a780eba80e263d3ab1ca9fc37a1a810775",
+    "title": "scroll-axis-lock"
+  },
+  "scroll-driven-animations": {
+    "signature": "27019363a37d85931f34aac178d2300518f8d2f0f42837af20960af41815440a",
+    "title": "Scroll-driven animations",
+    "links": [
+      [
+        "Scroll-driven animations",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations"
+      ]
+    ]
+  },
+  "scroll-elements": {
+    "signature": "a7283f1da3d26511ce3d9db07afcade476ac27bb2dd0b23451b437acb92ba79f",
+    "title": "Scroll methods on elements",
+    "links": [
+      [
+        "Scroll methods on elements",
+        "https://drafts.csswg.org/cssom-view-1/#dom-element-scroll"
+      ]
+    ]
+  },
+  "scroll-marker-targets": {
+    "signature": "49d8f1131df210bec4962873af50553b9371c25a81b4b41a77a07e2afd944566",
+    "title": "Scroll marker target pseudo-classes",
+    "links": [
+      [
+        "Scroll marker target pseudo-classes",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target-current"
+      ]
+    ]
+  },
+  "scroll-markers": {
+    "signature": "b36183bea93ea36b074cb4e465d46196afbe3c6385ee5e37cd0a0b63e01da0da",
+    "title": "Scroll markers",
+    "links": [
+      [
+        "Scroll markers",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels"
+      ]
+    ]
+  },
+  "scroll-promises": {
+    "signature": "70c41a748c2f552e8c3b16b5e84f4a90d3327e96775df6435d35612ada7ddf8e",
+    "title": "Scroll method promises",
+    "links": [
+      [
+        "Scroll method promises",
+        "https://drafts.csswg.org/cssom-view-1/#perform-a-scroll"
+      ]
+    ]
+  },
+  "scroll-snap": {
+    "signature": "34d8c6c79e044a2d5d7007bd1810f59b3bc0e3d02d06230992b86aadda31bc43",
+    "title": "Scroll snap",
+    "links": [
+      [
+        "Scroll snap",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap"
+      ]
+    ]
+  },
+  "scroll-snap-events": {
+    "signature": "b20aa5f4d54f16ea04af3351de31a31fd0cc1c307304360939657ce227fe9974",
+    "title": "Scroll snap events",
+    "links": [
+      [
+        "Scroll snap events",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap/Using_scroll_snap_events"
+      ]
+    ]
+  },
+  "scroll-snap-type-pair": {
+    "signature": "936bdddc8a07981ecd4eb0cde9f9b3d710c0cf7108e916e0d4cfc6b2178b42e8",
+    "title": "scroll-snap-type: pair",
+    "links": [
+      [
+        "scroll-snap-type: pair",
+        "https://drafts.csswg.org/css-scroll-snap-1/#valdef-scroll-snap-type-pair"
+      ]
+    ]
+  },
+  "scroll-to-text-fragment": {
+    "signature": "733207f20fe6e293e7873872d4474b7a2c650b8999a576ba2b574f6f447e9e2f",
+    "title": "Scroll to text fragment",
+    "links": [
+      [
+        "Scroll to text fragment",
+        "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments"
+      ]
+    ]
+  },
+  "scroll-triggered-animations": {
+    "signature": "53b17ef73d35f66cf5d1c0be8bdc7d91edffced7f011c53886bbc395cb9e36bc",
+    "title": "Scroll-triggered animations",
+    "links": [
+      [
+        "Scroll-triggered animations",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animation_triggers/Using_scroll-triggered_animations"
+      ]
+    ]
+  },
+  "scrollend": {
+    "signature": "1e19ecae5eb1d80a1548f48f3ea83dd9c8d9f11faa79c4afaa2bef2707ea027b",
+    "title": "scrollend"
+  },
+  "secure-payment-confirmation": {
+    "signature": "4ffcf70d827f371bcb9ec3dd42f41edf6dc22b341f1565bbab4a19b888e5e85b",
+    "title": "Secure payment confirmation",
+    "links": [
+      [
+        "Secure payment confirmation",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API/Using_secure_payment_confirmation"
+      ]
+    ]
+  },
+  "server-sent-events": {
+    "signature": "b38bd16372a9c719b937b9d8ccc61e6a3c9bca433c69000127c86bfc41b6eb87",
+    "title": "Server-sent events",
+    "links": [
+      [
+        "Server-sent events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+      ]
+    ]
+  },
+  "service-workers": {
+    "signature": "2534b1dced6df71b629d17f79287bcf9f8bca4336e80bb414b2501125f318d36",
+    "title": "Service workers",
+    "links": [
+      [
+        "Service workers",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+      ]
+    ]
+  },
+  "service-workers-static-routes": {
+    "signature": "58d7f8a0c36bdb7a36cb152c5bac21cadfd7fe440f3bb1be3aee340ca1c10074",
+    "title": "Service workers static routing",
+    "links": [
+      [
+        "Service workers static routing",
+        "https://developer.mozilla.org/en-US/docs/Web/API/InstallEvent/addRoutes"
+      ]
+    ]
+  },
+  "set-methods": {
+    "signature": "d5863b0b1357f8080c9b2d5e7859c179d2066a320d722bf674d08194662bae1d",
+    "title": "Set methods",
+    "links": [
+      [
+        "Set methods",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set#set_composition"
+      ]
+    ]
+  },
+  "shadow-dom": {
+    "signature": "63dc6548a05b15a453bc328cbb8f2ebcb1985ebafb7546080311b31fa9b53aab",
+    "title": "Shadow DOM",
+    "links": [
+      [
+        "Shadow DOM",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM"
+      ]
+    ]
+  },
+  "shadow-parts": {
+    "signature": "7221d84d30458fe328a4bf59fd0757a4da49ed1ed00efb143116ba5e48b4b088",
+    "title": "Shadow parts",
+    "links": [
+      [
+        "Shadow parts",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Shadow_parts"
+      ]
+    ]
+  },
+  "shapes": {
+    "signature": "7a3219f76dcc2f260da3eea568c17d2729c7519ef384ac87cdfbce27ddd536cc",
+    "title": "shapes"
+  },
+  "shapes-polygon-round": {
+    "signature": "07af6ed64ffa81ff12788e6f9758fade9ae00897b388568ef4a714dcbf82a288",
+    "title": "polygon() round keyword",
+    "links": [
+      [
+        "polygon() round keyword",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/basic-shape/polygon#round_length"
+      ]
+    ]
+  },
+  "shared-workers-extended-lifetime": {
+    "signature": "539314719c1a0e03e74055adb249a3f5b6e7d6dd42c7bd863af9bb73cdf11461",
+    "title": "Shared worker extended lifetime",
+    "links": [
+      [
+        "Shared worker extended lifetime",
+        "https://developer.mozilla.org/docs/Web/API/SharedWorker/SharedWorker#extendedlifetime"
+      ]
+    ]
+  },
+  "signature-based-resource-integrity": {
+    "signature": "f86dc75c29cc10dd78a6a8c6a6ac02f6d96bd2064b0e0d12264e32afddea993d",
+    "title": "Signature-based resource integrity",
+    "links": [
+      [
+        "Signature-based resource integrity",
+        "https://wicg.github.io/signature-based-sri/"
+      ]
+    ]
+  },
+  "slot-assign": {
+    "signature": "ca795bca5d52ff1446e15883ee037d1fea5cab1ab31b4a4162ecec3104815bab",
+    "title": "Imperative slot assignment"
+  },
+  "smil-svg-animations": {
+    "signature": "a1ea1db323862c1270620048899adc16f8e6f61cc0194561f03dc296932e7964",
+    "title": "SMIL SVG animations",
+    "links": [
+      [
+        "SMIL SVG animations",
+        "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_animation_with_SMIL"
+      ]
+    ]
+  },
+  "soft-navigations": {
+    "signature": "932a2777b066c93be5ff6dc2ad941bf47bf12bdf7921b21954c3c9e1f4184ee4",
+    "title": "Soft navigation performance entries"
+  },
+  "speak": {
+    "signature": "b3dbc7a5581841bdecda8bb53d7d12ac874e72c2c393c3614ff33859c04aabaa",
+    "title": "speak"
+  },
+  "speech-recognition-grammar": {
+    "signature": "5c75f899f35f2c2064fcff1ea9a3bb144176f87f6c89733e3086e4232e07c0e8",
+    "title": "Speech recognition grammar"
+  },
+  "storage-buckets": {
+    "signature": "1030f31e108fcfd32bd55daec1755e5d2ef2d83312d716cbec6135b5e4d04c5f",
+    "title": "Storage buckets"
+  },
+  "streams": {
+    "signature": "c3b1cb8ec8a5f41211a211ab625178bb3a5304f9333ccccf3fa4663afa6035fa",
+    "title": "Streams",
+    "links": [
+      [
+        "Streams",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Streams_API"
+      ]
+    ]
+  },
+  "strings": {
+    "signature": "5c86148dc83b96e6dcdbe3ce7693ad3d8662bebe1781e448c07c48b6e5a7c068",
+    "title": "String (initial support)"
+  },
+  "subresource-integrity": {
+    "signature": "909c5cbac597ed5cc45123a3cf2438af801b539a7dfd817c9462d04ef07f654b",
+    "title": "Subresource integrity",
+    "links": [
+      [
+        "Subresource integrity",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity"
+      ]
+    ]
+  },
+  "svg-discouraged": {
+    "signature": "8700214a183e22ea910df3452bedab903e7746c35482e1836dd460415a11486a",
+    "title": "SVG 1.1",
+    "links": [
+      [
+        "SVG 1.1",
+        "https://www.w3.org/TR/SVG11/"
+      ]
+    ]
+  },
+  "svg-filters": {
+    "signature": "270e9cd0f194427dbf31353622590120a602267ce961db0c316bf3dcc5a8190c",
+    "title": "SVG filters"
+  },
+  "system-color-accentcolor": {
+    "signature": "572b8640d1d4d71e5661f37b935427a77290dd8e04797fbb14840f00fc12affc",
+    "title": "AccentColor and AccentColorText",
+    "links": [
+      [
+        "AccentColor",
+        "https://drafts.csswg.org/css-color-4/#valdef-color-accentcolor"
+      ],
+      [
+        "AccentColorText",
+        "https://drafts.csswg.org/css-color-4/#valdef-color-accentcolortext"
+      ]
+    ]
+  },
+  "table-discouraged": {
+    "signature": "0351853f40292542e42b0f7a14eaf79f1e3402e2167b05c98f0b4f3ae15f488a",
+    "title": "Table styling",
+    "links": [
+      [
+        "Table styling",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table#deprecated_attributes"
+      ]
+    ]
+  },
+  "target-within": {
+    "signature": "5cd144cbebd61e46fbf939e182c21656fcbd12b570543553f868b4f45daf6713",
+    "title": ":target-within"
+  },
+  "template-for": {
+    "signature": "72cf9aac6dd5b9ca11e365a90b081061a7fc922d39f85dac24ae5623b6f8b095",
+    "title": "<template for>"
+  },
+  "text-decoration-selection": {
+    "signature": "aa05220d1e69f80ee1a50f2560ba1cebb9a26e726768a037d749ded44d5a9f30",
+    "title": "text-decoration in ::selection",
+    "links": [
+      [
+        "text-decoration in ::selection",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::selection#allowable_properties"
+      ]
+    ]
+  },
+  "text-decoration-skip-spaces": {
+    "signature": "853d7a750ebb436491499be47e10f405957767b9689d754511f525eca9cfed83",
+    "title": "text-decoration-skip-spaces"
+  },
+  "time-relative-selectors": {
+    "signature": "dbbdd3b3017a2f886b02e875df0063e2906aa9aef3c866946fcec37ecf31ce06",
+    "title": "Time-relative pseudo-selectors",
+    "links": [
+      [
+        "Time-relative pseudo-selectors",
+        "https://w3c.github.io/webvtt/#the-past-and-future-pseudo-classes"
+      ]
+    ]
+  },
+  "title-attr": {
+    "signature": "17671e7966da348d61e8344211944f9f41f8cd522e5e00a4642a769f579a68d9",
+    "title": "title (attribute)",
+    "links": [
+      [
+        "title (attribute)",
+        "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title"
+      ]
+    ]
+  },
+  "touch-events": {
+    "signature": "3313ae4c427d4eaf0dbcb6c6c4aaf2f3fb40fbc04cc596e3925de3787e5fa2e7",
+    "title": "Touch events",
+    "links": [
+      [
+        "Touch events",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Touch_events"
+      ]
+    ]
+  },
+  "transferable-arraybuffer": {
+    "signature": "80623b88b00988d2b2f0f9de95a738273903b4b75af47c8cde57125850849bed",
+    "title": "Transferable ArrayBuffer",
+    "links": [
+      [
+        "Transferable ArrayBuffer",
+        "https://github.com/tc39/proposal-arraybuffer-transfer"
+      ]
+    ]
+  },
+  "transforms2d": {
+    "signature": "b1cbf08e082779056249b4013b63c1af4661e3f323eba1c92e12c1178b5c37b5",
+    "title": "2D transforms"
+  },
+  "transforms3d": {
+    "signature": "7a7038d5f120e9b754b2b07fd83b74f3c273204c6839a47ffb2f2bd0ff0cf1fc",
+    "title": "3D transforms",
+    "links": [
+      [
+        "3D transforms",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform"
+      ]
+    ]
+  },
+  "transformstream-transformer-cancel": {
+    "signature": "5178337a8cfb3fa01915c6d5ec1d206f3e765101cfe1205b911b15dc073d25a1",
+    "title": "TransformStream transformer cancel() method",
+    "links": [
+      [
+        "TransformStream transformer cancel() method",
+        "https://streams.spec.whatwg.org/#dom-transformer-cancel"
+      ]
+    ]
+  },
+  "transitions": {
+    "signature": "99f956241d7162d8f6b81eda6b605b3aafcdd381ddde67676e033bcd03900158",
+    "title": "Transitions (CSS)"
+  },
+  "trig-functions": {
+    "signature": "072250bab12eea04568ebadd27a16458aae3241c5a0ca1a5cc0e5631acb27746",
+    "title": "Trigonometric functions (CSS)",
+    "links": [
+      [
+        "Trigonometric functions (CSS)",
+        "https://drafts.csswg.org/css-values-4/#trig-funcs"
+      ]
+    ]
+  },
+  "typed-array-iteration-methods": {
+    "signature": "ffb0869a5446d74c20e4b525bfdeb5bf706c2d13ab6affe630490295c1f4d990",
+    "title": "Typed array iteration methods",
+    "links": [
+      [
+        "Typed array iteration methods",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#instance_methods"
+      ]
+    ]
+  },
+  "typed-array-iterators": {
+    "signature": "084679a3845934abd6cbea6f255896bc3a7ac32690a4b1152d574dec947279ea",
+    "title": "Typed array iterators",
+    "links": [
+      [
+        "Typed array iterators",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray#instance_methods"
+      ]
+    ]
+  },
+  "typed-arrays": {
+    "signature": "aca2c674394781f4d2de9746d7b994592638471a259a508191a68afdd8c3a798",
+    "title": "Typed arrays (initial support)"
+  },
+  "ua-client-hints": {
+    "signature": "7e7645e4a6a422ef7c6597d9e5810589dfd6f392d29d008f514e23916b1b44bc",
+    "title": "User agent client hints",
+    "links": [
+      [
+        "User agent client hints",
+        "https://developer.mozilla.org/en-US/docs/Web/API/User-Agent_Client_Hints_API"
+      ]
+    ]
+  },
+  "url-cross-origin": {
+    "signature": "56cdeead9d38aff7baaf97ecb649525aca0580c28daaaa941cc1627d0c7fdd7a",
+    "title": "cross-origin() for url()",
+    "links": [
+      [
+        "cross-origin() for url()",
+        "https://drafts.csswg.org/css-values-5/#typedef-request-url-modifier-cross-origin-modifier"
+      ]
+    ]
+  },
+  "url-integrity": {
+    "signature": "62abbd8d9f8a832de016b60c6a8fb0d0ac9625263be1d25891254cc8d45857fe",
+    "title": "integrity() for url()",
+    "links": [
+      [
+        "integrity() for url()",
+        "https://drafts.csswg.org/css-values-5/#typedef-request-url-modifier-integrity-modifier"
+      ]
+    ]
+  },
+  "url-referrer-policy": {
+    "signature": "3c1cf283c4365ae14d44d748f479f7058a3300e73df4d117ae01f9933bba1558",
+    "title": "referrer-policy() for url()",
+    "links": [
+      [
+        "referrer-policy() for url()",
+        "https://drafts.csswg.org/css-values-5/#typedef-request-url-modifier-referrer-policy-modifier"
+      ]
+    ]
+  },
+  "user-action-pseudos": {
+    "signature": "95948022ba8e214d9167b2849207c99bf15fa82773b4fc7f4768b124d7663b68",
+    "title": "User action pseudo-classes",
+    "links": [
+      [
+        "User action pseudo-classes",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes#user_action_pseudo-classes"
+      ]
+    ]
+  },
+  "user-agent-sniffing": {
+    "signature": "7b37958d42d2a9c4e6b373282609aa0368ecfabeb2bdd71da03197b79d145ffa",
+    "title": "User agent sniffing",
+    "links": [
+      [
+        "User agent sniffing",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Browser_detection_using_the_user_agent"
+      ]
+    ]
+  },
+  "usermedia": {
+    "signature": "daf4a19aa8c2c501a2d2cbaab6357cf8576cef757221372a30f376208a078b7f",
+    "title": "<usermedia>",
+    "links": [
+      [
+        "<usermedia>",
+        "https://w3c.github.io/mediacapture-extensions/#media-capture-html-elements"
+      ]
+    ]
+  },
+  "view-transitions": {
+    "signature": "8c3629e4889cba0c87bb342fea0dc825171f3547e49300d89a681811f23d87a6",
+    "title": "View transitions",
+    "links": [
+      [
+        "View transitions",
+        "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+      ]
+    ]
+  },
+  "view-transitions-element-scoped": {
+    "signature": "27624cad1d127b7b2eff0fed8d711b9cb3f5c89adb763e25183f64eb21485591",
+    "title": "Element-scoped view transitions",
+    "links": [
+      [
+        "Element-scoped view transitions",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Element/startViewTransition"
+      ]
+    ]
+  },
+  "virtual-pressure-sources": {
+    "signature": "deed2c4cb8c956bd35a77bf34c81a3832a670cefeb4b6b79b09be2f062e51dc4",
+    "title": "Virtual pressure sources"
+  },
+  "virtual-sensors": {
+    "signature": "cd1f5382293aa2c131638443abd8db8b185b1bfe3518c1dbacf96e73f3f14e09",
+    "title": "Virtual sensors",
+    "links": [
+      [
+        "Virtual sensors",
+        "https://w3c.github.io/sensors/#virtual-sensors"
+      ]
+    ]
+  },
+  "wasm": {
+    "signature": "9002e2a5a18d66aeffa60cf483df79b6d32bbef342d85f9a4b0bce135a83586a",
+    "title": "WebAssembly"
+  },
+  "wasm-bigint": {
+    "signature": "5f03a71727bdfbd1b886b05d8a5e3651749a2a5d9d1e06dfb2e7fade7bbc34fd",
+    "title": "BigInt to i64 conversion (WebAssembly)",
+    "links": [
+      [
+        "BigInt to i64 conversion (WebAssembly)",
+        "https://webassembly.github.io/spec/js-api/#towebassemblyvalue"
+      ]
+    ]
+  },
+  "wasm-branch-hinting": {
+    "signature": "0e963a248c33cd5f3b0c9b6850b1d77a919fb2b92438723d754a6b9ac46fdfdb",
+    "title": "Branch hinting (WebAssembly)",
+    "links": [
+      [
+        "Branch hinting (WebAssembly)",
+        "https://github.com/WebAssembly/branch-hinting/blob/main/proposals/branch-hinting/Overview.md"
+      ]
+    ]
+  },
+  "wasm-bulk-memory": {
+    "signature": "d8a281ae744642315758c4b48f534444c284bb733fe3fc87572c3762afcb5d80",
+    "title": "Bulk memory operations (WebAssembly)",
+    "links": [
+      [
+        "Bulk memory operations (WebAssembly)",
+        "https://github.com/WebAssembly/spec/blob/main/proposals/bulk-memory-operations/Overview.md"
+      ]
+    ]
+  },
+  "wasm-exception-handling": {
+    "signature": "f0cc09319f140893769146860cb6dbb241b592d1f7dce13ed469641d28356568",
+    "title": "Exception handling (WebAssembly)",
+    "links": [
+      [
+        "Exception handling (WebAssembly)",
+        "https://github.com/WebAssembly/exception-handling/blob/main/proposals/exception-handling/Exceptions.md"
+      ]
+    ]
+  },
+  "wasm-exnref-exceptions": {
+    "signature": "7e4a670e9dd9135d59eaa770405efa677fd4c5f1654bf5e315e3555bfd1ae3bc",
+    "title": "Exception references with exnref (WebAssembly)"
+  },
+  "wasm-extended-constant-expressions": {
+    "signature": "4f537e5fa3ef1ad2f1968b585dd07d01f2710315814fb04c5730e13db0e6bfc6",
+    "title": "Extended constant expressions (WebAssembly)",
+    "links": [
+      [
+        "Extended constant expressions (WebAssembly)",
+        "https://github.com/WebAssembly/extended-const/blob/main/proposals/extended-const/Overview.md"
+      ]
+    ]
+  },
+  "wasm-garbage-collection": {
+    "signature": "9b834704ab905cf25be3be4e393c0bc3247b83434b1dd52f914b5a06072d8aa6",
+    "title": "Garbage collection (WebAssembly)",
+    "links": [
+      [
+        "Garbage collection (WebAssembly)",
+        "https://github.com/WebAssembly/gc/blob/main/proposals/gc/Overview.md"
+      ]
+    ]
+  },
+  "wasm-jspi": {
+    "signature": "e64790ebac3123d894c2f1f4c9f32e069470b654f9517b8342a451a10a5b38d6",
+    "title": "JavaScript promise integration (WebAssembly)",
+    "links": [
+      [
+        "JavaScript promise integration (WebAssembly)",
+        "https://webassembly.github.io/js-promise-integration/js-api/"
+      ]
+    ]
+  },
+  "wasm-memory64": {
+    "signature": "9b12e5efed770c73eb1ca58a3fb30ae9fbe24fffb7f460c3b334b3ec9b45c499",
+    "title": "Memory64 (WebAssembly)",
+    "links": [
+      [
+        "Memory64 (WebAssembly)",
+        "https://github.com/WebAssembly/memory64/blob/main/proposals/memory64/Overview.md"
+      ]
+    ]
+  },
+  "wasm-multi-value": {
+    "signature": "e7b051233c504d3ff1b3644eabc02803424e3b1b85e609c7fe522fa324ba0db9",
+    "title": "Multi-value (WebAssembly)"
+  },
+  "wasm-mutable-globals": {
+    "signature": "655d6d6e6deeb1a4b41d3c0e784e374b60966d72ae389fc573f1d5289d101be3",
+    "title": "Import and export of mutable globals (WebAssembly)"
+  },
+  "wasm-non-trapping-float-to-int": {
+    "signature": "ed45cb237a191f78a80390c647aeac44583b8b01eff844c5a30974f04308f8b6",
+    "title": "Non-trapping float-to-int conversion (WebAssembly)"
+  },
+  "wasm-reference-types": {
+    "signature": "b42b25bde7784988c1fc1d36c60dc4cca072ae1ed7e00479e7947184f9fe0467",
+    "title": "Reference types (WebAssembly)",
+    "links": [
+      [
+        "Reference types (WebAssembly)",
+        "https://github.com/WebAssembly/spec/blob/main/proposals/reference-types/Overview.md"
+      ]
+    ]
+  },
+  "wasm-sign-extension-operators": {
+    "signature": "62f2779456700effbd72b9645647799963e88ff9e2724c1b151eecf951e25d24",
+    "title": "Sign extension operators (WebAssembly)"
+  },
+  "wasm-simd": {
+    "signature": "8a685159d4699c9b196c45dc5981a97b0a4c4bac67f05fa4e38d933ace1def2f",
+    "title": "Fixed-width SIMD (WebAssembly)"
+  },
+  "wasm-simd-relaxed": {
+    "signature": "ca62e2541a965aee171071f6dd73670f0d5cd278c30fffde7447670faa609b02",
+    "title": "Relaxed-width SIMD (WebAssembly)"
+  },
+  "wasm-string-builtins": {
+    "signature": "26445619de127d5a481e7c9d49b2eecdca0f5499cf0a1bbb9fbb7ec48a8a991a",
+    "title": "String builtins (WebAssembly)"
+  },
+  "wasm-tail-call-optimization": {
+    "signature": "3d50f4bcbc9bc22e9d387d3bef4c30b8755ae4f0f38bf5fc27366f6c8c245d72",
+    "title": "Tail call optimization (WebAssembly)",
+    "links": [
+      [
+        "Tail call optimization (WebAssembly)",
+        "https://github.com/WebAssembly/tail-call/blob/main/proposals/tail-call/Overview.md"
+      ]
+    ]
+  },
+  "wasm-threads": {
+    "signature": "736fc3c328065d4db87bfa09dbdcf879a7ce23350af1a4f41c157ad7f2550e4d",
+    "title": "Threads and atomics (WebAssembly)"
+  },
+  "wasm-wide-arithmetic": {
+    "signature": "cbe1b8c748b2e909c9c19009e96a87a5e800b29c32f7f0c87bcef70a666b7c25",
+    "title": "Wide arithmetic (WebAssembly)",
+    "links": [
+      [
+        "Wide arithmetic (WebAssembly)",
+        "https://github.com/WebAssembly/wide-arithmetic/blob/main/proposals/wide-arithmetic/Overview.md"
+      ]
+    ]
+  },
+  "weak-references": {
+    "signature": "902a9ad5029dd16d8344f83d8bd07bcfe10f4b1bfc608fe461e89892d6ef72d2",
+    "title": "Weak references",
+    "links": [
+      [
+        "Weak references",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management#weakrefs_and_finalizationregistry"
+      ]
+    ]
+  },
+  "web-animations": {
+    "signature": "59796ed59a0340e43babbe041ef9330c1a1a7db6d9a96713e2d251e128cf7ab8",
+    "title": "Web animations",
+    "links": [
+      [
+        "Web animations",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API"
+      ]
+    ]
+  },
+  "web-audio": {
+    "signature": "b999a9e471bfea94f6d7bb21d7b4fb30bb5c32c46fbcb0e105a89310072d46f1",
+    "title": "Web Audio",
+    "links": [
+      [
+        "Web Audio",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+      ]
+    ]
+  },
+  "web-bluetooth": {
+    "signature": "02f2dad819af955eee16210a436471a16ec5ca6305ecc9d2bddc16ca581399a8",
+    "title": "Web Bluetooth",
+    "links": [
+      [
+        "Web Bluetooth",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API"
+      ]
+    ]
+  },
+  "web-cryptography": {
+    "signature": "556e4736c3a40d68997fd04297382a7e89d2a28a1f572eb475efac0baac08d85",
+    "title": "Web Cryptography",
+    "links": [
+      [
+        "Web Cryptography",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API"
+      ]
+    ]
+  },
+  "web-midi": {
+    "signature": "ba364483cd2a7f5bb1d86c75953eb054d5d0d9d60b5526b8872f6c3a963a07dc",
+    "title": "Web MIDI",
+    "links": [
+      [
+        "Web MIDI",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API"
+      ]
+    ]
+  },
+  "web-nfc": {
+    "signature": "f63952aab4548e116098ae3aa620f9eb63724ed48c7b5c6917d7544dff8968fb",
+    "title": "Web NFC",
+    "links": [
+      [
+        "Web NFC",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API"
+      ]
+    ]
+  },
+  "web-otp": {
+    "signature": "c097b9f43d67632e0e2c10b557ca9156333eefa734a38fa3d58cd155dd7e0655",
+    "title": "WebOTP",
+    "links": [
+      [
+        "WebOTP",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebOTP_API"
+      ]
+    ]
+  },
+  "webauthn": {
+    "signature": "19c1780f76089f761638edebc8e990ceeaa85a8cd657927bf3144b334bed6c55",
+    "title": "Web authentication",
+    "links": [
+      [
+        "Web authentication",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API"
+      ]
+    ]
+  },
+  "webauthn-public-key-easy": {
+    "signature": "7ec7ddd81af39607452d6163b0f77472debaceb8fa02fccde0a4a4190a57f87a",
+    "title": "Web authentication easy public key access",
+    "links": [
+      [
+        "Web authentication easy public key access",
+        "https://developer.mozilla.org/en-US/docs/Web/API/AuthenticatorAttestationResponse#instance_methods"
+      ]
+    ]
+  },
+  "webauthn-signals": {
+    "signature": "70bfa6efd113230c6cf8dd46329524ac3da00114ac90ff83bd840915bc834e8f",
+    "title": "Web authentication signal methods",
+    "links": [
+      [
+        "Web authentication signal methods",
+        "https://w3c.github.io/webauthn/#sctn-signal-methods"
+      ]
+    ]
+  },
+  "webcodecs": {
+    "signature": "5aa5d5119e69b3130a446d248aff19aad057d01e2f9fab21712b871d7ab419a4",
+    "title": "WebCodecs",
+    "links": [
+      [
+        "WebCodecs",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API"
+      ]
+    ]
+  },
+  "webdriver-bidi": {
+    "signature": "522c4fb163c61931578148dbfc58acdfdd9f98ee10a54e16dfcf55a1e65afe5d",
+    "title": "WebDriver BiDi",
+    "links": [
+      [
+        "WebDriver BiDi",
+        "https://developer.mozilla.org/en-US/docs/Web/WebDriver/Reference/BiDi"
+      ]
+    ]
+  },
+  "webgl": {
+    "signature": "3517c59cad5e1ca172941d4abab4eb7735bde7294ce7f030285cc764654ed76b",
+    "title": "WebGL",
+    "links": [
+      [
+        "WebGL",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+      ]
+    ]
+  },
+  "webgl-color-management": {
+    "signature": "84e80f1ad3858fadc556047f468d711d61d54a343ce3dbb325712c370e5ecc9d",
+    "title": "Color management for WebGL",
+    "links": [
+      [
+        "Color management for WebGL",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext#webglrenderingcontext.drawingbuffercolorspace"
+      ]
+    ]
+  },
+  "webgl-oes-draw-buffers-indexed": {
+    "signature": "33d5b4dbae564c92031822e2de188b9f28cd7d636d9330acb63a6dadfaffb59e",
+    "title": "OES_draw_buffers_indexed WebGL extension"
+  },
+  "webgl-sab": {
+    "signature": "98fabe7daff10cdbacf9e6db98fbe3e72b7daebfd5c129c6fa445143fbd3be12",
+    "title": "SharedArrayBuffer in WebGL",
+    "links": [
+      [
+        "SharedArrayBuffer in WebGL",
+        "https://registry.khronos.org/webgl/specs/latest/1.0/#WebGLRenderingContextBase"
+      ]
+    ]
+  },
+  "webgl2": {
+    "signature": "b3e499ca4c746310443121d1f5633116ef3621c723c1613a748e8dd2ed93f1ec",
+    "title": "WebGL2"
+  },
+  "webgl2-color-management": {
+    "signature": "e78bf08ac458bcddae5da5aba249d77d883106a4c5e852c7e3750abe22826fbc",
+    "title": "Color management for WebGL2",
+    "links": [
+      [
+        "Color management for WebGL2",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGL2RenderingContext#webgl2renderingcontext.drawingbuffercolorspace"
+      ]
+    ]
+  },
+  "webgpu": {
+    "signature": "416eaf02ea58c293a3025d8b6da46103e3b73fd71b0e7329e157e5828166803c",
+    "title": "WebGPU",
+    "links": [
+      [
+        "WebGPU",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+      ]
+    ]
+  },
+  "webgpu-subgroups": {
+    "signature": "0291f6c56227c4597e663266b74417dfdc81f27b3cb4c163fed1a0a8204518c9",
+    "title": "WebGPU subgroups",
+    "links": [
+      [
+        "WebGPU subgroups",
+        "https://gpuweb.github.io/gpuweb/#subgroups"
+      ]
+    ]
+  },
+  "webhid": {
+    "signature": "f690f5e018d758167ebbf88de440d2aa13f2245ece009a37f206ba4ff80db751",
+    "title": "WebHID",
+    "links": [
+      [
+        "WebHID",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebHID_API"
+      ]
+    ]
+  },
+  "webnn": {
+    "signature": "f5518eb27b79eaba25a8d11eed4170f234ef3c0e6fb41e4e86813b34f26cbf1a",
+    "title": "WebNN"
+  },
+  "webrtc": {
+    "signature": "c7db8caa85aaf91e3521c87267553cd9742d42a7965efeb08381aded9cd01720",
+    "title": "WebRTC",
+    "links": [
+      [
+        "WebRTC",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API"
+      ]
+    ]
+  },
+  "webrtc-diagnostic-logging": {
+    "signature": "8bc782c80e86eaac31f10e762e2ff1be469703d37dd7df1b1e4949a0ba3b1779",
+    "title": "WebRTC diagnostic logging"
+  },
+  "webrtc-encoded-transform": {
+    "signature": "baee45ea91660feccaadb43eddd4a2dc3d75a2bae8603a524195a2fe97f1fbc0",
+    "title": "WebRTC encoded transform",
+    "links": [
+      [
+        "WebRTC encoded transform",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_Encoded_Transforms"
+      ]
+    ]
+  },
+  "webrtc-sctp": {
+    "signature": "1949e23b6c74d4a672bbb5d32b668b7714e63a7360a99c1df453f432d7035931",
+    "title": "WebRTC SCTP information"
+  },
+  "webrtc-stats": {
+    "signature": "7eb0772f70fb669c9f9749951d59a51e22ea713a21012dfeb589eb50905d8f81",
+    "title": "WebRTC statistics",
+    "links": [
+      [
+        "WebRTC statistics",
+        "https://developer.mozilla.org/en-US/docs/Web/API/RTCStatsReport"
+      ]
+    ]
+  },
+  "websockets": {
+    "signature": "a4030d44d9fbc89117c1be1c1d88996f8ff1ce15594296ccee511d637a7ab7d8",
+    "title": "WebSockets",
+    "links": [
+      [
+        "WebSockets",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+      ]
+    ]
+  },
+  "webusb": {
+    "signature": "45b88644d3994cc26059b92288c408e280d4b0d80d8dd487175b0a10c87ee31e",
+    "title": "WebUSB",
+    "links": [
+      [
+        "WebUSB",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebUSB_API"
+      ]
+    ]
+  },
+  "webvr": {
+    "signature": "db50b2defc1c1a6d359484812cefbd7caa11cef3d3573d5d572b3b66dbaf1ec6",
+    "title": "WebVR",
+    "links": [
+      [
+        "WebVR",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebVR_API"
+      ]
+    ]
+  },
+  "webvtt": {
+    "signature": "fcfcad2e3d57cfaf3f8e682388a855da08c43ec0f348f29e9356dbac1e3cb884",
+    "title": "WebVTT",
+    "links": [
+      [
+        "WebVTT",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API"
+      ]
+    ]
+  },
+  "webvtt-cue-alignment": {
+    "signature": "1d0a8d40e7880524b6b713abcf25e77dceee6c378f42199c65accc0e6703d7f6",
+    "title": "WebVTT cue alignment",
+    "links": [
+      [
+        "WebVTT cue alignment",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format#cue_settings"
+      ]
+    ]
+  },
+  "webvtt-cue-settings": {
+    "signature": "ec1874f59cb2fdbf54dae32009ad35a6a83bda77aac159c16c64e1d97c0e8b81",
+    "title": "WebVTT cue settings",
+    "links": [
+      [
+        "WebVTT cue settings",
+        "https://developer.mozilla.org/en-US/docs/Web/API/VTTCue#instance_properties"
+      ]
+    ]
+  },
+  "webvtt-regions": {
+    "signature": "94de6e54ea7e723ef021b6c40522d56bae7ecdd802e55b026e33718a79603229",
+    "title": "WebVTT regions",
+    "links": [
+      [
+        "WebVTT regions",
+        "https://w3c.github.io/webvtt/#regions"
+      ]
+    ]
+  },
+  "webxr-anchors": {
+    "signature": "d8dc490598d63b46cbe5cc76224914c25229a29e8fbbf3a4f40fce2e9c19fe6d",
+    "title": "Anchors (WebXR)"
+  },
+  "webxr-ar": {
+    "signature": "babf7de779fd33b0fab4caffcea744d1af1c8383cc50cb597a8d4b89b7918991",
+    "title": "Augmented reality",
+    "links": [
+      [
+        "Augmented reality",
+        "https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession"
+      ]
+    ]
+  },
+  "webxr-camera": {
+    "signature": "3893879a6f3f759d8b08c9fa93b260f7442cd0db554df2361b59293ffbab1961",
+    "title": "Raw camera access for WebXR"
+  },
+  "webxr-depth-sensing": {
+    "signature": "a2414952e570438b442844c7d7edd750ae41a22e75b505dc53ddeedca2e34b7a",
+    "title": "Depth sensing",
+    "links": [
+      [
+        "Depth sensing",
+        "https://developer.mozilla.org/en-US/docs/Web/API/XRDepthInformation"
+      ]
+    ]
+  },
+  "webxr-device": {
+    "signature": "575e72704b66706246880a7e3ff41ec933251dadf5eca5faeb56e218c9e02a9d",
+    "title": "WebXR",
+    "links": [
+      [
+        "WebXR",
+        "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API"
+      ]
+    ]
+  },
+  "webxr-dom-overlays": {
+    "signature": "97d693c5683b3141ef4b597bf10f057c1c6f345ce54d859bbbf1a39137a206fd",
+    "title": "DOM overlays for WebXR",
+    "links": [
+      [
+        "DOM overlays for WebXR",
+        "https://immersive-web.github.io/dom-overlays/"
+      ]
+    ]
+  },
+  "webxr-hand-input": {
+    "signature": "17f92283aa6b667b3a032b84075d4f1472da61e67dde64d13e714dde9b8887e4",
+    "title": "Hand input"
+  },
+  "webxr-hit-test": {
+    "signature": "d708f4aef02a218482124732dfbea1d918e7ccb6c0c93fd94611d74b2a104aa1",
+    "title": "Hit test",
+    "links": [
+      [
+        "Hit test",
+        "https://developer.mozilla.org/en-US/docs/Web/API/XRSession/requestHitTestSource"
+      ]
+    ]
+  },
+  "webxr-layers": {
+    "signature": "3d8bc1c83f08b78cfae746c66dd71dc05508fcc9a342139f54739fd59891de8e",
+    "title": "Layers (WebXR)",
+    "links": [
+      [
+        "Layers (WebXR)",
+        "https://immersive-web.github.io/layers/"
+      ]
+    ]
+  },
+  "webxr-lighting-estimation": {
+    "signature": "b4de354dd82db9e4676b8722f9740ee9d07b68f313ed2c9921d7b0472497a199",
+    "title": "Lighting estimation",
+    "links": [
+      [
+        "Lighting estimation",
+        "https://developer.mozilla.org/en-US/docs/Web/API/XRLightEstimate"
+      ]
+    ]
+  },
+  "wheel-events": {
+    "signature": "7c81d4a58a92be304dfa3bcef70a59aca243093503e7bef281bce9cf3ae3d925",
+    "title": "Wheel events"
+  },
+  "wheel-events-momentum": {
+    "signature": "45e8c84077904ec5f39f60fb28a76a92327552d30d6b69cea58356db5051040d",
+    "title": "Wheel events momentum",
+    "links": [
+      [
+        "Wheel events momentum",
+        "https://w3c.github.io/pointerevents/#interface-wheelevent"
+      ]
+    ]
+  },
+  "white-space-trim": {
+    "signature": "418f5c8ee7e8039865e84c46c339d42425c9ff42e1a67ef433c3b0bf49b4dc74",
+    "title": "white-space-trim"
+  },
+  "window-drag": {
+    "signature": "50d447177b1c3808d1a4017f2c74674853f4e6a575359c790e761245bfe3ad8f",
+    "title": "window-drag"
+  },
+  "writing-mode-svg-values": {
+    "signature": "34c542c25eadd2901d3c73d7cbf6b70354fa22351ca4e63394f58b718f25894f",
+    "title": "writing-mode SVG 1.1 values",
+    "links": [
+      [
+        "writing-mode SVG 1.1 values",
+        "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode#lr"
+      ]
+    ]
+  },
+  "xpath": {
+    "signature": "20dd258176fce12a5515ec2fe0d68353fe4f7c56f89c139ef3d7f7df46fc6b83",
+    "title": "XPath",
+    "links": [
+      [
+        "XPath",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Document/evaluate"
+      ]
+    ]
+  },
+  "xslt": {
+    "signature": "31cbf50257b3c09c00ae36f6763d8040be436807a98702f504481c2aa9fccea0",
+    "title": "XSLT",
+    "links": [
+      [
+        "XSLT",
+        "https://developer.mozilla.org/en-US/docs/Web/XSLT"
+      ]
+    ]
+  },
+  "zstd": {
+    "signature": "402b1cf212c8c20a73fe40b8af46b24087e4ec1c0b34f3ead48085046187cee7",
+    "title": "Zstandard compression"
+  }
+}
