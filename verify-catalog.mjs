@@ -35,6 +35,15 @@ for(const [id,f] of Object.entries(data)){
  assert.deepEqual(Array.from(f.compat),features[id].compat_features)
  assert.deepEqual(Array.from(f.technologies),[...new Set(f.compat.map(k=>k.split('.')[0]))])
  if(f.mdn)assert.equal(new URL(f.mdn).hostname,'developer.mozilla.org')
+ if(f.titleLinks){
+  assert.equal(f.titleLinks.map(([label])=>label).join(''),id==='min-max-width-height'?'min-width, max-width, min-height and max-height':f.name)
+  const urls=f.titleLinks.map(([,url])=>url).filter(Boolean)
+  assert.ok(new Set(urls).size>=2,id)
+  for(const url of urls)assert.equal(new URL(url).origin,'https://developer.mozilla.org')
+ }
+ if(id==='rect-xywh')assert.equal(f.titleLinks.filter(([,u])=>u).map(([,u])=>u.split('/').pop()).join(','),'rect,xywh')
+ if(id==='nth-child-of')assert.ok(f.mdn.endsWith('/:nth-child#the_of_selector_syntax'))
+ if(id==='text-wrap-balance')assert.ok(f.mdn.endsWith('/text-wrap#balance'))
  for(const row of f.support)assert.equal(row.length,2)
  for(const [d,msg,url,kind] of [...f.history,...f.events]){
   assert.ok(/^\d{4}-\d\d-\d\d$/.test(d)&&d<=date&&msg&&url.startsWith('https://'),id+' '+d+' '+url)

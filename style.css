@@ -242,7 +242,10 @@ header{padding-block:10px}
 .quick{position:fixed;z-index:50;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:16px 18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 36px #14254826;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
 .quickTitle,.quickSupport,.quickLinks{display:flex;align-items:center;gap:10px}
 .quickTitle{justify-content:space-between;margin-bottom:6px}
-.quickTitle h2{font-size:18px;line-height:1.35}
+.quickTitle h2{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.quickTitle h2 a span{font-size:.72em;color:var(--muted);margin-left:2px;white-space:nowrap}
+.quickTitle h2 a:is(:hover,:focus-visible) span{color:inherit}
+.quickTitle h2 a small{font-size:11px;margin:0 2px 0 4px;font-weight:600}
 .quickTitle button{display:grid;place-items:center;flex:none;width:30px;height:30px;color:var(--muted);border-radius:6px}
 .quickTitle button:hover{background:var(--bg);color:var(--ink)}
 .quick p{margin:12px 0;color:var(--ink)}

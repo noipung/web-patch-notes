@@ -414,8 +414,16 @@ function historySteps(id){
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
 function previewTitle(id){
- const name=data[id].name
- return data[id].mdn?ext(data[id].mdn,name):name
+ const {name,mdn,spec,titleLinks,draftHeading}=data[id]
+ function link(label,url,source='MDN'){
+  if(!url||!/^https?:\/\/[^\s"<>]+$/.test(url))return label
+  const badge=source==='MDN'?'':'<small>'+source+'</small>'
+  return '<a target="_blank" rel="noopener" href="'+url+'" title="'+source+' 열기 (새 탭)">'+label+'<span>'+badge+'↗</span></a>'
+ }
+ if(titleLinks)return titleLinks.map(([text,url])=>link(text,url)).join('')
+ if(mdn)return link(name,mdn)
+ const target=draftHeading&&spec?.includes('#')?spec+':~:text='+encodeURIComponent(draftHeading):spec
+ return link(name,target,spec?.startsWith('https://github.com/')?'제안':'명세')
 }
 function setupHistory(id,initialEvent){
  const steps=historySteps(id)
@@ -478,7 +486,7 @@ function showPreview(el,id,initial=all[el.dataset.event]){
   const label=name+' '+(v||'지원 버전 미확인')
   return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
  }).join('')
- const links=[f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
+ const links=[f.mdn&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  ${badge(f.status)}<p>${f.description}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}

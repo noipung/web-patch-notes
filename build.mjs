@@ -1,3 +1,4 @@
+import {documentation} from './documentation.mjs'
 import {korean} from './translation-status.mjs'
 import {timelines,paths,audit,archive,localProposals} from './tracks.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
@@ -61,7 +62,7 @@ function publications(spec){
 for(const [id,f] of Object.entries(features)){
  const m=metrics[id]||{},spec=f.spec.filter(safe),css=f.compat_features
  css.forEach(k=>allKeys.add(k))
- const mdn=[...new Set(css.map(k=>keys[k]?.mdn_url).filter(safe))]
+ const docs=documentation(id,legacy[id]?.name||f.name,css,keys)
  const url='https://webstatus.dev/features/'+id
  const api='https://api.webstatus.dev/v1/features/'+id
  const modules=[...new Set(spec.map(modOf).filter(k=>pub[k]))]
@@ -160,7 +161,7 @@ for(const [id,f] of Object.entries(features)){
  const checks={
  '개발자 관심도 링크':safe(signals?.link),'사용 비권장 근거':discouraged.length,'대체 기능 연결':alternatives.length,
  '현행 명세 ID 일치':confirmed.length,'명세 ID 일치 (초안·현행·발행본)':confirmed.length||edits.length||standards.length,
- '원문 설명':f.description,'분류 그룹':f.group?.length,'명세 링크':spec.length,'MDN 문서':mdn.length,
+ '원문 설명':f.description,'분류 그룹':f.group?.length,'명세 링크':spec.length,'MDN 문서':!!docs.mdn,
  'BCD 연결':css.some(k=>keys[k]),'WebStatus 응답':m.feature_id===id,'Baseline 상태':f.baseline!=null,
  '데스크톱 1종 이상 출시일':dated>0,'데스크톱 3종 출시일':dated===3,
  'W3C 모듈 발행 이력':modules.length,'편집 초안 ID 일치':edits.length,'W3C 발행본 ID 일치':standards.length,
@@ -192,7 +193,7 @@ for(const [id,f] of Object.entries(features)){
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
  data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',category:old?.category||f.group?.join(', ')||'기타',status,
   signals,
-  tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],mdn:primaryDoc(id,old?.name||f.name,mdn),misc,url,
+  tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],...docs,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
@@ -217,17 +218,6 @@ const summary={audit,samples:archived.samples.length,chromiumSamples:engine.chec
  counts:Object.fromEntries(['limited','low','high','unknown'].map(t=>[t,Object.values(data).filter(f=>f.status===t).length])),
  autoEvents:Object.values(data).reduce((n,f)=>n+f.autoCount,0),events:allEvents.length,days:new Set(allEvents.map(r=>r[0])).size,stats}
 writeFileSync('coverage.json',JSON.stringify({summary,missing,pairs},null,2)+'\n')
-function primaryDoc(id,name,urls){
- const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
- const names=[id,name].map(normalize).filter(Boolean)
- function rank(url){
-  const {pathname,hash}=new URL(url)
-  const leaf=normalize(pathname.split('/').pop())
-  const path=normalize(pathname)
-  return Math.max(...names.map(n=>leaf===n?100:path.endsWith(n)?60:leaf.length>2&&n.includes(leaf)?20:0))-(hash?1:0)
- }
- return urls.sort((a,b)=>rank(b)-rank(a))[0]||null
-}
 for(const [key,g] of Object.entries(summary.audit.groups)){
  const rows=Object.values(data).map(f=>f.tracks[key]).filter(Boolean)
  assert.equal(rows.length,g.total)
@@ -265,6 +255,7 @@ const lines=[
  '',
  '## 해석',
  '',
+ '- MDN 문서는 직접 연결된 문서 외에도 검증한 세부 섹션, 관련 상위 문서와 가이드를 포함한다. 명세로만 연결되는 항목은 제외한다.',
  '- 전체 기능은 web-features의 kind가 feature인 항목이다. MDN 키가 없는 기능도 포함한다.',
  '- 브라우저 조합은 Chrome, Firefox, Safari 데스크톱 기준이다. 지원 버전이 상한으로만 표시된 경우 정확한 지원 시작일로 세지 않는다.',
  '- Newly와 Widely 날짜는 각 단계에 도달한 기능 기준이다. 브라우저별 출시일은 전체 기능 기준이다.',
