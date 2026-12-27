@@ -1,0 +1,79 @@
+name: Web Patch Notes 수집
+
+on:
+  schedule:
+    # UTC 21:17 = 다음 날 한국 시간 06:17. 일요일 UTC에는 주간 작업도 실행한다.
+    - cron: '17 21 * * 1-6'
+    - cron: '17 21 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 수집 범위
+        required: true
+        type: choice
+        default: daily
+        options: [daily, weekly, both]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-patch-notes-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 21 * * 0' && 'both' || 'daily') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .collection/http
+          key: public-http-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: public-http-v1-
+      - name: 수집 전 검사
+        run: node test-periodic.mjs
+      - name: 일간 수집
+        if: env.MODE != 'weekly'
+        env:
+          COLLECTION_TOKEN: ${{ github.token }}
+        run: node collect-all.mjs --daily
+      - name: 주간 수집
+        if: env.MODE != 'daily'
+        env:
+          COLLECTION_TOKEN: ${{ github.token }}
+        run: node collect-all.mjs --weekly
+      - name: 데이터 검증 및 결과 요약
+        run: |
+          node verify-catalog.mjs
+          echo "## Web Patch Notes · $MODE" >> "$GITHUB_STEP_SUMMARY"
+          node translation-status.mjs >> "$GITHUB_STEP_SUMMARY"
+          node -e "const s=require('./coverage.json').summary; console.log('\n기능 '+s.features+'개 · 이벤트 '+s.events+'건');for(const [k,n] of Object.entries(s.errors))if(n)console.log('- '+k+' 조회 오류 '+n+'건')" >> "$GITHUB_STEP_SUMMARY"
+      - name: 변경된 수집 결과만 커밋하고 푸시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -u -- catalog.json signals.json chromium.json metrics.json publications.json harvest-log.json \
+            standards.json editions.json platform.json current-specs.json proposals.json anchors.json history-bugs.json \
+            coverage.json standards-coverage.json web-coverage.md data.js
+          if git diff --cached --quiet; then
+            echo "변경 없음" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "웹 기능 데이터 갱신 ($MODE)"
+          gh auth setup-git
+          git push origin HEAD:main

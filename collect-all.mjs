@@ -34,6 +34,10 @@ if(args[0]==='--child'){
  const request=globalThis.fetch
  let count=0
  globalThis.fetch=async(url,options={})=>{
+  // Send the Actions token only to GitHub's API for public issue and PR reads.
+  if(process.env.COLLECTION_TOKEN&&new URL(url).origin==='https://api.github.com'){
+   options={...options,headers:{...options.headers,Authorization:'Bearer '+process.env.COLLECTION_TOKEN}}
+  }
   for(let n=0;n<3;n++){
    if(++count%25===0)console.log('  요청 '+count+'건')
    try{
