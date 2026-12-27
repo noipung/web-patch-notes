@@ -2,7 +2,8 @@ const localFile=location.protocol==='file:'
 const rootPath=localFile?location.pathname:new URL('.',document.currentScript.src).pathname
 document.body.insertAdjacentHTML('afterbegin',`<header>
 <a data-page="patchnotes" href="./" class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#345cff"/><path d="m12 11-7 7 7 7m12-14 7 7-7 7M21 7l-6 22" stroke="white" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Web Patch Notes</a>
-<div class="tools"><button id="search" aria-label="기능 검색"></button><button id="theme" aria-label="테마 변경"></button></div>
+<div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><span aria-hidden="true" style="display:flex"></span>
+<select id="theme" aria-label="테마 선택"><option value="system">시스템 설정</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
 <nav id="navigation">
 <a data-page="patchnotes" href="./" class="primary">패치노트</a>
@@ -576,12 +577,35 @@ dlg.onclick=e=>{
  }else if(e.target===dlg)dlg.close()
 }
 document.onkeydown=e=>{if(e.key==='Escape')toggleMenu(false);if(!dlg.open&&e.target.tagName!=='INPUT'&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}
-function theme(dark){
- document.documentElement.classList.toggle('dark',dark)
- $('#theme').innerHTML=icon(dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2':'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z')
+const themePicker=$('#theme')
+const systemDark=matchMedia('(prefers-color-scheme: dark)')
+function applyTheme(){
+ const mode=themePicker.value
+ document.documentElement.classList.toggle('dark',mode==='system'?systemDark.matches:mode==='dark')
+ const paths={
+  system:'M3 4h18v13H3zM12 17v4M8 21h8',
+  light:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  dark:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'
+ }
+ themePicker.previousElementSibling.innerHTML=icon(paths[mode])
+ themePicker.title='테마 변경 · '+themePicker.selectedOptions[0].text
 }
-theme(localStorage.dark==='true')
-$('#theme').onclick=()=>{theme(document.documentElement.classList.toggle('dark'));localStorage.dark=document.documentElement.classList.contains('dark')}
+function restoreTheme(){
+ let value
+ try{value=localStorage.getItem('dark')}catch{}
+ themePicker.value=value==='true'?'dark':value==='false'?'light':'system'
+ applyTheme()
+}
+themePicker.onchange=()=>{
+ try{
+  if(themePicker.value==='system')localStorage.removeItem('dark')
+  else localStorage.setItem('dark',String(themePicker.value==='dark'))
+ }catch{}
+ applyTheme()
+}
+systemDark.addEventListener('change',applyTheme)
+window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme()})
+restoreTheme()
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[data-page]')
  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
