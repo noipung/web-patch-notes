@@ -349,6 +349,38 @@ function focusAboutSection(id){
  sectionJump={button,y:scrollY,moving:false}
  markSection()
 }
+function guideExample(e){
+ if(!e)return ''
+ const query=new URLSearchParams({month:e.d.slice(0,7),feature:e.id,event:eventKey(e),step:eventKey(e)})
+ return `<a class="guideExample" href="${rootPath}?${query}"><time>${e.d}</time>${stageTag(e)}${releaseChips([e]).map(versionIcon).join('')}<b>${featureName(e.id,e.d)} ↗</b></a>`
+}
+function supportGuide(){
+ const id='subgrid'
+ const releases=(histories.get(id)||[]).filter(e=>e.group==='browser'&&e.node===3).reverse()
+ const months=new Map()
+ for(const e of releases){
+  const key=e.d.slice(0,7)
+  if(!months.has(key))months.set(key,[])
+  months.get(key).push(e)
+ }
+ const rows=[...months].map(([m,events])=>{
+  const d=events.at(-1).d
+  return `<a href="${rootPath}?month=${m}&feature=${id}" class="gaugeRow"><time>${m.replace('-','.')}</time><span>${releaseChips(events).map(releaseChip).join('')}</span>${bars(progress(id,d))}</a>`
+ }).join('')
+ return `<div class="guideSample"><div class="sampleHead">${techMark('css')} Subgrid <small>지원 이력</small></div>
+ ${rows}${legend()}</div>
+ <div class="barKey">${['added','existing','pending','unknown'].map((s,i)=>`<span class="gauge"><span class="engine Chrome"><i class="${s}">${i===3?'?':''}</i></span>${['이번 달 추가','이전부터 지원','미지원','날짜 미확인'][i]}</span>`).join('')}</div>`
+}
+function browserExample(node){
+ const e=all.find(e=>e.group==='browser'&&e.node===node&&data[e.id].name.length<25&&(node===0||browserVersion.test(e.msg)))
+ return guideExample(e)
+}
+function interestGuide(){
+ const id=ids.find(id=>flame(id))
+ if(!id)return ''
+ const votes=data[id].signals
+ return `<div class="guideExample">${marksFor(id).map(techMark).join('')}<b>${featureName(id,date)}</b>${ext(votes.link,votes.upvotes+'표')}<small>50표 달성 · ${votes.threshold.slice(0,10)}</small></div>`
+}
 function standardsGuide(){
  const groups=[
  ['W3C','https://www.w3.org/policies/process/','편집자가 관리하는 초안(ED)을 작업반이 공개 초안(WD)으로 발행합니다. 후보 권고안(CR)에서는 구현 경험을 모으고, 검토를 마치면 권고안(REC)으로 발행합니다. 단계는 명세 전체에 붙으므로 개별 기능의 도입일과 다를 수 있습니다.'],
@@ -359,7 +391,7 @@ function standardsGuide(){
  ['WICG','https://wicg.io/','새로운 웹 기능의 필요성과 설계를 커뮤니티에서 검토합니다. 제안이나 초안이 공개돼도 표준 채택이나 브라우저 출시가 보장되지는 않습니다.']
  ]
  return '<div class="standardsGuide">'+groups.map(([key,url,text])=>{
-  const steps=stages[key].map(([label])=>'<span>'+label+'</span>').join('')
+  const steps=stages[key].map((_,node)=>stageTag({body:key,group:'spec',node})).join('')
   return `<section><h3>${ext(url,key)}</h3><div class="guideFlow">${steps}</div><p>${text}</p></section>`
  }).join('')+'</div>'
 }
@@ -374,26 +406,30 @@ function about(){
  ${guideHeading(0)}
  <p>Baseline은 Chrome, Edge, Firefox, Safari 등 주요 브라우저의 데스크톱과 모바일 지원 상태를 요약합니다.</p>
  <dl>${[['limited','대상 브라우저 중 일부에서 아직 지원하지 않습니다.'],['low','모든 대상 브라우저에서 지원하기 시작했습니다.'],['high','공통 지원이 시작된 지 30개월 이상 지났습니다.']].map(([key,desc])=>'<div><dt>'+badge(key)+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
- <p>최신순은 Newly 날짜가 기준입니다. 실제 적용 전에는 사용하는 브라우저의 버전과 세부 문법별 지원 여부도 확인하세요.</p>
+ ${guideExample(all.find(e=>e.id==='subgrid'&&e.t==='low'))}
+ <p>Subgrid의 Newly 기록을 눌러 지원 버전과 변경 이력을 확인해 보세요.</p>
  ${guideHeading(1)}
- <p>게이지의 각 칸은 브라우저 하나의 지원 상태를 나타냅니다. Chrome·Firefox·Safari는 왼쪽이 데스크톱, 오른쪽이 모바일입니다. Edge는 데스크톱 한 칸입니다.</p>
- ${legend()}
- <p>두꺼운 색 막대는 해당 월에 지원을 시작한 환경, 얇은 색 막대는 그전에 이미 지원하던 환경입니다. 회색은 그 시점에 지원 기록이 없는 경우이고, 물음표는 버전은 알지만 날짜를 모르는 경우입니다.</p>
- <p>날짜 옆 아이콘과 숫자는 그날 출시된 브라우저와 버전입니다. 같은 달에 여러 브라우저가 지원을 시작하면 날짜별로 함께 표시합니다.</p>
+ <p>Subgrid가 Firefox에서 시작해 다른 브라우저로 확대되는 과정을 살펴보세요. 각 행을 누르면 해당 월의 기록이 열립니다.</p>
+ ${supportGuide()}
+ <p>날짜 옆 숫자는 브라우저 버전입니다. 두 칸씩 붙은 막대는 왼쪽이 데스크톱, 오른쪽이 모바일입니다. Edge는 데스크톱만 표시합니다.</p>
  ${showSamsung?'<p><strong>Newly + Samsung Internet</strong>은 이 사이트에서만 쓰는 분류입니다. Newly와 Samsung Internet 지원을 모두 충족한 달에 표시합니다. 보라색 칸은 Baseline 판정에 포함되지 않습니다.</p>':''}
  ${guideHeading(2)}
+ ${browserExample(2)}
  <p>기능의 일부만 쓸 수 있는 상태입니다. 예를 들어 CSS 속성은 인식하지만 일부 값이 동작하지 않을 수 있습니다. 기능 이름을 눌러 연결된 문서에서 필요한 문법의 지원 범위를 확인하세요.</p>
  ${guideHeading(3)}
+ ${browserExample(1)}
  <p>브라우저 설정에서 실험 옵션을 켜거나 시험판을 사용해야 동작하는 경우입니다. 정식 출시 전에 동작이나 문법이 바뀔 수 있습니다.</p>
  ${guideHeading(4)}
+ ${browserExample(0)}
  <p>브라우저 개발팀이 구현 작업을 공개적으로 기록한 시점입니다. 예를 들어 ChromeStatus 등록일은 실제 코드를 작성하기 시작한 날이나 사용자가 기능을 쓸 수 있게 된 날과 다를 수 있습니다.</p>
  ${guideHeading(5)}
  <p>표준화와 브라우저 구현은 동시에 진행될 수 있습니다. 명세가 초안인 동안에도 여러 브라우저가 기능을 지원해 Widely에 도달할 수 있습니다.</p>
- <p>아래는 패치노트에서 사용하는 단계입니다. 모든 제안이 같은 순서를 거치지는 않습니다. 기관 이름을 누르면 원문 절차를 볼 수 있습니다.</p>
+ <p>각 분류의 이름을 누르면 원문 절차를 볼 수 있습니다.</p>
  ${standardsGuide()}
  ${guideHeading(6)}
- <p><strong>선행 논의</strong>는 기능이 해결하려는 문제를 다룬 초기 기록입니다. <strong>구체안 논의</strong>에서는 문법이나 동작을 검토합니다. <strong>의결</strong>은 작업반이 특정 쟁점에 합의한 기록입니다. 현재 의결은 CSS 작업반(CSSWG)의 공개 기록에서 수집합니다.</p>
+ <dl>${['해결하려는 문제를 다룬 초기 기록입니다.','문제를 해결할 문법과 동작을 검토합니다.','작업반이 특정 쟁점에 합의합니다. 현재는 CSSWG의 공개 의결을 수집합니다.'].map((text,node)=>'<div><dt>'+stageTag({group:'plan',node})+'</dt><dd>'+text+'</dd></div>').join('')}</dl>
  ${guideHeading(7)}
+ ${interestGuide()}
  <p>불꽃은 Developer Signals 이슈에서 50번째 추천을 확인한 날부터 표시합니다. 투표 수는 종료된 이슈를 포함해 수집 시점까지 누적한 값입니다. 투표 기록이 없는 기능은 관심도순에서 뒤에 표시합니다.</p>
  ${guideHeading(8)}
  <p>기능 목록과 브라우저 지원 정보, 개발자 투표는 매일 확인합니다. 명세와 제안, 구현 이력은 매주 추가로 확인합니다. 출처의 갱신 시점에 따라 반영이 늦어질 수 있습니다.</p>
