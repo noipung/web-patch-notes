@@ -193,7 +193,8 @@ for(const [id,f] of Object.entries(features)){
   for(const r of old.history)if(!history.some(e=>e[2]===r[2]||e[0]===r[0]&&e[3]===r[3]))history.push(r)
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
- data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',group:f.group,status,
+ const description=korean(id,f.description)||old?.description||f.description||''
+ data[id]={name:old?.name||f.name,description,original:f.description!==description?f.description:undefined,group:f.group,status,
   signals,
   tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],...docs,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date}

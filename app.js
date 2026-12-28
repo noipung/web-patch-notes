@@ -20,12 +20,12 @@ const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name)
 const qtext=text=>text.trim().toLowerCase()
 const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let highlightQuery=''
-function highlighted(text){
- if(!highlightQuery)return escapeText(text)
+function highlighted(text,query=highlightQuery){
+ if(!query)return escapeText(text)
  const lower=text.toLowerCase()
  let html='',start=0
- for(let i=lower.indexOf(highlightQuery);i!==-1;i=lower.indexOf(highlightQuery,start)){
-  const end=i+highlightQuery.length
+ for(let i=lower.indexOf(query);i!==-1;i=lower.indexOf(query,start)){
+  const end=i+query.length
   html+=escapeText(text.slice(start,i))+'<mark>'+escapeText(text.slice(i,end))+'</mark>'
   start=end
  }
@@ -348,7 +348,7 @@ function previewUrl(id,event){
  if(event&&source&&eventKey(event)!==eventKey(source))query.set('step',eventKey(event))
  history.replaceState(null,'',rootPath+'?'+query)
 }
-function openFeature(id,query){
+function openFeature(id,query,term=''){
  const events=histories.get(id)||[]
  const records=query?events.filter(e=>e.d.startsWith(query.get('month')||'')):[]
  const e=records.find(r=>eventKey(r)===query?.get('event'))||records[0]||events[0]
@@ -366,7 +366,7 @@ function openFeature(id,query){
   }
  }
  if(row)el.scrollIntoView({block:'center'})
- showPreview(el,id,step||(query?row?.main:e))
+ showPreview(el,id,step||(query?row?.main:e),term)
  if(query)document.fonts.ready.then(()=>requestAnimationFrame(center))
 }
 function render(page='patchnotes',replace=false){
@@ -484,7 +484,7 @@ function setupHistory(id,initialEvent){
  }
  update()
 }
-function showPreview(el,id,initial=all[el.dataset.event]){
+function showPreview(el,id,initial=all[el.dataset.event],term=''){
  hidePreview()
  anchor=el
  anchor.setAttribute('aria-expanded','true')
@@ -497,7 +497,8 @@ function showPreview(el,id,initial=all[el.dataset.event]){
  }).join('')
  const links=[(f.reviewedLinks?!f.reviewedLinks.some(([,u])=>u===f.spec):f.mdn)&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
- ${badge(f.status)}<p>${f.description}</p>
+ <div class="descriptionBar">${badge(f.status)}${f.original?'<button type="button" aria-controls="featureDescription">원문 보기</button>':''}</div>
+ <p id="featureDescription" lang="${f.original?'ko':'en'}" aria-live="polite">${highlighted(snapshot.data[id].description,term)}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
@@ -506,6 +507,15 @@ function showPreview(el,id,initial=all[el.dataset.event]){
  <button aria-label="다음 이력">${icon('m9 6 6 6-6 6',18)}</button>
  <div class="positions" aria-hidden="true"></div></div>
  <div class="quickLinks">${links.join('')}</div>`
+ const toggle=preview.querySelector('.descriptionBar button')
+ if(toggle)toggle.onclick=()=>{
+  const body=$('#featureDescription')
+  const original=body.lang!=='en'
+  body.lang=original?'en':'ko'
+  body.innerHTML=original?f.original:highlighted(snapshot.data[id].description,term)
+  toggle.textContent=original?'번역 보기':'원문 보기'
+  positionPreview()
+ }
  setupHistory(id,initial)
  preview.hidden=false
  positionPreview()
@@ -718,14 +728,44 @@ function searchHit(id){
  const key=marksFor(id).find(k=>searchTech.has(filterKey(k)))||marksFor(id)[0]
  const opacity=supported?1-.48*Math.min(monthsOld/30,1):.76
  const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
+ const raw=snapshot.data[id]
+ const match=descriptionTerm()&&!raw.name.toLowerCase().includes(highlightQuery)&&raw.description.toLowerCase().includes(highlightQuery)
+ const doc=match?'<span class="descriptionMatch" role="img" aria-label="설명 일치">'+icon('M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',14)+'</span>':''
  const votes=sortKey==='votes'&&votesFor(id)>=0?'<small class="voteCount">'+votesFor(id).toLocaleString('ko-KR')+'표</small>':''
- return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+flame(id)+(scope==='group'?data[id].name:highlighted(snapshot.data[id].name))+'</span>'+votes+'</button>'
+ return '<button data-result="'+id+'" class="tech-'+key+'" '+(match?'data-description-match':'title="'+hint+'"')+'><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+flame(id)+(scope==='group'?data[id].name:highlighted(snapshot.data[id].name))+'</span>'+doc+votes+'</button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
  !(children.get(key)||[]).some(child=>byTopic.get(child).includes(id))
 )]))
 const matches=$('#matches')
+function descriptionTerm(){
+ return scope==='description'||scope==='all'?highlightQuery:''
+}
+const excerpt=document.createElement('div')
+excerpt.id='descriptionExcerpt'
+excerpt.setAttribute('role','tooltip')
+excerpt.hidden=true
+dlg.append(excerpt)
+function hideExcerpt(){excerpt.hidden=true}
+function showExcerpt(e){
+ const result=e.target.closest('[data-description-match]')
+ if(!result||!descriptionTerm())return hideExcerpt()
+ const text=snapshot.data[result.dataset.result].description
+ const index=text.toLowerCase().indexOf(highlightQuery)
+ const start=Math.max(0,index-38),end=index+highlightQuery.length+54
+ excerpt.innerHTML=(start?'…':'')+highlighted(text.slice(start,end))+(end<text.length?'…':'')
+ excerpt.hidden=false
+ const r=result.getBoundingClientRect()
+ excerpt.style.left=Math.max(8,Math.min(r.left,innerWidth-excerpt.offsetWidth-8))+'px'
+ excerpt.style.top=(r.bottom+excerpt.offsetHeight+14<innerHeight?r.bottom+6:Math.max(8,r.top-excerpt.offsetHeight-6))+'px'
+}
+matches.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')showExcerpt(e)})
+matches.addEventListener('pointerout',hideExcerpt)
+matches.addEventListener('focusin',showExcerpt)
+matches.addEventListener('focusout',hideExcerpt)
+matches.addEventListener('scroll',hideExcerpt)
+dlg.addEventListener('close',hideExcerpt)
 const searchTech=new Set()
 const expandGroups=$('#expandGroups')
 const techBar=$('#searchTech')
@@ -852,6 +892,7 @@ dlg.addEventListener('cancel',e=>{
 })
 let browsing=[],wasBalanced=false
 function search(){
+ hideExcerpt()
  const q=qtext(input.value)
  highlightQuery=q
  for(const button of techBar.children){
@@ -938,7 +979,7 @@ dlg.onclick=e=>{
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
-  openFeature(result.dataset.result)
+  openFeature(result.dataset.result,null,descriptionTerm())
  }else if(e.target===dlg)dlg.close()
 }
 document.onkeydown=e=>{if(e.key==='Escape')toggleMenu(false);if(!dlg.open&&e.target.tagName!=='INPUT'&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}

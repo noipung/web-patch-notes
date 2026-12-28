@@ -34,6 +34,7 @@ let count=0
 for(const [id,f] of Object.entries(data)){
  assert.equal(f.status,features[id].baseline==null?'unknown':features[id].baseline||'limited')
  assert.ok(f.name&&typeof f.description==='string'&&Array.isArray(f.compat))
+ if(features[id].description)assert.equal(f.original??f.description,features[id].description)
  assert.equal(JSON.stringify(f.signals),JSON.stringify(signals[id]))
  if(f.signals){
   assert.match(f.signals.link,/^https:\/\/github\.com\/web-platform-dx\/developer-signals\/issues\/\d+$/)

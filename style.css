@@ -179,7 +179,7 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .dark #matches [data-result]{color:color-mix(in srgb,var(--accent,#596679) 40%,white)}
 .hitName{min-width:0;overflow-wrap:anywhere;opacity:var(--opacity)}
 #matches button:is(:hover,:focus-visible) .hitName{opacity:1}
-#matches mark{background:transparent;color:inherit;text-decoration:underline 1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+:is(#matches,#descriptionExcerpt,#featureDescription) mark{background:transparent;color:inherit;text-decoration:underline 1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
 .hitStatus{display:flex;color:var(--muted);flex:none}
 /* Official assets: https://web-platform-dx.github.io/name-and-logo-usage-guidelines/ */
 .baselineIcon{display:inline-block;flex:none;width:21px;aspect-ratio:540/300;background:center/contain no-repeat}
@@ -365,6 +365,11 @@ header{padding-block:10px}
 .quickTitle h2 a small{font-size:11px;margin:0 2px 0 4px;font-weight:600}
 .quickTitle button{display:grid;place-items:center;flex:none;width:30px;height:30px;color:var(--muted);border-radius:6px}
 .quickTitle button:hover{background:var(--bg);color:var(--ink)}
+.descriptionBar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.descriptionBar button{font-size:12px;color:var(--muted);font-weight:600;padding:4px 7px;border:1px solid var(--line);border-radius:7px}
+.descriptionBar button:hover{background:var(--soft);color:var(--blue)}
+.descriptionMatch{display:inline-flex;flex:none;color:var(--muted)}
+#descriptionExcerpt{position:fixed;z-index:6;pointer-events:none;width:min(320px,calc(100vw - 16px));background:var(--paper);color:var(--ink);font-size:13px;line-height:1.75;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px #0002;padding:10px 12px}
 .quick p{margin:12px 0;color:var(--ink)}
 .quickSupport{justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .quickSupport b{color:var(--ink);font-variant-numeric:tabular-nums}
