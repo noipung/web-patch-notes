@@ -2,6 +2,21 @@
 *{box-sizing:border-box}
 :root{--ink:#171e32;--muted:#606b81;--line:#e2e7f0;--blue:#3059ed;--paper:white;--bg:#f8faff;--soft:#edf2ff;--green:#07835a;--mint:#e2f8ed}
 .dark{color-scheme:dark;--ink:#f2f2f2;--muted:#b3b3b3;--line:#383838;--blue:#91afff;--paper:#222222;--bg:#161616;--soft:#2b303c;--green:#65d7a4;--mint:#153f37}
+:root{--scroll-thumb:#929292;--scroll-hover:#666}
+.dark{--scroll-thumb:#777;--scroll-hover:#aaa}
+@media (forced-colors:none){
+ *{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+ @supports selector(::-webkit-scrollbar){
+  @media (pointer:fine){
+   *{scrollbar-width:auto;scrollbar-color:auto}
+   ::-webkit-scrollbar{width:10px;height:10px}
+   ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+   ::-webkit-scrollbar-button{display:none}
+   ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid transparent;background-clip:padding-box;border-radius:10px}
+   ::-webkit-scrollbar-thumb:hover{background-color:var(--scroll-hover)}
+  }
+ }
+}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 "Pretendard","Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
 a,button,select,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 button,select{border:0;background:none;cursor:pointer;padding:0}
@@ -128,11 +143,6 @@ dialog form,.searchTools{flex:none}
 #matches summary small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--group-ink) 70%,var(--group-head))}
 #matches details>div{border-left:1px solid var(--group-rule);padding-left:5px;margin:2px 0 4px 12px}
 .groupColumns{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:16px;align-items:start}
-@media(min-width:720px){
- #matches:has(.groupColumns){display:flex;overflow:hidden}
- .groupColumns{width:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
- .groupColumns>div{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
-}
 dialog:not(:has(.groupColumns)){max-width:760px}
 #matches details[open]{isolation:isolate;background:var(--group-fill);border-radius:8px}
 #matches details[open]>summary{position:sticky;top:var(--group-top,0px);z-index:1;box-shadow:0 2px 0 var(--group-fill)}
