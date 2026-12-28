@@ -132,6 +132,7 @@ function calendar(){
  <div class="months">${cells}</div><div class="steps">${step(months[pos+1],'이전 기록 월','m15 6-6 6 6 6')}${step(months[pos-1],'다음 기록 월','m9 6 6 6-6 6')}</div>
  <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
 }
+const baselineOrder=['plus',1,2]
 const sections=['Baseline','브라우저 지원','부분 지원','실험 지원','개발','표준화','제안과 논의']
 function monthlyRows(period=month){
  const merged=new Map()
@@ -155,7 +156,7 @@ function monthlyRows(period=month){
    row.main=milestone
   }else if(row.priority===0)row.stage=row.main.node
   if(row.priority===1)row.progress=progress(row.id,row.main.d)
-  row.order=row.priority===0?(row.stage==='plus'?1.5:row.stage):row.progress?row.progress.complete?-1:row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
+  row.order=row.priority===0?baselineOrder.indexOf(row.stage):row.progress?row.progress.complete?-1:row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
  }
  return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
 }
@@ -265,7 +266,7 @@ function plusLabel(){
 }
 function releaseRows(items){
  const rows=bundles(items)
- if(items[0].priority===1)return rows.map(updateGroup).join('')
+ if(items[0].priority!==0)return rows.map(updateGroup).join('')
  const stagesByNode=new Map()
  for(const row of rows){
   if(!stagesByNode.has(row.stage))stagesByNode.set(row.stage,[])
@@ -273,12 +274,19 @@ function releaseRows(items){
  }
  return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?plusBadge():stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
 }
+function groupedFeed(rows,heading,section){
+ const groups=new Map()
+ let group
+ sections.forEach((label,i)=>{
+  if(guideGroups[i])group=guideGroups[i]
+  const items=rows.filter(r=>r.priority===i)
+  if(items.length)groups.set(group,(groups.get(group)||'')+section(label,i,items))
+ })
+ return [...groups].map(([name,content])=>heading(name)+content).join('')
+}
 function feed(){
  const rows=monthlyRows()
- const html=sections.map((label,i)=>{
-  const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket" id="section-${i}"><h2>${label}<small>${items.length}</small><a class="guideHelp" href="${guideUrl(guideIds[i])}" data-page="about" data-guide="${guideIds[i]}" aria-label="${label} 설명 보기">?</a></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
- }).join('')
+ const html=groupedFeed(rows,name=>'<div class="guideGroup">'+name+'</div>',(label,i,items)=>`<section class="bucket" id="section-${i}"><h2>${icon(guideSymbols[i],21)}${label}<small>${items.length}</small><a class="guideHelp" href="${guideUrl(guideIds[i])}" data-page="about" data-guide="${guideIds[i]}" aria-label="${label} 설명 보기">?</a></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`)
  return `<h1 class="period">${month.slice(0,4)}년 ${+month.slice(5)}월 <small>${rows.length}건</small></h1>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
 }
@@ -301,9 +309,10 @@ for(const [k,names] of Object.entries(paths)){
 function sidebar(){
  const rows=monthlyRows()
  const link=(id,name,count,symbol)=>count?`<button data-section="${id}">${symbol}${name}<small>${count}</small></button>`:''
- const list=[1,'plus',2].map(n=>link('baseline-'+n,n==='plus'?plusLabel():stages.baseline[n][0],rows.filter(r=>r.stage===n).length,baselineIcon(n==='plus'?1:n))).join('')+
- sections.slice(1).map((name,i)=>link('section-'+(i+1),name,rows.filter(r=>r.priority===i+1).length,icon([...milestones.browser].reverse().concat(milestones.spec[1],milestones.plan[0])[i],16))).join('')
- return calendar()+'<div class="filters"><strong>기술</strong>'+techFilters()+'</div>'+(list?'<div class="outline"><strong>'+ +month.slice(5)+'월 소식</strong>'+list+'</div>':'')
+ const list=groupedFeed(rows,name=>'<strong>'+name+'</strong>',(name,i,items)=>
+  i?link('section-'+i,name,items.length,icon(guideSymbols[i],16)):
+  baselineOrder.map(n=>link('baseline-'+n,n==='plus'?plusLabel():stages.baseline[n][0],items.filter(r=>r.stage===n).length,baselineIcon(n==='plus'?1:n))).join(''))
+ return calendar()+'<div class="filters"><strong>기술</strong>'+techFilters()+'</div>'+(list?'<div class="outline guideMenu">'+list+'</div>':'')
 }
 let sectionJump
 function markSection(){

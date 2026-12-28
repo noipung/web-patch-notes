@@ -441,8 +441,9 @@ header{padding-block:10px}
 .guideGroup{display:flex;align-items:center;gap:12px;margin:38px 0 15px;color:var(--muted);font-size:13px;font-weight:650}
 .guideGroup::after{content:"";flex:1;height:1px;background:var(--line)}
 .about h2[id]{display:flex;align-items:center;gap:9px;scroll-margin-top:76px}
-.about h2[id] svg{color:var(--muted)}
-.guideGroup+h2[id]{margin-top:0}
+.bucket h2>svg,.about h2[id] svg{color:var(--muted)}
+.period+.guideGroup{margin-top:20px}
+.guideGroup+.bucket h2,.guideGroup+h2[id]{margin-top:0}
 .about h2[id]:focus{outline:none}
 .about .supportKey{margin:16px 0}
 .standardsGuide{background:var(--paper);border:1px solid var(--line);border-radius:14px}
