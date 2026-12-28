@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><span class="ageHelp"><button type="button" aria-label="지원 표시 안내" aria-describedby="ageGuide">?</button><span role="tooltip" id="ageGuide">주요 브라우저 공통 지원 시작 기준<br><b>✓ Newly</b> 공통 지원 시작<br><b>✓✓ Widely</b> 공통 지원 30개월 경과</span></span><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><span class="ageHelp"><button type="button" aria-label="지원 표시 안내" aria-describedby="ageGuide">?</button><span role="tooltip" id="ageGuide">✓ 글자가 진할수록 최근 Newly<br>▂▅▇ Limited 일부 브라우저 지원<br><b>✓ Newly</b> 공통 지원 시작<br><b>✓✓ Widely</b> 공통 지원 30개월 경과</span></span><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -583,11 +583,13 @@ const recentOnly=$('#recentOnly')
 function searchHit(id){
  const f=data[id],monthsOld=age(id)
  const supported=f.low&&f.low<=date
- const stamp=!supported?(f.status==='limited'?'Limited':'날짜 미확인'):monthsOld===0?'이번 달':monthsOld<12?monthsOld+'개월 전':f.low.slice(0,7).replace('-','.')
  const state=supported?(f.status==='high'?'high':'low'):f.status
- const marker=state==='high'?'✓✓':state==='low'?'✓':''
- const hint=(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
- return '<button data-result="'+id+'">'+techMark(marksFor(id)[0])+'<span class="hitName">'+featureName(id)+'</span><span class="age age-'+state+(supported&&monthsOld<3?' recent':'')+'" title="'+hint+'" aria-label="'+hint+'"><b>'+marker+'</b>'+stamp+'</span></button>'
+ const mark={limited:0,low:1,high:2}[state]
+ const symbol=mark===undefined?'?':icon(milestones.baseline[mark],14)
+ const key=marksFor(id)[0]||'other'
+ const opacity=supported?1-.32*Math.min(monthsOld/30,1):.84
+ const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
+ return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span><span class="hitStatus '+state+'" role="img" aria-label="'+hint+'">'+symbol+'</span></button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
@@ -606,26 +608,18 @@ function search(){
   if(!count)return ''
   const nested=(children.get(key)||[]).map(branch).join('')
   const rows=filtered(direct.get(key)).map(searchHit).join('')
-  return accordion(key,groupName(key),count,nested+rows,active)
+  return accordion(key,groupName(key),count,nested+(rows?'<div class="hitList">'+rows+'</div>':''),active)
  }
  function accordion(key,name,count,body,expanded=false){
   return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
- const shortcuts=active?'':accordion('*','전체 피처',ids.length,'')
  const groups=roots.map(branch).filter(Boolean)
  const split=Math.ceil(groups.length/2)
  const columns=groups.length>1&&(!active||hits.size>6)
   ?'<div class="groupColumns"><div>'+groups.slice(0,split).join('')+'</div><div>'+groups.slice(split).join('')+'</div></div>'
   :groups.join('')
- matches.innerHTML=shortcuts+(columns||'<p>일치하는 기능이 없습니다.</p>')
- const all=matches.querySelector('[data-group="*"]')
- if(all){
-  const populate=()=>{
-   if(all.open&&!all.lastElementChild.childElementCount)all.lastElementChild.innerHTML=ids.slice().sort(recentFirst).map(searchHit).join('')
-  }
-  all.ontoggle=populate
-  populate()
- }
+ matches.dataset.filtered=String(active)
+ matches.innerHTML=(columns||'<p>일치하는 기능이 없습니다.</p>')
  matches.scrollTop=0
 }
 function selectHit(){
@@ -638,7 +632,7 @@ function selectHit(){
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
 $('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;browsing=[];input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'피처 또는 그룹 검색';search();dlg.showModal()}
 recentOnly.onchange=input.oninput=()=>{
- if(matches.querySelector('[data-group="*"]'))browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
+ if(matches.dataset.filtered==='false')browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
  search()
 }
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();selectHit()}}
