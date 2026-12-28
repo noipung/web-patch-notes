@@ -513,9 +513,8 @@ function showPreview(el,id,initial=all[el.dataset.event],term=''){
   return `<span class="version ${name}" role="img" aria-label="${label}" title="${label}">${browserIcon(name,17)}<b>${v||'—'}</b></span>`
  }).join('')
  const links=[(f.reviewedLinks?!f.reviewedLinks.some(([,u])=>u===f.spec):f.mdn)&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
- preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
+ preview.innerHTML=`<div class="quickTitle"><div>${previewGroups(f.group)}<h2 id="previewName">${previewTitle(id)}</h2></div><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  <div class="descriptionBar">${badge(f.status)}${f.original?'<button type="button" aria-controls="featureDescription">원문 보기</button>':''}</div>
- ${previewGroups(f.group)}
  <p id="featureDescription" lang="${f.original?'ko':'en'}" aria-live="polite">${highlighted(snapshot.data[id].description,term)}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
