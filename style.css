@@ -9,10 +9,15 @@ button,select{border:0;background:none;cursor:pointer;padding:0}
 .brand{gap:10px;font-size:21px;letter-spacing:-.05em;font-weight:750;white-space:nowrap}
 nav a:hover,article a,button:hover,.empty button{color:var(--blue)}
 #search{background:var(--bg);border-radius:9px;border:1px solid var(--line);font-size:14px;color:var(--muted);gap:9px;padding:6px 10px}
-.themePicker{position:relative;display:grid;place-items:center;width:34px;height:36px;border-radius:7px;flex:none}
-.themePicker:hover{background:var(--soft);color:var(--blue)}
-.themePicker:focus-within{outline:2px solid var(--blue)}
-#theme{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;font-size:16px}
+.themePicker{position:relative;flex:none}
+#theme{display:grid;place-items:center;width:34px;height:36px;border-radius:8px}
+#theme:hover,#theme[aria-expanded=true]{background:var(--soft);color:var(--blue)}
+#themeOptions{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:170px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 28px #0b142321}
+#themeOptions button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:550}
+#themeOptions button[aria-checked=true]{background:var(--soft);color:var(--blue)}
+#themeOptions button:is(:hover,:focus-visible){background:var(--bg);color:var(--blue)}
+#themeOptions svg:last-child{margin-left:auto;visibility:hidden}
+#themeOptions [aria-checked=true] svg:last-child{visibility:visible}
 kbd{border:1px solid var(--line);background:var(--paper);border-radius:4px;font:13px monospace;padding:2px 6px;margin-left:27px}
 h1,h2,h3,p,ol{margin:0}
 p,small,time{color:var(--muted)}
@@ -31,9 +36,13 @@ time,small{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
 h2{font-size:23px}
 article h2{margin:34px 0 14px}
 article p{margin:14px 0}
-dialog{color:var(--ink);width:min(500px,90%);padding:20px}
+dialog{color:var(--ink);width:min(560px,92%);padding:20px}
 dialog::backdrop{background:#0a133558;backdrop-filter:blur(3px)}
-form{border-bottom:1px solid var(--line);padding-bottom:12px}
+form{border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}
+dialog form:focus-within{border-color:var(--blue)}
+dialog input:focus{outline:none}
+dialog form button{width:30px;height:30px;border-radius:8px;color:var(--muted)}
+dialog form button:hover{background:var(--soft)}
 input{flex:1;background:none;border:none;padding:6px;min-width:0}
 #matches button,#matches p{padding:10px}
 #matches button:hover{background:var(--soft)}
@@ -52,7 +61,7 @@ nav .primary{font-size:16px;font-weight:650;margin-top:4px}
 nav [aria-current]{font-weight:700}
 .wrap{max-width:1170px;padding:26px 3vw 64px;margin:auto}
 h1{font-size:31px;line-height:1.25;letter-spacing:-.045em}
-#matches button{justify-content:space-between}
+#matches button{justify-content:space-between;border-radius:8px}
 .n1{--tone:#315de0}.n2{--tone:#067e84}.n3,.baseline .n2{--tone:#078155}.baseline .n0{--tone:#b65a09}
 table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin-top:8px;font-variant-numeric:tabular-nums}
 th:first-child{text-align:left}
@@ -96,7 +105,32 @@ time,.badge{font-size:12px}
 .compat :is(th,td),article :is(th,td){border-bottom:1px solid var(--line);padding:8px 4px;overflow-wrap:anywhere}
 article label{display:inline-flex;padding:8px 12px;gap:5px}
 #keyQuery{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 8px 6px 0;max-width:100%}
-#matches{max-height:60vh;overflow:auto}
+#matches{max-height:min(68dvh,590px);overflow:auto;overscroll-behavior:contain;margin-top:12px}
+#matches h3,.hitHead{font-size:14px;margin:12px 6px 6px}
+#matches .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+#matches .topics button,#matches .recentAll,#matches .moreHits{font-size:14px;font-weight:550;justify-content:flex-start;padding:9px 10px}
+#matches .topics small,#matches .recentAll small{margin-left:auto;font-size:12px}
+#matches .topics svg,#matches .recentAll svg{width:14px;color:var(--muted)}
+#matches .recentAll,#matches .moreHits{background:var(--soft);color:var(--blue)}
+#matches .moreHits{justify-content:center}
+.hitHead,.ageKey{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#matches .back{width:auto;padding:2px 6px 2px 0;color:var(--blue);font-size:13px}
+.ageKey{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);margin:0 5px 5px;padding:0 0 10px}
+.ageKey span:first-child{color:var(--blue);margin-left:auto}
+.ageKey span:last-child,.age.age-high b{color:var(--green)}
+#matches [data-result]{font-size:14px;padding:10px 6px}
+.hitName{flex:1;min-width:0;overflow-wrap:anywhere}
+.age{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.age b{color:var(--blue);letter-spacing:-2px;margin-right:2px}
+.age.recent{background:var(--soft);color:var(--blue);font-weight:600;border-radius:6px;padding:2px 6px}
+@media(max-width:540px){
+ dialog{padding:14px;width:94%}
+ #matches .topics{gap:3px 5px}
+ #matches .topics button{font-size:13px;gap:4px;padding:9px 5px}
+ #matches .topics svg{display:none}
+ .ageKey{font-size:11px;gap:5px}
+ #matches .hitName{font-size:13px}
+}
 #matches svg{flex-shrink:0}
 @media(max-width:600px){.compat{font-size:11px}.compat th:first-child{width:35%}}
 .calendar,.steps{display:flex;align-items:center;gap:4px}

@@ -2,8 +2,7 @@ const localFile=location.protocol==='file:'
 const rootPath=localFile?location.pathname:new URL('.',document.currentScript.src).pathname
 document.body.insertAdjacentHTML('afterbegin',`<header>
 <a data-page="patchnotes" href="./" class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#345cff"/><path d="m12 11-7 7 7 7m12-14 7 7-7 7M21 7l-6 22" stroke="white" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Web Patch Notes</a>
-<div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><span aria-hidden="true" style="display:flex"></span>
-<select id="theme" aria-label="테마 선택"><option value="system">시스템 설정</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div>
+<div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><button id="theme" aria-label="테마 선택" aria-haspopup="menu" aria-controls="themeOptions" aria-expanded="false"></button><div id="themeOptions" role="menu" aria-label="테마 선택" hidden></div></div></div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
 <nav id="navigation">
 <a data-page="patchnotes" href="./" class="primary">패치노트</a>
@@ -14,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="웹 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -557,19 +556,95 @@ $('#explore').onclick=e=>{
 }
 $('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
 const dlg=$('dialog'), input=$('dialog input')
-function search(){
+const topics=[
+ ['레이아웃과 크기','layout positioning anchor-positioning flexbox grid multi-column containment container-queries units 레이아웃',/^(getboxquads|visual-viewport|aspect-ratio|object-fit|object-position|min-max-width-height|viewport|resize-observer|zoom)/],
+ ['스타일과 선택자','selectors explicit-defaults cssom media-queries environment-variables print 선택자 문법 함수',/^(constructed-stylesheets|cascade|nesting|custom-properties|matchmedia|style-|registered-custom)/],
+ ['색상과 배경','background color-types gradients blend-mode borders-outlines clipping-shapes-masking',/^(eyedropper|color-|light-dark|gamut|mask|outline|border|gradient)/],
+ ['텍스트와 폰트','fonts font-features font-synthesis text text-wrap white-space ruby counters lists selection 타이포그래피',/^(edit-context|text-|font-|local-fonts|highlight|hanging-punctuation)/],
+ ['애니메이션과 스크롤','animation transitions transforms scrolling scroll-markers view-transitions text-fragments',/^(scroll|web-animations|request-animation|transform-|transition)/],
+ ['입력과 상호작용','forms clipboard gamepad',/^(change-event|closewatcher|contact-picker|events|ink|input|keyboard|wheel|mouse|pointer|touch|virtual-keyboard|draganddrop|focus-|composition-|invoker-|interactivity|spellcheck)/],
+ ['문서와 웹 컴포넌트','html-elements landmark-elements html dom web-components custom-elements parsing-and-serialization reading-order mathml xml',/^(aria|dataset|element-from-point|html-processing|parse-html|check-visibility|shadow-|document-|dom-|template-|sanitizer|xpath|xslt)/],
+ ['이미지와 그래픽','canvas images image-formats image-scaling svg webgl webgl-extensions webgpu webxr',/^(bmp|createimagebitmap|barcode|image|webgl|webgpu|webxr|webvr|jpeg|gif|avif|png|webp$|svg)/],
+ ['오디오와 비디오','media-elements web-audio speech webrtc',/^(capture-handle|element-capture|audio|video|media|managed-media|picture-in-picture|remote-playback|webcodecs|webvtt|screen-capture|usermedia|region-capture|insertable-streams)/],
+ ['JavaScript와 데이터','javascript arrays typed-arrays maps sets collections iterators primitive-types promises regexps intl string json js-modules webassembly',/^(base64encodedecode|wasm|structured-clone|import-maps|observable|queuemicrotask|setinterval|settimeout|string-|text-encoding)/],
+ ['네트워크와 통신','fetch streams http messaging resource-hints',/^(abort|beacons|data-urls|early-data|savedata|sourcemap-header|ua-client-hints|xhr|url|websocket|webtransport|network-|zstd|brotli|cors|compression|online|preload|loading-lazy)/],
+ ['저장소와 파일','storage indexeddb file-system cookies',/^(clear-site-data|cookie-store|file|blob|storage|cache|localstorage|shared-storage)/],
+ ['보안과 인증','security webauthn credential-management permissions-policy integrity',/^(ad-selection|digital-credentials|feature-policy|local-network-access|related-website-sets|permission|private-|sandbox|referrer-|is-secure|origin$|gpc|protected-audience)/],
+ ['성능과 백그라운드','performance workers worklets reporting compute-pressure webdriver',/^(background-fetch|background-sync|periodic-background-sync|scheduler|requestidle|is-input|profiler|intersection-observer|web-locks)/],
+ ['기기와 센서','sensors geolocation window-management',/^(devicepixelratio|hardware-concurrency|webusb|webhid|web-midi|web-nfc|web-bluetooth|screen|serial$|vibration|battery|device-)/],
+ ['AI와 언어','webmcp',/^(language|webnn|translator|summarizer)/],
+ ['브라우저와 웹 앱','progressive-web-app navigation payments',/^(alerts|badging|barprop|content-index|digital-goods|pdf-viewer|portal|registerprotocolhandler|unload|user-agent-sniffing|external|history|location|notifications|push|share|window|page-|fullscreen|web-app|service-worker|hashchange|beforeunload|navigator)/]
+]
+const topicMap=new Map(topics.flatMap(([label,groups])=>groups.split(' ').map(group=>[group,label])))
+function topicOf(id){
+ const f=data[id]
+ const groups=f.category.split(', ')
+ const exact=groups.map(g=>topicMap.get(g)).find(Boolean)
+ if(exact)return exact
+ const match=topics.find(([, ,pattern])=>pattern.test(id))
+ if(match)return match[0]
+ if(groups.includes('css')||f.technologies.includes('css'))return '스타일과 선택자'
+ if(f.technologies.includes('javascript'))return 'JavaScript와 데이터'
+ if(f.technologies.includes('html'))return '문서와 웹 컴포넌트'
+ return '기타 웹 기능'
+}
+const byTopic=new Map([...topics.map(([name])=>name),'기타 웹 기능'].map(name=>[name,[]]))
+const searchable=new Map()
+for(const id of ids){
+ const f=data[id],topic=topicOf(id)
+ byTopic.get(topic).push(id)
+ searchable.set(id,[id,f.name,topic,f.category,f.description,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase())
+}
+const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
+const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
+const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
+const recent=ids.filter(i=>age(i)>=0&&age(i)<3).sort(recentFirst)
+let topic='',shown=40
+function searchHit(id){
+ const f=data[id],monthsOld=age(id)
+ const supported=f.low&&f.low<=date
+ const stamp=!supported?(f.status==='limited'?'Limited':'날짜 미확인'):monthsOld===0?'이번 달':monthsOld<12?monthsOld+'개월 전':f.low.slice(0,7).replace('-','.')
+ const state=supported?(f.status==='high'?'high':'low'):f.status
+ const marker=state==='high'?'✓✓':state==='low'?'✓':''
+ const hint=(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
+ return '<button data-result="'+id+'">'+techMark(marksFor(id)[0])+'<span class="hitName">'+featureName(id)+'</span><span class="age age-'+state+(supported&&monthsOld<3?' recent':'')+'" title="'+hint+'" aria-label="'+hint+'"><b>'+marker+'</b>'+stamp+'</span></button>'
+}
+function search(reset=true){
  const q=qtext(input.value)
- const hits=ids.filter(i=>[data[i].name,data[i].category,data[i].description,i,...data[i].compat].join(' ').toLowerCase().includes(q))
- const rank=i=>[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
- hits.sort((a,b)=>rank(a)-rank(b))
- $('#matches').innerHTML=hits.map(i=>`<button data-result="${i}"><span>${featureName(i)}</span>${arrow}</button>`).join('')||'<p>일치하는 기능이 없습니다.</p>'
+ input.placeholder=topic?(topic==='recent'?'최근 Newly':topic==='*'?'전체 피처':topic)+' 내 검색':'피처 이름 또는 기능 검색'
+ const matches=$('#matches')
+ if(reset){shown=40;matches.scrollTop=0}
+ const group=(key,label,n)=>'<button data-topic="'+key+'">'+label+'<small>'+n+'</small>'+arrow+'</button>'
+ const back='<button class="back" data-topic="">← 주제 목록</button>'
+ const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
+ if(!q&&!topic){
+  matches.innerHTML='<h3>주제별 탐색</h3><div class="topics">'+[...byTopic].filter(([,list])=>list.length).map(([name,list])=>group(name,name,list.length)).join('')+group('*','전체 피처',ids.length)+'</div>'
+  if(recent.length)matches.insertAdjacentHTML('afterbegin','<button class="recentAll" data-topic="recent">최근 3개월 Newly <small>'+recent.length+'개</small>'+arrow+'</button>')
+  return
+ }
+ const pool=topic==='recent'?recent:byTopic.get(topic)||ids
+ const hits=pool.filter(i=>searchable.get(i).includes(q))
+ const rank=i=>!q?0:[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
+ hits.sort((a,b)=>rank(a)-rank(b)||recentFirst(a,b))
+ const title=topic==='recent'?'최근 3개월 Newly':topic==='*'?'전체 피처':topic||'검색 결과'
+ matches.innerHTML='<div class="hitHead">'+(topic?back:'')+'<strong>'+title+'</strong><small>'+hits.length+'개</small></div>'+note+
+ (hits.slice(0,shown).map(searchHit).join('')||'<p>일치하는 기능이 없습니다.</p>')+
+ (hits.length>shown?'<button class="moreHits">더 보기 · '+(hits.length-shown)+'개 남음</button>':'')
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';search();dlg.showModal()}
-input.oninput=search
-input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector("#matches button")?.click()}}
-$('form').onsubmit=e=>{if(e.submitter===null&&$('#matches button'))$('#matches button').click()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';topic='';search();dlg.showModal()}
+input.oninput=()=>search()
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector("#matches [data-result]")?.click()}}
+$('form').onsubmit=e=>{if(e.submitter===null&&$('#matches [data-result]'))$('#matches [data-result]').click()}
 dlg.onclick=e=>{
+ const section=e.target.closest('[data-topic]')
+ if(section){topic=section.dataset.topic;input.value='';search();input.focus({preventScroll:true});return}
+ if(e.target.closest('.moreHits')){
+  const next=shown
+  shown+=40;search(false)
+  $('#matches').querySelectorAll('[data-result]')[next]?.focus({preventScroll:true})
+  return
+ }
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
@@ -577,34 +652,58 @@ dlg.onclick=e=>{
  }else if(e.target===dlg)dlg.close()
 }
 document.onkeydown=e=>{if(e.key==='Escape')toggleMenu(false);if(!dlg.open&&e.target.tagName!=='INPUT'&&e.key==='/'&&!e.ctrlKey){e.preventDefault();$('#search').click()}}
-const themePicker=$('#theme')
+const themePicker=$('#theme'),themeOptions=$('#themeOptions')
 const systemDark=matchMedia('(prefers-color-scheme: dark)')
+const modes={system:'시스템 설정',light:'라이트',dark:'다크'}
+const themeIcons={
+ system:'M3 4h18v13H3zM12 17v4M8 21h8',
+ light:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ dark:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'
+}
+themeOptions.innerHTML=Object.entries(modes).map(([key,text])=>'<button role="menuitemradio" tabindex="-1" data-mode="'+key+'">'+icon(themeIcons[key],17)+text+icon('M5 12l4 4L19 6',16)+'</button>').join('')
+let mode='system'
 function applyTheme(){
- const mode=themePicker.value
  const dark=mode==='system'?systemDark.matches:mode==='dark'
  document.documentElement.classList.toggle('dark',dark)
- const paths={
-  light:'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
-  dark:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'
- }
- themePicker.previousElementSibling.innerHTML=icon(dark?paths.dark:paths.light)
- const current=dark?'다크':'라이트'
- themePicker.title='테마 변경 · '+(mode==='system'?'시스템 설정 ('+current+')':current)
- themePicker.setAttribute('aria-label',mode==='system'?'테마 선택 · 현재 '+current:'테마 선택')
+ themePicker.innerHTML=icon(dark?themeIcons.dark:themeIcons.light)
+ themePicker.title='테마 변경 · '+modes[mode]+(mode==='system'?' ('+(dark?'다크':'라이트')+')':'')
+ themePicker.setAttribute('aria-label',themePicker.title)
+ for(const item of themeOptions.children)item.setAttribute('aria-checked',item.dataset.mode===mode)
 }
 function restoreTheme(){
  let value
  try{value=localStorage.getItem('dark')}catch{}
- themePicker.value=value==='true'?'dark':value==='false'?'light':'system'
+ mode=value==='true'?'dark':value==='false'?'light':'system'
  applyTheme()
 }
-themePicker.onchange=()=>{
+function showThemes(open,focus=false){
+ themeOptions.hidden=!open
+ themePicker.setAttribute('aria-expanded',open)
+ if(open){
+  toggleMenu(false)
+  themeOptions.querySelector('[aria-checked=true]').focus({preventScroll:true})
+ }else if(focus)themePicker.focus({preventScroll:true})
+}
+themePicker.onclick=()=>showThemes(themeOptions.hidden)
+themeOptions.onclick=e=>{
+ const item=e.target.closest('[data-mode]')
+ if(!item)return
+ mode=item.dataset.mode
  try{
-  if(themePicker.value==='system')localStorage.removeItem('dark')
-  else localStorage.setItem('dark',String(themePicker.value==='dark'))
+  if(mode==='system')localStorage.removeItem('dark')
+  else localStorage.setItem('dark',String(mode==='dark'))
  }catch{}
  applyTheme()
+ showThemes(false,true)
 }
+themeOptions.onkeydown=e=>{
+ const list=[...themeOptions.children],index=list.indexOf(document.activeElement)
+ const keys={ArrowDown:(index+1)%list.length,ArrowUp:(index+list.length-1)%list.length,Home:0,End:list.length-1}
+ if(e.key==='Escape'){e.stopPropagation();showThemes(false,true)}
+ else if(Object.hasOwn(keys,e.key)){e.preventDefault();list[keys[e.key]].focus()}
+}
+document.addEventListener('pointerdown',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
+document.addEventListener('focusin',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
 systemDark.addEventListener('change',applyTheme)
 window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme()})
 restoreTheme()
