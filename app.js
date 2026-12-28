@@ -21,7 +21,8 @@ const keyIndex=Object.keys(detail)
 const qtext=text=>text.trim().toLowerCase().replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=(path,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
 const labels={low:'Newly available',high:'Widely available',limited:'Limited availability',unknown:'Baseline 미확인'}
-const badge=t=>t==='unknown'?labels[t]:`<span class="badge ${t}">${t==='limited'?icon('M3 4h18v16H3zM3 9h18',15):`<svg width="19" height="13" viewBox="0 0 22 14" fill="none" stroke-width="3" stroke="currentColor"><path d="m1 8 5 5 10-11 5 5" opacity=".4"/><path d="m1 7 5-5 10 11 5-6"/></svg>`}${labels[t]}</span>`
+const baselineIcon=n=>'<span class="baselineIcon b'+n+'" aria-hidden="true"></span>'
+const badge=t=>t==='unknown'?labels[t]:'<span class="badge '+t+'">'+baselineIcon(['limited','low','high'].indexOf(t))+labels[t]+'</span>'
 
 function news(id,[d,msg,url,t,node,body]){
  const group=t==='low'||t==='high'?'baseline':t==='dev'?'browser':t
@@ -166,7 +167,7 @@ function bundles(rows){
 }
 function stageTag(e){
  const [name,description]=stages[e.body||e.group][e.node]
- return `<span class="tag ${e.group} n${e.node}" title="${description}">${icon(milestones[e.group][e.node],15)}${e.body?e.body+' ':''}${name}</span>`
+ return `<span class="tag ${e.group} n${e.node}" title="${description}">${e.group==='baseline'?baselineIcon(e.node):icon(milestones[e.group][e.node],15)}${e.body?e.body+' ':''}${name}</span>`
 }
 function updateGroup({e,chips,items}){
  const showDate=!chips.length||e.group==='baseline'&&(e.node===2||chips.at(-1).d!==e.d)
@@ -243,7 +244,6 @@ const stages={
 const milestones={
  plan:['M3 4h18v12H9l-6 5zM7 8h10M7 12h6','M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0v1H8z','M3 12l5 5L21 4M12 17l2 2 8-9'],
  spec:['M4 16 16 4l4 4-12 12H4zM13 7l4 4','M5 3h10l4 4v14H5zM9 11h6M9 15h6','M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6M7 10l2 2 4-4','M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6'],
- baseline:['M4 20v-4m6 4v-9m6 9V6m5 14V2','M3 12l5 5L21 4','M2 12l5 5L19 5M12 16l2 2 8-9'],
  browser:['M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18','M8 3h8m-6 0v6L3 21h18L14 9V3M7 15h10','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18v18M12 8h8m-8 4h9m-9 4h8','M3 4h18v16H3zM3 9h18M9 14l2 2 4-4']
 }
 const pathLabels={Wasm:'WebAssembly',RFC:'RFC Editor'}
@@ -253,9 +253,9 @@ for(const [k,names] of Object.entries(summary.audit.paths)){
 }
 function sidebar(){
  const rows=monthlyRows()
- const link=(id,name,count,path)=>count?`<button data-section="${id}">${icon(path,16)}${name}<small>${count}</small></button>`:''
- const list=[1,2].map(n=>link('baseline-'+n,stages.baseline[n][0],rows.filter(r=>r.priority===0&&r.main.node===n).length,milestones.baseline[n])).join('')+
- sections.slice(1).map((name,i)=>link('section-'+(i+1),name,rows.filter(r=>r.priority===i+1).length,[...milestones.browser].reverse().concat(milestones.spec[1],milestones.plan[0])[i])).join('')
+ const link=(id,name,count,symbol)=>count?`<button data-section="${id}">${symbol}${name}<small>${count}</small></button>`:''
+ const list=[1,2].map(n=>link('baseline-'+n,stages.baseline[n][0],rows.filter(r=>r.priority===0&&r.main.node===n).length,baselineIcon(n))).join('')+
+ sections.slice(1).map((name,i)=>link('section-'+(i+1),name,rows.filter(r=>r.priority===i+1).length,icon([...milestones.browser].reverse().concat(milestones.spec[1],milestones.plan[0])[i],16))).join('')
  return calendar()+'<div class="filters"><strong>기술</strong>'+techFilters()+'</div>'+(list?'<div class="outline"><strong>'+ +month.slice(5)+'월 소식</strong>'+list+'</div>':'')
 }
 let sectionJump
@@ -585,11 +585,11 @@ function searchHit(id){
  const supported=f.low&&f.low<=date
  const state=supported?(f.status==='high'?'high':'low'):f.status
  const mark={limited:0,low:1,high:2}[state]
- const symbol=mark===undefined?'?':icon(milestones.baseline[mark],14)
+ const symbol=mark===undefined?'?':baselineIcon(mark)
  const key=marksFor(id).find(k=>searchTech.has(filterKey(k)))||marksFor(id)[0]
  const opacity=supported?1-.48*Math.min(monthsOld/30,1):.76
  const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
- return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus '+state+'" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span></button>'
+ return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span></button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
@@ -703,7 +703,7 @@ matches.addEventListener('toggle',()=>{
 const help=$('.ageHelp button')
 const guide=$('#ageGuide')
 guide.innerHTML='<strong>기능 표시 안내</strong><p>글자색은 기술 종류를 나타내요. 위 필터에서 여러 기술을 함께 선택할 수 있어요.</p>'+
- ['Limited','Newly','Widely'].map((name,i)=>'<div><span class="hitStatus '+['limited','low','high'][i]+'">'+icon(milestones.baseline[i],15)+'</span><b>'+name+'</b>'+['일부 브라우저만 지원','주요 브라우저 공통 지원 시작','공통 지원 후 30개월 경과'][i]+'</div>').join('')+
+ ['Limited','Newly','Widely'].map((name,i)=>'<div><span class="hitStatus">'+baselineIcon(i)+'</span><b>'+name+'</b>'+['일부 브라우저만 지원','주요 브라우저 공통 지원 시작','공통 지원 후 30개월 경과'][i]+'</div>').join('')+
  '<p>Newly가 된 지 얼마 안 됐을수록 글자가 진해요. 이름에 마우스를 올리면 날짜를 볼 수 있어요.</p>'
 function showGuide(open){
  guide.hidden=!open

@@ -19,7 +19,11 @@ function replaceAsset(text,file,url){
  return text.replaceAll(ref,'"'+url+'"')
 }
 const font='PretendardVariable.woff2'
-const css=replaceAsset(readFileSync('style.css','utf8'),'./'+font,'./'+asset(font))
+let css=replaceAsset(readFileSync('style.css','utf8'),'./'+font,'./'+asset(font))
+for(const state of ['limited','newly','widely'])for(const theme of ['','-dark']){
+ const file='baseline/baseline-'+state+'-icon'+theme+'.svg'
+ css=replaceAsset(css,'./'+file,'./'+asset(file))
+}
 const urls={'style.css':asset('style.css',css),'app.js':asset('app.js'),'data.js':asset('data.js')}
 for(const file of ['index.html','about/index.html','compat/index.html']){
  let html=readFileSync(file,'utf8')

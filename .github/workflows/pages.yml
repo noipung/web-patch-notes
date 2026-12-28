@@ -9,6 +9,7 @@ on:
       - 'compat/index.html'
       - 'app.js'
       - 'style.css'
+      - 'baseline/*.svg'
       - 'data.js'
       - 'prepare-pages.mjs'
       - 'Pretendard*'

@@ -165,10 +165,15 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .hitName{min-width:0;overflow-wrap:anywhere;opacity:var(--opacity)}
 #matches button:is(:hover,:focus-visible) .hitName{opacity:1;text-decoration:underline}
 .hitStatus{display:flex;color:var(--muted);flex:none}
-.hitStatus.high{color:var(--green);background:none}
-.hitStatus.low{color:var(--blue)}
-.hitStatus.limited{color:#ba680e}
-.dark .hitStatus.limited{color:#f7ad57}
+/* Official assets: https://web-platform-dx.github.io/name-and-logo-usage-guidelines/ */
+.baselineIcon{display:inline-block;flex:none;width:21px;aspect-ratio:540/300;background:center/contain no-repeat}
+.hitStatus .baselineIcon{width:18px}
+.baselineIcon.b0{background-image:url("./baseline/baseline-limited-icon.svg")}
+.dark .baselineIcon.b0{background-image:url("./baseline/baseline-limited-icon-dark.svg")}
+.baselineIcon.b1{background-image:url("./baseline/baseline-newly-icon.svg")}
+.dark .baselineIcon.b1{background-image:url("./baseline/baseline-newly-icon-dark.svg")}
+.baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon.svg")}
+.dark .baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon-dark.svg")}
 @media(max-width:440px){
  #searchTech{flex-basis:calc(100% - 30px)}
 }
@@ -212,8 +217,6 @@ nav:has(#explore:not(:empty)) .primary{display:none}
 .outline small{margin-left:auto;font-size:12px;color:inherit}
 .outline button:hover,.outline [data-current]{color:var(--blue);background:var(--soft)}
 .outline [data-current]{font-weight:700}
-[data-section="baseline-1"] svg{color:var(--blue)}
-[data-section="baseline-2"] svg{color:var(--green)}
 .period{display:flex;align-items:center;gap:12px;font-size:25px}
 .period small{font-weight:500}
 .bucket,.stageBlock{scroll-margin-top:18px}
