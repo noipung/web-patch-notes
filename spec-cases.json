@@ -1,0 +1,1199 @@
+[
+ {
+  "id": 0,
+  "title": "Handle null node navigables in the has focus steps",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/01f5b54ccafc531f0fb0d9486eeeb4948d10741d/",
+  "options": [
+   "has",
+   "focus-events",
+   "mathml",
+   "media-source",
+   "service-workers",
+   "svg",
+   "window",
+   "target"
+  ],
+  "excerpt": [
+   "focus-processing-model | - | +If target's node navigable is null, then return false."
+  ]
+ },
+ {
+  "id": 1,
+  "title": "Keep insertion steps running for parser-inserted controls",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/6d7788bc56a4b39d955a9a7fdb501c7c7d27999a/",
+  "options": [
+   "audio",
+   "video",
+   "dom",
+   "element",
+   "form",
+   "not",
+   "set"
+  ],
+  "excerpt": [
+   "dom-trees | -form-associated element's parser inserted flag is set, then return. | +form-associated element's parser inserted flag is not set, then reset the form owner of the form-associated element.",
+   "dom-trees | -Reset the form owner of the form-associated element. | +"
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Add obsolete hspace/vspace IDL attributes to embed element",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/a7f6aed507f478eea9517bd47e6628c3b7c99f20/",
+  "options": [
+   "embed",
+   "element",
+   "css-object-model-csspseudoelement",
+   "dom",
+   "element-timing",
+   "largest-contentful-paint"
+  ],
+  "excerpt": [
+   "other-elements,-attributes-and-apis | - [CEReactions, Reflect] attribute DOMString name; }; | + [CEReactions, Reflect] attribute DOMString name; [CEReactions, Reflect] attribute unsigned long hspace; [CEReactions, Reflect] attribute unsigned long vspace; };"
+  ]
+ },
+ {
+  "id": 6,
+  "title": "Add streaming HTML insertion methods",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/289f9189a5ffa6e2187780fca92e2f2f62a6dd04/",
+  "options": [
+   "html-streaming-setters",
+   "html-setters",
+   "parse-html-unsafe",
+   "script",
+   "template",
+   "sanitizer",
+   "html",
+   "document-write",
+   "body",
+   "head",
+   "form",
+   "scoped-custom-element-registries",
+   "managed-media-source",
+   "style",
+   "aborting",
+   "all"
+  ],
+  "excerpt": [
+   "conformance-classes | - scripts are run, and that the parser's scripting mode is Disabled), and should also check that the input document conforms when parsed with | + scripts are run, and that the parser's scripting is disabled), and should also check that the input document conforms when parsed with a br",
+   "html-streaming-methods | - | +Let target be the target for HTML insertion given this.",
+   "html-streaming-methods | - | +Let compliantOptions be the result of invoking the get trusted type compliant parser optio",
+   "the-innerhtml-property | -Let context be target if target is an Element; otherwise target's host. | +Let context be the parser context element given target.",
+   "creating-and-inserting-nodes | - | +The insertion target redirection map redirects insertions into the root html element to th",
+   "parsing-main-incdata | -Let the insertion point be just before the next input character. | +",
+   "the-end | - | +If parser's fragment parser abort requested is true, then set parser's fragment parser abo",
+   "parsing-xhtml-fragments | -Assert: context is non-null. | +"
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Define responsive image source selection normatively",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/5955a33e3629ddf5166bc734958b0f5b40b0a9b7/",
+  "options": [
+   "img",
+   "ad-selection",
+   "selection",
+   "source",
+   "link-rel-preload",
+   "autonomous-custom-elements",
+   "compute-pressure",
+   "indexeddb",
+   "interest-invokers",
+   "invoker-commands",
+   "move-before",
+   "notifications",
+   "postmessage",
+   "scroll-driven-animations",
+   "service-workers",
+   "toggleevent-source"
+  ],
+  "excerpt": [
+   "dependencies | - | +determine the device pixel ratio",
+   "link-type-preload | - | +If selected is null, then return.",
+   "introduction-3 | -The user agent can choose any of the given resources depending on the user's screen's pixel density, zoom  | +The user agent chooses one of the given resources depending on the user's screen's pixel density, zoom lev",
+   "updating-the-image-data | - | +Set selected source to selected[0] and selected pixel density to selected[1].",
+   "selecting-an-image-source | -If an entry b in sourceSet has the same associated pixel density descriptor as an earlier  | +Let candidates be a new list.",
+   "selecting-an-image-source | - | +Let devicePixelRatio be 1.0.",
+   "selecting-an-image-source | - | +If candidates contains an image source whose associated pixel density is greater than sele",
+   "reacting-to-environment-changes | - | +⌛ Let selected source be selected[0] and selected pixel density be selected[1]."
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Ensure that img dimensions are derived synchronously",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/5fcc2318395821db61e353705e6368ad9a000af5/",
+  "options": [
+   "img",
+   "picture",
+   "source",
+   "data",
+   "element",
+   "has",
+   "image-set",
+   "not",
+   "picture-in-picture",
+   "set",
+   "update",
+   "width-height",
+   "with"
+  ],
+  "excerpt": [
+   "when-to-obtain-images | -the user agent only obtains images on demand, the img element's current request's state must return to unavailable. | +the user agent only obtains images on demand, the user agent must update the source set for the img element, and the img element's current r",
+   "updating-the-image-data | - | +Update the source set for element.",
+   "updating-the-image-data | - | +Updating the source set synchronously makes sure that the dimension attribute source is up",
+   "updating-the-source-set | -If el is an img element whose parent node is a picture element, then replace the contents  | +",
+   "updating-the-source-set | - | +If img is not null:",
+   "updating-the-source-set | - | +Set img's dimension attribute source to img.",
+   "updating-the-source-set | - | +If img's parent node is a picture element, then replace the contents of elements with img'",
+   "updating-the-source-set | -tes, set el's dimension attribute source to child. Otherwise, set el's dimension attribute source to el. | +tes, set el's dimension attribute source to child."
+  ]
+ },
+ {
+  "id": 9,
+  "title": "Remove elements when cloning into selectedcontent",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/7a1d2b8107ef368c4951f15f091d82fb62e59dde/",
+  "options": [
+   "canvas-html",
+   "dom",
+   "draganddrop",
+   "encrypted-media-extensions",
+   "fieldset",
+   "form",
+   "media-source",
+   "select",
+   "all",
+   "element",
+   "embed",
+   "iframe",
+   "object",
+   "script"
+  ],
+  "excerpt": [
+   "the-selectedcontent-element | - | +Let removedElements be all elements that are shadow-including descendants of documentFragment and are script, SVG script, frame, iframe, embed, or object elements, in shadow-including tree order.",
+   "the-selectedcontent-element | - | +For each element element of removedElements: remove element."
+  ]
+ },
+ {
+  "id": 10,
+  "title": "Handle a null custom element registry when upgrading an element",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/a0442320781555c99544448e30134662bfc39190/",
+  "options": [
+   "element",
+   "css-object-model-csspseudoelement",
+   "element-timing",
+   "largest-contentful-paint",
+   "media-source",
+   "scoped-custom-element-registries",
+   "map",
+   "set"
+  ],
+  "excerpt": [
+   "upgrades | -Set the surrounding agent's active custom element constructor map[C] to element's custom element registry. | +If element's custom element registry is null, then remove the surrounding agent's active custom element constructor map[C].",
+   "upgrades | - | +Otherwise, set the surrounding agent's active custom element constructor map[C] to element's custom element registry."
+  ]
+ },
+ {
+  "id": 11,
+  "title": "Add tone mapping to canvas",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/dce539fbb7eedb2bc8be2e6f06d331504ed6a4d1/",
+  "options": [
+   "canvas-2d",
+   "canvas",
+   "imagebitmaprenderingcontext",
+   "capture-stream-canvas",
+   "gamepad",
+   "offscreen-canvas",
+   "webgl",
+   "webgl2",
+   "webgpu",
+   "alpha",
+   "canvas-2d-alpha",
+   "canvas-2d-desynchronized",
+   "color",
+   "display",
+   "display-mode",
+   "dynamic-range"
+  ],
+  "excerpt": [
+   "dependencies | - | +The following terms and features are defined in CSS Color HDR: [CSSCOLORHDR]",
+   "2dcontext | -desynchronized: false ] [, colorSpace: 'srgb'] [, willReadFrequently: false ]} ]) | +desynchronized: false ] [, colorSpace: 'srgb'] [, toneMapping: { mode: 'standard' }] [, willReadFrequently: false ]} ])",
+   "the-canvas-settings | - | +The CanvasSettings object also has a tone mapping setting, which is a canvas tone mapping.",
+   "the-canvas-settings | - | +To get a canvas tone mapping from a CanvasToneMapping toneMapping, return a new canvas ton",
+   "the-imagebitmaprenderingcontext-interface | -The origin-clean flag of bitmap is included in the bitmap data to be referenced by context's output bitmap. | +The origin-clean flag, color space, and tone mapping of bitmap are included in the bitmap data to be referenced",
+   "colour-spaces-and-colour-correction | - | +Suppose that the value (1.035, −0.175, −0.140) is written to an output bitmap with color s",
+   "colour-spaces-and-colour-correction | - | +The \"extended\" value indicates that the HDR headroom of the bitmap is not limited, and ton",
+   "colour-spaces-and-colour-correction | - | +When the canvas's backing store bitmap is rendered to the output device, including when it"
+  ]
+ },
+ {
+  "id": 12,
+  "title": "Editorial: fix JSON commas in import map merge examples",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/d446a0c036765a034012f21c7ee1dd6ca994116d/",
+  "options": [
+   "import",
+   "json",
+   "map",
+   "js-modules",
+   "json-modules",
+   "z-index"
+  ],
+  "excerpt": [
+   "import-map-processing-model | -{ \"imports\": { \"/app/\": \"./original-app/\", } } | +{ \"imports\": { \"/app/\": \"./original-app/\" } }",
+   "import-map-processing-model | -\": { \"lodash\": \"/node_modules/lodash-es/lodash.js\" \"/app/\": \"./general_app_path/\" \"/app/helper\": \"./other_path/helper/index.mjs\" } } | +\": { \"lodash\": \"/node_modules/lodash-es/lodash.js\", \"/app/\": \"./general_app_path/\", \"/app/helper\": \"./other_path/helper/index.mjs\" } }",
+   "import-map-processing-model | -js\", \"lodash\": \"/node_modules/lodash-es/lodash.js\", } } | +js\", \"lodash\": \"/node_modules/lodash-es/lodash.js\" } }"
+  ]
+ },
+ {
+  "id": 15,
+  "title": "Refine when selectedcontent elements are updated",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/be85290d8d96fca96746c2f4ff29235cc49af0b4/",
+  "options": [
+   "select",
+   "customizable-select",
+   "canvas-html",
+   "fieldset",
+   "form",
+   "element",
+   "has",
+   "html",
+   "not",
+   "set",
+   "update",
+   "with"
+  ],
+  "excerpt": [
+   "the-select-element | -To ask for a reset given an option element option: | +",
+   "the-select-element | - | +Set select's pending selectedcontent update to true.",
+   "the-option-element | -Let select be the option element's cached nearest ancestor select element. | +Let select be option's cached nearest ancestor select element.",
+   "the-option-element | - | +Let select be insertedOption's cached nearest ancestor select element.",
+   "the-option-element | - | +If select is null or option's selectedness is false, then return.",
+   "the-selectedcontent-element | - | +Set select's pending selectedcontent update to false.",
+   "the-selectedcontent-element | -Update a selectedcontent given select and selectedcontent. | +Update a select's descendant selectedcontent elements given select.",
+   "the-selectedcontent-element | - | +Set selectedcontent's cached select to nearestSelectAncestor."
+  ]
+ },
+ {
+  "id": 16,
+  "title": "Match the cross-document view-transition setup parameters",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/5b3ea6916b2543ecd4a7905b71c13f15972cb496/",
+  "options": [
+   "audio-worklet",
+   "background-fetch",
+   "dom",
+   "navigation",
+   "service-workers"
+  ],
+  "excerpt": [
+   "updating-the-traversable | - given displayedDocument, targetEntry's document, navigationType, and proceedWithNavigationAfterViewTransitionCapture. | + given displayedDocument, targetEntry's document, and proceedWithNavigationAfterViewTransitionCapture."
+  ]
+ },
+ {
+  "id": 17,
+  "title": "Editorial: correct UTC time in Date conversion example",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/27d6a147576a1892abc486f90be41a5ecd112524/",
+  "options": [
+   "date",
+   "time"
+  ],
+  "excerpt": [
+   "dependencies | -iven the time 23045 millionths of a second after 01:00 UTC on January 1st 2000, i.e. the time 2000-01-01T00:00:00.023045Z, then the Date object created representing that time would represent the same time as that created representing the time 2000-01-01T00:00:00.023Z, 45 millionths earlier. If the given time is NaN, then the result is a Date object that represents a time value NaN (indicating that the object does not represent a specific instant of time). | +iven the time 23045 millionths of a second after 00:00 UTC on January 1st 2000, i.e. the time 2000-01-01T00:00:00.023045Z, then the Date object created representing that time would represent the same time as that created representing the time 2000-01-01T00:00:00.023Z, 45 millionths earlier. If the given time is NaN, then the result is a Date object that represents a time value NaN (indicating that the object does not represent a specific instant of time)."
+  ]
+ },
+ {
+  "id": 19,
+  "title": "Editorial: pass a URL to \"obtain a connection\"",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/fce1cbe3bee5f866e2154a2c05aa00dc9398c31b/",
+  "options": [
+   "url",
+   "network-information",
+   "presentation-api",
+   "web-midi",
+   "link",
+   "link-to",
+   "link-rel-preconnect"
+  ],
+  "excerpt": [
+   "link-type-preconnect | -should obtain a connection given partitionKey, url's origin, and useCredentials. | +should obtain a connection given partitionKey, url, and useCredentials."
+  ]
+ },
+ {
+  "id": 20,
+  "title": "Check the incumbent document's sandboxing flags in window.close()",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/91052e839c0e652f7fbc56c741f7bac43107ab0e/",
+  "options": [
+   "window",
+   "broadcast-channel",
+   "canvas-html",
+   "channel-messaging",
+   "closewatcher",
+   "createimagebitmap",
+   "dedicated-workers",
+   "dialog",
+   "document-picture-in-picture",
+   "document-write",
+   "dom",
+   "encrypted-media-extensions",
+   "font-loading",
+   "indexeddb",
+   "long-animation-frames",
+   "notifications"
+  ],
+  "excerpt": [
+   "apis-for-creating-and-navigating-browsing-contexts-by-name | -lt of snapshotting source snapshot params given thisTraversable's active document. | +lt of snapshotting source snapshot params given the incumbent global object's associated Document."
+  ]
+ },
+ {
+  "id": 21,
+  "title": "Use SharedWorkerOptions for the SharedWorker string overload",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/a92b7ebb88b7ee3cc936b56da2c4d0d847fe6522/",
+  "options": [
+   "string-at",
+   "shared-workers",
+   "js-modules-shared-workers",
+   "non-cookie-storage-access",
+   "shared-workers-extended-lifetime",
+   "set",
+   "dedicated-workers"
+  ],
+  "excerpt": [
+   "shared-workers-and-the-sharedworker-interface | -If options is a DOMString, set options to a new WorkerOptions dictionary whose name member is set to the value of options and whose other members are set to their default values. | +If options is a DOMString, set options to a new SharedWorkerOptions dictionary whose name member is set to the value of options and whose other members are set to their default values."
+  ]
+ },
+ {
+  "id": 22,
+  "title": "Bind the navigation API method tracker when aborting a NavigateEvent",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/a3865384bc5069c058e1a8f523742af01b24c86f/",
+  "options": [
+   "navigation",
+   "aborting",
+   "cross-document-view-transitions",
+   "fetch",
+   "form",
+   "performancetiming",
+   "textpath",
+   "promise"
+  ],
+  "excerpt": [
+   "ongoing-navigation-tracking | -If navigation's ongoing API method tracker is non-null, then reject the finished promise for apiMethodTracker with reason. | +Let apiMethodTracker be navigation's ongoing API method tracker.",
+   "ongoing-navigation-tracking | - | +If apiMethodTracker is non-null, then reject the finished promise for apiMethodTracker with reason."
+  ]
+ },
+ {
+  "id": 23,
+  "title": "Define when the parser finishes parsing an element's children",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/c18a7c56c963e4b86c653b21f634fb49eb8ba44e/",
+  "options": [
+   "table",
+   "element",
+   "template",
+   "style",
+   "text-tracks",
+   "html",
+   "select",
+   "dom",
+   "list-elements",
+   "form",
+   "autonomous-custom-elements",
+   "bfcache-blocking-reasons",
+   "css-object-model-csspseudoelement",
+   "element-timing",
+   "largest-contentful-paint",
+   "move-before"
+  ],
+  "excerpt": [
+   "dom-trees | -st-connection steps, HTML element removing steps, and HTML element moving steps all defined for the element's local name. | +st-connection steps, HTML element removing steps, HTML element moving steps, and HTML element children parsed steps all defined for the elem",
+   "text-track-model | - | +Populate the list of pending text tracks of element.",
+   "the-stack-of-open-elements | - | +Finish parsing the children of element.",
+   "parsing-main-inbody | -Remove node from the stack of open elements. | +Remove an element from the stack of open elements given node.",
+   "parsing-main-inbody | - | +If existingA is in the list of active formatting elements, then remove it from that list.",
+   "parsing-main-inbody | -Remove formattingElement from the stack of open elements, and insert newElement into the stack of | +Remove an element from the stack of open elements given formattingElement, and insert newElement ",
+   "parsing-main-intr | - node is not a tr, template, or html element, pop elements from the stack of open elements. | + node is not a tr, template, or html element, pop the current node off the stack of open elements.",
+   "parsing-xhtml-documents | -This is used by various elements to only start certain processes once they are popped off of the s | +This is how various elements only start certain processes once the parser has seen all of their ch"
+  ]
+ },
+ {
+  "id": 24,
+  "title": "Define form-owner updates through DOM hooks",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/985d4435e195a4732ff4a060a51524060a57872e/",
+  "options": [
+   "form",
+   "dom",
+   "autonomous-custom-elements",
+   "move-before",
+   "attr",
+   "controls-list",
+   "element",
+   "has",
+   "html",
+   "namespace",
+   "not",
+   "root",
+   "set",
+   "with"
+  ],
+  "excerpt": [
+   "dom-trees | -eps for the HTML Standard, given insertedNode, are defined as the following: | +eps for the HTML Standard, given insertedNode, are:",
+   "dom-trees | - | +removedNode is a form-associated element with a non-null form owner and removedNode and it",
+   "dom-trees | -If movedNode is a form-associated element with a non-null form owner and movedNode and its fo | +If either of the following is true:",
+   "dom-trees | - | +Reset the form owners with a form attribute given movedNode's root and « movedNode's ID ».",
+   "dom-trees | - | +If localName is id, then reset the form owners with a form attribute given element's root ",
+   "association-of-controls-and-forms | - | +Reset the form owner of element.",
+   "association-of-controls-and-forms | -then return. | +",
+   "association-of-controls-and-forms | - | +Set element's form owner to newForm."
+  ]
+ },
+ {
+  "id": 25,
+  "title": "Editorial: correct country code in the tel-national description",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/2c918afd8b93117a304ecac82165afb86022c22f/",
+  "options": [
+   "code",
+   "contact-picker",
+   "server-timing",
+   "webgpu",
+   "form",
+   "number",
+   "with"
+  ],
+  "excerpt": [
+   "autofilling-form-controls:-the-autocomplete-attribute | -\"tel-national\" Telephone number without the county code component, with a country-internal prefix applied if applicable ASCII digits and U+0020 SPACE characters 617 253 5702 Text | +\"tel-national\" Telephone number without the country code component, with a country-internal prefix applied if applicable ASCII digits and U+0020 SPACE characters 617 253 5702 Text"
+  ]
+ },
+ {
+  "id": 27,
+  "title": "Editorial: modernize the <base> href getter steps",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/0793d3d8544eee95a862e6637130a8106c3d11ca/",
+  "options": [
+   "base",
+   "content",
+   "element",
+   "empty",
+   "string-at",
+   "url"
+  ],
+  "excerpt": [
+   "the-base-element | -The href IDL attribute, on getting, must return the result of running the following algorithm: | +The href getter steps are:",
+   "the-base-element | -Let document be element's node document. | +Let document be this's node document.",
+   "the-base-element | -Let url be the value of the href attribute of this element, if it has one, and the empty string otherwise. | +Let url be the value of this's href content attribute, if present, or the empty string otherwise."
+  ]
+ },
+ {
+  "id": 28,
+  "title": "Pass history length before history index during fragment navigation",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/f3de25a077a53eec656da9e41e090f5b1f038dbb/",
+  "options": [
+   "history",
+   "navigation",
+   "z-index",
+   "animations-css",
+   "audio-video-tracks",
+   "content-index",
+   "cross-document-view-transitions",
+   "css-object-model",
+   "css-object-model-discouraged",
+   "css-typed-om",
+   "dom",
+   "dom-geometry",
+   "draganddrop",
+   "file",
+   "form",
+   "gamepad"
+  ],
+  "excerpt": [
+   "scroll-to-fragid | -active document, historyEntry, true, scriptHistoryIndex, scriptHistoryLength, and historyHandling. | +active document, historyEntry, true, scriptHistoryLength, scriptHistoryIndex, and historyHandling."
+  ]
+ },
+ {
+  "id": 29,
+  "title": "Add switch control (<input type=checkbox switch>)",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/9f0e398187ffda304a6bfc70c473ed05da723335/",
+  "options": [
+   "input",
+   "switch-control",
+   "input-checkbox",
+   "label",
+   "webnn",
+   "all",
+   "alpha",
+   "appearance",
+   "button",
+   "change-event",
+   "color",
+   "content",
+   "controls-list",
+   "date",
+   "default",
+   "dirname"
+  ],
+  "excerpt": [
+   "the-input-element | - | +switch — Whether the control is a switch",
+   "the-input-element | -dirname Yes Yes Yes Yes Yes · · · · · · · Yes · · | +dirname Yes Yes Yes Yes Yes · · · · · · · · Yes · ·",
+   "the-input-element | -multiple · · · Yes · · · · · · · Yes · · · | +multiple · · · Yes · · · · · · · · Yes · · ·",
+   "the-input-element | -files · · · · · · · · · · · Yes · · · | +files · · · · · · · · · · · · Yes · · ·",
+   "the-input-element | -stepUp() · · · · · Yes Yes Yes Yes · · · · · · | +stepUp() · · · · · Yes Yes Yes Yes · · · · · · ·",
+   "time-state-(type=time) | -r, popovertarget, popovertargetaction, size, src, and width. | +r, popovertarget, popovertargetaction, size, src, switch, and width.",
+   "checkbox-state-(type=checkbox) | -and IDL attributes apply to the element: checked, and required content attributes; checked and value IDL attributes. | +and IDL attributes apply to the element: checked, required, and switch content attributes; checked and value IDL attributes.",
+   "the-input-element-as-a-checkbox-and-radio-button-widgets | - | +The switch control is expected to consist of a track along its inline axis and a thumb tha"
+  ]
+ },
+ {
+  "id": 30,
+  "title": "Coalesce parser text insertions and flush via DOM's replace data",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/61a2f78025e7ac78849c172d276f132d9f2fe8a3/",
+  "options": [
+   "dom",
+   "data",
+   "location",
+   "constructed-stylesheets",
+   "origin-private-file-system",
+   "webcodecs",
+   "webgl",
+   "webgl2",
+   "script",
+   "document-write",
+   "empty",
+   "html",
+   "input",
+   "is-input-pending",
+   "main",
+   "not"
+  ],
+  "excerpt": [
+   "read-html | - parser's input byte stream with the fetched bytes and cause the HTML parser to perform the appropriate processing of the input stream. | + parser's input byte stream with the fetched bytes, cause the HTML parser to perform the appropriate processing of the input stream, and flu",
+   "other-parsing-state-flags | - | +The pending text is null or a tuple consisting of an insertion location (an insertion loca",
+   "creating-and-inserting-nodes | -Let (targetParent, referenceChild) be the adjusted insertion location. | +If data is the empty string, then return.",
+   "creating-and-inserting-nodes | - | +Let (targetParent, referenceChild) be insertionLocation.",
+   "creating-and-inserting-nodes | - | +Otherwise, append data to the parser's pending text's data.",
+   "creating-and-inserting-nodes | - | +Let (insertionLocation, data) be the parser's pending text.",
+   "creating-and-inserting-nodes | -If previousSibling is a Text node, then append data to previousSibling's data. | +If previousSibling is a Text node, then replace data of previousSibling with previousSibling's data's length, 0, and data.",
+   "the-end | -them or the processing of the tokenizer is aborted. | +them or the processing of the tokenizer is aborted, and then flush pending text."
+  ]
+ },
+ {
+  "id": 31,
+  "title": "Editorial: refer to this in BroadcastChannel's postMessage()",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/67a5940b0b623a70ab12b1758c0d8a07d041d319/",
+  "options": [
+   "postmessage",
+   "broadcast-channel",
+   "channel-messaging",
+   "non-cookie-storage-access",
+   "service-workers"
+  ],
+  "excerpt": [
+   "broadcasting-to-other-browsing-contexts | -Remove source from destinations. | +Remove this from destinations."
+  ]
+ },
+ {
+  "id": 33,
+  "title": "Editorial: read the canvas text source object from the drawing context",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/e39cc968c90f10f21c9f05a4ace32dd54aac31e3/",
+  "options": [
+   "canvas-2d",
+   "canvas",
+   "object",
+   "object-object",
+   "source",
+   "capture-stream-canvas",
+   "compute-pressure",
+   "imagebitmaprenderingcontext",
+   "indexeddb",
+   "interest-invokers",
+   "invoker-commands",
+   "offscreen-canvas",
+   "postmessage",
+   "scroll-driven-animations",
+   "service-workers",
+   "toggleevent-source"
+  ],
+  "excerpt": [
+   "text-styles | -Let sourceObject be object's font style source object. | +Let sourceObject be target's font style source object.",
+   "text-styles | -Let sourceObject be object's font style source object. | +Let sourceObject be target's font style source object."
+  ]
+ },
+ {
+  "id": 34,
+  "title": "Editorial: check the associated Document when finishing navigation",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/efcc0bcdec596651e2cb316ab076c0bdc7c4d120/",
+  "options": [
+   "navigation",
+   "cross-document-view-transitions",
+   "dom",
+   "font-loading",
+   "performancetiming",
+   "not",
+   "object",
+   "object-object"
+  ],
+  "excerpt": [
+   "navigate-event-firing | -If event's relevant global object is not fully active, then abort these steps. | +If event's relevant global object's associated Document is not fully active, then abort these steps."
+  ]
+ },
+ {
+  "id": 35,
+  "title": "Carry over sticky activation for same-origin navs and traversals",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/823898c0c763fb4026c1518208e1b60d7c18315e/",
+  "options": [
+   "origin",
+   "navigation",
+   "window",
+   "a",
+   "dedicated-workers",
+   "image-maps",
+   "location",
+   "mathml-a",
+   "postmessage",
+   "service-workers",
+   "url",
+   "view-transitions",
+   "webxr-hit-test",
+   "all",
+   "data",
+   "has"
+  ],
+  "excerpt": [
+   "user-activation-data-model | -e of tracking user activation, each Window W has two relevant values: | +e of tracking user activation, each Window W has the following relevant values:",
+   "user-activation-data-model | -When the last history-action activation timestamp of W is not equal to the last activation time | +When W's has history-action activation is true, then W is said to have history-action activatio",
+   "user-activation-processing-model | -For each window in windows, if window's last activation timestamp is not positive infinity, then set windo | +For each window of windows, if window's last activation timestamp is not positive infinity, then set windo",
+   "populating-a-session-history-entry | - | +This is checked in apply the history step to decide whether sticky activation is carried o",
+   "updating-the-traversable | - | +displayedDocument's origin is same origin with targetEntry's document's origin;",
+   "updating-the-traversable | - | +then set stickyActivationToCarryOver to true.",
+   "updating-the-document | - | +If stickyActivationToCarryOver is true, then set document's relevant global object's has s",
+   "shared-document-creation-infrastructure | -If navigationParams's navigable is a top-level traversable, then process the `Speculation-Rules` he | +If navigable is a top-level traversable, then process the `Speculation-Rules` header given document"
+  ]
+ },
+ {
+  "id": 36,
+  "title": "Finish parsing the children of XML empty-element tags",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/94e4f346fdb450f5088da17ec5fe995e8860cf35/",
+  "options": [
+   "element",
+   "empty",
+   "script",
+   "bfcache-blocking-reasons",
+   "css-object-model-csspseudoelement",
+   "dom",
+   "element-timing",
+   "largest-contentful-paint",
+   "selection-api",
+   "web-animations",
+   "webgl",
+   "webgl2",
+   "webgpu",
+   "scripting",
+   "with"
+  ],
+  "excerpt": [
+   "dependencies | - | +The term empty-element tag is defined in XML. [XML]",
+   "parsing-xhtml-documents | - | +Immediately after inserting an element represented by an empty-element tag, the user agent must finish parsing the children of the element.",
+   "parsing-xhtml-documents | -the element's already started must be set to true. When the element's end tag is subsequently parsed, the user agent must perform a microtask checkpoint, and then prepare the script element. If this causes there to be a pending pa | +the element's already started must be set to true.",
+   "parsing-xhtml-documents | - | +When the user agent finishes parsing the children of the script element because its end tag was parsed or because it is represented by an empty-element tag, the user agent must per"
+  ]
+ },
+ {
+  "id": 37,
+  "title": "Editorial: use the navigable variable when creating a Document",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/c4aab9ee4477adbbb7e546b2c4abfc864e918e04/",
+  "options": [
+   "css-typed-om",
+   "dom",
+   "not",
+   "object",
+   "object-object"
+  ],
+  "excerpt": [
+   "shared-document-creation-infrastructure | -If navigationParams's navigable's container is not null: | +If navigable's container is not null:",
+   "shared-document-creation-infrastructure | -Let parentEnvironment be navigationParams's navigable's container's relevant settings object. | +Let parentEnvironment be navigable's container's relevant settings object."
+  ]
+ },
+ {
+  "id": 38,
+  "title": "Editorial: introduce match integrity metadata",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/37b6146ce31a96c5ba2ea9ee4899c3c4b5ee3b3c/",
+  "options": [
+   "link-rel-preload",
+   "background-fetch",
+   "media-session",
+   "service-workers",
+   "subresource-integrity",
+   "link",
+   "link-to",
+   "string-at"
+  ],
+  "excerpt": [
+   "terminology-3 | - | +To match integrity metadata, given a string consumerIntegrityMetadata and a string existin",
+   "terminology-3 | - | +Let parsedExistingIntegrityMetadata be the result of parsing existingIntegrityMetadata.",
+   "terminology-3 | - | +If parsedConsumerIntegrityMetadata is equal to parsedExistingIntegrityMetadata, then retur",
+   "terminology-3 | - | +Return false.",
+   "link-type-preload | -Let consumerIntegrityMetadata be the result of parsing integrityMetadata. | +If the result of running match integrity metadata given integrityMetadata and entry's inte",
+   "link-type-preload | -If none of the following conditions apply: | +",
+   "link-type-preload | -consumerIntegrityMetadata is equal to preloadIntegrityMetadata; or | +",
+   "link-type-preload | -then return false. | +"
+  ]
+ },
+ {
+  "id": 39,
+  "title": "Editorial: centralize HTML attribute change steps",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/3941bb4c6ecc16a97b473badba6f800fd37eb277/",
+  "options": [
+   "select",
+   "input",
+   "img",
+   "text-tracks",
+   "details",
+   "iframe",
+   "video",
+   "source",
+   "script",
+   "picture",
+   "loading-lazy",
+   "dialog",
+   "html",
+   "link-rel-expect",
+   "canvas",
+   "accesskey"
+  ],
+  "excerpt": [
+   "dom-trees | -lement removing steps, HTML element moving steps, and HTML element children parsed steps all defined for the element's local name. | +lement removing steps, HTML element moving steps, HTML element attribute change steps, and HTML element children parsed steps all defined fo",
+   "link-type-expect | -localName is id; or | +",
+   "the-iframe-element | - | +If resumptionSteps is not null, then set element's lazy load resumption steps to null and ",
+   "media-elements | - | +Honor user preferences for automatic text track selection for element.",
+   "the-input-element | - | +then run update a color well control color given element.",
+   "the-option-element | - | +If value is null and element's selectedness is true, then set element's selectedness to fa",
+   "script-processing-model | -When an async attribute is added to a script element el, the user agent must set el's forc | +",
+   "frames | - | +If localName is src and element's content navigable is not null, then process the frame at"
+  ]
+ },
+ {
+  "id": 40,
+  "title": "Editorial: use exclude scheme when evaluating javascript: URLs",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/0e292f402d0c3dd17fe00c1bb2ef3a3c94cd8bce/",
+  "options": [
+   "javascript",
+   "url",
+   "with"
+  ],
+  "excerpt": [
+   "dependencies | -URL serializer and its exclude fragment argument | +URL serializer and its exclude scheme and exclude fragment arguments",
+   "the-javascript:-url-special-case | -Let urlString be the result of running the URL serializer on url. | +Let encodedScriptSource be the result of running the URL serializer on url with exclude scheme set to true.",
+   "the-javascript:-url-special-case | -Let encodedScriptSource be the result of removing the leading \"javascript:\" from urlString. | +"
+  ]
+ },
+ {
+  "id": 41,
+  "title": "Don't render optgroup labels outside of select",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/6eac2b50b1af183f30fa2760b0269a0410f58a91/",
+  "options": [
+   "select",
+   "button",
+   "contact-picker",
+   "form-associated-custom-elements",
+   "input",
+   "meter",
+   "output",
+   "progress",
+   "textarea",
+   "appearance",
+   "base",
+   "element",
+   "not",
+   "with"
+  ],
+  "excerpt": [
+   "the-select-element-2 | -If an optgroup element is not being rendered with base appearance, then it is expected to be rendered by displaying the element's label and children. | +If an optgroup element does not have a nearest ancestor select, then it is expected to render its children.",
+   "the-select-element-2 | -If an optgroup element is being rendered with base appearance, then it is expected to render with a shadow tree that contains the following elements: | +Otherwise, if an optgroup element is not being rendered with base appearance, then it is expected to be rendered by displaying the element's label and children.",
+   "the-select-element-2 | - | +Otherwise, it is expected to render with a shadow tree that contains the following elements:"
+  ]
+ },
+ {
+  "id": 42,
+  "title": "Constraint validation checks readonly for all input types",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/546d834701d171e3b164da8463d62878deb1e954/",
+  "options": [
+   "input",
+   "all",
+   "constraint-validation",
+   "active-view-transition",
+   "async-clipboard",
+   "clipboardchange",
+   "cross-document-view-transitions",
+   "draganddrop",
+   "media-capture",
+   "textarea",
+   "webnn",
+   "element",
+   "state"
+  ],
+  "excerpt": [
+   "common-input-element-attributes | -gardless of the requirements and definitions below. | +gardless of the requirements and definitions below, unless a requirement explicitly says otherwise.",
+   "the-readonly-attribute | - the element is barred from constraint validation. | + the element is barred from constraint validation. This is the case even if the attribute does not apply to the element."
+  ]
+ },
+ {
+  "id": 43,
+  "title": "Define <body vlink/alink/link> in terms of the link system colors",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/e8167f82d318dd935d890bd7bd0196621f83e6e7/",
+  "options": [
+   "body",
+   "link",
+   "link-to",
+   "autonomous-custom-elements",
+   "counter-style",
+   "move-before",
+   "cite",
+   "color",
+   "content",
+   "dfn",
+   "element",
+   "font-style",
+   "has",
+   "namespace",
+   "style",
+   "system-color"
+  ],
+  "excerpt": [
+   "dependencies | - | +system color",
+   "dependencies | - | +The 'LinkText', 'VisitedText', and 'ActiveText' system colors",
+   "the-page | -not return failure, the user agent is expected to treat the attribute as a presentational hint setting the 'color' property of any element in the Docume | +not return failure, the user agent is expected to use the resulting color as the value of the 'LinkText' system color for the element's node document.",
+   "the-page | -not return failure, the user agent is expected to treat the attribute as a presentational hint setting the 'color' property of any element in the Docume | +not return failure, the user agent is expected to use the resulting color as the value of the 'VisitedText' system color for the element's node document",
+   "the-page | -not return failure, the user agent is expected to treat the attribute as a presentational hint setting the 'color' property of any element in the Docume | +not return failure, the user agent is expected to use the resulting color as the value of the 'ActiveText' system color for the element's node document.",
+   "the-page | - | +Need to define how these behave for multiple or disconnected body elements, see issue 13306.",
+   "phrasing-content-3 | -ruby; } rt { display: ruby-text; } :link { color: #0000EE; } :visited { color: #551A8B; } :link:active, :visited:active { color: #FF0000; } :link, :visi | +ruby; } rt { display: ruby-text; } :link { color: LinkText; } :visited { color: VisitedText; } :any-link:active { color: ActiveText; } :any-link { text-"
+  ]
+ },
+ {
+  "id": 44,
+  "title": "Fix sizes=auto grammar, parsing, and omitted source sizes fallback",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/46f1cb24d4f419047967a3654e7e78282a417ca5/",
+  "options": [
+   "sizes-auto",
+   "srcset",
+   "img",
+   "source",
+   "compute-pressure",
+   "counter-style",
+   "css-typed-om",
+   "indexeddb",
+   "interest-invokers",
+   "invoker-commands",
+   "link",
+   "postmessage",
+   "scroll-driven-animations",
+   "service-workers",
+   "toggleevent-source",
+   "webtransport"
+  ],
+  "excerpt": [
+   "dependencies | - | +<ident-token>",
+   "sizes-attributes | -width that is computed in parse a sizes attribute. If present, it must be the first entry and the entire <source-size-list> value must eithe | +width that is computed in parse a sizes attribute.",
+   "updating-the-source-set | -Parse child's sizes attribute with img, and let source set's source size be the returned v | +Let childSizes be null.",
+   "parsing-a-sizes-attribute | -Let unparsed sizes list be the result of parsing a comma-separated list of component value | +If sizes is null, then return 100vw.",
+   "parsing-a-sizes-attribute | - | +If img is null or img does not allow auto-sizes, then that is a parse error; continue.",
+   "parsing-a-sizes-attribute | - | +Set size to the concrete object size width of img, in CSS pixels.",
+   "parsing-a-sizes-attribute | -If size is still auto, then it will be ignored. | +",
+   "parsing-a-sizes-attribute | -It is invalid to use a bare <source-size-value> that is a <length> (without an accompanying <media-condition>) as an entry in the <source- | +It is invalid to use a bare <source-size-value> (without an accompanying <media-condition>) as an entry in the <source-size-list> that is "
+  ]
+ },
+ {
+  "id": 45,
+  "title": "Hide a cross-origin NavigateEvent sourceElement",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/d5be17224d3d02da91276f21c0dba2a53086afc7/",
+  "options": [
+   "origin",
+   "navigation",
+   "a",
+   "dedicated-workers",
+   "image-maps",
+   "location",
+   "mathml-a",
+   "postmessage",
+   "service-workers",
+   "url",
+   "webxr-hit-test",
+   "element",
+   "not"
+  ],
+  "excerpt": [
+   "the-navigateevent-interface | -eturns the Element responsible for this navigation. This can be an aor area element, a submit button, or a submitted form element. | +eturns the Element responsible for this navigation, or null if the navigation was not initiated by a same origin-domain element. When non-null, this can be an a or area element, a submit button, or a submitted form element.",
+   "navigate-event-firing | - | +If sourceElement is non-null and sourceElement's node document's origin and document's origin are not same origin-domain, then set sourceElement to null."
+  ]
+ },
+ {
+  "id": 46,
+  "title": "Add the customelementregistry global attribute",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/7b79d79d32f028f6c30953c845d48e111cb8b4ff/",
+  "options": [
+   "scoped-custom-element-registries",
+   "html-setters",
+   "html-streaming-setters",
+   "parse-html-unsafe",
+   "template",
+   "dom",
+   "all",
+   "content",
+   "element",
+   "empty",
+   "has",
+   "html",
+   "let-const",
+   "namespace",
+   "not",
+   "scope"
+  ],
+  "excerpt": [
+   "dependencies | - | +exclusive DocumentFragment node",
+   "the-customelementregistry-attribute | - | +The customelementregistry attribute",
+   "the-innerhtml-property | -Return the XML serialization of node given require well-formed. | +If node is a template element, then set node to node's template contents.",
+   "creating-and-inserting-nodes | - | +If keepRegistryNull is true, then set registry to null.",
+   "serialising-html-fragments | - | +Return the result of looking up a custom element registry given node.",
+   "serialising-html-fragments | - | +current node's custom element registry is null or its is scoped is true,",
+   "serialising-html-fragments | - | +If an element's custom element registry is null and its keep custom element registry null ",
+   "serialising-html-fragments | - | +const registry = new CustomElementRegistry(); const container = document.createElement(\"di"
+  ]
+ },
+ {
+  "id": 47,
+  "title": "Add removing steps to form elements",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/2a4e7866828adc0948cf397e48515fcd3bda8562/",
+  "options": [
+   "form",
+   "canvas-html",
+   "fieldset",
+   "element",
+   "html"
+  ],
+  "excerpt": [
+   "the-form-element | - | +The form HTML element removing steps, given removedNode, isSubtreeRoot, and oldAncestor, are:",
+   "the-form-element | - | +For each form-associated element element that is an inclusive descendant of oldAncestor's root and whose form owner is removedNode, in tree order:",
+   "the-form-element | - | +Reset the form owner of element."
+  ]
+ },
+ {
+  "id": 48,
+  "title": "Allow blur() after an element becomes non-focusable",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/0162cee0c42a82267354d38fbc6a2503ee295b77/",
+  "options": [
+   "element",
+   "css-object-model-csspseudoelement",
+   "dom",
+   "element-timing",
+   "fencedframe",
+   "largest-contentful-paint",
+   "permissions-policy"
+  ],
+  "excerpt": [
+   "focus-processing-model | -If old focus target is not a focusable area, then return. | +"
+  ]
+ },
+ {
+  "id": 51,
+  "title": "Editorial: correct the worker request parser metadata values",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/440561694b79c2ae844cd2c5767c67b21e9bab78/",
+  "options": [
+   "url",
+   "active-view-transition",
+   "async-iterable-streams",
+   "attribution-reporting",
+   "background-fetch",
+   "css-typed-om",
+   "dedicated-workers",
+   "dom",
+   "encrypted-media-extensions",
+   "event-timing",
+   "fetch",
+   "fetch-priority",
+   "fetch-request-streams",
+   "font-loading",
+   "font-variant-alternates",
+   "highlight"
+  ],
+  "excerpt": [
+   "fetching-scripts | -als mode is \"same-origin\", parser metadata is \"not parser-inserted\", and whose use-URL-credentials flag is set. | +als mode is \"same-origin\", parser metadata is \"not-parser-inserted\", and whose use-URL-credentials flag is set.",
+   "fetching-scripts | -initiator type is \"other\", parser metadata is \"not parser-inserted\", and whose use-URL-credentials flag is set. | +initiator type is \"other\", parser metadata is \"not-parser-inserted\", and whose use-URL-credentials flag is set."
+  ]
+ },
+ {
+  "id": 52,
+  "title": "Editorial: Reference JavaScript for dynamic code brand checks",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/752c605591f005ffd4cd056d34ea2358c1605d49/",
+  "options": [
+   "code",
+   "javascript"
+  ],
+  "excerpt": [
+   "dependencies | - | +The HostEnsureCanCompileStrings abstract operation",
+   "dependencies | - | +The HostGetCodeForEval abstract operation",
+   "dependencies | -User agents that support JavaScript must also implement the Dynamic Code Brand Checks proposal. The fo | +",
+   "dependencies | -The HostEnsureCanCompileStrings abstract operation | +",
+   "dependencies | -The HostGetCodeForEval abstract operation | +",
+   "hostensurecancompilestrings(realm,-parameterstrings,-bodystring,- | -ned HostEnsureCanCompileStrings abstract operation, redefined by the Dynamic Code Brand Checks proposal. User agents must use the following implementati | +ned HostEnsureCanCompileStrings abstract operation. User agents must use the following implementation: [JAVASCRIPT]",
+   "hostgetcodeforeval(argument) | -The Dynamic Code Brand Checks proposal contains an implementation-defined HostGetCodeForEval(argument) | +JavaScript contains an implementation-defined HostGetCodeForEval(argument) abstract operation. User ag"
+  ]
+ },
+ {
+  "id": 53,
+  "title": "Set the initiator type of img requests to \"img\"",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/80371bf7267411b13a5ff7cb4e17dbe56b0e7400/",
+  "options": [
+   "img",
+   "set",
+   "data",
+   "image-set"
+  ],
+  "excerpt": [
+   "updating-the-image-data | - | +Set request's initiator type to \"img\".",
+   "reacting-to-environment-changes | - | +Set request's initiator type to \"img\"."
+  ]
+ },
+ {
+  "id": 54,
+  "title": "Apply referrer policy when downloading hyperlinks",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/bb960a8c9ceca9ccb979a7840e960b34da011341/",
+  "options": [
+   "referrer-policy",
+   "csp",
+   "dom",
+   "fetch",
+   "object",
+   "object-object",
+   "set",
+   "url",
+   "url-referrer-policy"
+  ],
+  "excerpt": [
+   "links-created-by-a-and-area-elements | -the referrer policy used when following hyperlinks. [REFERRERPOLICY] | +the referrer policy used when following hyperlinks and downloading hyperlinks. [REFERRERPOLICY]",
+   "downloading-resources | - | +Let referrerPolicy be subject's hyperlink referrer policy.",
+   "downloading-resources | -r is \"download\", destination is the empty string, and whose use-URL-credentials flag is set. | +r is \"download\", destination is the empty string, referrer policy is referrerPolicy, and whose use-URL-credentials flag is set."
+  ]
+ },
+ {
+  "id": 55,
+  "title": "Use fetch controller full timing info for navigation timing",
+  "after": "https://html.spec.whatwg.org/commit-snapshots/30f7046075a1c19999caef3a52388f64d96acad7/",
+  "options": [
+   "navigation",
+   "fetch",
+   "navigation-timing",
+   "background-fetch",
+   "cross-document-view-transitions",
+   "mediacontroller",
+   "performancetiming",
+   "service-workers",
+   "javascript",
+   "nav",
+   "not",
+   "set",
+   "state",
+   "time",
+   "url"
+  ],
+  "excerpt": [
+   "dependencies | -timing info | +",
+   "shared-document-creation-infrastructure | - | +Let unsafeNavigationStartTime be the unsafe shared current time.",
+   "shared-document-creation-infrastructure | - | +If navigationParams's fetch controller is not null, then set fetchTimingInfo to the result",
+   "shared-document-creation-infrastructure | - | +If fetchTimingInfo is not null, then set loadTimingInfo's navigation start time to fetchTi",
+   "shared-document-creation-infrastructure | -If navigationParams's fetch controller is not null: | +If fetchTimingInfo is not null:",
+   "shared-document-creation-infrastructure | - the navigation timing entry for document, given fullTimingInfo, redirectCount, navigationTimingType, navigationParams's response's service  | + the navigation timing entry for document, given fetchTimingInfo, redirectCount, navigationParams's navigation timing type, navigationParams",
+   "shared-document-creation-infrastructure | - | +Let fallbackTimingInfo be a new fetch timing info whose start time is loadTimingInfo's nav",
+   "shared-document-creation-infrastructure | - | +Besides documents that are not fetched, such as those for about:srcdoc and javascript: URL"
+  ]
+ },
+ {
+  "id": 56,
+  "title": "CSS Color 4",
+  "after": "https://www.w3.org/TR/2026/CRD-css-color-4-20261101/",
+  "options": [
+   "gamut-mapping",
+   "color",
+   "all",
+   "is-error",
+   "not",
+   "origin",
+   "small",
+   "with"
+  ],
+  "excerpt": [
+   "pseudo-raytrace | - converted to the linear-light form of destination | + converted to the linear-light form of destination and clamped to the gamut 10",
+   "pseudo-raytrace | - | +let magnitude be 0",
+   "pseudo-raytrace | -let inv_d be 1 / d | +let magnitude be max(magnitude, abs(a), abs(b))",
+   "pseudo-raytrace | -let t2 be (bmax [i] - a ) * inv_d | +let t1 be (bmin [i] - a ) / d",
+   "pseudo-raytrace | - | +let t2 be (bmax [i] - a ) / d",
+   "pseudo-raytrace | - | +if length is less than or equal to magnitude * 1E-12 9",
+   "raytrace-footnotes | -The value should be small relative to the unit type. The specified value of 1e-12 is for 6 | +Only an exactly-zero component is parallel to that pair of faces. A small component still ",
+   "raytrace-footnotes | - | +Rounding can leave the anchor slightly outside the cube, so the ray starts outside the gam"
+  ]
+ },
+ {
+  "id": 57,
+  "title": "CSS Color 4",
+  "after": "https://www.w3.org/TR/2026/CRD-css-color-4-20261103/",
+  "options": [
+   "color",
+   "color-gamut",
+   "gradient-interpolation"
+  ],
+  "excerpt": [
+   "missing | -two colors, such as color interpolation, see § 13.3 Interpolating with Missing Components. | +two colors, such as color interpolation, see § 13.4 Interpolating with Missing Components.",
+   "interpolate-gamut | - | +Interpolation and color gamuts",
+   "interpolate-gamut | - | +When interpolating colors, particularly in a <polar-color-space>, the results of color interpolation may fall outside th",
+   "interpolate-gamut | - | +For example, consider interpolating between two colors #1A1 and #23F, in the oklch color space. Because the interpolatio",
+   "interpolate-gamut | - | +Interpolation in oklch can produce out of gamut colors even if the end points are in gamut",
+   "w3c-testing | -nd from on the CSS Working Group’s website at https://www.w3.org/Style/CSS/Test/. Questions should be directed to the public-css-testsuite@w3.org mailing list. | +nd from on the CSS Working Group’s website at http://www.w3.org/Style/CSS/Test/. Questions should be directed to the public-css-testsuite@w3.org mailing list."
+  ]
+ },
+ {
+  "id": 58,
+  "title": "CSS Color 4",
+  "after": "https://www.w3.org/TR/2026/CRD-css-color-4-20261112/",
+  "options": [
+   "color",
+   "oklab",
+   "lab",
+   "rgb"
+  ],
+  "excerpt": [
+   "predefined-xyz | -#7654CD rgb(46.27% 32.94% 80.39%) lab(44.36% 36.05 -58.99) color(xyz-d50 0.2005 0.14089 0.4472) color(xyz-d65 0.21661 0.14602 0.59452) | +#7654CD rgb(46.27451% 32.94118% 80.39216%) lab(44.35772% 36.0479 -58.9859) oklab(54.43237% 0.0681665 -0.1656703) color(xyz-d50 0.2004941 0.140872 0.4470838) color(xyz-d65 0.216595 0.1459994 0.594365)",
+   "predefined-xyz | -#FFFFFF color(xyz-d50 0.9643 1 0.8251) color(xyz-d65 0.9505 1 1.089) | +#FFFFFF color(xyz-d50 0.9642957 1 0.8251046) color(xyz-d65 0.9504559 1 1.089058)"
+  ]
+ },
+ {
+  "id": 59,
+  "title": "CSS Color 4",
+  "after": "https://www.w3.org/TR/2026/CRD-css-color-4-20261118/",
+  "options": [
+   "color",
+   "code"
+  ],
+  "excerpt": [
+   "color-conversion-code | -all the multiplies and adds). The matrices are in column-major order. | +all the multiplies and adds). The matrices are in row-major order."
+  ]
+ },
+ {
+  "id": 60,
+  "title": "CSS Color 4",
+  "after": "https://www.w3.org/TR/2026/CRD-css-color-4-20261123/",
+  "options": [
+   "color",
+   "display",
+   "display-table",
+   "meter",
+   "not",
+   "pre",
+   "relative-color",
+   "rgb",
+   "screen",
+   "system-color",
+   "table",
+   "white-space"
+  ],
+  "excerpt": [
+   "terminology | -ht intensity per unit area, or 'how bright it is'. Luminance is measured in candelas per square meter. cd/m², also called nits. | +ht intensity per unit area, or 'how bright it is'.",
+   "terminology | - | +For example, the luminance of a colored patch on a screen might be measured as 40 cd/m². I",
+   "calculating-luminance | - | +Naturally, this can be optimized by just using the middle row of the 3x3 conversion matrix",
+   "calculating-luminance | - | +[ [ 0.4123907992659594812888840061359928060774, 0.3575843393838779637292839035981819883384",
+   "calculating-luminance | - | +[ 0.2126, 0.7151, 0.0722 ]",
+   "calculating-luminance | - | +which is the correct matrix for sRGB to luminance conversion at four decimal places.",
+   "calculating-luminance | - | +display-p3 0.22897456406974884 0.69173852183650616 0.079286914093745001",
+   "calculating-luminance | - | +For ProPhoto RGB, which uses a D50 whitepoint, the values are chromatically adapted to D65"
+  ]
+ }
+]
