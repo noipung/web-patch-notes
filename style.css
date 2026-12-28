@@ -424,5 +424,3 @@ header{padding-block:10px}
 .engine.Samsung,.version.Samsung{--brand:#855ae6}
 .quickSupport .Samsung{border-left:1px solid var(--line);padding-left:8px}
 .gauge .Samsung{margin-left:4px}
-.engine .estimate{background:repeating-linear-gradient(115deg,var(--brand) 0 2px,transparent 2px 3px)}
-.supportKey .estimate{border-radius:2px;width:12px}

@@ -97,21 +97,20 @@ function progress(id,d){
  const at=record?.date
  const supported=at&&at<=d
  const state=supported?(at.slice(0,7)===d.slice(0,7)?'added':'existing'):at||record?.status==='noFullSupport'?'pending':'unknown'
- const estimate=supported&&record.source!=='explicit'
- const title='삼성 인터넷 · '+supportStates[state][1]+(supported?' '+record.version+(estimate?' (추정)':''):'')
+ const title='삼성 인터넷 · '+supportStates[state][1]+(supported?' '+record.version:'')
  notes.push(title)
  const complete=!!supported&&!left&&!uncertain
- return {samsung:{state,estimate,title},complete,left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
+ return {samsung:{state,title},complete,left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
 }
 function bars({cells,info,samsung}){
  const html=cells.map(({name,os,pc,phone})=>{
   const bar=(state,label)=>`<i class="${state}" title="${name} ${label} · ${supportStates[state][1]}">${state==='unknown'?'?':''}</i>`
   return `<span class="engine ${name}">${bar(pc,'데스크톱')}${os?bar(phone,os):''}</span>`
  }).join('')
- return `<span class="gauge" role="img" aria-label="${info}">${html}<span class="engine Samsung"><i class="${samsung.state}${samsung.estimate?' estimate':''}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span></span>`
+ return `<span class="gauge" role="img" aria-label="${info}">${html}<span class="engine Samsung"><i class="${samsung.state}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span></span>`
 }
 function legend(){
- return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>삼성 인터넷</span><span class="engine Samsung"><i class="estimate"></i>추정</span></div>`
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>삼성 인터넷</span></div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -157,8 +156,8 @@ function releaseChips(events){
  const chips=new Map()
  for(const e of events){
   if(e.t==='samsung'){
-   const {version,source}=snapshot.samsung[e.id]
-   chips.set('Samsung',{d:e.d,name:'Samsung',desktop:(source==='explicit'?'':'≈')+version})
+   const {version}=snapshot.samsung[e.id]
+   chips.set('Samsung',{d:e.d,name:'Samsung',desktop:version})
    continue
   }
   if(e.t!=='browser')continue
@@ -429,11 +428,9 @@ function newlySamsung(e){
  return e.t==='low'&&record?.date&&record.date<=e.d?samsungVersion(e.id,true):''
 }
 function samsungVersion(id,compact=false){
- const {version,date,source,status}=snapshot.samsung[id]||{}
- const estimated=source==='mirror'||source==='mixed'
- const text=version?(estimated?'≈':'')+version:status==='noFullSupport'?'—':'?'
- const detail=!version?(text==='—'?'정식 지원 버전 미확인':'자료 없음'):
-  source==='mirror'?'Chromium 기반 추정':source==='mixed'?'삼성 개별 기록과 Chromium 추정 혼합':'삼성 개별 기록'
+ const {version,date,status}=snapshot.samsung[id]||{}
+ const text=version||(status==='noFullSupport'?'—':'?')
+ const detail=version?'지원 시작 버전':text==='—'?'정식 지원 버전 미확인':'자료 없음'
  const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
  return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',compact?15:17)}${compact?'':'<b>'+text+'</b>'}</span>`
 }
