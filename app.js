@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><label class="recentFilter groupFilter"><input id="groupView" type="checkbox" checked>그룹별 보기</label><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -580,6 +580,8 @@ const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
 const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
 const recentOnly=$('#recentOnly')
+const groupView=$('#groupView')
+try{groupView.checked=localStorage.getItem('groupView')!=='false'}catch{}
 const sortLabels={recent:'최신순',name:'이름순',votes:'관심도순'}
 const sortButton=$('#featureSort'),sortMenu=$('#sortOptions')
 const byName=new Intl.Collator('en',{numeric:true,sensitivity:'base'})
@@ -595,7 +597,9 @@ function compareFeatures(a,b){
 }
 function updateSort(){
  sortButton.innerHTML=sortLabels[sortKey]+icon('M6 9l6 6 6-6',14)
- sortButton.setAttribute('aria-label','그룹 내 정렬 · '+sortLabels[sortKey])
+ const scope=groupView.checked?'그룹 내 정렬':'전체 정렬'
+ sortMenu.setAttribute('aria-label',scope)
+ sortButton.setAttribute('aria-label',scope+' · '+sortLabels[sortKey])
  sortMenu.innerHTML=Object.entries(sortLabels).map(([key,label])=>
   '<button role="menuitemradio" tabindex="-1" data-sort="'+key+'" aria-checked="'+(key===sortKey)+'">'+label+icon('M5 12l4 4L19 6',16)+'</button>').join('')
 }
@@ -614,6 +618,7 @@ sortMenu.onclick=e=>{
  sortKey=option.dataset.sort
  try{localStorage.setItem('featureSort',sortKey)}catch{}
  updateSort()
+ if(!groupView.checked)return search()
  for(const list of matches.querySelectorAll('.hitList')){
   list.innerHTML=Array.from(list.children,el=>el.dataset.result).sort(compareFeatures).map(searchHit).join('')
  }
@@ -717,6 +722,11 @@ function scheduleOffsets(){
  offsetFrame=requestAnimationFrame(updateGroupOffsets)
 }
 function layoutGroups(){
+ const flat=matches.querySelector('.flatList')
+ if(flat){
+  flat.style.columnCount=flat.childElementCount<=6?1:1+columnWidths.filter(m=>m.matches).length
+  return
+ }
  scheduleOffsets()
  const grid=matches.querySelector('.groupColumns')
  if(!grid)return
@@ -786,6 +796,14 @@ function search(){
  function accordion(key,name,count,body,expanded=false){
   return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
+ expandGroups.hidden=!groupView.checked
+ if(!groupView.checked){
+  matches.dataset.filtered='flat'
+  matches.innerHTML=hits.size?'<div class="flatList">'+[...hits].sort(compareFeatures).map(searchHit).join('')+'</div>':'<p>일치하는 기능이 없습니다.</p>'
+  layoutGroups()
+  matches.scrollTop=0
+  return
+ }
  const groups=roots.map(branch).filter(Boolean)
  const columns=groups.length>1&&(!active||hits.size>6)
   ?'<div class="groupColumns">'+groups.join('')+'</div>'
@@ -806,6 +824,11 @@ function selectHit(){
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
 $('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'기능 또는 그룹 검색';search();dlg.showModal()}
+groupView.onchange=()=>{
+ try{localStorage.setItem('groupView',String(groupView.checked))}catch{}
+ updateSort()
+ input.oninput()
+}
 recentOnly.onchange=input.oninput=()=>{
  if(matches.dataset.filtered==='false'){
   wasBalanced=matches.classList.contains('balanced')
