@@ -97,7 +97,7 @@ function progress(id,d){
  const at=record?.date
  const supported=at&&at<=d
  const state=supported?(at.slice(0,7)===d.slice(0,7)?'added':'existing'):at||record?.status==='noFullSupport'?'pending':'unknown'
- const title='삼성 인터넷 · '+supportStates[state][1]+(supported?' '+record.version:'')
+ const title='Samsung Internet · '+supportStates[state][1]+(supported?' '+record.version:'')
  notes.push(title)
  const complete=!!supported&&!left&&!uncertain
  return {samsung:{state,title},complete,left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
@@ -110,7 +110,7 @@ function bars({cells,info,samsung}){
  return `<span class="gauge" role="img" aria-label="${info}">${html}<span class="engine Samsung"><i class="${samsung.state}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span></span>`
 }
 function legend(){
- return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>삼성 인터넷</span></div>`
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>Samsung Internet</span></div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -179,7 +179,7 @@ function releaseChips(events){
  return [...chips.values()].sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name))
 }
 function versionIcon({name,desktop,os,mobile}){
- const label=[desktop&&(name==='Samsung'?'삼성 인터넷 Android ':name+' 데스크톱 ')+desktop,mobile&&name+' '+os+' '+mobile].filter(Boolean).join(' · ')
+ const label=[desktop&&(name==='Samsung'?'Samsung Internet Android ':name+' 데스크톱 ')+desktop,mobile&&name+' '+os+' '+mobile].filter(Boolean).join(' · ')
  const extra=mobile&&mobile!==desktop?`<small>${os} ${mobile}</small>`:''
  return `<span class="version ${name}" title="${label}" aria-label="${label}" role="img">${browserIcon(name,15)}${desktop||''}${extra}</span>`
 }
@@ -248,7 +248,7 @@ function textRows(items){
  }).join('')
 }
 function plusLabel(){
- return '<span class="plusLabel" title="Newly와 삼성 인터넷 지원을 모두 충족한 달 · 사이트 자체 분류">Newly + <span role="img" aria-label="삼성 인터넷">'+browserIcon('Samsung',16)+'</span></span>'
+ return '<span class="plusLabel" title="Newly와 Samsung Internet 지원을 모두 충족한 달 · 사이트 자체 분류">Newly + <span role="img" aria-label="Samsung Internet">'+browserIcon('Samsung',16)+'</span></span>'
 }
 function releaseRows(items){
  const rows=bundles(items)
@@ -258,7 +258,7 @@ function releaseRows(items){
   if(!stagesByNode.has(row.stage))stagesByNode.set(row.stage,[])
   stagesByNode.get(row.stage).push(row)
  }
- return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?'<span class="tag baseline n1 plus">'+baselineIcon(1)+plusLabel()+'</span>':stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
+ return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?'<span class="tag baseline n1">'+baselineIcon(1)+plusLabel()+'</span>':stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
 }
 function feed(){
  const rows=monthlyRows()
@@ -430,13 +430,13 @@ function positionPreview(){
 }
 function samsungEvent(id){
  const record=snapshot.samsung[id]
- return record?.date?{d:record.date,t:'samsung',id,group:'browser',node:3,msg:'삼성 인터넷 '+record.version}:null
+ return record?.date?{d:record.date,t:'samsung',id,group:'browser',node:3,msg:'Samsung Internet '+record.version}:null
 }
 function samsungVersion(id){
  const {version,date,status}=snapshot.samsung[id]||{}
  const text=version||(status==='noFullSupport'?'—':'?')
  const detail=version?'지원 시작 버전':text==='—'?'정식 지원 버전 미확인':'자료 없음'
- const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
+ const label='Samsung Internet (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
  return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',17)}<b>${text}</b></span>`
 }
 function historySteps(id){

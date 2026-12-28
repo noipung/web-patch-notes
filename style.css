@@ -294,7 +294,6 @@ header{padding-block:10px}
 .tag.baseline.n2{--tone:var(--green)}
 
 @media(max-width:1050px){
-.stageBlock{grid-template-columns:116px minmax(0,1fr)}
 .techGroups{padding-inline:10px}
 
 
@@ -427,4 +426,3 @@ header{padding-block:10px}
 
 .plusLabel,.plusLabel span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
 .plusLabel svg{color:#855ae6}
-.tag.plus{gap:3px;padding-inline:5px}
