@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog aria-label="기능 검색"><div class="searchPanel"><form method="dialog"><div class="scopePicker"><button id="scopeButton" type="button" aria-haspopup="menu" aria-controls="scopeOptions" aria-expanded="false"></button><div class="choiceMenu" id="scopeOptions" role="menu" aria-label="검색 범위" hidden></div></div><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><label class="recentFilter groupFilter"><input id="groupView" type="checkbox" checked>그룹별 보기</label><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div></div><div class="resultsPanel"><div id="matches"></div></div></dialog>`)
+<dialog aria-label="기능 검색"><div class="searchPanel"><form method="dialog"><div class="scopePicker"><button id="scopeButton" type="button" aria-haspopup="menu" aria-controls="scopeOptions" aria-expanded="false"></button><div class="choiceMenu" id="scopeOptions" role="menu" aria-label="검색 범위" hidden></div></div><input type="search" placeholder="기능명 + 설명 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><label class="recentFilter groupFilter"><input id="groupView" type="checkbox" checked>그룹별 보기</label><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div></div><div class="resultsPanel"><div id="matches"></div></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,paths,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -611,7 +611,7 @@ for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>
 const dlg=$('dialog'), input=$('dialog input[type=search]')
 const scopeLabels={name:'기능명',description:'기능명 + 설명',group:'그룹명',all:'전체'}
 const scopeButton=$('#scopeButton'),scopeMenu=$('#scopeOptions')
-let scope='name'
+let scope='description'
 function updateScope(){
  scopeButton.innerHTML=scopeLabels[scope]+icon('M6 9l6 6 6-6',14)
  scopeButton.setAttribute('aria-label','검색 범위 · '+scopeLabels[scope])
