@@ -106,15 +106,18 @@ time,.badge{font-size:12px}
 article label{display:inline-flex;padding:8px 12px;gap:5px}
 #keyQuery{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 8px 6px 0;max-width:100%}
 #matches{max-height:min(68dvh,590px);overflow:auto;overscroll-behavior:contain;margin-top:12px}
-#matches h3,.hitHead{font-size:14px;margin:12px 6px 6px}
-#matches .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
-#matches .topics button,#matches .recentAll,#matches .moreHits{font-size:14px;font-weight:550;justify-content:flex-start;padding:9px 10px}
-#matches .topics small,#matches .recentAll small{margin-left:auto;font-size:12px}
-#matches .topics svg,#matches .recentAll svg{width:14px;color:var(--muted)}
-#matches .recentAll,#matches .moreHits{background:var(--soft);color:var(--blue)}
-#matches .moreHits{justify-content:center}
-.hitHead,.ageKey{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-#matches .back{width:auto;padding:2px 6px 2px 0;color:var(--blue);font-size:13px}
+#matches h3{font-size:13px;color:var(--muted);margin:16px 8px 6px}
+#matches h3 small{font-weight:400}
+#matches summary{display:flex;align-items:center;gap:9px;padding:10px 9px;font-size:14px;font-weight:550;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
+#matches summary::-webkit-details-marker{display:none}
+#matches summary::before{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+#matches details[open]>summary::before{transform:rotate(45deg)}
+#matches summary small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+#matches summary:hover,#matches details[open]>summary{background:var(--soft);color:var(--blue)}
+#matches details>div{border-left:1px solid var(--line);padding-left:5px;margin:2px 0 4px 12px}
+#matches>details{border-bottom:1px solid var(--line)}
+#matches>details:is([data-group=css],[data-group=html],[data-group=javascript])>summary{font-weight:700}
+.ageKey{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .ageKey{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);margin:0 5px 5px;padding:0 0 10px}
 .ageKey span:first-child{color:var(--blue);margin-left:auto}
 .ageKey span:last-child,.age.age-high b{color:var(--green)}
@@ -125,9 +128,6 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 .age.recent{background:var(--soft);color:var(--blue);font-weight:600;border-radius:6px;padding:2px 6px}
 @media(max-width:540px){
  dialog{padding:14px;width:94%}
- #matches .topics{gap:3px 5px}
- #matches .topics button{font-size:13px;gap:4px;padding:9px 5px}
- #matches .topics svg{display:none}
  .ageKey{font-size:11px;gap:5px}
  #matches .hitName{font-size:13px}
 }
@@ -311,8 +311,3 @@ header{padding-block:10px}
 .interest a:hover{text-decoration:underline}
 .interest small{flex-basis:100%;font-size:11px}
 .quickTitle h2 a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-
-.subgroups{display:flex;flex-wrap:wrap;gap:6px;margin:10px 4px 14px}
-#matches .subgroups button{width:auto;max-width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:4px 10px;font-size:13px;gap:6px;overflow-wrap:anywhere}
-#matches .subgroups button:is(:hover,:focus-visible){color:var(--blue);border-color:var(--blue)}
-.subgroups small{font-size:11px}

@@ -20,7 +20,6 @@ const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name)
 const keyIndex=Object.keys(detail)
 const qtext=text=>text.trim().toLowerCase().replaceAll('<','&lt;').replaceAll('>','&gt;')
 const icon=(path,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
-const arrow=icon('M5 12h14m-6-6 6 6-6 6')
 const labels={low:'Newly available',high:'Widely available',limited:'Limited availability',unknown:'Baseline 미확인'}
 const badge=t=>t==='unknown'?labels[t]:`<span class="badge ${t}">${t==='limited'?icon('M3 4h18v16H3zM3 9h18',15):`<svg width="19" height="13" viewBox="0 0 22 14" fill="none" stroke-width="3" stroke="currentColor"><path d="m1 8 5 5 10-11 5 5" opacity=".4"/><path d="m1 7 5-5 10 11 5-6"/></svg>`}${labels[t]}</span>`
 
@@ -577,25 +576,10 @@ for(const id of ids){
  for(const key of parents)byTopic.get(key).push(id)
  searchable.set(id,[id,f.name,...parents,...Array.from(parents,groupName),f.description,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase())
 }
-function subgroupBar(q){
- if(!topic||!children.has(topic))return ''
- const buttons=children.get(topic).map(key=>{
-  const list=byTopic.get(key)
-  const n=q?list.filter(i=>searchable.get(i).includes(q)).length:list.length
-  return n?'<button data-topic="'+key+'">'+groupName(key)+' <small>'+n+'</small></button>':''
- }).join('')
- return buttons?'<div class="subgroups" role="group" aria-label="하위 그룹">'+buttons+'</div>':''
-}
-function breadcrumbs(){
- const path=['']
- for(let key=featureGroups[topic]?.parent;key;key=featureGroups[key].parent)path.splice(1,0,key)
- return path.map(key=>'<button class="back" data-topic="'+key+'">'+(key?groupName(key):'전체 그룹')+'</button> › ').join('')
-}
 const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
 const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
 const recent=ids.filter(i=>age(i)>=0&&age(i)<3).sort(recentFirst)
-let topic='',shown=40
 function searchHit(id){
  const f=data[id],monthsOld=age(id)
  const supported=f.low&&f.low<=date
@@ -605,42 +589,57 @@ function searchHit(id){
  const hint=(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
  return '<button data-result="'+id+'">'+techMark(marksFor(id)[0])+'<span class="hitName">'+featureName(id)+'</span><span class="age age-'+state+(supported&&monthsOld<3?' recent':'')+'" title="'+hint+'" aria-label="'+hint+'"><b>'+marker+'</b>'+stamp+'</span></button>'
 }
-function search(reset=true){
+const roots=['css','html','javascript']
+roots.push(...children.get('').filter(key=>!roots.includes(key)),'ungrouped')
+const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
+ !(children.get(key)||[]).some(child=>byTopic.get(child).includes(id))
+).sort(recentFirst)]))
+const matches=$('#matches')
+let browsing=[]
+function search(){
  const q=qtext(input.value)
- input.placeholder=topic?(topic==='recent'?'최근 Newly':topic==='*'?'전체 피처':groupName(topic))+' 내 검색':'피처 이름 또는 기능 검색'
- const matches=$('#matches')
- if(reset){shown=40;matches.scrollTop=0}
- const group=(key,label,n)=>'<button data-topic="'+key+'">'+label+'<small>'+n+'</small>'+arrow+'</button>'
- const back=breadcrumbs()
- const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
- if(!q&&!topic){
-  matches.innerHTML='<h3>그룹별 탐색</h3><div class="topics">'+group('*','전체 피처',ids.length)+[...children.get(''),'ungrouped'].filter(key=>byTopic.get(key).length).map(key=>group(key,groupName(key),byTopic.get(key).length)).join('')+'</div>'
-  if(recent.length)matches.insertAdjacentHTML('afterbegin','<button class="recentAll" data-topic="recent">최근 3개월 Newly <small>'+recent.length+'개</small>'+arrow+'</button>')
-  return
+ const hits=new Set(ids.filter(id=>searchable.get(id).includes(q)))
+ const filtered=list=>list.filter(id=>hits.has(id))
+ function branch(key){
+  const count=filtered(byTopic.get(key)).length
+  if(!count)return ''
+  const nested=(children.get(key)||[]).map(branch).join('')
+  const rows=filtered(direct.get(key)).map(searchHit).join('')
+  return accordion(key,groupName(key),count,nested+rows,!!q)
  }
- const pool=topic==='recent'?recent:byTopic.get(topic)||ids
- const hits=pool.filter(i=>searchable.get(i).includes(q))
- const rank=i=>!q?0:[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
- hits.sort((a,b)=>rank(a)-rank(b)||recentFirst(a,b))
- const title=topic==='recent'?'최근 3개월 Newly':topic==='*'?'전체 피처':topic?groupName(topic):'검색 결과'
- matches.innerHTML='<div class="hitHead">'+(topic?back:'')+'<strong>'+title+'</strong><small>'+hits.length+'개</small></div>'+subgroupBar(q)+note+
- (hits.slice(0,shown).map(searchHit).join('')||'<p>일치하는 기능이 없습니다.</p>')+
- (hits.length>shown?'<button class="moreHits">더 보기 · '+(hits.length-shown)+'개 남음</button>':'')
+ function accordion(key,name,count,body,expanded=false){
+  return '<details data-group="'+key+'"'+(expanded||(!q&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
+ }
+ const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
+ const shortcuts=q?'':(recent.length?accordion('recent','최근 3개월 Newly',recent.length,recent.map(searchHit).join('')):'')+accordion('*','전체 피처',ids.length,'')
+ matches.innerHTML=note+shortcuts+'<h3>그룹별 탐색 <small>'+hits.size+'개</small></h3>'+
+ (roots.map(branch).join('')||'<p>일치하는 기능이 없습니다.</p>')
+ const all=matches.querySelector('[data-group="*"]')
+ if(all){
+  const populate=()=>{
+   if(all.open&&!all.lastElementChild.childElementCount)all.lastElementChild.innerHTML=ids.slice().sort(recentFirst).map(searchHit).join('')
+  }
+  all.ontoggle=populate
+  populate()
+ }
+ matches.scrollTop=0
+}
+function selectHit(){
+ const results=[...matches.querySelectorAll('[data-result]')].filter(el=>el.getClientRects().length)
+ const q=qtext(input.value)
+ const best=results.find(el=>[el.dataset.result,data[el.dataset.result].name.toLowerCase()].includes(q))||
+  results.find(el=>data[el.dataset.result].name.toLowerCase().includes(q))||results[0]
+ best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';topic='';search();dlg.showModal()}
-input.oninput=()=>search()
-input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector("#matches [data-result]")?.click()}}
-$('form').onsubmit=e=>{if(e.submitter===null&&$('#matches [data-result]'))$('#matches [data-result]').click()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';browsing=[];input.placeholder='피처 또는 그룹 검색';search();dlg.showModal()}
+input.oninput=()=>{
+ if(matches.querySelector('[data-group="*"]'))browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
+ search()
+}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();selectHit()}}
+$('form').onsubmit=e=>{if(e.submitter===null){e.preventDefault();selectHit()}}
 dlg.onclick=e=>{
- const section=e.target.closest('[data-topic]')
- if(section){topic=section.dataset.topic;if(!topic)input.value='';search();input.focus({preventScroll:true});return}
- if(e.target.closest('.moreHits')){
-  const next=shown
-  shown+=40;search(false)
-  $('#matches').querySelectorAll('[data-result]')[next]?.focus({preventScroll:true})
-  return
- }
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
