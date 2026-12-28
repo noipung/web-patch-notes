@@ -274,7 +274,7 @@ function feed(){
  const rows=monthlyRows()
  const html=sections.map((label,i)=>{
   const items=rows.filter(r=>r.priority===i)
-  return items.length?`<section class="bucket" id="section-${i}"><h2>${label}<small>${items.length}</small></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
+  return items.length?`<section class="bucket" id="section-${i}"><h2>${label}<small>${items.length}</small><a class="guideHelp" href="${guideUrl(guideIds[i])}" data-page="about" data-guide="${guideIds[i]}" aria-label="${label} 설명 보기">?</a></h2>${i===1?legend():''}<div class="feed">${i>=4?textRows(items):releaseRows(items)}</div></section>`:''
  }).join('')
  return `<h1 class="period">${month.slice(0,4)}년 ${+month.slice(5)}월 <small>${rows.length}건</small></h1>
  ${html||'<p class="empty">이번 달에는 해당 소식이 없어요. <button data-reset>전체 보기</button></p>'}`
@@ -325,6 +325,44 @@ function toggleMenu(open){
 }
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
 $('nav').onclick=e=>{if(e.target.closest('a'))toggleMenu(false)}
+const guideIds=['baseline','browser-support','partial-support','experimental-support','development','standardization','proposals','interest','sources']
+const guideNames=[...sections,'개발자 관심도','출처와 업데이트']
+function guideHeading(i){
+ return `<h2 id="${guideIds[i]}" tabindex="-1">${guideNames[i]}</h2>`
+}
+function guideMenu(){
+ return '<div class="outline"><strong>패치노트 읽는 법</strong>'+guideIds.map((id,i)=>`<button data-section="${id}">${guideNames[i]}</button>`).join('')+'</div>'
+}
+function guideUrl(id){
+ return pageUrl('about')+(id?(localFile?'/':'#')+id:'')
+}
+function guideTarget(){
+ const id=localFile?location.hash.split('/')[2]:location.hash.slice(1)
+ return guideIds.includes(id)?id:''
+}
+function focusAboutSection(id){
+ const target=document.getElementById(id)
+ if(!target)return
+ target.focus({preventScroll:true})
+ target.scrollIntoView()
+ const button=$('[data-section="'+id+'"]')
+ sectionJump={button,y:scrollY,moving:false}
+ markSection()
+}
+function standardsGuide(){
+ const groups=[
+ ['W3C','https://www.w3.org/policies/process/','편집자가 관리하는 초안(ED)을 작업반이 공개 초안(WD)으로 발행합니다. 후보 권고안(CR)에서는 구현 경험을 모으고, 검토를 마치면 권고안(REC)으로 발행합니다. 단계는 명세 전체에 붙으므로 개별 기능의 도입일과 다를 수 있습니다.'],
+ ['WHATWG','https://whatwg.org/working-mode','이슈에서 문제를 논의하고 변경안(PR)을 검토합니다. 병합된 내용은 계속 갱신되는 명세에 반영됩니다. 현행 명세에서 확인한 날짜는 처음 추가된 날과 다를 수 있습니다.'],
+ ['TC39','https://tc39.es/process-document/','JavaScript 아이디어(0)를 정식 제안(1)으로 다룬 뒤 명세 초안(2)을 작성합니다. 설계를 검증하고(2.7) 구현 경험을 모아(3) 제안을 마무리합니다(4). 연도판은 해당 기능이 실린 ECMAScript 발행본입니다.'],
+ ['RFC','https://www.ietf.org/process/standards/','인터넷 기술 문서의 초안과 최종 RFC 발행 기록을 보여줍니다. RFC에는 실험 결과나 정보 제공을 위한 문서도 있어 발행만으로 표준 채택을 뜻하지는 않습니다.'],
+ ['Wasm','https://github.com/WebAssembly/meetings/blob/main/process/phases.md','WebAssembly는 아이디어(0)를 제안하고(1) 기능 설명을 구체화합니다(2). 구현을 거쳐(3) 표준화 작업을 진행하고(4) 표준으로 확정합니다(5). 완료는 제안 목록에서 확인한 완료 기록입니다.'],
+ ['WICG','https://wicg.io/','새로운 웹 기능의 필요성과 설계를 커뮤니티에서 검토합니다. 제안이나 초안이 공개돼도 표준 채택이나 브라우저 출시가 보장되지는 않습니다.']
+ ]
+ return '<div class="standardsGuide">'+groups.map(([key,url,text])=>{
+  const steps=stages[key].map(([label])=>'<span>'+label+'</span>').join('')
+  return `<section><h3>${ext(url,key)}</h3><div class="guideFlow">${steps}</div><p>${text}</p></section>`
+ }).join('')+'</div>'
+}
 function about(){
  return `<article class="about">
  <h1>사이트 소개</h1>
@@ -333,13 +371,31 @@ function about(){
  <h2>이번 달에 달라진 점 찾기</h2>
  <p>패치노트에서 월을 선택하면 주요 브라우저가 공통으로 지원하기 시작한 기능과 브라우저별 변경 사항을 볼 수 있습니다. 기능 이름을 누르면 설명과 지원 버전, 변경 이력이 열립니다.</p>
  <p><button class="findFeature">기능 검색</button>에서 기술별로 범위를 좁히거나, 그룹별 보기를 끄고 전체 기능을 최신순·이름순·관심도순으로 살펴보세요.</p>
- <h2>Baseline 읽는 법</h2>
+ ${guideHeading(0)}
  <p>Baseline은 Chrome, Edge, Firefox, Safari 등 주요 브라우저의 데스크톱과 모바일 지원 상태를 요약합니다.</p>
  <dl>${[['limited','대상 브라우저 중 일부에서 아직 지원하지 않습니다.'],['low','모든 대상 브라우저에서 지원하기 시작했습니다.'],['high','공통 지원이 시작된 지 30개월 이상 지났습니다.']].map(([key,desc])=>'<div><dt>'+badge(key)+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
  <p>최신순은 Newly 날짜가 기준입니다. 실제 적용 전에는 사용하는 브라우저의 버전과 세부 문법별 지원 여부도 확인하세요.</p>
- <h2>개발자 관심도</h2>
+ ${guideHeading(1)}
+ <p>게이지의 각 칸은 브라우저 하나의 지원 상태를 나타냅니다. Chrome·Firefox·Safari는 왼쪽이 데스크톱, 오른쪽이 모바일입니다. Edge는 데스크톱 한 칸입니다.</p>
+ ${legend()}
+ <p>두꺼운 색 막대는 해당 월에 지원을 시작한 환경, 얇은 색 막대는 그전에 이미 지원하던 환경입니다. 회색은 그 시점에 지원 기록이 없는 경우이고, 물음표는 버전은 알지만 날짜를 모르는 경우입니다.</p>
+ <p>날짜 옆 아이콘과 숫자는 그날 출시된 브라우저와 버전입니다. 같은 달에 여러 브라우저가 지원을 시작하면 날짜별로 함께 표시합니다.</p>
+ ${showSamsung?'<p><strong>Newly + Samsung Internet</strong>은 이 사이트에서만 쓰는 분류입니다. Newly와 Samsung Internet 지원을 모두 충족한 달에 표시합니다. 보라색 칸은 Baseline 판정에 포함되지 않습니다.</p>':''}
+ ${guideHeading(2)}
+ <p>기능의 일부만 쓸 수 있는 상태입니다. 예를 들어 CSS 속성은 인식하지만 일부 값이 동작하지 않을 수 있습니다. 기능 이름을 눌러 연결된 문서에서 필요한 문법의 지원 범위를 확인하세요.</p>
+ ${guideHeading(3)}
+ <p>브라우저 설정에서 실험 옵션을 켜거나 시험판을 사용해야 동작하는 경우입니다. 정식 출시 전에 동작이나 문법이 바뀔 수 있습니다.</p>
+ ${guideHeading(4)}
+ <p>브라우저 개발팀이 구현 작업을 공개적으로 기록한 시점입니다. 예를 들어 ChromeStatus 등록일은 실제 코드를 작성하기 시작한 날이나 사용자가 기능을 쓸 수 있게 된 날과 다를 수 있습니다.</p>
+ ${guideHeading(5)}
+ <p>표준화와 브라우저 구현은 동시에 진행될 수 있습니다. 명세가 초안인 동안에도 여러 브라우저가 기능을 지원해 Widely에 도달할 수 있습니다.</p>
+ <p>아래는 패치노트에서 사용하는 단계입니다. 모든 제안이 같은 순서를 거치지는 않습니다. 기관 이름을 누르면 원문 절차를 볼 수 있습니다.</p>
+ ${standardsGuide()}
+ ${guideHeading(6)}
+ <p><strong>선행 논의</strong>는 기능이 해결하려는 문제를 다룬 초기 기록입니다. <strong>구체안 논의</strong>에서는 문법이나 동작을 검토합니다. <strong>의결</strong>은 작업반이 특정 쟁점에 합의한 기록입니다. 현재 의결은 CSS 작업반(CSSWG)의 공개 기록에서 수집합니다.</p>
+ ${guideHeading(7)}
  <p>불꽃은 Developer Signals 이슈에서 50번째 추천을 확인한 날부터 표시합니다. 투표 수는 종료된 이슈를 포함해 수집 시점까지 누적한 값입니다. 투표 기록이 없는 기능은 관심도순에서 뒤에 표시합니다.</p>
- <h2>출처와 업데이트</h2>
+ ${guideHeading(8)}
  <p>기능 목록과 브라우저 지원 정보, 개발자 투표는 매일 확인합니다. 명세와 제안, 구현 이력은 매주 추가로 확인합니다. 출처의 갱신 시점에 따라 반영이 늦어질 수 있습니다.</p>
  <p>패치노트에는 날짜를 확인한 소식만 싣습니다. 실험이나 부분 지원 기록이 없어도 해당 단계를 거쳤을 수 있습니다.</p>
  <div class="refs">${ext('https://github.com/web-platform-dx/web-features','web-features')}${ext('https://web-platform-dx.github.io/name-and-logo-usage-guidelines/','Baseline')}${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}${ext('https://webstatus.dev/','WebStatus')}${ext('https://chromestatus.com/','ChromeStatus')}${ext('https://www.w3.org/TR/','W3C')}${ext('https://github.com/web-platform-dx/developer-signals','Developer Signals')}</div>
@@ -368,7 +424,13 @@ function restorePage(){
  const id=query.get('feature')
  if(page==='patchnotes'&&id&&Object.hasOwn(data,id)){
   openFeature(id,query)
- }else{render(page,true);scrollTo(0,0);markSection()}
+ }else{
+  const target=page==='about'?guideTarget():''
+  const y=history.state?.feedY||0
+  render(page,true,target)
+  if(target)focusAboutSection(target)
+  else{scrollTo(0,y);markSection()}
+ }
 }
 function eventKey(e){
  if(e.t==='samsung')return e.d+'-samsung'
@@ -403,17 +465,17 @@ function openFeature(id,query,term=''){
  showPreview(el,id,step||(query?row?.main:e),term)
  if(query)document.fonts.ready.then(()=>requestAnimationFrame(center))
 }
-function render(page='patchnotes',replace=false){
+function render(page='patchnotes',replace=false,target=''){
  hidePreview(false,false)
- const url=pageUrl(page)
+ const url=page==='about'?guideUrl(target):pageUrl(page)
  if(location.pathname+location.search+location.hash!==url)history[replace?'replaceState':'pushState'](null,'',url)
  for(const a of document.querySelectorAll('nav a')){
   if(a.dataset.page===page)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
  $('main').innerHTML=page==='about'?about():feed()
- for(const link of document.querySelectorAll('a[data-page]'))link.href=pageUrl(link.dataset.page)
- $('#explore').innerHTML=$('.period')?sidebar():''
+ for(const link of document.querySelectorAll('a[data-page]'))link.href=link.dataset.guide?guideUrl(link.dataset.guide):pageUrl(link.dataset.page)
+ $('#explore').innerHTML=$('.period')?sidebar():guideMenu()
  bindYear()
  markSection()
  if(page==='about')$('.findFeature').onclick=()=>$('#search').click()
@@ -624,6 +686,7 @@ $('#explore').onclick=e=>{
  const section=e.target.closest('[data-section]')
  if(section){
   toggleMenu(false)
+  if($('.about'))history.replaceState(null,'',guideUrl(section.dataset.section))
   const target=document.getElementById(section.dataset.section)
   const top=scrollY+target.getBoundingClientRect().top-parseFloat(getComputedStyle(target).scrollMarginTop)
   const y=Math.max(0,Math.min(top,document.documentElement.scrollHeight-innerHeight))
@@ -1113,7 +1176,7 @@ function setSamsung(enabled){
  samsungSetting.setAttribute('aria-checked',enabled)
  indexEvents()
  if(!months.includes(month))month=months.find(m=>m<month)||months[0]
- render($('.period')?'patchnotes':'about',true)
+ render($('.period')?'patchnotes':'about',true,guideTarget())
 }
 samsungSetting.setAttribute('aria-checked',showSamsung)
 themePicker.innerHTML=icon('M19.63 10.38 21.9 10.61 21.9 13.39 19.63 13.62 18.54 16.25 19.99 18.02 18.02 19.99 16.25 18.54 13.62 19.63 13.39 21.9 10.61 21.9 10.38 19.63 7.75 18.54 5.98 19.99 4.01 18.02 5.46 16.25 4.37 13.62 2.1 13.39 2.1 10.61 4.37 10.38 5.46 7.75 4.01 5.98 5.98 4.01 7.75 5.46 10.38 4.37 10.61 2.1 13.39 2.1 13.62 4.37 16.25 5.46 18.02 4.01 19.99 5.98 18.54 7.75ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',20)
@@ -1171,8 +1234,11 @@ document.addEventListener('click',e=>{
  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  toggleMenu(false)
- render(link.dataset.page)
- scrollTo(0,0)
+ if($('.period')&&link.dataset.page==='about')history.replaceState({feedY:scrollY},'',location.href)
+ const target=link.dataset.guide
+ render(link.dataset.page,false,target)
+ if(target)focusAboutSection(target)
+ else scrollTo(0,0)
  markSection()
 })
 history.scrollRestoration='manual'
