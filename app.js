@@ -257,6 +257,9 @@ function textRows(items){
   return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id,e.d))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }
+function plusBadge(){
+ return '<span class="tag baseline n1">'+baselineIcon(1)+plusLabel()+'</span>'
+}
 function plusLabel(){
  return '<span class="plusLabel" title="Newly와 Samsung Internet 지원을 모두 충족한 달 · 사이트 자체 분류">Newly + <span role="img" aria-label="Samsung Internet">'+browserIcon('Samsung',16)+'</span></span>'
 }
@@ -268,7 +271,7 @@ function releaseRows(items){
   if(!stagesByNode.has(row.stage))stagesByNode.set(row.stage,[])
   stagesByNode.get(row.stage).push(row)
  }
- return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?'<span class="tag baseline n1">'+baselineIcon(1)+plusLabel()+'</span>':stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
+ return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?plusBadge():stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
 }
 function feed(){
  const rows=monthlyRows()
@@ -382,6 +385,14 @@ function interestGuide(){
  return `<div class="guideExample">${marksFor(id).map(techMark).join('')}<b>${featureName(id,date)}</b>${ext(votes.link,votes.upvotes+'표')}<small>50표 달성 · ${votes.threshold.slice(0,10)}</small></div>`
 }
 function standardsGuide(){
+ const summaries={
+  W3C:'CSS와 웹 접근성 지침 등 다양한 웹 표준을 개발하는 국제 컨소시엄입니다.',
+  WHATWG:'HTML과 DOM 등 웹의 핵심 명세를 지속적으로 갱신하는 표준화 그룹입니다.',
+  TC39:'JavaScript의 언어 표준인 ECMAScript를 개발하는 Ecma International의 기술 위원회입니다.',
+  RFC:'HTTP 같은 인터넷 기술의 규격과 설계 원칙을 담은 문서 시리즈입니다.',
+  Wasm:'WebAssembly(Wasm)는 브라우저 등에서 코드를 실행하는 바이너리 형식입니다. W3C의 WebAssembly 작업반이 표준화를 맡습니다.',
+  WICG:'새로운 웹 기능을 표준으로 제안하기 전에 아이디어와 설계를 검토하는 W3C 커뮤니티 그룹입니다.'
+ }
  const groups=[
  ['W3C','https://www.w3.org/policies/process/',[
    '편집자가 논의 중인 변경 사항을 수시로 반영하는 초안입니다.',
@@ -424,7 +435,7 @@ function standardsGuide(){
  ]
  return '<div class="standardsGuide">'+groups.map(([key,url,descriptions])=>{
   const steps=descriptions.map((text,node)=>'<li>'+stageTag({body:key,group:'spec',node},false)+'<span>'+text+'</span></li>').join('')
-  return `<section><h3>${ext(url,key)}</h3><ol class="guideFlow">${steps}</ol></section>`
+  return `<section><h3>${ext(url,key)}</h3><p class="groupIntro">${summaries[key]}</p><ol class="guideFlow">${steps}</ol></section>`
  }).join('')+'</div>'
 }
 function about(){
@@ -437,14 +448,18 @@ function about(){
  <p><button class="findFeature">기능 검색</button>에서 기술별로 범위를 좁히거나, 그룹별 보기를 끄고 전체 기능을 최신순·이름순·관심도순으로 살펴보세요.</p>
  ${guideHeading(0)}
  <p>Baseline은 Chrome, Edge, Firefox, Safari 등 주요 브라우저의 데스크톱과 모바일 지원 상태를 요약합니다.</p>
- <dl>${[['limited','대상 브라우저 중 일부에서 아직 지원하지 않습니다.'],['low','모든 대상 브라우저에서 지원하기 시작했습니다.'],['high','공통 지원이 시작된 지 30개월 이상 지났습니다.']].map(([key,desc])=>'<div><dt>'+badge(key)+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
+ <dl>${[
+  [badge('limited'),'대상 브라우저 중 일부에서 아직 지원하지 않습니다.'],
+  [badge('low'),'모든 대상 브라우저에서 지원하기 시작했습니다.'],
+  ...(showSamsung?[[plusBadge(),'Newly와 Samsung Internet 지원을 모두 충족한 달에 표시하는 사이트 자체 분류입니다. Samsung Internet은 공식 Baseline 판정에 포함되지 않습니다.']]:[]),
+  [badge('high'),'공통 지원이 시작된 지 30개월 이상 지났습니다.']
+ ].map(([symbol,desc])=>'<div><dt>'+symbol+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
  ${guideExample(all.find(e=>e.id==='subgrid'&&e.t==='low'))}
  <p>Subgrid의 Newly 기록을 눌러 지원 버전과 변경 이력을 확인해 보세요.</p>
  ${guideHeading(1)}
  <p>Subgrid가 Firefox에서 시작해 다른 브라우저로 확대되는 과정을 살펴보세요. 각 행을 누르면 해당 월의 기록이 열립니다.</p>
  ${supportGuide()}
  <p>날짜 옆 숫자는 브라우저 버전입니다. 두 칸씩 붙은 막대는 왼쪽이 데스크톱, 오른쪽이 모바일입니다. Edge는 데스크톱만 표시합니다.</p>
- ${showSamsung?'<p><strong>Newly + Samsung Internet</strong>은 이 사이트에서만 쓰는 분류입니다. Newly와 Samsung Internet 지원을 모두 충족한 달에 표시합니다. 보라색 칸은 Baseline 판정에 포함되지 않습니다.</p>':''}
  ${guideHeading(2)}
  ${browserExample(2)}
  <p>기능의 일부만 쓸 수 있는 상태입니다. 예를 들어 CSS 속성은 인식하지만 일부 값이 동작하지 않을 수 있습니다. 기능 이름을 눌러 연결된 문서에서 필요한 문법의 지원 범위를 확인하세요.</p>
