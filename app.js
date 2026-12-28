@@ -615,27 +615,116 @@ function syncExpand(){
  expandGroups.textContent=expanded&&!expandGroups.disabled?'전체 접기':'전체 펼치기'
 }
 const columnWidths=[720,1120,1500,1900].map(width=>matchMedia('(min-width:'+width+'px)'))
+// Rejoin continued groups before measuring again, without recreating feature buttons.
+function joinColumns(grid){
+ for(const part of grid.querySelectorAll('details.continued')){
+  const original=grid.querySelector('details[data-group="'+part.dataset.group+'"]')
+  const body=original.lastElementChild
+  for(const child of [...part.lastElementChild.children]){
+   if(child.matches('details.continued'))continue
+   if(child.matches('.hitList')&&body.lastElementChild?.matches('.hitList')){
+    body.lastElementChild.append(...child.children)
+   }else body.append(child)
+  }
+ }
+ grid.querySelectorAll('.continued').forEach(el=>el.remove())
+}
+function balanceColumns(grid,groups,count){
+ const first=document.createElement('div')
+ first.append(...groups)
+ grid.replaceChildren(first)
+ // Measure at the final column width. Each candidate starts a group or a full row.
+ const base=first.getBoundingClientRect().top
+ const height=first.getBoundingClientRect().height
+ const target=height/count
+ const candidates=[]
+ function measure(group,start=group){
+  if(!group.open){
+   candidates.push({start,y:start.getBoundingClientRect().top-base,cost:0})
+   return
+  }
+  const body=group.lastElementChild
+  for(const child of body.children){
+   const head=child===body.firstElementChild?start:child
+   if(child.matches('details'))measure(child,head)
+   else{
+    const tall=child.offsetHeight>target*.45
+    let last=-Infinity
+    for(const button of child.children){
+     const y=button.getBoundingClientRect().top-base
+     if(y-last<16)continue
+     last=y
+     const node=button===child.firstElementChild?head:button
+     const cost=node===button?(tall?30:Math.min(300,target*.3)):node.parentElement===first?0:18
+     candidates.push({start:node,y:node===button?y:node.getBoundingClientRect().top-base,cost})
+    }
+   }
+  }
+ }
+ groups.forEach(g=>measure(g))
+ // Cut from the end so earlier positions remain valid. Range clones only the
+ // containers crossing the boundary, leaving each feature in exactly one column.
+ let end=candidates.length
+ for(let i=count-1;i>0;i--){
+  let best=-1,score=Infinity
+  for(let j=i;j<end;j++){
+   const {y,cost}=candidates[j]
+   const distance=Math.abs(y-target*i)+cost
+   if(distance<score){best=j;score=distance}
+  }
+  if(best<0)continue
+  end=best
+  const range=document.createRange()
+  range.setStartBefore(candidates[best].start)
+  range.setEnd(first,first.childNodes.length)
+  const column=document.createElement('div')
+  column.append(range.extractContents())
+  for(const part of column.querySelectorAll('details:not(:has(>summary))')){
+   const original=first.querySelector('details[data-group="'+part.dataset.group+'"]')
+   const title=original.firstElementChild.cloneNode(true)
+   title.querySelector('small').before(' (계속)')
+   part.classList.add('continued')
+   part.prepend(title)
+  }
+  first.after(column)
+ }
+}
 function layoutGroups(){
  const grid=matches.querySelector('.groupColumns')
  if(!grid)return
+ joinColumns(grid)
  const groups=[...grid.querySelectorAll('details')].filter(el=>!el.parentElement.closest('details'))
  const count=Math.min(groups.length,1+columnWidths.filter(m=>m.matches).length)
  grid.style.setProperty('--columns',count)
+ if(count>1&&dlg.open&&matches.classList.contains('balanced'))return balanceColumns(grid,groups,count)
  grid.replaceChildren(...Array.from({length:count},(_,i)=>{
   const column=document.createElement('div')
   column.append(...groups.slice(Math.ceil(i*groups.length/count),Math.ceil((i+1)*groups.length/count)))
   return column
  }))
 }
+let layoutWidth=0
+new ResizeObserver(()=>{
+ if(!dlg.open||matches.clientWidth===layoutWidth)return
+ layoutWidth=matches.clientWidth
+ layoutGroups()
+}).observe(matches)
 for(const width of columnWidths)width.onchange=layoutGroups
+document.fonts.ready.then(()=>{if(dlg.open)layoutGroups()})
 expandGroups.onclick=()=>{
  const expand=!!matches.querySelector('details:not([open])')
  matches.classList.toggle('balanced',expand)
  for(const group of matches.querySelectorAll('details'))group.open=expand
+ layoutGroups()
  matches.scrollTop=0
  syncExpand()
 }
-matches.addEventListener('toggle',syncExpand,true)
+matches.addEventListener('toggle',({target})=>{
+ for(const part of matches.querySelectorAll('details[data-group="'+target.dataset.group+'"]')){
+  if(part.open!==target.open)part.open=target.open
+ }
+ syncExpand()
+},true)
 const help=$('.ageHelp button')
 const guide=$('#ageGuide')
 guide.innerHTML='<strong>피처 표시 안내</strong><p>글자색은 기술 종류를 나타내요. 위 필터에서 여러 기술을 함께 선택할 수 있어요.</p>'+
