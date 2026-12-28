@@ -40,8 +40,8 @@ function news(id,[d,msg,url,t,node,body]){
  const group=t==='low'||t==='high'?'baseline':t==='dev'?'browser':t
  return {id,d,msg,url,t,group,body,node:node??(t==='low'?1:2)}
 }
-let showSamsung=true
-try{showSamsung=localStorage.getItem('showSamsung')!=='false'}catch{}
+let showSamsung=false
+try{showSamsung=localStorage.getItem('showSamsung')==='true'}catch{}
 let all,histories,months,years
 function indexEvents(){
  all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)).concat(samsungEvent(id)||[]))
@@ -1113,10 +1113,10 @@ function setSamsung(enabled){
  render($('.period')?'patchnotes':'about',true)
 }
 samsungSetting.setAttribute('aria-checked',showSamsung)
+themePicker.innerHTML=icon('M19.63 10.38 21.9 10.61 21.9 13.39 19.63 13.62 18.54 16.25 19.99 18.02 18.02 19.99 16.25 18.54 13.62 19.63 13.39 21.9 10.61 21.9 10.38 19.63 7.75 18.54 5.98 19.99 4.01 18.02 5.46 16.25 4.37 13.62 2.1 13.39 2.1 10.61 4.37 10.38 5.46 7.75 4.01 5.98 5.98 4.01 7.75 5.46 10.38 4.37 10.61 2.1 13.39 2.1 13.62 4.37 16.25 5.46 18.02 4.01 19.99 5.98 18.54 7.75ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',20)
 function applyTheme(){
  const dark=mode==='system'?systemDark.matches:mode==='dark'
  document.documentElement.classList.toggle('dark',dark)
- themePicker.innerHTML=icon('M10 2h4l.6 2.4 2 .9 2.2-1.2 2.8 3-1.3 2.1.8 2 2 .5v3.8l-2.4.6-1 1.8.9 2-3 2.4-2-1.3-2 .6-.6 2H9.5l-.6-2.4-2-.9-2.2 1.1-2.5-3 1.2-2-.8-2-2-.6v-3.6l2.5-.7 1-1.8-.9-2 3-2.5 2 1.3 1.4-.6z M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',19)
  themePicker.title='사이트 설정 · '+modes[mode]+(mode==='system'?' ('+(dark?'다크':'라이트')+')':'')
  themePicker.setAttribute('aria-label',themePicker.title)
  for(const item of themeOptions.querySelectorAll('[data-mode]'))item.setAttribute('aria-checked',item.dataset.mode===mode)
@@ -1161,7 +1161,7 @@ themeOptions.onkeydown=e=>{
 document.addEventListener('pointerdown',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
 document.addEventListener('focusin',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
 systemDark.addEventListener('change',applyTheme)
-window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme();if(e.key==='showSamsung'||e.key===null)setSamsung(e.newValue!=='false')})
+window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme();if(e.key==='showSamsung'||e.key===null)setSamsung(e.newValue==='true')})
 restoreTheme()
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[data-page]')
