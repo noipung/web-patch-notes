@@ -205,8 +205,11 @@ function bundles(rows){
  return [...groups.values()]
 }
 function stageTag(e){
- const [name,description]=stages[e.body||e.group][e.node]
- return `<span class="tag ${e.group} n${e.node}" title="${description}">${e.group==='baseline'?baselineIcon(e.node):icon(milestones[e.group][e.node],15)}${e.body?e.body+' ':''}${name}</span>`
+ const key=e.body||e.group
+ const [name,description]=stages[key][e.node]
+ const path=milestones[key]?.[e.node]
+ const symbol=e.group==='baseline'?baselineIcon(e.node):path?icon(path,15):''
+ return `<span class="tag ${e.group} n${e.node}" title="${description}">${symbol}${e.body?e.body+' ':''}${name}</span>`
 }
 function updateGroup({e,chips,items}){
  const showDate=!chips.length||e.group==='baseline'&&(e.node===2||chips.at(-1).d!==e.d)
