@@ -139,7 +139,7 @@ function monthlyRows(period=month){
 }
 const releaseTime=d=>`<time datetime="${d}">${+d.slice(8)}일</time>`
 function browserIcon(name,size){
- const paths={Edge:'M2 12a10 10 0 0 1 20-1c0 3-2 5-5 5-3 0-5-2-5-4 2 0 3-1 3-2 0-2-2-3-4-3-4 0-7 2-9 5Zm0 0c0 6 4 10 10 10 4 0 7-2 9-5-6 3-14 0-14-5 0-2 2-4 4-5',Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
+ const paths={Samsung:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M4 12C-6 23 25 11 23 6Q22 4 18 6',Edge:'M2 12a10 10 0 0 1 20-1c0 3-2 5-5 5-3 0-5-2-5-4 2 0 3-1 3-2 0-2-2-3-4-3-4 0-7 2-9 5Zm0 0c0 6 4 10 10 10 4 0 7-2 9-5-6 3-14 0-14-5 0-2 2-4 4-5',Chrome:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 8h9M8.5 14 4 6m11.5 8-4.5 8',Safari:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7zM10 10l4 4',Firefox:'M4 5Q0 14 6 19a10 10 0 0 0 15-11l-3-5 1 5Q14 2 10 2l3 5Q7 6 8 12q1 5 7 2-5 7-10 0z'}
  return icon(paths[name],size)
 }
 const browserVersion=/^(?:(Android|iOS) )?(Chrome|Edge|Firefox|Safari) ([^에 ·]+)/
@@ -357,7 +357,7 @@ function openFeature(id,query,term=''){
  render('patchnotes',!!query)
  const row=e&&monthlyRows().find(r=>r.events.includes(e))
  const el=row?$(`[data-event="${row.main.index}"]`):$('#search')
- const step=events.find(r=>eventKey(r)===query?.get('step'))
+ const step=[...events,samsungEvent(id)].find(r=>r&&eventKey(r)===query?.get('step'))
  const center=()=>{
   if(el===anchor&&row){
    el.scrollIntoView({block:'center'})
@@ -404,6 +404,19 @@ function positionPreview(){
  preview.style.left=Math.max(10,x)+'px'
  preview.style.top=Math.max(10,y)+'px'
 }
+function samsungEvent(id){
+ const record=snapshot.samsung[id]
+ return record?.date?{d:record.date,t:'samsung',id}:null
+}
+function samsungVersion(id){
+ const {version,date,source,status}=snapshot.samsung[id]||{}
+ const estimated=source==='mirror'||source==='mixed'
+ const text=version?(estimated?'≈':'')+version:status==='noFullSupport'?'—':'?'
+ const detail=!version?(text==='—'?'정식 지원 버전 미확인':'자료 없음'):
+  source==='mirror'?'Chromium 기반 추정':source==='mixed'?'삼성 개별 기록과 Chromium 추정 혼합':'삼성 개별 기록'
+ const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD 8.1.14'
+ return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',17)}<b>${text}</b></span>`
+}
 function historySteps(id){
  const groups=new Map()
  for(const e of histories.get(id)||[]){
@@ -415,6 +428,8 @@ function historySteps(id){
   step.events.push(e)
   if(e.t==='low')step.main=e
  }
+ const samsung=samsungEvent(id)
+ if(samsung)groups.set("samsung",{main:samsung,events:[samsung]})
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
 function previewTitle(id){
@@ -438,7 +453,7 @@ function setupHistory(id,initialEvent){
  const steps=historySteps(id)
  const box=preview.querySelector('.quickHistory')
  if(!steps.length){box.remove();previewUrl(id);return}
- let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)):steps.length-1
+ let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)||s.main.t==="samsung"&&initialEvent.t==="samsung"):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
  const track=box.querySelector('.positions')
  const dots=steps.map(()=>track.appendChild(document.createElement('i')))
@@ -447,12 +462,14 @@ function setupHistory(id,initialEvent){
   const {main:e,events}=steps[pos]
   previewUrl(id,e)
   if(initialEvent&&data[id].signals)preview.querySelector('.interestLabel').innerHTML=flame(id,e.d)+'개발자 관심도'
-  const chips=releaseChips(events)
+  const samsung=e.t==="samsung"
+  const chips=samsung?[]:releaseChips(events)
   prev.disabled=pos===0
   next.disabled=pos===steps.length-1
-  const label=(e.group==='browser'&&e.node===3?'':stageTag(e))+chips.map(versionIcon).join('')
+  const label=samsung?samsungVersion(id):(e.group==='browser'&&e.node===3?'':stageTag(e))+chips.map(versionIcon).join('')
   jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
-  jump.title='해당 월 패치노트로 이동 · '+e.msg
+  jump.disabled=samsung
+  jump.title=samsung?jump.querySelector('.Samsung').title:'해당 월 패치노트로 이동 · '+e.msg
   const start=Math.max(0,Math.min(pos-3,dots.length-visible))
   dots.forEach((dot,i)=>{
    const slot=i-start
@@ -474,6 +491,7 @@ function setupHistory(id,initialEvent){
  next.onclick=()=>move(1)
  jump.onclick=()=>{
   const e=steps[pos].main
+  if(e.t==="samsung")return
   month=e.d.slice(0,7)
   if(selected.size&&!techIndex.get(id).some(k=>selected.has(k)))selected.clear()
   const row=monthlyRows().find(r=>r.events.includes(e))
@@ -524,7 +542,7 @@ function showPreview(el,id,initial=all[el.dataset.event],term=''){
  <div class="descriptionBar">${badge(f.status)}${f.original?'<button type="button" aria-controls="featureDescription">원문 보기</button>':''}</div>
  <p id="featureDescription" lang="${f.original?'ko':'en'}" aria-live="polite">${highlighted(snapshot.data[id].description,term)}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
- <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
+ <div class="quickSupport" title="지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}${samsungVersion(id)}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
  <button class="jump" aria-live="polite"></button>

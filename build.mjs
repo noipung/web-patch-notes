@@ -226,7 +226,7 @@ for(const [key,g] of Object.entries(summary.audit.groups)){
 }
 for(const f of Object.values(data))delete f.tracks
 writeFileSync('link-queue.json',JSON.stringify(queue,null,2)+'\n')
-writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,paths,groups})+'\n')
+writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,paths,groups,samsung:JSON.parse(readFileSync('samsung.json'))})+'\n')
 const lines=[
  '# 웹 패치노트 자동 수집 현황',
  '',
