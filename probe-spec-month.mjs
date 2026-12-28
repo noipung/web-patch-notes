@@ -23,7 +23,7 @@ if(!replay){
     return {path,spec,chunk}
    })
    if(parents&&!files.length&&git('diff','--name-only',sha+'^',sha).trim())throw Error(sha)
-   rows.push({repo,rev,sha,day,title,files})
+   rows.push({repo,rev,sha,day,time:+t,title,files})
   }
  }
  rows.sort((a,b)=>a.repo.localeCompare(b.repo)||a.day.localeCompare(b.day)||a.sha.localeCompare(b.sha))
@@ -118,14 +118,9 @@ for(const repo of new Set(records.map(r=>r.repo))){
  console.log(repo,set.length,Object.entries(Object.groupBy(set,r=>r.tier)).map(([k,v])=>[k,v.length]),'anchors',set.filter(r=>r.hits.length).length)
 }
 
-const notes=JSON.parse(readFileSync('spec-notes-2026-11.json'))
-const selected=new Set(notes.flatMap(n=>n.commits))
-const included=records.filter(r=>selected.has(r.sha))
-if(records.length!==207||notes.length!==44||selected.size!==61||included.length!==61)throw Error('Unexpected snapshot or note references')
-const view=readFileSync('spec-month-template.html','utf8').replace('DATA_HERE',()=>JSON.stringify({notes,records}).replaceAll('<','\\u003c'))
+const viewRows=rows.map(({repo,sha,day,time,title,files},i)=>({
+ repo,sha,day,time,title,files:files.filter(f=>f.spec),
+ add:records[i].add,del:records[i].del
+})).filter(r=>r.files.length).sort((a,b)=>b.day.localeCompare(a.day)||b.time-a.time)
+const view=readFileSync('spec-month-template.html','utf8').replace('DATA_HERE',()=>JSON.stringify(viewRows).replaceAll('<','\\u003c'))
 writeFileSync(out+'/patch-notes.html',view)
-for(const repo of new Set(records.map(r=>r.repo))){
- const group=records.filter(r=>r.repo===repo)
- const own=included.filter(r=>r.repo===repo)
- console.log(repo,'notes',notes.filter(n=>own.some(r=>r.sha===n.commits[0])).length,'links',own.length,'candidates',group.filter(r=>['구조 단서','검토 후보'].includes(r.tier)).length)
-}

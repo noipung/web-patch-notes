@@ -1,68 +1,92 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>명세 패치노트 · 2026년 11월</title>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026.11 · 명세 원문 diff</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#182138;font:15px/1.65 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:940px;margin:auto;padding:34px 24px 90px}
-header,nav,.meta,.byline,.count{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{font-weight:750;letter-spacing:-.4px}header b{padding:3px 7px;font:700 16px/1.5 monospace;background:#3159e8;color:white;border-radius:8px}header span{color:#69758a;font-size:13px;margin-left:auto}
-h1{margin:36px 0 4px;letter-spacing:-1.5px;font-size:clamp(26px,4vw,36px);line-height:1.3}h2{font-size:19px;margin:28px 0 9px}p{margin:6px 0;color:#48566f}nav{margin:22px 0 12px;gap:6px}button,input{font:inherit;color:inherit;background:white;border:1px solid #dce2ef;border-radius:9px;padding:7px 12px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{color:white;background:#274cca;border-color:#274cca}input{margin-left:auto;min-width:0}a{color:#3055c0;text-decoration:none}a:hover{text-decoration:underline}
-article,details,.report{border:1px solid #dfe5ef;background:white;border-radius:14px;margin-bottom:12px;padding:19px 22px}
-.meta,.byline,.count,summary{font-size:13px;color:#66728a}.count{margin-bottom:14px}.meta code{font-weight:650;color:#273353}code{font-family:Consolas,monospace}time{margin-left:auto;font-variant-numeric:tabular-nums}
-h3{font-size:18px;margin:9px 0 3px;line-height:1.45;letter-spacing:-.45px}
-.byline{margin-top:12px;gap:12px}.tag{border-radius:5px;padding:2px 7px;font-weight:700;font-size:12px;background:#eaf0ff;color:#284cc3}.css{background:#f1edff;color:#6741be}.html{background:#fff0e8;color:#ad420a}.추가{background:#def7ed;color:#006648}.수정{background:#fff3d8;color:#885200}
-.diff{margin-top:12px;padding:10px 14px;background:#f6f8fc;border-radius:8px;font:14px/1.8 Consolas,monospace}.old{color:#ad3838}.new{color:#037254}
-summary{cursor:pointer;font-weight:bold}li{margin:5px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e2e8f2}td:not(:first-child),th:not(:first-child){text-align:right}details h3{margin-top:19px}.report h2:first-child{margin-top:0}small{color:#627088}
-@media(max-width:620px){main{padding:20px 13px}input{width:100%}button{padding:6px 9px}article,details{padding:15px}.meta code{order:3;width:100%}h3{font-size:17px}header span{font-size:12px}}
+:root{color-scheme:light dark;--bg:#f7f9fd;--paper:#fff;--fg:#19223a;--sub:#596782;--line:#dfe5f0;--blue:#3057cc;--add:#dcf8e6;--del:#ffe4e3;--shade:#edf3ff;--g:#007844;--r:#b52834}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--paper:#222;--fg:#eee;--sub:#b5b5bc;--line:#393939;--blue:#99baff;--shade:#242f40;--add:#123929;--del:#50252b;--g:#76e3a0;--r:#ff9999}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Pretendard,"Malgun Gothic",sans-serif}
+main{width:min(1160px,96%);margin:25px auto 80px}h1{font-size:25px;letter-spacing:-1px;margin:0}
+small,.meta,footer{color:var(--sub)}small{font-size:13px}nav,summary,.meta,header,.filehead,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.filehead{justify-content:space-between}nav{padding:12px 0;gap:5px}
+button,input{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:8px;font:inherit;padding:6px 11px}
+button,summary{cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:var(--paper);border-color:var(--blue)}input{flex:1;min-width:190px}
+article{background:var(--paper);margin:10px 0;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+summary{padding:13px 16px;list-style:none;font-weight:600;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}summary:before{content:"";width:6px;height:6px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:4px}details[open]>summary:before{transform:rotate(45deg)}
+summary:hover{background:var(--shade)}summary b{font-size:12px;color:var(--blue)}summary strong{flex:1;min-width:160px;font-weight:600}
+time,.stat,a,code,.patch{font:13px/1.6 Consolas,monospace}time{color:var(--sub)}
+.stat{white-space:nowrap;color:var(--g)}.stat i{font-style:normal;color:var(--r)}
+.filehead{padding:9px 16px;border-top:1px solid var(--line);background:var(--bg);overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.patch{tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:6ch 6ch 1fr;padding-right:10px}
+.row i{color:var(--sub);text-align:right;padding-right:1ch;font-style:normal;user-select:none;border-right:1px solid var(--line)}
+.row span{padding-left:1ch}.plus{background:var(--add)}.minus{background:var(--del)}
+.hunk{background:var(--shade);padding:5px 1ch;color:var(--sub)}
+mark{background:#f9df80;color:#201a06}footer{margin:16px 0}
+@media(max-width:680px){main{width:95%;margin-top:14px}h1{font-size:21px}summary{gap:7px;padding:11px}summary strong{order:5;flex-basis:100%}.stat{margin-left:auto}.patch{font-size:12px}.filehead{padding:7px 10px}input{flex-basis:100%}.row{grid-template-columns:5.8ch 5.8ch 1fr}}
 </style>
 <main>
-<header><b>&lt;/&gt;</b> Web Patch Notes <span>실험판 · 2026.11</span></header>
-<h1>11월의 웹 명세 변경사항</h1>
-<p>CSSWG 편집 초안과 WHATWG HTML에서 달라진 문법과 동작을 모았습니다.<br>날짜는 저장소에 반영된 날입니다. 브라우저별 지원 여부는 별도로 확인하세요.</p>
-<nav><button data-tab="전체">전체</button><button data-tab="CSS">CSSWG</button><button data-tab="HTML">HTML</button><button data-tab="검토">자동화 실험</button><input type="search" placeholder="기능명이나 설명 검색" aria-label="결과 검색"></nav>
-<div class="count" aria-live="polite"></div><div id="list"></div>
+<header><h1>2026년 11월 · 명세 원문 diff</h1><small>UTC · 첫 번째 부모와 비교 · 문맥 2줄</small></header>
+<nav><button data-repo="">전체</button><button data-repo="w3c/csswg-drafts">CSSWG</button><button data-repo="whatwg/html">HTML</button><input type="search" placeholder="변경 줄, 파일, 커밋 제목 또는 SHA 검색" aria-label="원문 검색"><button id="fold">모두 접기</button></nav>
+<div class="meta" aria-live="polite"></div><div id="list"></div>
 </main>
 <script>
-const {notes,records}=DATA_HERE
+const rows=DATA_HERE
 const $=s=>document.querySelector(s)
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const kind=r=>r.repo.startsWith('w3c')?'CSS':'HTML'
-const tag=t=>'<span class="tag '+t.toLowerCase()+'">'+t+'</span>'
-const link=r=>'<a target="_blank" rel="noopener" href="https://github.com/'+r.repo+'/commit/'+r.sha+'">'+r.day.slice(5).replace('-','.')+' · '+r.sha.slice(0,7)+' ↗</a>'
-const byId=new Map(records.map(r=>[r.sha,r]))
-const used=new Set(notes.flatMap(n=>n.commits))
-const newest=(a,b)=>b.day.localeCompare(a.day)
-for(const n of notes){
- n.rows=n.commits.map(id=>byId.get(id)).sort(newest)
- n.day=n.rows[0].day
- n.group=kind(n.rows[0])
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let repo='',query=''
+function highlight(text){
+ if(!query)return escape(text)
+ const l=text.toLowerCase()
+ let i=0,p,html=''
+ while((p=l.indexOf(query,i))!==-1){
+  html+=escape(text.slice(i,p))+'<mark>'+escape(text.slice(p,p+query.length))+'</mark>'
+  i=p+query.length
+ }
+ return html+escape(text.slice(i))
 }
-function card(n){
- return '<article><div class="meta">'+tag(n.group)+tag(n.kind)+'<code>'+esc(n.topic)+'</code><time>'+n.day.replaceAll('-','.')+'</time></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+
- (n.before?'<div class="diff"><div class="old">− '+esc(n.before)+'</div><div class="new">+ '+esc(n.after)+'</div></div>':'')+
- '<div class="byline">원문 '+n.rows.map(link).join('')+'</div></article>'
-}
-function audit(r){
- const signals=[r.tier,...r.signals,used.has(r.sha)?'수록':'미수록']
- return '<article><div class="meta">'+tag(kind(r))+signals.map(tag).join('')+'</div><h3>'+esc(r.title)+'</h3>'+(r.deltas.length?'<div class="diff">'+r.deltas.map(esc).join('<br>')+'</div>':'')+'<small>명세 본문 +'+r.add+' / −'+r.del+'줄 · 기능 후보 '+(esc(r.candidates.join(', '))||'없음')+'</small><div class="byline">'+link(r)+'</div></article>'
-}
-function report(){
- const stats=['구조 단서','검토 후보','편집 후보','본문 외'].map(k=>{
-  const a=records.filter(r=>r.tier===k)
-  return '<tr><td>'+k+'</td><td>'+a.length+'</td><td>'+a.filter(r=>used.has(r.sha)).length+'</td></tr>'
+function lines(f){
+ let old,newer
+ return f.chunk.slice(f.chunk.indexOf('\n@@ ')+1).split('\n').map(line=>{
+  const m=line.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/)
+  if(m){old=+m[1];newer=+m[2];return '<div class="hunk">'+highlight(line)+'</div>'}
+  if(!line)return ''
+  const type=line[0]
+  if(type==='\\')return '<div class="hunk">'+escape(line)+'</div>'
+  return '<div class="row '+(type==='+'?'plus':type==='-'?'minus':'')+'"><i>'+(type==='+'?'':old++)+'</i><i>'+(type==='-'?'':newer++)+'</i><span>'+highlight(line)+'</span></div>'
  }).join('')
- return '<details open><summary>자동 추출과 편집 결과 비교</summary><p>원본 커밋 207건에서 61건을 골라 관련 수정을 묶고 AI가 44개 항목을 한국어로 작성했습니다. 미수록에는 기술적으로 의미 있는 변경도 포함될 수 있습니다.</p><table><tr><th>규칙 분류</th><th>커밋</th><th>수록에 사용</th></tr>'+stats+'</table><p>경로와 제목으로 본문 외·편집 후보를 가르고, 정의 표·IDL·규범 문구가 바뀐 경우를 구조 단서로 표시했습니다. 나머지는 검토 후보입니다.</p><p>CSS 정의와 HTML IDL에서 23건의 변경 후보를 자동 추출했습니다. 줄 이동이나 표기 교정도 포함됩니다. 검색창에 Value 또는 IDL을 입력해 보세요.</p><p>상위 두 범주만 검토하면 120건 중 수록 근거 60건을 찾습니다. 제목에 spelling이 들어간 gamut-mapping 변경은 놓칩니다. 기능 후보는 링크가 아닌 검색 단서입니다.</p><p>UTC 기준 주 브랜치 첫 부모와 비교했습니다. 아래에서는 커밋 제목, 해시, 후보 기능 ID로 검색할 수 있습니다.</p></details>'
 }
-let tab='전체'
 function render(){
- const q=$('input').value.trim().toLowerCase()
- const review=tab==='검토'
- const a=(review?records:notes).filter(r=>(review||tab==='전체'||r.group===tab)&&
- (review?[r.sha,r.title,r.tier,...r.deltas,...r.candidates]:[r.topic,r.title,r.kind,r.body,r.before,r.after]).join(' ').toLowerCase().includes(q)).sort(newest)
- $('.count').textContent=review?'원본 커밋 '+a.length+'건':'변경사항 '+a.length+'개 · 최신순 · 여러 커밋은 마지막 반영일 기준'
- $('#list').innerHTML=(review&&!q?report():'')+(a.map(review?audit:card).join('')||'<p>일치하는 기록이 없습니다.</p>')
- document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
+ const results=rows.filter(r=>(!repo||r.repo===repo)&&(!query||r.text.includes(query)))
+ $('.meta').textContent='본문 변경 '+results.length+'건 · 파일 '+results.reduce((n,r)=>n+r.files.length,0)+'개 · '+(query?'검색 결과':'전체 207건 중 본문 외 8건과 빈 diff 1건 제외')
+ $('#list').replaceChildren()
+ for(const [i,r] of results.entries()){
+  const article=document.createElement('article')
+  article.innerHTML='<details><summary><time>'+r.day+'</time><b>'+(r.repo.startsWith('w3c')?'CSSWG':'HTML')+'</b><strong>'+highlight(r.title)+'</strong><span class="stat">+'+r.add+' <i>−'+r.del+'</i></span></summary><div class="files"></div></details>'
+  const d=article.firstChild
+  function fill(){
+   const target=d.lastChild
+   if(!target.childElementCount)target.innerHTML=r.files.map(f=>'<div class="filehead"><code>'+highlight(f.path)+'</code><a href="https://github.com/'+r.repo+'/commit/'+r.sha+'" target="_blank" rel="noopener">'+r.sha.slice(0,9)+' ↗</a></div><div class="patch">'+lines(f)+'</div>').join('')
+  }
+  d.ontoggle=()=>{if(d.open)fill()}
+  if(i===0){d.open=true;fill()}
+  $('#list').append(article)
+ }
+ document.querySelectorAll('[data-repo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.repo===repo))
+ $('#fold').textContent='모두 접기'
 }
-document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$('input').value='';render()})
-$('input').oninput=render
+for(const r of rows)r.text=[r.title,r.sha,...r.files.map(f=>f.chunk)].join('\n').toLowerCase()
+document.querySelectorAll('[data-repo]').forEach(b=>b.onclick=()=>{repo=b.dataset.repo;render()})
+$('#fold').onclick=()=>{
+ const open=!$('details[open]')
+ document.querySelectorAll('details').forEach(d=>d.open=open)
+ $('#fold').textContent=open?'모두 접기':'모두 펼치기'
+}
+let timer
+$('input').oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{query=e.target.value.trim().toLowerCase();render()},160)}
 render()
 </script></html>
