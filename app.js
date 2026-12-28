@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><span class="ageHelp"><button type="button" aria-label="지원 표시 안내" aria-describedby="ageGuide">?</button><span role="tooltip" id="ageGuide">주요 브라우저 공통 지원 시작 기준<br><b>✓ Newly</b> 공통 지원 시작<br><b>✓✓ Widely</b> 공통 지원 30개월 경과</span></span><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -611,10 +611,13 @@ function search(){
  function accordion(key,name,count,body,expanded=false){
   return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
- const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
  const shortcuts=active?'':accordion('*','전체 피처',ids.length,'')
- matches.innerHTML=note+shortcuts+'<h3>그룹별 탐색 <small>'+hits.size+'개</small></h3>'+
- (roots.map(branch).join('')||'<p>일치하는 기능이 없습니다.</p>')
+ const groups=roots.map(branch).filter(Boolean)
+ const split=Math.ceil(groups.length/2)
+ const columns=groups.length>1&&(!active||hits.size>6)
+  ?'<div class="groupColumns"><div>'+groups.slice(0,split).join('')+'</div><div>'+groups.slice(split).join('')+'</div></div>'
+  :groups.join('')
+ matches.innerHTML=shortcuts+(columns||'<p>일치하는 기능이 없습니다.</p>')
  const all=matches.querySelector('[data-group="*"]')
  if(all){
   const populate=()=>{
@@ -633,7 +636,7 @@ function selectHit(){
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;browsing=[];input.placeholder='피처 또는 그룹 검색';search();dlg.showModal()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;browsing=[];input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'피처 또는 그룹 검색';search();dlg.showModal()}
 recentOnly.onchange=input.oninput=()=>{
  if(matches.querySelector('[data-group="*"]'))browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
  search()
@@ -641,6 +644,7 @@ recentOnly.onchange=input.oninput=()=>{
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();selectHit()}}
 $('form').onsubmit=e=>{if(e.submitter===null){e.preventDefault();selectHit()}}
 dlg.onclick=e=>{
+ if(e.target.closest('.ageHelp button'))e.target.focus()
  const result=e.target.closest('[data-result]')
  if(result){
   dlg.close()
