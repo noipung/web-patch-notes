@@ -614,8 +614,23 @@ function syncExpand(){
  expandGroups.disabled=!matches.querySelector('details')
  expandGroups.textContent=expanded&&!expandGroups.disabled?'전체 접기':'전체 펼치기'
 }
+const columnWidths=[720,1120,1500,1900].map(width=>matchMedia('(min-width:'+width+'px)'))
+function layoutGroups(){
+ const grid=matches.querySelector('.groupColumns')
+ if(!grid)return
+ const groups=[...grid.querySelectorAll('details')].filter(el=>!el.parentElement.closest('details'))
+ const count=Math.min(groups.length,1+columnWidths.filter(m=>m.matches).length)
+ grid.style.setProperty('--columns',count)
+ grid.replaceChildren(...Array.from({length:count},(_,i)=>{
+  const column=document.createElement('div')
+  column.append(...groups.slice(Math.ceil(i*groups.length/count),Math.ceil((i+1)*groups.length/count)))
+  return column
+ }))
+}
+for(const width of columnWidths)width.onchange=layoutGroups
 expandGroups.onclick=()=>{
  const expand=!!matches.querySelector('details:not([open])')
+ matches.classList.toggle('balanced',expand)
  for(const group of matches.querySelectorAll('details'))group.open=expand
  matches.scrollTop=0
  syncExpand()
@@ -635,7 +650,7 @@ dlg.addEventListener('focusin',e=>{if(e.target!==help)showGuide(false)})
 dlg.addEventListener('cancel',e=>{
  if(!guide.hidden){e.preventDefault();showGuide(false)}
 })
-let browsing=[]
+let browsing=[],wasBalanced=false
 function search(){
  const q=qtext(input.value)
  for(const button of techBar.children){
@@ -658,12 +673,13 @@ function search(){
   return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
  const groups=roots.map(branch).filter(Boolean)
- const split=Math.ceil(groups.length/2)
  const columns=groups.length>1&&(!active||hits.size>6)
-  ?'<div class="groupColumns"><div>'+groups.slice(0,split).join('')+'</div><div>'+groups.slice(split).join('')+'</div></div>'
+  ?'<div class="groupColumns">'+groups.join('')+'</div>'
   :groups.join('')
+ matches.classList.toggle('balanced',active||wasBalanced)
  matches.dataset.filtered=String(active)
  matches.innerHTML=(columns||'<p>일치하는 기능이 없습니다.</p>')
+ layoutGroups()
  matches.scrollTop=0
  syncExpand()
 }
@@ -675,9 +691,12 @@ function selectHit(){
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'피처 또는 그룹 검색';search();dlg.showModal()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'피처 또는 그룹 검색';search();dlg.showModal()}
 recentOnly.onchange=input.oninput=()=>{
- if(matches.dataset.filtered==='false')browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
+ if(matches.dataset.filtered==='false'){
+  wasBalanced=matches.classList.contains('balanced')
+  browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
+ }
  search()
 }
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();selectHit()}}

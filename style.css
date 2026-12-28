@@ -36,7 +36,7 @@ time,small{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
 h2{font-size:23px}
 article h2{margin:34px 0 14px}
 article p{margin:14px 0}
-dialog{color:var(--ink);width:min(760px,94%);max-height:80dvh;padding:14px 16px}
+dialog{color:var(--ink);width:min(1920px,94%);max-height:80dvh;padding:14px 16px}
 dialog::backdrop{background:#0a133558;backdrop-filter:blur(3px)}
 form{border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}
 dialog form:focus-within{border-color:var(--blue)}
@@ -125,9 +125,12 @@ dialog form,.searchTools{flex:none}
 #matches summary small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
 #matches summary:hover,#matches details[open]>summary{background:var(--soft);color:var(--blue)}
 #matches details>div{border-left:1px solid var(--line);padding-left:5px;margin:2px 0 4px 12px}
-@media(min-width:720px){
- .groupColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-}
+.groupColumns{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:16px;align-items:start}
+.balanced .groupColumns{display:block;column-count:var(--columns);column-fill:balance}
+.balanced .groupColumns>div{display:contents}
+.balanced summary{break-after:avoid}
+.balanced [data-result]{break-inside:avoid}
+dialog:not(:has(.groupColumns)){max-width:760px}
 #matches details[open]{background:var(--bg);border-radius:8px}
 .ageHelp{position:relative}
 .ageHelp button{font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:50%;width:24px;height:24px}
