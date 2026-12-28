@@ -334,7 +334,11 @@ function guideHeading(i){
  return `<h2 id="${guideIds[i]}" tabindex="-1">${guideNames[i]}</h2>`
 }
 function guideMenu(){
- return '<div class="outline"><strong>패치노트 읽는 법</strong>'+guideIds.map((id,i)=>`<button data-section="${id}">${guideNames[i]}</button>`).join('')+'</div>'
+ const headings={0:'지원 상태',4:'기능이 만들어지는 과정',7:'데이터 안내'}
+ const symbols=['M3 12l5 5L19 6M12 17l2 2 8-9','M3 5h18v14H3zM3 9h18M6 7h1',milestones.browser[2],milestones.browser[1],milestones.browser[0],milestones.spec[1],milestones.plan[0],'M4 20V10m6 10V4m6 16v-7m5 7H2','M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
+ return '<div class="outline guideMenu">'+guideIds.map((id,i)=>
+  (headings[i]?'<strong>'+headings[i]+'</strong>':'')+
+  `<button data-section="${id}">${icon(symbols[i],16)}${guideNames[i]}</button>`).join('')+'</div>'
 }
 function guideUrl(id){
  return pageUrl('about')+(id?(localFile?'/':'#')+id:'')
@@ -454,15 +458,15 @@ function about(){
   [badge('high'),'공통 지원이 시작된 지 30개월 이상 지났습니다.']
  ].map(([symbol,desc])=>'<div><dt>'+symbol+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
  <aside class="samsungGuide">
- <h3>Samsung Internet도 함께 보려면</h3>
- <p>검색창 옆 톱니바퀴를 눌러 설정을 여세요. <strong>Samsung Internet 표시</strong>를 켜면 패치노트에 아래 배지가 추가됩니다.</p>
+ <h3><button id="guideSamsung" role="switch" aria-checked="${showSamsung}">Samsung Internet 표시<span aria-hidden="true"></span></button></h3>
+ <p>켜면 패치노트와 기능 창에 Samsung Internet 지원 정보가 추가됩니다. 검색창 옆 설정에서도 변경할 수 있습니다.</p>
  <dl><div><dt>${plusBadge()}</dt><dd>Newly와 Samsung Internet 지원을 모두 충족한 달에 표시합니다. 이 사이트에서만 쓰는 분류로, 공식 Baseline 판정에는 영향을 주지 않습니다.</dd></div></dl>
  </aside>
  ${guideExample(all.find(e=>e.id==='subgrid'&&e.t==='low'))}
  <p>Subgrid의 Newly 기록을 눌러 지원 버전과 변경 이력을 확인해 보세요.</p>
  ${guideHeading(1)}
  <p>Subgrid가 Firefox에서 시작해 다른 브라우저로 확대되는 과정을 살펴보세요. 각 행을 누르면 해당 월의 기록이 열립니다.</p>
- ${supportGuide()}
+ <div id="guideSupport">${supportGuide()}</div>
  <p>날짜 옆 숫자는 브라우저 버전입니다. 두 칸씩 붙은 막대는 왼쪽이 데스크톱, 오른쪽이 모바일입니다. Edge는 데스크톱만 표시합니다.</p>
  ${guideHeading(2)}
  ${browserExample(2)}
@@ -478,7 +482,7 @@ function about(){
  <p>각 분류의 이름을 누르면 원문 절차를 볼 수 있습니다.</p>
  ${standardsGuide()}
  ${guideHeading(6)}
- <dl>${['해결하려는 문제를 다룬 초기 기록입니다.','문제를 해결할 문법과 동작을 검토합니다.','작업반이 특정 쟁점에 합의합니다. 현재는 CSSWG의 공개 의결을 수집합니다.'].map((text,node)=>'<div><dt>'+stageTag({group:'plan',node})+'</dt><dd>'+text+'</dd></div>').join('')}</dl>
+ <div class="standardsGuide"><section><ol class="guideFlow">${['해결하려는 문제를 다룬 초기 기록입니다.','문제를 해결할 문법과 동작을 검토합니다.','작업반이 특정 쟁점에 합의합니다. 현재는 CSSWG의 공개 의결을 수집합니다.'].map((text,node)=>'<li>'+stageTag({group:'plan',node})+'<span>'+text+'</span></li>').join('')}</ol></section></div>
  ${guideHeading(7)}
  ${interestGuide()}
  <p>불꽃은 Developer Signals 이슈에서 50번째 추천을 확인한 날부터 표시합니다. 투표 수는 종료된 이슈를 포함해 수집 시점까지 누적한 값입니다. 투표 기록이 없는 기능은 관심도순에서 뒤에 표시합니다.</p>
@@ -565,7 +569,10 @@ function render(page='patchnotes',replace=false,target=''){
  $('#explore').innerHTML=$('.period')?sidebar():guideMenu()
  bindYear()
  markSection()
- if(page==='about')$('.findFeature').onclick=()=>$('#search').click()
+ if(page==='about'){
+  $('.findFeature').onclick=()=>$('#search').click()
+  $('#guideSamsung').onclick=toggleSamsung
+ }
  document.title=$('h1').textContent+' | Web Patch Notes'
 }
 const preview=$('#preview')
@@ -1258,12 +1265,20 @@ themeOptions.innerHTML=Object.entries(modes).map(([key,text])=>'<button role="me
 let mode='system'
 themeOptions.insertAdjacentHTML('beforeend','<button id="samsungSetting" role="menuitemcheckbox" tabindex="-1">Samsung Internet 표시<span aria-hidden="true"></span></button>')
 const samsungSetting=$('#samsungSetting')
+function toggleSamsung(){
+ try{localStorage.setItem('showSamsung',String(!showSamsung))}catch{}
+ setSamsung(!showSamsung)
+}
 function setSamsung(enabled){
  showSamsung=enabled
  samsungSetting.setAttribute('aria-checked',enabled)
  indexEvents()
  if(!months.includes(month))month=months.find(m=>m<month)||months[0]
- render($('.period')?'patchnotes':'about',true,guideTarget())
+ if($('#guideSamsung')){
+  $('#guideSamsung').setAttribute('aria-checked',enabled)
+  $('#guideSupport').innerHTML=supportGuide()
+  markSection()
+ }else render('patchnotes',true)
 }
 samsungSetting.setAttribute('aria-checked',showSamsung)
 themePicker.innerHTML=icon('M19.63 10.38 21.9 10.61 21.9 13.39 19.63 13.62 18.54 16.25 19.99 18.02 18.02 19.99 16.25 18.54 13.62 19.63 13.39 21.9 10.61 21.9 10.38 19.63 7.75 18.54 5.98 19.99 4.01 18.02 5.46 16.25 4.37 13.62 2.1 13.39 2.1 10.61 4.37 10.38 5.46 7.75 4.01 5.98 5.98 4.01 7.75 5.46 10.38 4.37 10.61 2.1 13.39 2.1 13.62 4.37 16.25 5.46 18.02 4.01 19.99 5.98 18.54 7.75ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',20)
@@ -1290,11 +1305,7 @@ function showThemes(open,focus=false){
 }
 themePicker.onclick=()=>showThemes(themeOptions.hidden)
 themeOptions.onclick=e=>{
- if(samsungSetting.contains(e.target)){
-  try{localStorage.setItem('showSamsung',String(!showSamsung))}catch{}
-  setSamsung(!showSamsung)
-  return
- }
+ if(samsungSetting.contains(e.target))return toggleSamsung()
  const item=e.target.closest('[data-mode]')
  if(!item)return
  mode=item.dataset.mode
