@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="피처 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -702,7 +702,7 @@ matches.addEventListener('toggle',()=>{
 },true)
 const help=$('.ageHelp button')
 const guide=$('#ageGuide')
-guide.innerHTML='<strong>피처 표시 안내</strong><p>글자색은 기술 종류를 나타내요. 위 필터에서 여러 기술을 함께 선택할 수 있어요.</p>'+
+guide.innerHTML='<strong>기능 표시 안내</strong><p>글자색은 기술 종류를 나타내요. 위 필터에서 여러 기술을 함께 선택할 수 있어요.</p>'+
  ['Limited','Newly','Widely'].map((name,i)=>'<div><span class="hitStatus '+['limited','low','high'][i]+'">'+icon(milestones.baseline[i],15)+'</span><b>'+name+'</b>'+['일부 브라우저만 지원','주요 브라우저 공통 지원 시작','공통 지원 후 30개월 경과'][i]+'</div>').join('')+
  '<p>Newly가 된 지 얼마 안 됐을수록 글자가 진해요. 이름에 마우스를 올리면 날짜를 볼 수 있어요.</p>'
 function showGuide(open){
@@ -755,7 +755,7 @@ function selectHit(){
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'피처 또는 그룹 검색';search();dlg.showModal()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'기능 또는 그룹 검색';search();dlg.showModal()}
 recentOnly.onchange=input.oninput=()=>{
  if(matches.dataset.filtered==='false'){
   wasBalanced=matches.classList.contains('balanced')

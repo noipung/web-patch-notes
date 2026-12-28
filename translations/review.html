@@ -64,7 +64,7 @@ select,#reload{font:inherit;font-size:13px;background:white;border:1px solid var
 <header><div class="wrap"><span class="logo">&lt;/&gt;</span><strong>Web Patch Notes</strong><small class="right">로컬 전용</small></div></header>
 <main><h1>통합 검수</h1>
 <p class="meta">번역과 문서 링크를 따로 확인하고, 저장할 항목에 체크하세요.</p>
-<nav><button id="todo">검수 대기</button><button id="translations">번역</button><button id="links">링크</button><button id="all">전체</button><input id="search" class="right" type="search" aria-label="검색" placeholder="피처, 번역, URL 검색"></nav>
+<nav><button id="todo">검수 대기</button><button id="translations">번역</button><button id="links">링크</button><button id="all">전체</button><input id="search" class="right" type="search" aria-label="검색" placeholder="기능, 번역, URL 검색"></nav>
 <div class="row"><select id="reason" aria-label="링크 검수 사유"></select><small id="results"></small><button id="reload" class="right">새로고침</button></div>
 <p id="notice" role="status"></p><div id="list"></div><button hidden id="more">더 보기</button>
 </main>
@@ -165,9 +165,9 @@ function render(){
  $('#reason').hidden=mode==='translations'
  const found=rows.filter(r=>filters[mode][1](r)&&(!reason||r.reasons.includes(reason))&&
   (!q||[r.id,r.title,r.source,edits.get(r.id)??r.ko,...(urls.get(r.id)??r.links).flat()].some(t=>t.toLowerCase().includes(q))))
- $('#results').textContent=found.length+'개 피처'
+ $('#results').textContent='기능 '+found.length+'개'
  $('#list').replaceChildren(...found.slice(0,limit).map(card))
- if(!found.length)$('#list').innerHTML='<div class="empty">조건에 맞는 피처가 없어요.</div>'
+ if(!found.length)$('#list').innerHTML='<div class="empty">조건에 맞는 기능이 없어요.</div>'
  $('#more').hidden=found.length<=limit
  stats()
 }
@@ -203,7 +203,7 @@ $('#save').onclick=async()=>{
   for(const id of koDone)edits.delete(id)
   for(const id of linkDone)urls.delete(id)
   koDone.clear();linkDone.clear()
-  note.textContent=data.warning||data.saved+'개 피처를 저장하고 로컬 사이트를 갱신했어요.'
+  note.textContent=data.warning||'기능 '+data.saved+'개를 저장하고 로컬 사이트를 갱신했어요.'
   await load()
  }catch(e){note.textContent=e.message}
  finally{busy=false;$('main').inert=false;stats();window.scrollTo(0,0)}

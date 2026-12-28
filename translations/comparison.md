@@ -1,4 +1,4 @@
-# 웹 피처 한국어 번역 비교
+# 웹 기능 한국어 번역 비교
 
 [Qwen3 4B 실행](https://github.com/noipung/web-patch-notes/actions/runs/52082694667) · [8B와 TranslateGemma 실행](https://github.com/noipung/web-patch-notes/actions/runs/52083438543)
 

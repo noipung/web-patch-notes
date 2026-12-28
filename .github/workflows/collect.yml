@@ -64,7 +64,7 @@ jobs:
         run: |
           bash translations/run.sh --smoke
           git diff --exit-code
-      - name: 신규 및 변경 피처 자동 번역
+      - name: 신규 및 변경 기능 자동 번역
         if: env.MODE != 'translation-test'
         timeout-minutes: 19
         continue-on-error: true
