@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><div class="ageHelp"><button type="button" aria-label="피처 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><button aria-label="닫기">✕</button></form><div class="searchTools"><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="피처 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))

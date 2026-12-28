@@ -122,8 +122,9 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 dialog[open]{display:flex;flex-direction:column;min-height:min(330px,80dvh)}
 dialog form,.searchTools{flex:none}
 .searchTools,#searchTech{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-.searchTools{margin-top:9px;justify-content:space-between}
+.searchTools{margin-top:9px}
 .searchTools button{font-size:13px;font-weight:600;padding:4px 8px 2px;border-radius:7px}
+#searchTech{flex:1 1 auto;min-width:0}
 #searchTech button{color:var(--accent,var(--blue));background:color-mix(in srgb,currentColor 8%,var(--paper));border:1px solid transparent}
 .dark #searchTech button{color:color-mix(in srgb,var(--accent,var(--blue)) 40%,white)}
 #searchTech button:is(:hover,[aria-pressed=true]){border-color:currentColor}
@@ -148,8 +149,9 @@ dialog:not(:has(.groupColumns)){max-width:760px}
 #matches details[open]>summary{position:sticky;top:var(--group-top,0px);z-index:1;box-shadow:0 2px 0 var(--group-fill)}
 #matches :is(summary,[data-result]){scroll-margin-top:var(--group-top,0px)}
 .ageHelp{position:relative}
-.ageHelp button{font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:50%;width:24px;height:24px}
-#ageGuide{position:absolute;right:-28px;top:calc(100% + 7px);z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0002;padding:12px 15px;font-size:13px;width:min(300px,80vw)}
+.ageHelp button:is(:hover,[aria-expanded=true]){background:var(--soft)}
+.ageHelp button{padding:0;background:var(--bg);font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:50%;width:24px;height:24px}
+#ageGuide{position:absolute;left:0;top:calc(100% + 7px);z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0002;padding:12px 15px;font-size:13px;width:min(300px,80vw)}
 #ageGuide div{display:flex;align-items:center;gap:6px}
 #ageGuide b{min-width:46px}
 #ageGuide p{color:var(--muted);margin:6px 0}
@@ -167,10 +169,15 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .hitStatus.low{color:var(--blue)}
 .hitStatus.limited{color:#ba680e}
 .dark .hitStatus.limited{color:#f7ad57}
+@media(max-width:440px){
+ #searchTech{flex-basis:calc(100% - 30px)}
+}
 @media(max-width:540px){
  dialog{padding:10px;width:96%}
  .searchTools button{font-size:12px;padding-inline:5px}
  #searchTech{gap:3px}
+ .ageHelp button{padding:0;font-size:14px}
+ .ageHelp{align-self:flex-start;margin-top:1px}
  dialog form{gap:3px}
  dialog input[type=search]{font-size:16px;padding:3px}
  .recentFilter{font-size:12px;gap:4px;padding-inline:7px}
