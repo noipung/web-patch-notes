@@ -172,7 +172,8 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 #matches [data-result]{max-width:100%;text-align:left;gap:3px;font-size:14px;font-weight:550;line-height:1.45;padding:4px 5px;color:var(--accent,#596679)}
 .dark #matches [data-result]{color:color-mix(in srgb,var(--accent,#596679) 40%,white)}
 .hitName{min-width:0;overflow-wrap:anywhere;opacity:var(--opacity)}
-#matches button:is(:hover,:focus-visible) .hitName{opacity:1;text-decoration:underline}
+#matches button:is(:hover,:focus-visible) .hitName{opacity:1}
+#matches mark{background:transparent;color:inherit;text-decoration:underline 1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
 .hitStatus{display:flex;color:var(--muted);flex:none}
 /* Official assets: https://web-platform-dx.github.io/name-and-logo-usage-guidelines/ */
 .baselineIcon{display:inline-block;flex:none;width:21px;aspect-ratio:540/300;background:center/contain no-repeat}

@@ -17,7 +17,20 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 const $=s=>document.querySelector(s)
 const {data,date,paths,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
-const qtext=text=>text.trim().toLowerCase().replaceAll('<','&lt;').replaceAll('>','&gt;')
+const qtext=text=>text.trim().toLowerCase()
+const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let highlightQuery=''
+function highlighted(text){
+ if(!highlightQuery)return escapeText(text)
+ const lower=text.toLowerCase()
+ let html='',start=0
+ for(let i=lower.indexOf(highlightQuery);i!==-1;i=lower.indexOf(highlightQuery,start)){
+  const end=i+highlightQuery.length
+  html+=escapeText(text.slice(start,i))+'<mark>'+escapeText(text.slice(i,end))+'</mark>'
+  start=end
+ }
+ return html+escapeText(text.slice(start))
+}
 const icon=(path,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`
 const labels={low:'Newly available',high:'Widely available',limited:'Limited availability',unknown:'Baseline 미확인'}
 const baselineIcon=n=>'<span class="baselineIcon b'+n+'" aria-hidden="true"></span>'
@@ -546,7 +559,7 @@ $('#explore').onclick=e=>{
 }
 $('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
 const dlg=$('dialog'), input=$('dialog input[type=search]')
-const groupName=key=>featureGroups[key]?.name??'원본 그룹 없음'
+const groupName=key=>snapshot.groups[key]?.name??'원본 그룹 없음'
 const children=new Map(),byTopic=new Map([['ungrouped',[]]])
 for(const [key,{parent=''}] of Object.entries(featureGroups)){
  if(!children.has(parent))children.set(parent,[])
@@ -556,7 +569,7 @@ for(const [key,{parent=''}] of Object.entries(featureGroups)){
 for(const keys of children.values())keys.sort((a,b)=>groupName(a).localeCompare(groupName(b),'en'))
 const searchable=new Map()
 for(const id of ids){
- const f=data[id],parents=new Set()
+ const f=snapshot.data[id],parents=new Set()
  for(let key of f.group||[]){
   while(key&&!parents.has(key)){
    parents.add(key)
@@ -636,7 +649,7 @@ function searchHit(id){
  const opacity=supported?1-.48*Math.min(monthsOld/30,1):.76
  const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
  const votes=sortKey==='votes'&&votesFor(id)>=0?'<small class="voteCount">'+votesFor(id).toLocaleString('ko-KR')+'표</small>':''
- return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span>'+votes+'</button>'
+ return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+flame(id)+highlighted(snapshot.data[id].name)+'</span>'+votes+'</button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
@@ -770,6 +783,7 @@ dlg.addEventListener('cancel',e=>{
 let browsing=[],wasBalanced=false
 function search(){
  const q=qtext(input.value)
+ highlightQuery=q
  for(const button of techBar.children){
   const key=button.dataset.tech
   button.setAttribute('aria-pressed',key==='all'?!searchTech.size:searchTech.has(key))
@@ -787,7 +801,7 @@ function search(){
   return accordion(key,groupName(key),count,nested+(rows?'<div class="hitList">'+rows+'</div>':''),active)
  }
  function accordion(key,name,count,body,expanded=false){
-  return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
+  return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary><span>'+highlighted(name)+'</span><small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
  expandGroups.hidden=!groupView.checked
  if(!groupView.checked){
@@ -813,8 +827,8 @@ function selectHit(){
  if(searchTimer!==null)applyFilters()
  const results=[...matches.querySelectorAll('[data-result]')].filter(el=>el.getClientRects().length)
  const q=qtext(input.value)
- const best=results.find(el=>[el.dataset.result,data[el.dataset.result].name.toLowerCase()].includes(q))||
-  results.find(el=>data[el.dataset.result].name.toLowerCase().includes(q))||results[0]
+ const best=results.find(el=>[el.dataset.result,snapshot.data[el.dataset.result].name.toLowerCase()].includes(q))||
+  results.find(el=>snapshot.data[el.dataset.result].name.toLowerCase().includes(q))||results[0]
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
