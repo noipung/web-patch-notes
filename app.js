@@ -204,12 +204,12 @@ function bundles(rows){
  }
  return [...groups.values()]
 }
-function stageTag(e){
+function stageTag(e,showBody=true){
  const key=e.body||e.group
  const [name,description]=stages[key][e.node]
  const path=milestones[key]?.[e.node]
  const symbol=e.group==='baseline'?baselineIcon(e.node):path?icon(path,15):''
- return `<span class="tag ${e.group} n${e.node}" title="${description}">${symbol}${e.body?e.body+' ':''}${name}</span>`
+ return `<span class="tag ${e.group} n${e.node}" title="${description}">${symbol}${showBody&&e.body?e.body+' ':''}${name}</span>`
 }
 function updateGroup({e,chips,items}){
  const showDate=!chips.length||e.group==='baseline'&&(e.node===2||chips.at(-1).d!==e.d)
@@ -383,16 +383,48 @@ function interestGuide(){
 }
 function standardsGuide(){
  const groups=[
- ['W3C','https://www.w3.org/policies/process/','편집자가 관리하는 초안(ED)을 작업반이 공개 초안(WD)으로 발행합니다. 후보 권고안(CR)에서는 구현 경험을 모으고, 검토를 마치면 권고안(REC)으로 발행합니다. 단계는 명세 전체에 붙으므로 개별 기능의 도입일과 다를 수 있습니다.'],
- ['WHATWG','https://whatwg.org/working-mode','이슈에서 문제를 논의하고 변경안(PR)을 검토합니다. 병합된 내용은 계속 갱신되는 명세에 반영됩니다. 현행 명세에서 확인한 날짜는 처음 추가된 날과 다를 수 있습니다.'],
- ['TC39','https://tc39.es/process-document/','JavaScript 아이디어(0)를 정식 제안(1)으로 다룬 뒤 명세 초안(2)을 작성합니다. 설계를 검증하고(2.7) 구현 경험을 모아(3) 제안을 마무리합니다(4). 연도판은 해당 기능이 실린 ECMAScript 발행본입니다.'],
- ['RFC','https://www.ietf.org/process/standards/','인터넷 기술 문서의 초안과 최종 RFC 발행 기록을 보여줍니다. RFC에는 실험 결과나 정보 제공을 위한 문서도 있어 발행만으로 표준 채택을 뜻하지는 않습니다.'],
- ['Wasm','https://github.com/WebAssembly/meetings/blob/main/process/phases.md','WebAssembly는 아이디어(0)를 제안하고(1) 기능 설명을 구체화합니다(2). 구현을 거쳐(3) 표준화 작업을 진행하고(4) 표준으로 확정합니다(5). 완료는 제안 목록에서 확인한 완료 기록입니다.'],
- ['WICG','https://wicg.io/','새로운 웹 기능의 필요성과 설계를 커뮤니티에서 검토합니다. 제안이나 초안이 공개돼도 표준 채택이나 브라우저 출시가 보장되지는 않습니다.']
+ ['W3C','https://www.w3.org/policies/process/',[
+   '편집자가 논의 중인 변경 사항을 수시로 반영하는 초안입니다.',
+   '작업반이 초안을 공개하고 의견을 받습니다.',
+   '후보 권고안을 여러 브라우저에서 구현하고 호환성을 검증합니다.',
+   '검토를 마친 명세를 W3C 권고안으로 발행합니다.'
+  ]],
+ ['WHATWG','https://whatwg.org/working-mode',[
+   '명세에서 해결할 문제나 개선할 점을 논의합니다.',
+   '명세를 어떻게 바꿀지 구체적인 수정안을 제출합니다.',
+   '검토를 마친 수정안을 명세에 반영합니다.',
+   '계속 갱신되는 명세에서 기능을 확인한 기록입니다. 최초 반영일과 다를 수 있습니다.'
+  ]],
+ ['TC39','https://tc39.es/process-document/',[
+   '새로운 JavaScript 기능에 대한 아이디어를 공유합니다.',
+   '위원회가 문제와 해결 방향을 정식으로 검토합니다.',
+   '문법과 동작을 명세 초안으로 작성합니다.',
+   '주요 설계에 합의하고 테스트로 동작을 검증합니다.',
+   '실제 구현과 사용 경험을 바탕으로 남은 문제를 확인합니다.',
+   '검증을 마치고 ECMAScript 표준에 포함하기로 확정합니다.',
+   '해당 기능이 실린 ECMAScript 연도별 발행본입니다.'
+  ]],
+ ['RFC','https://www.ietf.org/process/standards/',[
+   '인터넷 기술의 설계와 동작을 초안으로 공개하고 의견을 받습니다.',
+   '문서에 RFC 번호를 부여해 발행합니다. 실험이나 정보 제공 목적의 RFC도 있습니다.'
+  ]],
+ ['Wasm','https://github.com/WebAssembly/meetings/blob/main/process/phases.md',[
+   'WebAssembly에 추가할 기능의 아이디어를 공유합니다.',
+   '커뮤니티 그룹에서 정식 제안으로 논의합니다.',
+   '기능의 동작과 설계를 구체적으로 문서화합니다.',
+   '실제로 구현하고 테스트해 설계를 검증합니다.',
+   '작업반에서 표준 명세에 반영할 내용을 검토합니다.',
+   '기능의 표준화가 끝난 단계입니다.',
+   '제안 목록에서 완료 상태를 확인한 기록입니다.'
+  ]],
+ ['WICG','https://wicg.io/',[
+   '해결하려는 문제와 웹에 새 기능이 필요한 이유를 공유합니다.',
+   '커뮤니티에서 설계를 구체화해 문서로 공개합니다. 이후 표준 채택 여부는 별도로 결정됩니다.'
+  ]]
  ]
- return '<div class="standardsGuide">'+groups.map(([key,url,text])=>{
-  const steps=stages[key].map((_,node)=>stageTag({body:key,group:'spec',node})).join('')
-  return `<section><h3>${ext(url,key)}</h3><div class="guideFlow">${steps}</div><p>${text}</p></section>`
+ return '<div class="standardsGuide">'+groups.map(([key,url,descriptions])=>{
+  const steps=descriptions.map((text,node)=>'<li>'+stageTag({body:key,group:'spec',node},false)+'<span>'+text+'</span></li>').join('')
+  return `<section><h3>${ext(url,key)}</h3><ol class="guideFlow">${steps}</ol></section>`
  }).join('')+'</div>'
 }
 function about(){

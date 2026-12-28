@@ -446,8 +446,16 @@ header{padding-block:10px}
 .standardsGuide section+section{border-top:1px solid var(--line)}
 .standardsGuide h3{font-size:16px}
 .standardsGuide h3 a{color:var(--blue)}
-.standardsGuide p{font-size:15px;margin-bottom:0}
-.guideFlow{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:6px;font-size:13px;font-weight:600}
+.guideFlow{list-style:none;padding:0;margin-top:10px}
+.guideFlow li{position:relative;display:grid;grid-template-columns:100px 1fr;align-items:start;gap:12px;padding:0 0 14px 21px;font-size:15px;line-height:1.65}
+.guideFlow li:last-child{padding-bottom:0}
+.guideFlow li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.guideFlow li:not(:last-child)::after{content:"";position:absolute;left:3px;top:18px;bottom:-7px;width:1px;background:var(--line)}
+@media(max-width:600px){
+ .standardsGuide section{padding:14px}
+ .guideFlow li{grid-template-columns:88px 1fr;gap:7px;padding-left:16px;font-size:14px}
+ .guideFlow .tag{padding-inline:6px}
+}
 
 
 .about .tag{line-height:1.55;white-space:nowrap}
@@ -467,7 +475,6 @@ header{padding-block:10px}
 .barKey{margin-top:12px;gap:6px 18px}
 .barKey .engine i{width:14px}
 .barKey .gauge{gap:6px}
-.about .guideFlow{gap:6px}
 @media(max-width:600px){
  .about dl>div{grid-template-columns:1fr}
  .gaugeRow{grid-template-columns:1fr auto;gap:4px}
