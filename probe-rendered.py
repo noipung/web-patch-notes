@@ -49,7 +49,7 @@ for fid,feature in json.loads(Path('catalog.json').read_bytes())['features'].ite
         anchors[group,unquote(u.fragment)].add(fid)
 
 def extract(group,key):
-    path=out/(key+'.blocks.gz')
+    path=out/(key+'.refs-v1.gz')
     if path.exists(): return json.loads(gzip.decompress(path.read_bytes()))
     root=dom.fromstring(gzip.decompress((out/(key+'.gz')).read_bytes()).decode('utf8'))
     result=[]
@@ -59,13 +59,19 @@ def extract(group,key):
     skip=set('script style nav template noscript svg'.split())
     buf=[]
     ids=set()
+    links=set()
+    defs=set()
+    scope=set()
+    last_dt={}
     def flush():
         s=' '.join(''.join(buf).split())
-        if s and active: result.append([s,list(heads),sorted(ids)])
+        if s and active: result.append([s,list(heads),sorted(ids),sorted(links),sorted(defs),sorted(scope)])
+        links.clear()
+        defs.clear()
         buf.clear()
         ids.clear()
     def walk(el):
-        nonlocal active
+        nonlocal active,scope
         tag=el.tag
         if not isinstance(tag,str) or tag in skip: return
         i=el.get('id','')
@@ -73,6 +79,17 @@ def extract(group,key):
         if any(c in ('self-link','secno','heading-settled','mdn-anno','dfn-panel','wpt-tests-block','annotation','toc','wpt-tests','wpt-tracking') for c in cls): return
         heading=tag in ('h2','h3','h4','h5','h6')
         if heading or tag in boundary: flush()
+        parent_scope=scope
+        if tag=='dd':
+            scope=scope | last_dt.get(el.getparent(),set())
+        elif tag in ('ol','ul','div','li','section') and active:
+            if i: scope=scope | {i}
+            prev=el.getprevious()
+            if tag in ('ol','ul') and prev is not None and prev.tag=='p':
+                scope=scope | set(prev.xpath('.//dfn/@id'))
+        if tag=='a' and el.get('href','').startswith('#'):
+            links.add(unquote(el.get('href')[1:]))
+        if tag=='dfn' and i: defs.add(i)
         if heading:
             if tag=='h2': active=i not in ('table-of-contents','contents','index','references','acknowledgments','ipr','property-index','idl-index','toc','abstract','sotd','changes','indices','conformance','index-defined-here','index-defined-elsewhere')
             while heads and heads[-1][0]>=tag: heads.pop()
@@ -83,7 +100,9 @@ def extract(group,key):
         for child in el:
             walk(child)
             if child.tail: buf.append(child.tail)
+        if tag=='dt': last_dt[el.getparent()]=defs.copy()
         if heading or tag in boundary: flush()
+        scope=parent_scope
     walk(root.find('body'))
     flush()
     path.write_bytes(gzip.compress(json.dumps(result,ensure_ascii=False).encode(),2))
@@ -94,7 +113,7 @@ def compare(group,old,new):
         direct=set()
         inherited=set()
         compat=set()
-        for _,heads,ids in blocks:
+        for _,heads,ids,*_ in blocks:
             for i in ids: direct.update(anchors.get((group,i),()))
             if group=='html':
                 for i in ids: compat.update(anchors.get(('compat',i),()))
@@ -111,19 +130,96 @@ def compare(group,old,new):
             right=new[k+n] if k+n<l else None
             blocks=[x for x in (left,right) if x]
             direct,near,compat=match(blocks)
-            yield [left[0] if left else '',right[0] if right else '',blocks[-1][1][-1][1],direct,near,compat]
+            yield [left[0] if left else '',right[0] if right else '',blocks[-1][1][-1][1],direct,near,compat,left,right]
+
+if '--prepare' in sys.argv:
+    for group,series in versions.items():
+        for _,key in series:
+            extract(group,key)
+    sys.exit()
+
+# Only use identifiers from the catalog. No fuzzy matching of prose.
+aliases=defaultdict(set)
+calls=defaultdict(set)
+for fid,f in json.loads(Path('catalog.json').read_bytes())['features'].items():
+    for key in f['compat_features']:
+        parts=key.split('.')
+        if key.startswith('api.') and len(parts)==3:
+            owner,member=parts[1],parts[2].removesuffix('_static')
+            aliases['html','dom-'+owner.lower()+'-'+member.lower()].add(fid)
+            if len(member)>=6 and any(ch.isupper() for ch in member):
+                calls['html',member].add(fid)
+        if key.startswith('html.elements.') and len(parts)==3:
+            aliases['html','the-'+parts[2]+'-element'].add(fid)
+        if key.startswith('css.types.color.') and len(parts)==4:
+            calls['css',parts[3]].add(fid)
+            aliases['css','funcdef-'+parts[3]].add(fid)
+        if key.startswith('css.properties.') and len(parts)==3:
+            aliases['css','propdef-'+parts[2]].add(fid)
+
+def candidates(g,ref):
+    return (set(anchors.get((g,ref),())) | set(aliases.get((g,ref),())) |
+            (set(anchors.get(('compat',ref),())) if g=='html' else set()))
+
+def definitions(g,blocks):
+    # One hop only, from a defined target to its nearest catalog section.
+    index={}
+    for _,heads,_,_,defs,_ in blocks:
+        if not defs: continue
+        for _,h in reversed(heads):
+            if (g,h) in anchors:
+                for ref in defs: index[ref]=anchors[g,h]
+                break
+    return index
+
+def rank(g,row,indices):
+    a,b,section,d,h,c,left,right=row
+    evidence=defaultdict(lambda:defaultdict(set))
+    def add(rule,ref,features):
+        for fid in features: evidence[fid][rule].add(ref)
+    add('직접',section,d)
+    add('MDN',section,c)
+    add('절',section,h)
+    refs=[]
+    for block,index in zip((left,right),indices):
+        if not block:
+            refs.append(set())
+            continue
+        text,heads,ids,links,defs,scope=block
+        refs.append(set(links+defs))
+        for ref in links:
+            exact=candidates(g,ref)
+            if exact: add('링크',ref,exact)
+            else: add('참조 절',ref,index.get(ref,()))
+        for ref in defs+scope:
+            add('정의 범위',ref,candidates(g,ref))
+    for ref in refs[0]^refs[1]:
+        add('변경 ID',ref,candidates(g,ref))
+    def names(text):
+        return set(re.findall(r'(?<![\w-])([a-zA-Z][\w-]*)\(',text))
+    for name in names(a)^names(b):
+        found=calls.get((g,name),())
+        if len(found)==1: add('변경 호출',name,found)
+    priority=['직접','MDN','정의 범위','변경 ID','변경 호출','절','링크','참조 절']
+    def score(fid):
+        return tuple(rule in evidence[fid] for rule in priority)
+    best=max(map(score,evidence),default=())
+    top=sorted(fid for fid in evidence if score(fid)==best)
+    kind=next((rule for rule in priority if top and rule in evidence[top[0]]),'미연결')
+    return row[:6]+[top,kind,{fid:{k:sorted(v) for k,v in rules.items()} for fid,rules in evidence.items()}]
 
 events=[]
 for g,series in versions.items():
     prev=None
     for date,key in series:
         blocks=extract(g,key)
+        index=definitions(g,blocks)
         if prev is not None:
-            changes=list(compare(g,prev,blocks))
+            changes=[rank(g,r,(previous_index,index)) for r in compare(g,prev,blocks)]
             events.append([g,date,url(last),url(key),changes])
             print(date,key[:8],len(blocks),len(changes),flush=True)
-        prev,last=blocks,key
-(out/'rendered.json').write_text(json.dumps(events,ensure_ascii=False),encoding='utf8')
+        prev,last,previous_index=blocks,key,index
+(out/'ranked.json').write_text(json.dumps(events,ensure_ascii=False),encoding='utf8')
 from html import escape
 def markup(a,b):
     tokenize=lambda s: re.findall(r'\w+|\s+|[^\w\s]',s)
@@ -140,18 +236,19 @@ page=['''<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport co
 body{max-width:960px;margin:auto;padding:24px;font:15px/1.7 system-ui;color:#202737;background:#f6f7f9;overflow-wrap:anywhere}
 nav{position:sticky;top:0;background:#f6f7f9;padding:12px 0}select,input,details{background:white;border:1px solid #dfe4eb;padding:10px;border-radius:9px;margin:3px 0}summary{cursor:pointer;font-weight:600}article{padding:16px 6px;border-top:1px solid #eee}small,a{color:#4055a0}ins,del{padding:1px 2px}del{background:#ffdddd;color:#882327}ins{background:#d3f7e0;color:#105531;text-decoration:none}input{max-width:45%}
 </style><h1>명세 변경 비교 · 2026.11</h1>
-<p>빌드된 HTML 본문 기준 · <del>삭제</del> <ins>추가</ins> · 기능 ID는 카탈로그의 명세 링크 또는 MDN 속성 키와 대조한 후보입니다. 절 일치는 해당 절 안의 다른 기능도 포함할 수 있습니다.</p>
+<p>빌드된 HTML 본문 기준 · <del>삭제</del> <ins>추가</ins> · 기능 ID는 카탈로그의 명세 링크, 정의 범위, 변경된 식별자, MDN 키와 대조한 후보입니다. 절과 참조는 문맥 단서입니다. 후보를 누르면 근거를 볼 수 있습니다.</p>
 <nav><select id=g><option value="">전체 명세</option><option>html</option><option>css</option></select>
-<select id=m><option value="">전체 연결 상태</option><option>직접</option><option>MDN</option><option>절</option><option>미연결</option></select>
+<select id=m><option value="">전체 연결 상태</option><option>직접</option><option>MDN</option><option>정의</option><option>범위</option><option>변경 ID</option><option>변경 호출</option><option>절</option><option>링크</option><option>참조 절</option><option>복수</option><option>미연결</option></select>
 <input type=search placeholder="기능 ID, 본문, 절 검색" id=q> <span id=count></span></nav>''']
 for group,date,before,after,changes in reversed(events):
     if not changes: continue
     name='HTML' if group=='html' else 'CSS Color 4'
     page.append(f'<details data-g="{group}"><summary>{date} · {name} · {after.split("/")[-2][:8]} · <span></span></summary>')
-    for a,b,fragment,d,h,c in changes:
-        kind='직접' if d else 'MDN' if c else '절' if h else '미연결'
+    for a,b,fragment,d,h,c,top,kind,evidence in changes:
+        if len(top)>1: kind='복수'
+        info=escape('\n'.join(fid+' · '+' / '.join(rule+' '+', '.join(refs) for rule,refs in rules.items()) for fid,rules in sorted(evidence.items())))
         frag=escape(fragment,quote=True)
-        page.append(f'<article data-m="{kind}"><small>{kind} {escape(", ".join(d or c or h))} · #{frag} · <a target="_blank" href="{before}#{frag}">이전</a> ↗ <a target="_blank" href="{after}#{frag}">이후</a> ↗</small><div>{markup(a,b)}</div></article>')
+        page.append(f'<article data-m="{kind}"><small><button type="button" onclick="this.parentElement.nextElementSibling.hidden=!this.parentElement.nextElementSibling.hidden">{kind} {escape(", ".join(top))}</button> · #{frag} · <a target="_blank" href="{before}#{frag}">이전</a> ↗ <a target="_blank" href="{after}#{frag}">이후</a> ↗</small><pre hidden style="white-space:pre-wrap">{info}</pre><div>{markup(a,b)}</div></article>')
     page.append('</details>')
 page.append('''<script>
 const [group,method,query,count]=['g','m','q','count'].map(id=>document.getElementById(id))
@@ -171,9 +268,15 @@ function filter(){
 }
 document.oninput=filter;filter()
 </script></html>''')
-(out/'rendered.html').write_text(''.join(page),encoding='utf8')
-for g in versions:
-    batches=[e[-1] for e in events if e[0]==g]
-    for label,test in [('all',lambda r:True),('direct',lambda r:r[3]),('with_mdn',lambda r:r[3] or r[5]),('either',lambda r:r[3] or r[5] or r[4])]:
-        selected=[r for batch in batches for r in batch if test(r)]
-        print(g,label,len(selected),sum(any(test(r) for r in batch) for batch in batches),len({fid for r in selected for fid in (r[3] or r[5] or r[4])}),sum(len(r[3] or r[5] or r[4])>1 for r in selected))
+(out/'ranked.html').write_text(''.join(page),encoding='utf8')
+for group in versions:
+    rows=[r for g,_,_,_,batch in events if g==group for r in batch]
+    print(group,len(rows))
+    allowed={'직접','절','MDN'}
+    for rules in [[],['링크'],['참조 절'],['정의 범위'],['변경 ID','변경 호출']]:
+        allowed.update(rules)
+        counts=[sum(bool(set(ev)&allowed) for ev in r[8].values()) for r in rows]
+        print(rules,sum(bool(x) for x in counts),counts.count(1))
+    from collections import Counter
+    print(Counter(r[7] if len(r[6])==1 else 'multiple' if r[6] else 'none' for r in rows))
+    print('single',sum(len(r[6])==1 for r in rows),'features',len({fid for r in rows for fid in r[6]}))
