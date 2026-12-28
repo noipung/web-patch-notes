@@ -26,3 +26,11 @@
 - `.collection/spec-month/audit.json` — 커밋별 자동 분류와 기능 후보
 - `.collection/spec-month/diffs.json` — 로컬 전용 원문 변경분
 - `spec-notes-2026-11.json` — 패치노트 문구와 원본 커밋 연결
+
+## 문단 및 속성 표 비교 실험
+
+기존 diff 추출 후 Playwright와 Chromium이 설치된 환경에서 `node probe-spec-blocks.mjs --extract`로 실행한다. 전역 설치를 사용하면 PLAYWRIGHT_PATH와 CHROMIUM_PATH를 해당 경로로 지정한다. 같은 캐시로 다시 렌더링할 때는 --extract를 생략한다. .collection/spec-month/reading.html과 demo/에 로컬 시안이 생성된다.
+
+- Git 객체와 diff의 각 변경 행을 대조하고 HTML의 완결된 p 문단과 CSS 속성 정의표의 일부 필드를 비교한다. HTML은 비활성 template에서 텍스트를 추출하고 CSS는 일부 Bikeshed 표기를 정리한다. 공식 빌드 결과나 페이지의 실제 레이아웃을 재현하지 않는다. 링크와 서식만 바뀐 경우, 여러 문단을 동시에 고친 경우 및 지원하지 않는 표기는 누락되거나 다르게 보일 수 있다.
+- 198개 커밋 중 40개에서 HTML 171블록과 CSS 20블록을 비교했다. 이 중 11개 커밋의 47블록에 기능 후보가 있다. CSS 호환성 속성명 5건, 명세 식별자 3건, 제목 기반 후보 39건이다. 후자는 제목에서 생성한 슬러그를 사용한다. 같은 문단 안의 다른 기능을 수정할 수도 있으므로 실제 적용 대상과 일치한다고 보장할 수 없다.
+- 기능 연결은 catalog.json의 호환성 키와 명세 URL을 사용한다. HTML은 명세 전체를 하나의 이름 공간으로, CSS는 모듈별로 대조한다. 단어 단위 비교와 기능 후보 생성에 LLM이나 이전에 작성한 요약은 사용하지 않는다.

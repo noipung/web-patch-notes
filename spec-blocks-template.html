@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>명세 변경 · 읽기 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9fe;color:#1c2539;font:15px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:900px;margin:32px auto;padding:0 16px}h1{font-size:25px;margin:10px 0}h2{font:600 17px/1.4 system-ui;overflow-wrap:anywhere;margin:12px 0}small,p{color:#586883}
+nav,header,footer,.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}select,input,button{border:1px solid #dae1f1;background:white;color:inherit;font:inherit;padding:6px 10px;border-radius:8px;font-size:14px;min-width:0;max-width:100%}input{flex:1;min-width:140px}button{cursor:pointer}button.active{background:#3059ed;color:white}article{border:1px solid #dfe5f1;background:white;padding:18px;margin:12px 0;border-radius:13px}a{color:#315ad0;text-decoration:none}header,footer{font-size:13px;color:#576581}header a{margin-left:auto}footer{margin-top:15px}footer a{background:#eef2ff;border-radius:6px;padding:3px 8px}nav{margin-bottom:10px}.tabs{margin-bottom:14px}.tabs span{font-size:13px;color:#63718d;margin-left:auto}
+@media(max-width:600px){main{padding:0 10px;margin:15px auto}article{padding:13px}}
+</style>
+<style id="shared">
+.spec-read{line-height:1.72;overflow-wrap:anywhere;word-break:normal;font-family:Georgia,serif;font-size:17px}
+.spec-read del,.spec-read ins{border-radius:3px;padding:1px 0;box-decoration-break:clone}
+.spec-read del{background:#ffe1df;color:#932c39;text-decoration:line-through}
+.spec-read ins{background:#d2f5df;color:#07562c;text-decoration:none}
+.spec-read table{border-collapse:collapse;width:100%;font:14px/1.6 Consolas,monospace;background:#f3f7ff;color:#223456;table-layout:fixed}
+.spec-read th,.spec-read td{padding:6px 10px;border-bottom:1px solid #dbe4f4;text-align:left;vertical-align:top}
+.spec-read th{width:29%;font:600 13px/1.6 system-ui}
+.spec-read table tr:first-child{background:#e4edff}
+.quick .spec-read{font-size:15px;margin:7px 0}
+.spec-demo{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.spec-demo summary{cursor:pointer;font-weight:600}
+.spec-demo small{display:block;font-size:12px;margin-top:8px;color:var(--muted)}
+.spec-demo a{color:var(--blue)}
+</style>
+<main>
+<small>Web Patch Notes　/　2026.11　/　로컬 실험</small>
+<h1>명세에서 바뀐 부분</h1>
+<p>원문 문단과 속성 정의표를 복원한 시안입니다. 공식 발행본과 다를 수 있습니다. <span class="spec-read"><del>삭제</del> <ins>추가</ins></span> 표시만 남겼습니다. 기능 연결은 자동 추출한 후보입니다.</p>
+<nav><select aria-label="기능 후보" id="feature"><option value="">모든 기능</option><option value="-">미연결</option></select><input placeholder="명세 원문 또는 속성 검색" type="search"></nav>
+<div class="tabs"><button data-filter="all">전체</button><button data-filter="css">CSS</button><button data-filter="html">HTML</button><button data-filter="linked">연결 후보</button><span></span></div>
+<section></section></main>
+<script>
+const blocks=DATA_HERE
+const $=s=>document.querySelector(s)
+const options=new Map()
+for(const c of blocks)c.ids.forEach((id,i)=>options.set(id,c.names[i]))
+for(const [id,n] of [...options].sort((a,b)=>a[1].localeCompare(b[1])))$('#feature').add(new Option(n,id))
+let filter='all'
+function paint(){
+ const id=$('#feature').value,q=$('input').value.trim().toLowerCase()
+ const a=blocks.filter(c=>(!id||(id==='-'?!c.ids.length:c.ids.includes(id)))&&(filter==='all'||(filter==='linked'?c.ids.length:filter===(c.name?'css':'html')))&&[c.name,c.before,c.after,c.section,c.mod,...c.names].join(' ').toLowerCase().includes(q))
+ $('.tabs span').textContent=a.length+'개 변경 블록'
+ $('section').innerHTML=a.map(c=>'<article><header>'+c.day+'　'+(c.name?c.mod:'WHATWG HTML')+'<a target="_blank" rel="noopener" href="https://github.com/'+c.repo+'/commit/'+c.sha+'">'+c.sha.slice(0,8)+' ↗</a></header><h2>'+c.titleHtml+'</h2>'+c.html+'<footer>'+c.level+' '+c.evidenceHtml+' '+c.ids.map((id,i)=>'<a href="demo/index.html?feature='+encodeURIComponent(id)+'">'+c.nameHtml[i]+' ↗</a>').join('')+'</footer></article>').join('')||'<p>조건에 맞는 변경 블록이 없습니다.</p>'
+ for(const b of document.querySelectorAll('button'))b.classList.toggle('active',filter===b.dataset.filter)
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;paint()})
+$('input').oninput=paint
+$('#feature').onchange=paint
+paint()
+</script></html>
