@@ -332,11 +332,11 @@ header{padding-block:10px}
 .eventRow{grid-template-columns:30px 1fr;gap:2px 8px;padding:9px 12px}
 .eventRow span{grid-column:2}
 }
-.eventRow:is(.spec,.plan){grid-template-columns:36px 108px minmax(0,28%) minmax(0,1fr)}
+.eventRow.spec{grid-template-columns:36px 108px minmax(0,28%) minmax(0,1fr)}
 .eventRow .tag{align-self:center;white-space:nowrap}
 @media(max-width:900px){
-.eventRow:is(.spec,.plan){grid-template-columns:30px 1fr;gap:5px 8px}
-.eventRow:is(.spec,.plan) .eventName{grid-column:2}
+.eventRow.spec{grid-template-columns:30px 1fr;gap:5px 8px}
+.eventRow.spec .eventName{grid-column:2}
 }
 .techMark{--accent:#596679;display:inline-block;vertical-align:middle;white-space:nowrap;font-weight:700;font-size:10px;line-height:17px;letter-spacing:.02em;padding:0 4px;border-radius:4px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
 .tech-css{--accent:#6443ba}
@@ -499,7 +499,6 @@ header{padding-block:10px}
 .guideMenu button[data-current]{background:transparent}
 .guideMenu button[data-current]::before{content:"";position:absolute;left:-4px;width:3px;height:18px;border-radius:3px;background:currentColor}
 .guideMenu button:hover{background:var(--soft)}
-.standardsGuide section>ol:first-child{margin-top:0}
 .samsungGuide p{font-size:15px;padding:0 16px 13px;margin:4px 0 0}
 .samsungGuide dl{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 .about dl .badge,.samsungGuide .tag{display:flex;padding:3px 9px;gap:6px;line-height:21px;font-size:13px;font-weight:650;letter-spacing:-.01em}

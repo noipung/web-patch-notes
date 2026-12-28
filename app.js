@@ -45,7 +45,7 @@ try{showSamsung=localStorage.getItem('showSamsung')==='true'}catch{}
 let all,histories,months,years
 function indexEvents(){
  all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)).concat(samsungEvent(id)||[]))
-  .filter(e=>e.t!=='dev'&&e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
+  .filter(e=>e.t!=='dev'&&e.t!=='plan'&&e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
  histories=new Map()
  all.forEach((e,index)=>{
   e.index=index
@@ -133,12 +133,12 @@ function calendar(){
  <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
 }
 const baselineOrder=['plus',1,2]
-const sections=['Baseline','브라우저 지원','부분 지원','실험 지원','표준화','제안과 논의']
+const sections=['Baseline','브라우저 지원','부분 지원','실험 지원','표준화']
 function monthlyRows(period=month){
  const merged=new Map()
  for(const e of all){
   if(!e.d.startsWith(period)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
-  const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?4:5
+  const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:4
   const key=showSamsung&&e.t==='high'?e.id+':high':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
   const row=merged.get(key)
@@ -292,13 +292,11 @@ function feed(){
 }
 const ext=(url,label)=>!/^https?:\/\/[^\s"<>]+$/.test(url)?label:`<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
 const stages={
- plan:[['선행 논의','같은 문제를 다룬 이른 기록입니다.'],['구체안 논의','구체적인 문법이나 동작을 제안하고 검토합니다.'],['의결','작업반이 관련 제안에 합의한 기록입니다. 현재 CSSWG 의결 댓글을 수집합니다.']],
  spec:[['ED','Editor’s Draft · 편집자가 수시로 갱신하는 초안입니다.'],['WD','Working Draft · W3C가 공개한 작업 초안입니다. 날짜는 조사한 발행본에서 문법을 확인한 시점입니다.'],['CR','Candidate Recommendation · 구현과 테스트로 명세를 검증하는 후보 권고안입니다.'],['REC','Recommendation · W3C가 공식 표준으로 채택한 권고안입니다.']],
  baseline:[['Limited','Limited availability · Baseline 대상 브라우저 중 지원하지 않는 곳이 있습니다.'],['Newly','Newly available · 대상 브라우저 모두에서 사용할 수 있습니다.'],['Widely','Widely available · 공통 지원 후 30개월이 지났습니다.']],
  browser:[null,['실험 지원','실험 채널 또는 플래그 기록입니다. 해당 그룹의 일부 문법일 수 있으며 최초 지원 버전과 다를 수 있습니다.'],['부분 지원','기본 설정에서 일부 문법만 지원합니다. 이 단계를 건너뛸 수도 있습니다.'],['정식 지원','기능 그룹을 기본 설정에서 지원하는 버전의 출시일입니다.']]
 }
 const milestones={
- plan:['M3 4h18v12H9l-6 5zM7 8h10M7 12h6','M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0v1H8z','M3 12l5 5L21 4M12 17l2 2 8-9'],
  spec:['M4 16 16 4l4 4-12 12H4zM13 7l4 4','M5 3h10l4 4v14H5zM9 11h6M9 15h6','M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14m5-2 6 6M7 10l2 2 4-4','M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6'],
  browser:[null,'M8 3h8m-6 0v6L3 21h18L14 9V3M7 15h10','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18v18M12 8h8m-8 4h9m-9 4h8','M3 4h18v16H3zM3 9h18M9 14l2 2 4-4']
 }
@@ -337,10 +335,10 @@ function toggleMenu(open){
 }
 menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
 $('nav').onclick=e=>{if(e.target.closest('a'))toggleMenu(false)}
-const guideIds=['baseline','browser-support','partial-support','experimental-support','standardization','proposals','interest','sources']
+const guideIds=['baseline','browser-support','partial-support','experimental-support','standardization','interest','sources']
 const guideNames=[...sections,'개발자 관심도','출처와 업데이트']
-const guideGroups={0:'지원 상태',4:'기능이 만들어지는 과정',6:'데이터 안내'}
-const guideSymbols=['M3 12l5 5L19 6M12 17l2 2 8-9','M3 5h18v14H3zM3 9h18M6 7h1',milestones.browser[2],milestones.browser[1],milestones.spec[1],milestones.plan[0],'M4 20V10m6 10V4m6 16v-7m5 7H2','M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
+const guideGroups={0:'지원 상태',4:'기능이 만들어지는 과정',5:'데이터 안내'}
+const guideSymbols=['M3 12l5 5L19 6M12 17l2 2 8-9','M3 5h18v14H3zM3 9h18M6 7h1',milestones.browser[2],milestones.browser[1],milestones.spec[1],'M4 20V10m6 10V4m6 16v-7m5 7H2','M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
 function guideHeading(i){
  const group=guideGroups[i]?'<div class="guideGroup">'+guideGroups[i]+'</div>':''
  return group+'<h2 id="'+guideIds[i]+'" tabindex="-1">'+icon(guideSymbols[i],21)+guideNames[i]+'</h2>'
@@ -489,12 +487,10 @@ function about(){
  <p>각 분류의 이름을 누르면 원문 절차를 볼 수 있습니다.</p>
  ${standardsGuide()}
  ${guideHeading(5)}
- <div class="standardsGuide"><section><ol class="guideFlow">${['해결하려는 문제를 다룬 초기 기록입니다.','문제를 해결할 문법과 동작을 검토합니다.','작업반이 특정 쟁점에 합의합니다. 현재는 CSSWG의 공개 의결을 수집합니다.'].map((text,node)=>'<li>'+stageTag({group:'plan',node})+'<span>'+text+'</span></li>').join('')}</ol></section></div>
- ${guideHeading(6)}
  ${interestGuide()}
  <p>불꽃은 Developer Signals 이슈에서 50번째 추천을 확인한 날부터 표시합니다. 투표 수는 종료된 이슈를 포함해 수집 시점까지 누적한 값입니다. 투표 기록이 없는 기능은 관심도순에서 뒤에 표시합니다.</p>
- ${guideHeading(7)}
- <p>기능 목록과 브라우저 지원 정보, 개발자 투표는 매일 확인합니다. 명세와 제안은 매주 추가로 확인합니다. 출처의 갱신 시점에 따라 반영이 늦어질 수 있습니다.</p>
+ ${guideHeading(6)}
+ <p>기능 목록과 브라우저 지원 정보, 개발자 투표는 매일 확인합니다. 명세는 매주 추가로 확인합니다. 출처의 갱신 시점에 따라 반영이 늦어질 수 있습니다.</p>
  <p>패치노트에는 날짜를 확인한 소식만 싣습니다. 실험이나 부분 지원 기록이 없어도 해당 단계를 거쳤을 수 있습니다.</p>
  <div class="refs">${ext('https://github.com/web-platform-dx/web-features','web-features')}${ext('https://web-platform-dx.github.io/name-and-logo-usage-guidelines/','Baseline')}${ext('https://github.com/mdn/browser-compat-data','MDN BCD')}${ext('https://webstatus.dev/','WebStatus')}${ext('https://chromestatus.com/','ChromeStatus')}${ext('https://www.w3.org/TR/','W3C')}${ext('https://github.com/web-platform-dx/developer-signals','Developer Signals')}</div>
  </article>`
