@@ -27,12 +27,12 @@ nav a:hover,article a,button:hover,.empty button{color:var(--blue)}
 .themePicker{position:relative;flex:none}
 #theme{display:grid;place-items:center;width:34px;height:36px;border-radius:8px}
 #theme:hover,#theme[aria-expanded=true]{background:var(--soft);color:var(--blue)}
-#themeOptions{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:170px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 28px #0b142321}
-#themeOptions button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:550}
-#themeOptions button[aria-checked=true]{background:var(--soft);color:var(--blue)}
-#themeOptions button:is(:hover,:focus-visible){background:var(--bg);color:var(--blue)}
-#themeOptions svg:last-child{margin-left:auto;visibility:hidden}
-#themeOptions [aria-checked=true] svg:last-child{visibility:visible}
+:is(#themeOptions,#sortOptions){position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:170px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 28px #0b142321}
+:is(#themeOptions,#sortOptions) button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:550}
+:is(#themeOptions,#sortOptions) button[aria-checked=true]{background:var(--soft);color:var(--blue)}
+:is(#themeOptions,#sortOptions) button:is(:hover,:focus-visible){background:var(--bg);color:var(--blue)}
+:is(#themeOptions,#sortOptions) svg:last-child{margin-left:auto;visibility:hidden}
+:is(#themeOptions,#sortOptions) [aria-checked=true] svg:last-child{visibility:visible}
 kbd{border:1px solid var(--line);background:var(--paper);border-radius:4px;font:13px monospace;padding:2px 6px;margin-left:27px}
 h1,h2,h3,p,ol{margin:0}
 p,small,time{color:var(--muted)}
@@ -129,7 +129,12 @@ dialog form,.searchTools{flex:none}
 .dark #searchTech button{color:color-mix(in srgb,var(--accent,var(--blue)) 40%,white)}
 #searchTech button:is(:hover,[aria-pressed=true]){border-color:currentColor}
 #searchTech button[aria-pressed=true]{background:color-mix(in srgb,currentColor 16%,var(--paper))}
-#expandGroups{margin-left:auto;color:var(--blue)}
+.sortPicker{position:relative;margin-left:auto}
+#featureSort{display:flex;align-items:center;gap:4px;color:var(--ink)}
+#featureSort:is(:hover,[aria-expanded=true]){background:var(--bg)}
+#sortOptions[role=menu]{width:130px}
+.voteCount{font-size:11px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#expandGroups{color:var(--blue)}
 #expandGroups:hover{background:var(--soft)}
 #expandGroups:disabled{opacity:.5;cursor:default}
 #matches{isolation:isolate;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px}
@@ -174,7 +179,7 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .dark .baselineIcon.b1{background-image:url("./baseline/baseline-newly-icon-dark.svg")}
 .baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon.svg")}
 .dark .baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon-dark.svg")}
-@media(max-width:440px){
+@media(max-width:630px){
  #searchTech{flex-basis:calc(100% - 30px)}
 }
 @media(max-width:540px){

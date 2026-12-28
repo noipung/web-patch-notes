@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -580,6 +580,55 @@ const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
 const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
 const recentOnly=$('#recentOnly')
+const sortLabels={recent:'최신순',name:'이름순',votes:'관심도순'}
+const sortButton=$('#featureSort'),sortMenu=$('#sortOptions')
+const byName=new Intl.Collator('en',{numeric:true,sensitivity:'base'})
+const votesFor=id=>data[id].signals?.upvotes??-1
+let sortKey='recent'
+try{
+ const saved=localStorage.getItem('featureSort')
+ if(Object.hasOwn(sortLabels,saved))sortKey=saved
+}catch{}
+function compareFeatures(a,b){
+ const order=sortKey==='recent'?recentFirst(a,b):sortKey==='votes'?votesFor(b)-votesFor(a):0
+ return order||byName.compare(data[a].name,data[b].name)
+}
+function updateSort(){
+ sortButton.innerHTML=sortLabels[sortKey]+icon('M6 9l6 6 6-6',14)
+ sortButton.setAttribute('aria-label','그룹 내 정렬 · '+sortLabels[sortKey])
+ sortMenu.innerHTML=Object.entries(sortLabels).map(([key,label])=>
+  '<button role="menuitemradio" tabindex="-1" data-sort="'+key+'" aria-checked="'+(key===sortKey)+'">'+label+icon('M5 12l4 4L19 6',16)+'</button>').join('')
+}
+updateSort()
+function showSort(open,focus=false){
+ sortMenu.hidden=!open
+ sortButton.setAttribute('aria-expanded',open)
+ if(open)sortMenu.querySelector('[aria-checked=true]').focus({preventScroll:true})
+ else if(focus)sortButton.focus({preventScroll:true})
+}
+sortButton.onclick=()=>showSort(sortMenu.hidden)
+sortMenu.onclick=e=>{
+ const option=e.target.closest('[data-sort]')
+ if(!option)return
+ showSort(false,true)
+ sortKey=option.dataset.sort
+ try{localStorage.setItem('featureSort',sortKey)}catch{}
+ updateSort()
+ for(const list of matches.querySelectorAll('.hitList')){
+  list.innerHTML=Array.from(list.children,el=>el.dataset.result).sort(compareFeatures).map(searchHit).join('')
+ }
+ layoutGroups()
+}
+sortMenu.onkeydown=e=>{
+ const items=[...sortMenu.children],i=items.indexOf(document.activeElement)
+ const keys={ArrowDown:(i+1)%items.length,ArrowUp:(i+items.length-1)%items.length,Home:0,End:items.length-1}
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();showSort(false,true)}
+ else if(Object.hasOwn(keys,e.key)){e.preventDefault();items[keys[e.key]].focus()}
+}
+for(const event of ['focusin','pointerdown'])dlg.addEventListener(event,e=>{
+ if(!sortMenu.hidden&&!e.target.closest('.sortPicker'))showSort(false)
+})
+dlg.addEventListener('close',()=>showSort(false))
 function searchHit(id){
  const f=data[id],monthsOld=age(id)
  const supported=f.low&&f.low<=date
@@ -589,12 +638,13 @@ function searchHit(id){
  const key=marksFor(id).find(k=>searchTech.has(filterKey(k)))||marksFor(id)[0]
  const opacity=supported?1-.48*Math.min(monthsOld/30,1):.76
  const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
- return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span></button>'
+ const votes=sortKey==='votes'&&votesFor(id)>=0?'<small class="voteCount">'+votesFor(id).toLocaleString('ko-KR')+'표</small>':''
+ return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+featureName(id)+'</span>'+votes+'</button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
  !(children.get(key)||[]).some(child=>byTopic.get(child).includes(id))
-).sort(recentFirst)]))
+)]))
 const matches=$('#matches')
 const searchTech=new Set()
 const expandGroups=$('#expandGroups')
@@ -730,7 +780,7 @@ function search(){
   const count=filtered(byTopic.get(key)).length
   if(!count)return ''
   const nested=(children.get(key)||[]).map(branch).join('')
-  const rows=filtered(direct.get(key)).map(searchHit).join('')
+  const rows=filtered(direct.get(key)).sort(compareFeatures).map(searchHit).join('')
   return accordion(key,groupName(key),count,nested+(rows?'<div class="hitList">'+rows+'</div>':''),active)
  }
  function accordion(key,name,count,body,expanded=false){
