@@ -689,7 +689,25 @@ function balanceColumns(grid,groups,count){
   first.after(column)
  }
 }
+// Wrapped titles and mobile rows change the height of the sticky stack.
+function updateGroupOffsets(){
+ const offsets=new Map()
+ for(const group of matches.querySelectorAll('details[open]')){
+  const parent=group.parentElement.closest('details')
+  const top=offsets.get(parent)||0
+  offsets.set(group,top+group.firstElementChild.offsetHeight)
+ }
+ for(const [group,bottom] of offsets){
+  group.lastElementChild.style.setProperty('--group-top',bottom+'px')
+ }
+}
+let offsetFrame
+function scheduleOffsets(){
+ cancelAnimationFrame(offsetFrame)
+ offsetFrame=requestAnimationFrame(updateGroupOffsets)
+}
 function layoutGroups(){
+ scheduleOffsets()
  const grid=matches.querySelector('.groupColumns')
  if(!grid)return
  joinColumns(grid)
@@ -720,6 +738,7 @@ expandGroups.onclick=()=>{
  syncExpand()
 }
 matches.addEventListener('toggle',({target})=>{
+ scheduleOffsets()
  for(const part of matches.querySelectorAll('details[data-group="'+target.dataset.group+'"]')){
   if(part.open!==target.open)part.open=target.open
  }

@@ -117,7 +117,7 @@ dialog form,.searchTools{flex:none}
 #expandGroups{margin-left:auto;color:var(--blue)}
 #expandGroups:hover{background:var(--soft)}
 #expandGroups:disabled{opacity:.5;cursor:default}
-#matches{min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px}
+#matches{isolation:isolate;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:8px}
 #matches summary{display:flex;align-items:center;gap:9px;min-height:32px;padding:4px 9px;font-size:14px;font-weight:550;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
 #matches summary::-webkit-details-marker{display:none}
 #matches summary::before{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
@@ -128,7 +128,9 @@ dialog form,.searchTools{flex:none}
 #matches details>div{border-left:1px solid var(--line);padding-left:5px;margin:2px 0 4px 12px}
 .groupColumns{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:16px;align-items:start}
 dialog:not(:has(.groupColumns)){max-width:760px}
-#matches details[open]{background:var(--bg);border-radius:8px}
+#matches details[open]{isolation:isolate;background:var(--bg);border-radius:8px}
+#matches details[open]>summary{position:sticky;top:var(--group-top,0px);z-index:1;box-shadow:0 2px 0 var(--bg)}
+#matches :is(summary,[data-result]){scroll-margin-top:var(--group-top,0px)}
 .ageHelp{position:relative}
 .ageHelp button{font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:50%;width:24px;height:24px}
 #ageGuide{position:absolute;right:-28px;top:calc(100% + 7px);z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0002;padding:12px 15px;font-size:13px;width:min(300px,80vw)}
