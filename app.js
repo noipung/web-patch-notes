@@ -131,9 +131,7 @@ function monthlyRows(period=month){
  for(const e of all){
   if(!e.d.startsWith(period)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
   const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
-  // Keep a later Samsung release visible even in the month of Newly or Widely.
-  const separate=e.t==='samsung'&&((data[e.id].low?.startsWith(period)&&data[e.id].low<e.d)||data[e.id].high?.startsWith(period))
-  const key=separate?e.id+':samsung':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
+  const key=e.t==='high'?e.id+':high':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
   const row=merged.get(key)
   if(priority<row.priority){row.priority=priority;row.main=e}
@@ -141,8 +139,16 @@ function monthlyRows(period=month){
  }
  const rows=[...merged.values()]
  for(const row of rows){
+  const {low,high}=data[row.id]
+  const at=snapshot.samsung[row.id]?.date
+  const milestone=low&&at&&(!high||at<high)&&row.events.find(e=>e.t===(at>low?'samsung':'low'))
+  if(milestone){
+   row.priority=0
+   row.stage='plus'
+   row.main=milestone
+  }else if(row.priority===0)row.stage=row.main.node
   if(row.priority===1)row.progress=progress(row.id,row.main.d)
-  row.order=row.priority===0?row.main.node:row.progress?row.progress.complete?-1:row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
+  row.order=row.priority===0?(row.stage==='plus'?1.5:row.stage):row.progress?row.progress.complete?-1:row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
  }
  return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
 }
@@ -185,8 +191,8 @@ function bundles(rows){
  for(const row of rows){
   const {main:e,events}=row
   const chips=releaseChips(events)
-  const key=JSON.stringify([e.d,e.group,e.node,chips,row.progress?.complete])
-  if(!groups.has(key))groups.set(key,{e,chips,items:[]})
+  const key=JSON.stringify([e.d,e.group,e.node,row.stage,chips,row.progress?.complete])
+  if(!groups.has(key))groups.set(key,{e,chips,stage:row.stage,items:[]})
   groups.get(key).items.push(row)
  }
  return [...groups.values()]
@@ -222,7 +228,7 @@ function feedLink(main,body,cls='eventName',group){
 function featureList(items){
  const votes=id=>data[id].signals?.upvotes??-1
  const byInterest=(a,b)=>votes(b.id)-votes(a.id)||data[a.id].name.localeCompare(data[b.id].name)
- const links=(rows,group)=>'<div class="featureLinks">'+rows.sort(byInterest).map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):newlySamsung(main)),'update',group)).join('')+'</div>'
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.sort(byInterest).map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
@@ -241,15 +247,18 @@ function textRows(items){
   return `<div class="entry eventRow ${e.group}"><time datetime="${e.d}">${day}</time>${e.group==='browser'?'':stageTag(e)}${feedLink(e,featureName(id,e.d))}<span>${events.map(x=>ext(x.url,eventTitle(x))).join('<br>')}</span></div>`
  }).join('')
 }
+function plusLabel(){
+ return '<span class="plusLabel" title="Newly와 삼성 인터넷 지원을 모두 충족한 달 · 사이트 자체 분류">Newly + <span role="img" aria-label="삼성 인터넷">'+browserIcon('Samsung',16)+'</span></span>'
+}
 function releaseRows(items){
  const rows=bundles(items)
  if(items[0].priority===1)return rows.map(updateGroup).join('')
  const stagesByNode=new Map()
  for(const row of rows){
-  if(!stagesByNode.has(row.e.node))stagesByNode.set(row.e.node,[])
-  stagesByNode.get(row.e.node).push(row)
+  if(!stagesByNode.has(row.stage))stagesByNode.set(row.stage,[])
+  stagesByNode.get(row.stage).push(row)
  }
- return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].e.node}"><div class="stageLabel">${stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
+ return [...stagesByNode.values()].map(group=>`<div class="stageBlock" id="baseline-${group[0].stage}"><div class="stageLabel">${group[0].stage==='plus'?'<span class="tag baseline n1 plus">'+baselineIcon(1)+plusLabel()+'</span>':stageTag(group[0].e)}</div><div>${group.map(updateGroup).join('')}</div></div>`).join('')
 }
 function feed(){
  const rows=monthlyRows()
@@ -279,7 +288,7 @@ for(const [k,names] of Object.entries(paths)){
 function sidebar(){
  const rows=monthlyRows()
  const link=(id,name,count,symbol)=>count?`<button data-section="${id}">${symbol}${name}<small>${count}</small></button>`:''
- const list=[1,2].map(n=>link('baseline-'+n,stages.baseline[n][0],rows.filter(r=>r.priority===0&&r.main.node===n).length,baselineIcon(n))).join('')+
+ const list=[1,'plus',2].map(n=>link('baseline-'+n,n==='plus'?plusLabel():stages.baseline[n][0],rows.filter(r=>r.stage===n).length,baselineIcon(n==='plus'?1:n))).join('')+
  sections.slice(1).map((name,i)=>link('section-'+(i+1),name,rows.filter(r=>r.priority===i+1).length,icon([...milestones.browser].reverse().concat(milestones.spec[1],milestones.plan[0])[i],16))).join('')
  return calendar()+'<div class="filters"><strong>기술</strong>'+techFilters()+'</div>'+(list?'<div class="outline"><strong>'+ +month.slice(5)+'월 소식</strong>'+list+'</div>':'')
 }
@@ -423,16 +432,12 @@ function samsungEvent(id){
  const record=snapshot.samsung[id]
  return record?.date?{d:record.date,t:'samsung',id,group:'browser',node:3,msg:'삼성 인터넷 '+record.version}:null
 }
-function newlySamsung(e){
- const record=snapshot.samsung[e.id]
- return e.t==='low'&&record?.date&&record.date<=e.d?samsungVersion(e.id,true):''
-}
-function samsungVersion(id,compact=false){
+function samsungVersion(id){
  const {version,date,status}=snapshot.samsung[id]||{}
  const text=version||(status==='noFullSupport'?'—':'?')
  const detail=version?'지원 시작 버전':text==='—'?'정식 지원 버전 미확인':'자료 없음'
  const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
- return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',compact?15:17)}${compact?'':'<b>'+text+'</b>'}</span>`
+ return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',17)}<b>${text}</b></span>`
 }
 function historySteps(id){
  const groups=new Map()
