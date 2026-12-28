@@ -123,7 +123,7 @@ dialog[open]{display:flex;flex-direction:column;min-height:min(330px,80dvh)}
 dialog form,.searchTools{flex:none}
 .searchTools,#searchTech{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .searchTools{margin-top:9px;justify-content:space-between}
-.searchTools button{font-size:13px;font-weight:600;padding:3px 8px;border-radius:7px}
+.searchTools button{font-size:13px;font-weight:600;padding:4px 8px 2px;border-radius:7px}
 #searchTech button{color:var(--accent,var(--blue));background:color-mix(in srgb,currentColor 8%,var(--paper));border:1px solid transparent}
 .dark #searchTech button{color:color-mix(in srgb,var(--accent,var(--blue)) 40%,white)}
 #searchTech button:is(:hover,[aria-pressed=true]){border-color:currentColor}
@@ -154,8 +154,8 @@ dialog:not(:has(.groupColumns)){max-width:760px}
 #ageGuide b{min-width:46px}
 #ageGuide p{color:var(--muted);margin:6px 0}
 #ageGuide p:last-child{margin-bottom:0}
-.recentFilter{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 10px;margin:0 3px;font-size:13px;cursor:pointer}
-dialog .recentFilter input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
+.recentFilter{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 10px 2px;margin:0 3px;font-size:13px;cursor:pointer}
+dialog .recentFilter input{position:relative;bottom:1px;width:15px;height:15px;margin:0;accent-color:var(--blue)}
 dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hitList{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;padding:3px 0 5px}
 #matches [data-result]{max-width:100%;text-align:left;gap:3px;font-size:14px;font-weight:550;line-height:1.45;padding:4px 5px;color:var(--accent,#596679)}
@@ -169,11 +169,11 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .dark .hitStatus.limited{color:#f7ad57}
 @media(max-width:540px){
  dialog{padding:10px;width:96%}
- .searchTools button{font-size:12px;padding:3px 5px}
+ .searchTools button{font-size:12px;padding-inline:5px}
  #searchTech{gap:3px}
  dialog form{gap:3px}
  dialog input[type=search]{font-size:16px;padding:3px}
- .recentFilter{font-size:12px;gap:4px;padding:3px 7px}
+ .recentFilter{font-size:12px;gap:4px;padding-inline:7px}
  #matches summary{min-height:36px}
  #matches [data-result]{min-height:32px}
  #matches .hitName{font-size:13px}
