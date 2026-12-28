@@ -330,15 +330,16 @@ menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
 $('nav').onclick=e=>{if(e.target.closest('a'))toggleMenu(false)}
 const guideIds=['baseline','browser-support','partial-support','experimental-support','development','standardization','proposals','interest','sources']
 const guideNames=[...sections,'개발자 관심도','출처와 업데이트']
+const guideGroups={0:'지원 상태',4:'기능이 만들어지는 과정',7:'데이터 안내'}
+const guideSymbols=['M3 12l5 5L19 6M12 17l2 2 8-9','M3 5h18v14H3zM3 9h18M6 7h1',milestones.browser[2],milestones.browser[1],milestones.browser[0],milestones.spec[1],milestones.plan[0],'M4 20V10m6 10V4m6 16v-7m5 7H2','M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
 function guideHeading(i){
- return `<h2 id="${guideIds[i]}" tabindex="-1">${guideNames[i]}</h2>`
+ const group=guideGroups[i]?'<div class="guideGroup">'+guideGroups[i]+'</div>':''
+ return group+'<h2 id="'+guideIds[i]+'" tabindex="-1">'+icon(guideSymbols[i],21)+guideNames[i]+'</h2>'
 }
 function guideMenu(){
- const headings={0:'지원 상태',4:'기능이 만들어지는 과정',7:'데이터 안내'}
- const symbols=['M3 12l5 5L19 6M12 17l2 2 8-9','M3 5h18v14H3zM3 9h18M6 7h1',milestones.browser[2],milestones.browser[1],milestones.browser[0],milestones.spec[1],milestones.plan[0],'M4 20V10m6 10V4m6 16v-7m5 7H2','M12 11v6m0-10v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0']
  return '<div class="outline guideMenu">'+guideIds.map((id,i)=>
-  (headings[i]?'<strong>'+headings[i]+'</strong>':'')+
-  `<button data-section="${id}">${icon(symbols[i],16)}${guideNames[i]}</button>`).join('')+'</div>'
+  (guideGroups[i]?'<strong>'+guideGroups[i]+'</strong>':'')+
+  `<button data-section="${id}">${icon(guideSymbols[i],16)}${guideNames[i]}</button>`).join('')+'</div>'
 }
 function guideUrl(id){
  return pageUrl('about')+(id?(localFile?'/':'#')+id:'')
