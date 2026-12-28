@@ -1,8 +1,8 @@
 # 웹 패치노트 자동 수집 현황
 
-2026-12-27 기준 · web-features 3.51.0 · MDN BCD 8.1.14
+2026-12-28 기준 · web-features 3.51.0 · MDN BCD 8.1.14
 
-웹 기능 1244개, 호환성 키 21477개 중 16433개 연결. 정확한 날짜가 있는 자동 기록 13380건. 기존 편집 기록은 통계에서 제외.
+웹 기능 1244개, 호환성 키 21477개 중 16433개 연결. 정확한 날짜가 있는 자동 기록 13381건. 기존 편집 기록은 통계에서 제외.
 
 | 항목 | 확보 | 대상 | 비율 |
 |---|---:|---:|---:|
@@ -112,7 +112,7 @@
 - 호환성 표본 1건
 - 초안 0건
 - 현행 명세 0건
-- 제안 이슈 9건
+- 제안 이슈 8건
 - W3C 발행본 0건
 
 [항목별 누락 목록과 브라우저별 근거 수](coverage.json) · [web-features](https://github.com/web-platform-dx/web-features) · [MDN BCD](https://github.com/mdn/browser-compat-data) · [WebStatus](https://webstatus.dev/) · [ChromeStatus](https://chromestatus.com/) · [W3C](https://www.w3.org/TR/)

@@ -397,7 +397,7 @@
   },
   "corner-shape": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/398",
-    "upvotes": 161,
+    "upvotes": 162,
     "closed": false,
     "threshold": "2026-01-23T13:32:07Z"
   },
@@ -1867,7 +1867,7 @@
   },
   "template-for": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/908",
-    "upvotes": 36,
+    "upvotes": 37,
     "closed": false
   },
   "temporal": {
@@ -2045,7 +2045,7 @@
   },
   "view-transitions-element-scoped": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/496",
-    "upvotes": 27,
+    "upvotes": 28,
     "closed": false
   },
   "viewport-segments": {
