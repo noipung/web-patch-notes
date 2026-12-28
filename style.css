@@ -50,7 +50,18 @@ time,small{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .high{color:var(--green);background:var(--mint)}
 h2{font-size:23px}
 article h2{margin:34px 0 14px}
-article p{margin:14px 0}
+.about{max-width:760px;margin:12px auto;line-height:1.75;word-break:keep-all}
+.about p{margin:10px 0}
+.about .lead{font-size:18px}
+.about .asOf{color:var(--muted);font-size:14px}
+.about time{font:inherit}
+.about dl{border:1px solid var(--line);background:var(--paper);border-radius:14px;overflow:hidden}
+.about dl>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:13px 16px}
+.about dl>div+div{border-top:1px solid var(--line)}
+.about dt{min-width:174px}
+.about dd{margin:0;font-size:15px}
+.findFeature{color:var(--blue);font-weight:600}
+.findFeature:hover{text-decoration:underline}
 dialog{color:var(--ink);width:min(1920px,94%);max-height:80dvh;padding:14px 16px}
 dialog::backdrop{background:#0a133558;backdrop-filter:blur(3px)}
 form{border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}
@@ -77,10 +88,6 @@ nav [aria-current]{font-weight:700}
 h1{font-size:31px;line-height:1.25;letter-spacing:-.045em}
 #matches button{justify-content:space-between;border-radius:8px}
 .n1{--tone:#315de0}.n2{--tone:#067e84}.n3,.baseline .n2{--tone:#078155}.baseline .n0{--tone:#b65a09}
-table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin-top:8px;font-variant-numeric:tabular-nums}
-th:first-child{text-align:left}
-thead{font-size:12px;color:var(--muted)}
-td,th{padding:3px 0}
 tbody tr{border-top:1px solid var(--line)}
 @media(max-height:800px) and (min-width:801px){
 .wrap{padding-top:16px}
@@ -114,11 +121,6 @@ time,.badge{font-size:12px}
 .refs{font-size:14px;padding:5px 0}
 .refs a{color:var(--blue)}
 .refs{display:flex;flex-wrap:wrap;gap:8px 16px}
-.compat{table-layout:fixed;font-size:13px}
-.compat th:first-child{width:43%}
-.compat :is(th,td),article :is(th,td){border-bottom:1px solid var(--line);padding:8px 4px;overflow-wrap:anywhere}
-article label{display:inline-flex;padding:8px 12px;gap:5px}
-#keyQuery{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px;margin:6px 8px 6px 0;max-width:100%}
 dialog[open]{display:flex;flex-direction:column;min-height:min(330px,80dvh)}
 dialog form,.searchTools{flex:none}
 .searchTools,#searchTech{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
@@ -198,7 +200,6 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
  #matches .hitName{font-size:13px}
 }
 #matches svg{flex-shrink:0}
-@media(max-width:600px){.compat{font-size:11px}.compat th:first-child{width:35%}}
 .calendar,.steps{display:flex;align-items:center;gap:4px}
 .calendar{flex-wrap:wrap;margin:0 2px 12px}
 .steps{margin-left:auto}

@@ -60,10 +60,19 @@ select,#reload{font:inherit;font-size:13px;background:white;border:1px solid var
 .field button{padding:5px 10px}
 #notice:not(:empty){margin-top:12px}
 @media(max-width:720px){.field{grid-template-columns:1fr auto auto}.field input:first-child{grid-column:1/-1}.row label{margin-left:0}nav{margin:14px 0}nav button{padding:8px;font-size:13px}}
+#collection{margin-top:18px}
+#collection summary{cursor:pointer;font-weight:600;color:var(--blue)}
+#collection article{margin:12px 0;overflow:auto}
+#collection p{margin:10px 0;white-space:normal}
+#collection h2{margin-top:15px}
+#collection table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+#collection :is(th,td){padding:6px;border-bottom:1px solid var(--line)}
+#collection :is(th,td):first-child{text-align:left}
 </style>
 <header><div class="wrap"><span class="logo">&lt;/&gt;</span><strong>Web Patch Notes</strong><small class="right">로컬 전용</small></div></header>
 <main><h1>통합 검수</h1>
 <p class="meta">번역과 문서 링크를 따로 확인하고, 저장할 항목에 체크하세요.</p>
+<details id="collection"><summary>자동 수집 현황</summary><div id="report"></div></details>
 <nav><button id="todo">검수 대기</button><button id="translations">번역</button><button id="links">링크</button><button id="all">전체</button><input id="search" class="right" type="search" aria-label="검색" placeholder="기능, 번역, URL 검색"></nav>
 <div class="row"><select id="reason" aria-label="링크 검수 사유"></select><small id="results"></small><button id="reload" class="right">새로고침</button></div>
 <p id="notice" role="status"></p><div id="list"></div><button hidden id="more">더 보기</button>
@@ -80,6 +89,31 @@ select,#reload{font:inherit;font-size:13px;background:white;border:1px solid var
 <script>
 const $=s=>document.querySelector(s)
 const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node}
+function report(summary){
+ const {date}=summary,pathLabels={Wasm:"WebAssembly",RFC:"RFC Editor"}
+ return `<article><h2>자동 수집 현황</h2><p>${date} 기준 · web-features ${summary.versions[0]} · MDN BCD ${summary.versions[1]}</p>
+ <p>기술 필터는 MDN 호환성 키 기준입니다. JS는 자바스크립트 언어 기능, Web API는 브라우저 API입니다. 기타에는 별도 필터가 없는 기술과 미분류 기능이 포함됩니다. 여러 기술을 선택하면 하나라도 해당하는 기능을 표시합니다.</p>
+ <p>web-features의 개별 기능 ${summary.features}개를 집계했습니다. ${summary.keys}개 세부 키 중 ${summary.linked}개가 기능에 연결됩니다. ${summary.keys-summary.linked}개는 미연결 상태입니다.</p>
+ <table><thead><tr><th>항목</th><th>확보 / 대상</th><th>비율</th></tr></thead><tbody>${Object.entries(summary.stats).map(([field,{count,total}])=>`<tr><th>${field}</th><td>${count} / ${total}</td><td>${(100*count/total).toFixed(1)}%</td></tr>`).join('')}</tbody></table>
+ <h2>표준화 경로별 자동 수집</h2>
+ <p>${summary.audit.mapped}개 기능에 경로를 연결했습니다. 명세 및 제안 URL로 기관을 구분하며 단계별 근거는 기능 단위로 집계합니다. ${summary.audit.multiple}개는 복수 경로입니다. 각 경로에서 기록을 하나 이상 확인한 비율이며, 시점은 연도나 월만 확인한 경우도 포함합니다. CSS 세부 문법과 TC39 제안은 MDN에 연결된 하위 기능의 기록을 포함합니다. Git 날짜는 기본 브랜치에서 처음 확인한 커밋 시점이며 공식 승인일과 다를 수 있습니다. TC39 연도판은 절 ID 일치 기준이며 Stage 4 승인일로 환산하지 않습니다.</p>
+ <table><thead><tr><th>경로</th><th>근거 / 대상</th><th>시점 확인</th></tr></thead><tbody>${Object.entries(summary.audit.groups).map(([k,g])=>`<tr><th>${pathLabels[k]||k}</th><td>${g.any} / ${g.total} · ${(100*g.any/g.total).toFixed(1)}%</td><td>${g.dated}</td></tr><tr><td colspan="3">${summary.audit.paths[k].map((n,i)=>n+' '+g.steps[i]+'건').join(' · ')}</td></tr>`).join('')}</tbody></table>
+ <p>${summary.audit.full?`표준화 추가 조회 오류 ${summary.audit.errors.length}건`:"공식 목록 및 저장된 문서 표본 기준 · 추가 원문 조회 미완료"} · TC39 대조 연도판 ${summary.audit.years}개</p><h2>요청 실패 기록</h2><p>${Object.entries(summary.errors||{}).map(([k,n])=>k+' '+n+'건').join(' · ')}</p><h2>집계 방법</h2><p>기능별 또는 기능과 데스크톱 브라우저 3종의 조합별로 계산했습니다. Newly와 Widely 날짜는 각각 해당 단계에 도달한 기능 기준입니다. W3C 발행본과 CSSWG 의결 등은 해당 절차가 없는 기술도 전체 분모에 포함합니다. 실험·부분 지원 수치는 근거가 있는 비율입니다. 기록이 없다고 단계를 건너뛰었다는 뜻은 아닙니다. MDN 분기별 표본 ${summary.samples}개와 Chromium 소스 표본 ${summary.chromiumSamples}개를 대조했습니다. 실험판 WPT는 테스트 채널의 점수입니다.</p>
+ <p>W3C 발행 단계는 발행본의 동일한 문서 식별자가 확인된 경우만 단계에 표시합니다. 과거 발행본 ${summary.failed}건은 요청 오류로 확인하지 못했습니다. 의결은 관련 이슈의 의결 댓글 게시일이며 기능 전체의 채택일과 다를 수 있습니다.</p>
+ <p>전체 ${summary.events}건 가운데 자동으로 연결한 소식은 ${summary.autoEvents}건입니다. 기존 5개 기능의 별도 조사 기록은 자동 집계에서 제외했습니다. 패치노트는 정확한 날짜가 있는 소식만 표시합니다. 불꽃은 Developer Signals의 종료 이슈를 포함해 한 이슈에서 50번째 추천이 확인된 날(UTC)부터 표시합니다. 기능 창의 투표 수는 수집 시점의 누적값입니다. 사용 지표는 Chrome 관측값입니다.</p>
+ </article>`
+}
+$('#collection').ontoggle=async function(){
+ if(!this.open)return
+ const target=$('#report')
+ target.textContent='수집 기록을 불러오는 중…'
+ try{
+  const response=await fetch('/api/coverage')
+  if(!response.ok)throw Error()
+  const escaped=(await response.text()).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  target.innerHTML=report(JSON.parse(escaped))
+ }catch{target.textContent='coverage.json을 불러오지 못했습니다.'}
+}
 let rows=[],mode='todo',limit=15,busy=false
 const edits=new Map(),urls=new Map(),koDone=new Set(),linkDone=new Set()
 const filters={todo:['검수 대기',r=>r.pending||r.reasons.length],translations:['번역',r=>r.pending],links:['링크',r=>r.reasons.length],all:['전체',()=>true]}

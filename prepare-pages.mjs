@@ -25,9 +25,10 @@ for(const state of ['limited','newly','widely'])for(const theme of ['','-dark'])
  css=replaceAsset(css,'./'+file,'./'+asset(file))
 }
 const urls={'style.css':asset('style.css',css),'app.js':asset('app.js'),'data.js':asset('data.js')}
-for(const file of ['index.html','about/index.html','compat/index.html']){
+for(const file of ['index.html','about/index.html']){
  let html=readFileSync(file,'utf8')
  for(const [name,url] of Object.entries(urls))html=replaceAsset(html,name,url)
  write(file,html)
 }
+write('compat/index.html',readFileSync('compat/index.html'))
 copyFileSync('Pretendard-LICENSE.txt',join(output,'Pretendard-LICENSE.txt'))

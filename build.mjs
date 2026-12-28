@@ -199,11 +199,6 @@ for(const [id,f] of Object.entries(features)){
   low:f.baseline_low_date,high:f.baseline_high_date}
 }
 assert.equal(Object.keys(data).length,Object.keys(features).length)
-const detail={}
-for(const [k,obj] of Object.entries(keys)){
- const versions=Object.values(obj.support).map(v=>[v].flat().filter(Boolean).map(s=>s.version_added?(String(s.version_added)+(s.flags?' 실험':s.partial_implementation?' 일부':'')+(s.version_removed?' → '+s.version_removed+' 제거':'')):'').filter(Boolean).join(', '))
- detail[k]=[...versions,obj.mdn_url||[obj.spec_url].flat().find(safe)||null,allKeys.has(k)]
-}
 const allEvents=Object.values(data).flatMap(f=>[...f.events,...f.history]).filter(r=>exact(r[0]))
 audit.mapped=Object.values(data).filter(f=>Object.keys(f.tracks).length).length
 audit.multiple=Object.values(data).filter(f=>Object.keys(f.tracks).length>1).length
@@ -230,7 +225,7 @@ for(const [key,g] of Object.entries(summary.audit.groups)){
 }
 for(const f of Object.values(data))delete f.tracks
 writeFileSync('link-queue.json',JSON.stringify(queue,null,2)+'\n')
-writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail,groups})+'\n')
+writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,paths,groups})+'\n')
 const lines=[
  '# 웹 패치노트 자동 수집 현황',
  '',

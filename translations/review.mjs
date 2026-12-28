@@ -35,6 +35,7 @@ export function reviewServer(dir=root,rebuild=build){
     res.setHeader('Content-Type',type)
     return res.end(readFileSync(join(root,path)))
    }
+   if(req.method==='GET'&&req.url==='/api/coverage')return json(200,read(join(dir,'coverage.json')).summary)
    if(req.url!=='/api/review')fail(404,'잘못된 경로입니다.')
    if(req.method==='GET'){
     const {features,keys={}}=read(join(dir,'catalog.json'))

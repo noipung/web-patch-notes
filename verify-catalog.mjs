@@ -9,7 +9,7 @@ const linkReviews=JSON.parse(readFileSync(new URL('./translations/links.json',im
 const linkQueue=load('link-queue')
 assert.ok(Object.keys(linkQueue).every(id=>Object.hasOwn(features,id)))
 const {summary,missing,pairs}=load('coverage')
-const {data,detail,date,groups:publishedGroups}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
+const {data,paths,date,groups:publishedGroups}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
 assert.deepEqual(JSON.parse(JSON.stringify(publishedGroups)),groups)
 for(const slug of Object.keys(groups)){
  const seen=new Set()
@@ -23,11 +23,13 @@ for(const [id,f] of Object.entries(features)){
  for(const key of f.group||[])assert.ok(groups[key],key)
 }
 assert.deepEqual(Object.keys(data),Object.keys(features))
-assert.deepEqual(Object.keys(detail),Object.keys(keys))
+assert.deepEqual(JSON.parse(JSON.stringify(paths)),summary.audit.paths)
+assert.equal(Object.keys(keys).length,summary.keys)
 assert.equal(pairs.length,3*summary.features)
 assert.equal(Object.values(summary.counts).reduce((a,b)=>a+b,0),summary.features)
 assert.equal(Object.values(data).reduce((n,f)=>n+f.autoCount,0),summary.autoEvents)
-assert.equal(Object.values(detail).filter(row=>row[4]).length,summary.linked)
+const linked=new Set(Object.values(data).flatMap(f=>f.compat))
+assert.equal(Object.keys(keys).filter(k=>linked.has(k)).length,summary.linked)
 let count=0
 for(const [id,f] of Object.entries(data)){
  assert.equal(f.status,features[id].baseline==null?'unknown':features[id].baseline||'limited')
