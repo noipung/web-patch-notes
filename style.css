@@ -138,7 +138,7 @@ time,.badge{font-size:12px}
 .dark #searchTech button{color:color-mix(in srgb,var(--accent,var(--blue)) 40%,white)}
 #searchTech button:is(:hover,[aria-pressed=true]){border-color:currentColor}
 #searchTech button[aria-pressed=true]{background:color-mix(in srgb,currentColor 16%,var(--paper))}
-.sortPicker{position:relative;margin-left:auto}
+.sortPicker{position:relative}
 #featureSort{display:flex;align-items:center;gap:4px;color:var(--ink)}
 #featureSort:is(:hover,[aria-expanded=true]){background:var(--bg)}
 #sortOptions[role=menu]{width:130px}
@@ -190,13 +190,9 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .dark .baselineIcon.b1{background-image:url("./baseline/baseline-newly-icon-dark.svg")}
 .baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon.svg")}
 .dark .baselineIcon.b2{background-image:url("./baseline/baseline-widely-icon-dark.svg")}
-@media(max-width:760px){
+@media(max-width:900px){
  #searchTech{flex-basis:calc(100% - 30px)}
-}
-@media(max-width:440px){
- dialog form{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
- dialog form .recentFilter{grid-row:2;grid-column:1/-1;justify-self:end}
- dialog form input[type=search]{width:100%}
+ .sortPicker{margin-left:auto}
 }
 @media(max-width:540px){
  dialog{--search-top:12px;width:96%}
@@ -208,12 +204,22 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
  .ageHelp{align-self:flex-start;margin-top:1px}
  dialog form{gap:3px}
  #scopeButton{font-size:12px;padding:0 5px;gap:2px}
- dialog form .recentFilter{font-size:11px;padding-inline:4px;gap:2px;margin:0}
  dialog input[type=search]{font-size:16px;padding:3px}
- .recentFilter{font-size:12px;gap:4px;padding-inline:7px}
+ .recentFilter{font-size:12px;gap:3px;padding-inline:5px;margin:0}
  #matches summary{min-height:36px}
  #matches [data-result]{min-height:32px}
  #matches .hitName{font-size:13px}
+}
+@media(max-width:410px){
+ .searchTools{gap:3px}
+ .searchTools .recentFilter{font-size:11px;padding-inline:3px}
+ .searchTools .recentFilter input{width:13px;height:13px}
+ #featureSort{padding-inline:2px;gap:1px}
+ #expandGroups{width:auto;padding-inline:2px}
+}
+@media(max-width:365px){
+ .recentFilter span{display:none}
+ #searchTech button{padding-inline:3px}
 }
 #matches svg{flex-shrink:0}
 .calendar,.steps{display:flex;align-items:center;gap:4px}
@@ -383,13 +389,7 @@ header{padding-block:10px}
 #groupTrail strong{font-weight:600;overflow-wrap:anywhere}
 @media(max-width:820px){
  dialog form{flex-wrap:wrap}
- #groupTrail{order:5;grid-row:3;grid-column:1/-1;justify-self:start}
-}
-@media(max-width:440px){
- dialog form:has(#groupTrail:not([hidden])){display:flex}
- dialog form:has(#groupTrail:not([hidden])) .recentFilter{order:6;margin-left:auto}
-}
-@media(max-width:820px){
+ #groupTrail{order:5}
  dialog form:has(#groupTrail:not([hidden]))::before{content:'';order:4;flex-basis:100%}
 }
 .previewGroups{list-style:none;margin:0 0 3px;padding:0;color:var(--muted);font-size:13px;line-height:1.6;word-break:keep-all}
