@@ -484,6 +484,23 @@ function setupHistory(id,initialEvent){
  }
  update()
 }
+function previewGroups(groups){
+ if(!groups?.length)return ''
+ const siblings=new Map()
+ for(const key of groups){
+  const {name,parent=''}=featureGroups[key]
+  if(!siblings.has(parent))siblings.set(parent,[])
+  siblings.get(parent).push(name)
+ }
+ const rows=[]
+ for(const [parent,names] of siblings){
+  const path=[]
+  for(let key=parent;key;key=featureGroups[key].parent)path.unshift(featureGroups[key].name)
+  path.push(names.join(' · '))
+  rows.push('<li>'+path.join(' › ')+'</li>')
+ }
+ return '<ul class="previewGroups" aria-label="소속 그룹">'+rows.join('')+'</ul>'
+}
 function showPreview(el,id,initial=all[el.dataset.event],term=''){
  hidePreview()
  anchor=el
@@ -498,6 +515,7 @@ function showPreview(el,id,initial=all[el.dataset.event],term=''){
  const links=[(f.reviewedLinks?!f.reviewedLinks.some(([,u])=>u===f.spec):f.mdn)&&f.spec&&ext(f.spec,'명세'),ext(f.url,'WebStatus')].filter(Boolean)
  preview.innerHTML=`<div class="quickTitle"><h2 id="previewName">${previewTitle(id)}</h2><button aria-label="닫기">${icon('M6 6l12 12M6 18 18 6',17)}</button></div>
  <div class="descriptionBar">${badge(f.status)}${f.original?'<button type="button" aria-controls="featureDescription">원문 보기</button>':''}</div>
+ ${previewGroups(f.group)}
  <p id="featureDescription" lang="${f.original?'ko':'en'}" aria-live="polite">${highlighted(snapshot.data[id].description,term)}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
  <div class="quickSupport" title="데스크톱 지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}</div>
