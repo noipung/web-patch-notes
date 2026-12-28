@@ -15,7 +15,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
 <dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
-const {data,date,summary,detail}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
+const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
 const keyIndex=Object.keys(detail)
 const qtext=text=>text.trim().toLowerCase().replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -556,76 +556,46 @@ $('#explore').onclick=e=>{
 }
 $('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
 const dlg=$('dialog'), input=$('dialog input')
-const topics=[
- ['레이아웃과 크기','layout positioning anchor-positioning flexbox grid multi-column containment container-queries units 레이아웃',/^(getboxquads|visual-viewport|aspect-ratio|object-fit|object-position|min-max-width-height|viewport|resize-observer|zoom)/],
- ['스타일과 선택자','selectors explicit-defaults cssom media-queries environment-variables print 선택자 문법 함수',/^(constructed-stylesheets|cascade|nesting|custom-properties|matchmedia|style-|registered-custom)/],
- ['색상과 배경','background color-types gradients blend-mode borders-outlines clipping-shapes-masking',/^(eyedropper|color-|light-dark|gamut|mask|outline|border|gradient)/],
- ['텍스트와 폰트','fonts font-features font-synthesis text text-wrap white-space ruby counters lists selection 타이포그래피',/^(edit-context|text-|font-|local-fonts|highlight|hanging-punctuation)/],
- ['애니메이션과 스크롤','animation transitions transforms scrolling scroll-markers view-transitions text-fragments',/^(scroll|web-animations|request-animation|transform-|transition)/],
- ['입력과 상호작용','forms clipboard gamepad',/^(change-event|closewatcher|contact-picker|events|ink|input|keyboard|wheel|mouse|pointer|touch|virtual-keyboard|draganddrop|focus-|composition-|invoker-|interactivity|spellcheck)/],
- ['문서와 웹 컴포넌트','html-elements landmark-elements html dom web-components custom-elements parsing-and-serialization reading-order mathml xml',/^(aria|dataset|element-from-point|html-processing|parse-html|check-visibility|shadow-|document-|dom-|template-|sanitizer|xpath|xslt)/],
- ['이미지와 그래픽','canvas images image-formats image-scaling svg webgl webgl-extensions webgpu webxr',/^(bmp|createimagebitmap|barcode|image|webgl|webgpu|webxr|webvr|jpeg|gif|avif|png|webp$|svg)/],
- ['오디오와 비디오','media-elements web-audio speech webrtc',/^(capture-handle|element-capture|audio|video|media|managed-media|picture-in-picture|remote-playback|webcodecs|webvtt|screen-capture|usermedia|region-capture|insertable-streams)/],
- ['JavaScript와 데이터','javascript arrays typed-arrays maps sets collections iterators primitive-types promises regexps intl string json js-modules webassembly',/^(base64encodedecode|wasm|structured-clone|import-maps|observable|queuemicrotask|setinterval|settimeout|string-|text-encoding)/],
- ['네트워크와 통신','fetch streams http messaging resource-hints',/^(abort|beacons|data-urls|early-data|savedata|sourcemap-header|ua-client-hints|xhr|url|websocket|webtransport|network-|zstd|brotli|cors|compression|online|preload|loading-lazy)/],
- ['저장소와 파일','storage indexeddb file-system cookies',/^(clear-site-data|cookie-store|file|blob|storage|cache|localstorage|shared-storage)/],
- ['보안과 인증','security webauthn credential-management permissions-policy integrity',/^(ad-selection|digital-credentials|feature-policy|local-network-access|related-website-sets|permission|private-|sandbox|referrer-|is-secure|origin$|gpc|protected-audience)/],
- ['성능과 백그라운드','performance workers worklets reporting compute-pressure webdriver',/^(background-fetch|background-sync|periodic-background-sync|scheduler|requestidle|is-input|profiler|intersection-observer|web-locks)/],
- ['기기와 센서','sensors geolocation window-management',/^(devicepixelratio|hardware-concurrency|webusb|webhid|web-midi|web-nfc|web-bluetooth|screen|serial$|vibration|battery|device-)/],
- ['AI와 언어','webmcp',/^(language|webnn|translator|summarizer)/],
- ['브라우저와 웹 앱','progressive-web-app navigation payments',/^(alerts|badging|barprop|content-index|digital-goods|pdf-viewer|portal|registerprotocolhandler|unload|user-agent-sniffing|external|history|location|notifications|push|share|window|page-|fullscreen|web-app|service-worker|hashchange|beforeunload|navigator)/]
-]
-const topicMap=new Map(topics.flatMap(([label,groups])=>groups.split(' ').map(group=>[group,label])))
-function topicOf(id){
- const f=data[id]
- const groups=f.category.split(', ')
- const exact=groups.map(g=>topicMap.get(g)).find(Boolean)
- if(exact)return exact
- const match=topics.find(([, ,pattern])=>pattern.test(id))
- if(match)return match[0]
- if(groups.includes('css')||f.technologies.includes('css'))return '스타일과 선택자'
- if(f.technologies.includes('javascript'))return 'JavaScript와 데이터'
- if(f.technologies.includes('html'))return '문서와 웹 컴포넌트'
- return '기타 웹 기능'
+const groupName=key=>featureGroups[key]?.name??'원본 그룹 없음'
+const children=new Map(),byTopic=new Map([['ungrouped',[]]])
+for(const [key,{parent=''}] of Object.entries(featureGroups)){
+ if(!children.has(parent))children.set(parent,[])
+ children.get(parent).push(key)
+ byTopic.set(key,[])
 }
-const byTopic=new Map([...topics.map(([name])=>name),'기타 웹 기능'].map(name=>[name,[]]))
-const subgroups=new Map([...byTopic.keys()].map(name=>[name,new Map()]))
+for(const keys of children.values())keys.sort((a,b)=>groupName(a).localeCompare(groupName(b),'en'))
 const searchable=new Map()
 for(const id of ids){
- const f=data[id],primary=topicOf(id)
- const groups=f.category==='기타'?[]:f.category.split(', ')
- const parents=new Set()
- function add(parent,key){
-  const list=subgroups.get(parent)
-  if(!list.has(key))list.set(key,[])
-  list.get(key).push(id)
-  parents.add(parent)
+ const f=data[id],parents=new Set()
+ for(let key of f.group||[]){
+  while(key&&!parents.has(key)){
+   parents.add(key)
+   key=featureGroups[key].parent
+  }
  }
- if(!groups.length)add(primary,'원본 그룹 없음')
- for(const key of groups){
-  const parent=topicMap.get(key)??(key==='css'?'스타일과 선택자':primary)
-  add(parent,key)
- }
- // Preserve existing ID-based shortcuts such as aspect-ratio under layout.
- if(!parents.has(primary))add(primary,groups[0])
- for(const name of parents)byTopic.get(name).push(id)
- searchable.set(id,[id,f.name,...parents,f.category,f.description,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase())
+ if(!parents.size)parents.add('ungrouped')
+ for(const key of parents)byTopic.get(key).push(id)
+ searchable.set(id,[id,f.name,...parents,...Array.from(parents,groupName),f.description,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase())
 }
 function subgroupBar(q){
- const groups=subgroups.get(topic)
- if(!groups)return ''
- const entries=[...groups].sort(([a],[b])=>a==='원본 그룹 없음'?1:b==='원본 그룹 없음'?-1:a.localeCompare(b))
- const options=[['',byTopic.get(topic)],...entries].map(([key,list])=>{
+ if(!topic||!children.has(topic))return ''
+ const buttons=children.get(topic).map(key=>{
+  const list=byTopic.get(key)
   const n=q?list.filter(i=>searchable.get(i).includes(q)).length:list.length
-  return '<button data-subgroup="'+encodeURIComponent(key)+'" aria-pressed="'+(subgroup===key)+'">'+(key||'전체')+' <small>'+n+'</small></button>'
- })
- return '<div class="subgroups" role="group" aria-label="원본 그룹">'+options.join('')+'</div>'
+  return n?'<button data-topic="'+key+'">'+groupName(key)+' <small>'+n+'</small></button>':''
+ }).join('')
+ return buttons?'<div class="subgroups" role="group" aria-label="하위 그룹">'+buttons+'</div>':''
+}
+function breadcrumbs(){
+ const path=['']
+ for(let key=featureGroups[topic]?.parent;key;key=featureGroups[key].parent)path.splice(1,0,key)
+ return path.map(key=>'<button class="back" data-topic="'+key+'">'+(key?groupName(key):'전체 그룹')+'</button> › ').join('')
 }
 const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
 const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
 const recent=ids.filter(i=>age(i)>=0&&age(i)<3).sort(recentFirst)
-let topic='',subgroup='',shown=40
+let topic='',shown=40
 function searchHit(id){
  const f=data[id],monthsOld=age(id)
  const supported=f.low&&f.low<=date
@@ -637,41 +607,34 @@ function searchHit(id){
 }
 function search(reset=true){
  const q=qtext(input.value)
- input.placeholder=topic?(subgroup||(topic==='recent'?'최근 Newly':topic==='*'?'전체 피처':topic))+' 내 검색':'피처 이름 또는 기능 검색'
+ input.placeholder=topic?(topic==='recent'?'최근 Newly':topic==='*'?'전체 피처':groupName(topic))+' 내 검색':'피처 이름 또는 기능 검색'
  const matches=$('#matches')
  if(reset){shown=40;matches.scrollTop=0}
  const group=(key,label,n)=>'<button data-topic="'+key+'">'+label+'<small>'+n+'</small>'+arrow+'</button>'
- const back='<button class="back" data-topic="">← 주제 목록</button>'
+ const back=breadcrumbs()
  const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
  if(!q&&!topic){
-  matches.innerHTML='<h3>주제별 탐색</h3><div class="topics">'+[...byTopic].filter(([,list])=>list.length).map(([name,list])=>group(name,name,list.length)).join('')+group('*','전체 피처',ids.length)+'</div>'
+  matches.innerHTML='<h3>그룹별 탐색</h3><div class="topics">'+group('*','전체 피처',ids.length)+[...children.get(''),'ungrouped'].filter(key=>byTopic.get(key).length).map(key=>group(key,groupName(key),byTopic.get(key).length)).join('')+'</div>'
   if(recent.length)matches.insertAdjacentHTML('afterbegin','<button class="recentAll" data-topic="recent">최근 3개월 Newly <small>'+recent.length+'개</small>'+arrow+'</button>')
   return
  }
- const pool=topic==='recent'?recent:subgroups.get(topic)?.get(subgroup)||byTopic.get(topic)||ids
+ const pool=topic==='recent'?recent:byTopic.get(topic)||ids
  const hits=pool.filter(i=>searchable.get(i).includes(q))
  const rank=i=>!q?0:[i,data[i].name.toLowerCase()].includes(q)?0:data[i].name.toLowerCase().includes(q)?1:2
  hits.sort((a,b)=>rank(a)-rank(b)||recentFirst(a,b))
- const title=topic==='recent'?'최근 3개월 Newly':topic==='*'?'전체 피처':topic||'검색 결과'
+ const title=topic==='recent'?'최근 3개월 Newly':topic==='*'?'전체 피처':topic?groupName(topic):'검색 결과'
  matches.innerHTML='<div class="hitHead">'+(topic?back:'')+'<strong>'+title+'</strong><small>'+hits.length+'개</small></div>'+subgroupBar(q)+note+
  (hits.slice(0,shown).map(searchHit).join('')||'<p>일치하는 기능이 없습니다.</p>')+
  (hits.length>shown?'<button class="moreHits">더 보기 · '+(hits.length-shown)+'개 남음</button>':'')
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';topic='';subgroup='';search();dlg.showModal()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';topic='';search();dlg.showModal()}
 input.oninput=()=>search()
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();document.querySelector("#matches [data-result]")?.click()}}
 $('form').onsubmit=e=>{if(e.submitter===null&&$('#matches [data-result]'))$('#matches [data-result]').click()}
 dlg.onclick=e=>{
  const section=e.target.closest('[data-topic]')
- if(section){topic=section.dataset.topic;subgroup='';input.value='';search();input.focus({preventScroll:true});return}
- const chip=e.target.closest('[data-subgroup]')
- if(chip){
-  subgroup=decodeURIComponent(chip.dataset.subgroup)
-  search()
-  $('#matches [data-subgroup][aria-pressed=true]').focus({preventScroll:true})
-  return
- }
+ if(section){topic=section.dataset.topic;if(!topic)input.value='';search();input.focus({preventScroll:true});return}
  if(e.target.closest('.moreHits')){
   const next=shown
   shown+=40;search(false)

@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const linkReviews=JSON.parse(readFileSync(new URL('./translations/links.json',import.meta.url),'utf8')),queue={}
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
-const {features,keys,releases,versions,time}=load('catalog')
+const {features,keys,releases,versions,time,groups}=load('catalog')
 const date=time.slice(0,10)
 const developerSignals=load('signals')
 const metrics=load('metrics'),pub=load('publications'),anchors=load('anchors')
@@ -193,7 +193,7 @@ for(const [id,f] of Object.entries(features)){
   for(const r of old.history)if(!history.some(e=>e[2]===r[2]||e[0]===r[0]&&e[3]===r[3]))history.push(r)
  }
  const misc=Object.entries(f.support).filter(([b])=>!desktop[b]).map(([b,v])=>[b,v,releases[b]?.[v]])
- data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',category:f.group?.join(', ')||'기타',status,
+ data[id]={name:old?.name||f.name,description:korean(id,f.description)||old?.description||f.description||'',group:f.group,status,
   signals,
   tracks,autoCount,history,events,support:support.map(([name,v])=>[name,v]),compat:css,technologies:[...new Set(css.map(k=>k.split('.')[0]))],spec:spec[0],...docs,misc,url,
   low:f.baseline_low_date,high:f.baseline_high_date}
@@ -230,7 +230,7 @@ for(const [key,g] of Object.entries(summary.audit.groups)){
 }
 for(const f of Object.values(data))delete f.tracks
 writeFileSync('link-queue.json',JSON.stringify(queue,null,2)+'\n')
-writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail})+'\n')
+writeFileSync('data.js','const snapshot = '+JSON.stringify({date,data,summary,detail,groups})+'\n')
 const lines=[
  '# 웹 패치노트 자동 수집 현황',
  '',

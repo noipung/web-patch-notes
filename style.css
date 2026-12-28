@@ -315,6 +315,4 @@ header{padding-block:10px}
 .subgroups{display:flex;flex-wrap:wrap;gap:6px;margin:10px 4px 14px}
 #matches .subgroups button{width:auto;max-width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:4px 10px;font-size:13px;gap:6px;overflow-wrap:anywhere}
 #matches .subgroups button:is(:hover,:focus-visible){color:var(--blue);border-color:var(--blue)}
-#matches .subgroups button[aria-pressed=true]{color:var(--paper);border-color:var(--blue);background:var(--blue);font-weight:600}
 .subgroups small{font-size:11px}
-.subgroups [aria-pressed=true] small{color:inherit}

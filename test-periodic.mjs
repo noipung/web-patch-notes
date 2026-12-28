@@ -23,14 +23,14 @@ function archive(data){
 try{
  process.chdir(dir)
  const features={demo:{name:'A',spec:['https://www.w3.org/TR/demo/'],support:{}}}
- const catalog={time:'2025-01-01T00:00:00Z',versions:['1','2'],features,keys:{demo:{}},releases:{}}
+ const catalog={time:'2025-01-01T00:00:00Z',groups:{},versions:['1','2'],features,keys:{demo:{}},releases:{}}
  save('catalog',catalog)
  let version='1'
  const requests=[]
  globalThis.fetch=async url=>{
   requests.push(url)
   if(url.endsWith('/latest'))return Response.json({version:url.includes('web-features')?version:'2'})
-  if(url.endsWith('/web-features-3.tgz'))return new Response(archive({features:{demo:{kind:'feature',name:'B',spec:features.demo.spec}}}))
+  if(url.endsWith('/web-features-3.tgz'))return new Response(archive({groups:{css:{name:'CSS'}},features:{demo:{kind:'feature',name:'B',spec:features.demo.spec}}}))
   throw Error('unexpected request '+url)
  }
  await run('harvest')
@@ -40,6 +40,7 @@ try{
  await run('harvest')
  assert.equal(read('catalog').features.demo.name,'B')
  assert.deepEqual(read('catalog').keys,catalog.keys)
+ assert.equal(read('catalog').groups.css.name,'CSS')
  const snapshot=read('catalog')
  await run('harvest')
  assert.deepEqual(read('catalog'),snapshot)

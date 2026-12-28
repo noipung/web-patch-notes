@@ -30,7 +30,7 @@ const latest=async n=>(await request('https://registry.npmjs.org/'+n+'/latest'))
 const names=['web-features','@mdn/browser-compat-data']
 const versions=weekly?prev.versions:await Promise.all(names.map(latest))
 console.log(versions)
-const [web,bcd]=await Promise.all(names.map((n,i)=>prev?.versions[i]===versions[i]?null:data(n,versions[i])))
+const [web,bcd]=await Promise.all(names.map((n,i)=>prev?.versions[i]===versions[i]&&(i!==0||prev.groups)?null:data(n,versions[i])))
 const features=web?{}:prev.features,keys=bcd?{}:prev.keys,releases=bcd?{}:prev.releases,specs=new Set()
 if(bcd)for(const b of ['chrome','firefox','safari','edge','chrome_android','firefox_android','safari_ios']){
  releases[b]=Object.fromEntries(Object.entries(bcd.browsers[b].releases).filter(([,r])=>r.release_date).map(([v,r])=>[v,r.release_date]))
@@ -59,7 +59,7 @@ const save=(file,obj)=>writeFileSync(file+'.json',JSON.stringify(obj)+'\n')
 if(!weekly){
  const due=d=>d>prev?.time.slice(0,10)&&d<=time.slice(0,10)
  if(web||bcd||Object.values(features).some(f=>due(f.baseline_low_date)||due(f.baseline_high_date))||
-    Object.values(releases).some(r=>Object.values(r).some(due)))save('catalog',{time,versions,features,keys,releases})
+    Object.values(releases).some(r=>Object.values(r).some(due)))save('catalog',{time,versions,features,keys,releases,groups:web?.groups??prev.groups})
  console.log('npm 다운로드',Number(!!web)+Number(!!bcd))
 }
 console.log(Object.keys(features).length,specs.size)

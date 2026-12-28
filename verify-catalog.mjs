@@ -3,13 +3,25 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const load=n=>JSON.parse(readFileSync(n+'.json','utf8'))
-const {features,keys,releases}=load('catalog')
+const {features,keys,releases,groups}=load('catalog')
 const signals=load('signals')
 const linkReviews=JSON.parse(readFileSync(new URL('./translations/links.json',import.meta.url),'utf8'))
 const linkQueue=load('link-queue')
 assert.ok(Object.keys(linkQueue).every(id=>Object.hasOwn(features,id)))
 const {summary,missing,pairs}=load('coverage')
-const {data,detail,date}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
+const {data,detail,date,groups:publishedGroups}=runInNewContext(readFileSync('data.js','utf8')+';snapshot')
+assert.deepEqual(JSON.parse(JSON.stringify(publishedGroups)),groups)
+for(const slug of Object.keys(groups)){
+ const seen=new Set()
+ for(let key=slug;key;key=groups[key].parent){
+  assert.ok(groups[key]?.name&&!seen.has(key),key)
+  seen.add(key)
+ }
+}
+for(const [id,f] of Object.entries(features)){
+ assert.deepEqual(Array.from(data[id].group||[]),f.group||[],id)
+ for(const key of f.group||[])assert.ok(groups[key],key)
+}
 assert.deepEqual(Object.keys(data),Object.keys(features))
 assert.deepEqual(Object.keys(detail),Object.keys(keys))
 assert.equal(pairs.length,3*summary.features)
