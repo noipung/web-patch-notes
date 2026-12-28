@@ -47,3 +47,28 @@ web-features 3.51.0 · MDN BCD 8.1.14 · 수집 당시 최신 안정판 Samsung 
 - [npm 배포 파일](https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-8.1.14.tgz)을 .collection/bcd-8.1.14.tgz에 두면 스크립트가 SHA-512를 확인한다.
 - node probe-samsung.mjs는 로컬 원본과 배포본을 대조한다. --issues를 추가하면 GitHub 공개 이슈를 조회한다. --cached는 기존 samsung.json 및 samsung-issues.json, samsung-titles.json이 있는 실험 환경에서만 사용하는 오프라인 재집계 모드다.
 - .collection/samsung.csv에는 기능별 결과, samsung.json에는 키별 원본과 배포값, 출시일, 검증 후보가 들어 있다. exact는 계산된 단일 버전 후보, decisive는 해당 버전 결정 근거다. 수집 시점이 다른 버전을 혼합하지 않도록 실험 버전을 고정했다.
+
+## 후속 실험 — 공식 대표 키 규칙
+
+[web-features 3.51.0 소스](https://github.com/web-platform-dx/web-features/tree/975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd)에서 parse.ts 및 scripts/dist.ts의 규칙을 따라 원본 YAML의 compute_from(301개), core 집합(26개), 나머지 전체 키(894개)를 선택했다. 배포된 compat_features에는 참고용 세부 키도 포함되므로 모두 충족해야 하는 조건으로 쓰면 안 된다. 예를 들어 [Grid](https://github.com/web-platform-dx/web-features/blob/975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd/features/grid.yml)는 css.properties.grid가 대표 키다.
+
+공식 compute-baseline 0.5.0에 checkAncestors를 켜고 현재 안정판부터 거슬러 올라가는 지원 판정을 사용했다. 먼저 공식 7개 환경의 지원 버전과 대조했다. 그 뒤 격리된 실험 프로세스에서 Android Chrome과 삼성만 계산하고 support 값만 읽었다. 이 조합으로 산출한 Baseline 등급과 날짜는 사용하지 않는다.
+
+- 자동 계산 가능한 1,221개는 7개 환경 모두 공개 버전과 일치했다. Android Chrome은 버전 1,097개 일치, 양쪽 버전 없음 124개다. 이전 비교 대상 998개 중 수동 설정 7개를 제외한 공통 991개에서는 기존 819개 일치에서 991개 일치로 개선됐다. 동일 원천의 결과를 재현한 것이며 실기기 검증률은 아니다.
+- 삼성의 단일 버전 및 출시일 후보는 1,043개(전체의 83.8%)다. 판정에 쓰인 상위 키까지 포함하면 미러만 995개, 혼합 41개, 삼성 별도 기재만 7개다. 나머지는 현행 일반 지원 버전을 얻지 못한 177개, 상한만 있는 opacity-svg 1개(≤13.0), 수동 설정으로 제외한 12개, 대표 키가 없는 11개다.
+- 기존 943개 대비 추가 106개, 수동 설정으로 제외 6개, 같은 버전 768개, 변경 169개다. Grid 9.0 → 6.0, CSS Typed OM 19.0 → 9.0으로 바뀌었다.
+- 사이트에는 적용하지 않았다. 표시한다면 삼성의 별도 참고 정보로 제공하고 기본 Baseline 판정과 분리한다. 미러와 별도 기재의 차이는 데이터 출처이며 실측 여부가 아니다.
+
+### 후속 실험 재현
+
+앞선 실험의 .collection/samsung.json과 동일한 catalog.json을 사용한다. Node 22.17.0에서 실행 결과를 검증했다. 패키지는 22.22.0 이상을 요구하므로 재실행 시 그 이상을 권장한다.
+
+```powershell
+npm install --prefix .collection/wf-probe --no-audit --no-fund --ignore-scripts --no-save compute-baseline@0.5.0 yaml@2.9.1 @mdn/browser-compat-data@8.1.14
+Invoke-WebRequest https://codeload.github.com/web-platform-dx/web-features/tar.gz/975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd -OutFile .collection/wf.tgz
+New-Item -ItemType Directory -Force .collection/wf-probe/source
+tar -xzf .collection/wf.tgz -C .collection/wf-probe/source --strip-components 1 web-features-975f1b58c18121726925b6fd9a7f8fa8cd0cd1dd/features
+node probe-samsung-core.mjs
+```
+
+결과 파일은 .collection/samsung-core.csv와 .collection/samsung-core.json이다.
