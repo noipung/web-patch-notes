@@ -2,7 +2,7 @@ const localFile=location.protocol==='file:'
 const rootPath=localFile?location.pathname:new URL('.',document.currentScript.src).pathname
 document.body.insertAdjacentHTML('afterbegin',`<header>
 <a data-page="patchnotes" href="./" class="brand"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#345cff"/><path d="m12 11-7 7 7 7m12-14 7 7-7 7M21 7l-6 22" stroke="white" fill="none" stroke-width="2.6" stroke-linejoin="round"/></svg>Web Patch Notes</a>
-<div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><button id="theme" aria-label="테마 선택" aria-haspopup="menu" aria-controls="themeOptions" aria-expanded="false"></button><div id="themeOptions" role="menu" aria-label="테마 선택" hidden></div></div></div>
+<div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><button id="theme" aria-label="사이트 설정" aria-haspopup="menu" aria-controls="themeOptions" aria-expanded="false"></button><div id="themeOptions" role="menu" aria-label="사이트 설정" hidden></div></div></div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
 <nav id="navigation">
 <a data-page="patchnotes" href="./" class="primary">패치노트</a>
@@ -40,16 +40,22 @@ function news(id,[d,msg,url,t,node,body]){
  const group=t==='low'||t==='high'?'baseline':t==='dev'?'browser':t
  return {id,d,msg,url,t,group,body,node:node??(t==='low'?1:2)}
 }
-const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)).concat(samsungEvent(id)||[]))
- .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
-const histories=new Map()
-all.forEach((e,index)=>{
- e.index=index
- if(!histories.has(e.id))histories.set(e.id,[])
- histories.get(e.id).push(e)
-})
-const months=[...new Set(all.map(e=>e.d.slice(0,7)))]
-const years=[...new Set(months.map(m=>m.slice(0,4)))]
+let showSamsung=true
+try{showSamsung=localStorage.getItem('showSamsung')!=='false'}catch{}
+let all,histories,months,years
+function indexEvents(){
+ all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)).concat(samsungEvent(id)||[]))
+  .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
+ histories=new Map()
+ all.forEach((e,index)=>{
+  e.index=index
+  if(!histories.has(e.id))histories.set(e.id,[])
+  histories.get(e.id).push(e)
+ })
+ months=[...new Set(all.map(e=>e.d.slice(0,7)))]
+ years=[...new Set(months.map(m=>m.slice(0,4)))]
+}
+indexEvents()
 const technologies={all:'전체',css:'CSS',html:'HTML',javascript:'JS',api:'Web API',svg:'SVG',other:'기타'}
 const selected=new Set()
 const filterKey=k=>Object.hasOwn(technologies,k)?k:'other'
@@ -93,6 +99,7 @@ function progress(id,d){
   const phone=mobile?status(mobile,name+' '+os):pc
   return {name,os,pc,phone}
  })
+ if(!showSamsung)return {left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
  const record=snapshot.samsung[id]
  const at=record?.date
  const supported=at&&at<=d
@@ -107,10 +114,10 @@ function bars({cells,info,samsung}){
   const bar=(state,label)=>`<i class="${state}" title="${name} ${label} · ${supportStates[state][1]}">${state==='unknown'?'?':''}</i>`
   return `<span class="engine ${name}">${bar(pc,'데스크톱')}${os?bar(phone,os):''}</span>`
  }).join('')
- return `<span class="gauge" role="img" aria-label="${info}">${html}<span class="engine Samsung"><i class="${samsung.state}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span></span>`
+ return `<span class="gauge" role="img" aria-label="${info}">${html}${samsung?`<span class="engine Samsung"><i class="${samsung.state}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span>`:''}</span>`
 }
 function legend(){
- return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>Samsung Internet</span></div>`
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}${showSamsung?'<span class="engine Samsung"><i></i>Samsung Internet</span>':''}</div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -131,7 +138,7 @@ function monthlyRows(period=month){
  for(const e of all){
   if(!e.d.startsWith(period)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
   const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
-  const key=e.t==='high'?e.id+':high':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
+  const key=showSamsung&&e.t==='high'?e.id+':high':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
   const row=merged.get(key)
   if(priority<row.priority){row.priority=priority;row.main=e}
@@ -140,7 +147,7 @@ function monthlyRows(period=month){
  const rows=[...merged.values()]
  for(const row of rows){
   const {low,high}=data[row.id]
-  const at=snapshot.samsung[row.id]?.date
+  const at=showSamsung&&snapshot.samsung[row.id]?.date
   const milestone=low&&at&&(!high||at<high)&&row.events.find(e=>e.t===(at>low?'samsung':'low'))
   if(milestone){
    row.priority=0
@@ -429,6 +436,7 @@ function positionPreview(){
  preview.style.top=Math.max(10,y)+'px'
 }
 function samsungEvent(id){
+ if(!showSamsung)return null
  const record=snapshot.samsung[id]
  return record?.date?{d:record.date,t:'samsung',id,group:'browser',node:3,msg:'Samsung Internet '+record.version}:null
 }
@@ -560,7 +568,7 @@ function showPreview(el,id,initial=all[el.dataset.event],term=''){
  <div class="descriptionBar">${badge(f.status)}${f.original?'<button type="button" aria-controls="featureDescription">원문 보기</button>':''}</div>
  <p id="featureDescription" lang="${f.original?'ko':'en'}" aria-live="polite">${highlighted(snapshot.data[id].description,term)}</p>
  ${f.signals?`<div class="interest" title="Developer Signals 누적 추천 수"><span class="interestLabel">${flame(id)}개발자 관심도</span> ${ext(f.signals.link,f.signals.upvotes+'표')}${f.signals.threshold?`<small>50표 달성 · ${f.signals.threshold.slice(0,10)}</small>`:''}</div>`:''}
- <div class="quickSupport" title="지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}${samsungVersion(id)}</div>
+ <div class="quickSupport" title="지원 시작 버전 · — 표시는 지원 버전 미확인">${browsers}${showSamsung?samsungVersion(id):''}</div>
  <div class="quickHistory" role="group" aria-label="변경 이력">
  <button aria-label="이전 이력">${icon('m15 6-6 6 6 6',18)}</button>
  <button class="jump" aria-live="polite"></button>
@@ -1095,13 +1103,23 @@ const themeIcons={
 }
 themeOptions.innerHTML=Object.entries(modes).map(([key,text])=>'<button role="menuitemradio" tabindex="-1" data-mode="'+key+'">'+icon(themeIcons[key],17)+text+icon('M5 12l4 4L19 6',16)+'</button>').join('')
 let mode='system'
+themeOptions.insertAdjacentHTML('beforeend','<button id="samsungSetting" role="menuitemcheckbox" tabindex="-1">Samsung Internet 표시<span aria-hidden="true"></span></button>')
+const samsungSetting=$('#samsungSetting')
+function setSamsung(enabled){
+ showSamsung=enabled
+ samsungSetting.setAttribute('aria-checked',enabled)
+ indexEvents()
+ if(!months.includes(month))month=months.find(m=>m<month)||months[0]
+ render($('.period')?'patchnotes':'about',true)
+}
+samsungSetting.setAttribute('aria-checked',showSamsung)
 function applyTheme(){
  const dark=mode==='system'?systemDark.matches:mode==='dark'
  document.documentElement.classList.toggle('dark',dark)
- themePicker.innerHTML=icon(dark?themeIcons.dark:themeIcons.light)
- themePicker.title='테마 변경 · '+modes[mode]+(mode==='system'?' ('+(dark?'다크':'라이트')+')':'')
+ themePicker.innerHTML=icon('M10 2h4l.6 2.4 2 .9 2.2-1.2 2.8 3-1.3 2.1.8 2 2 .5v3.8l-2.4.6-1 1.8.9 2-3 2.4-2-1.3-2 .6-.6 2H9.5l-.6-2.4-2-.9-2.2 1.1-2.5-3 1.2-2-.8-2-2-.6v-3.6l2.5-.7 1-1.8-.9-2 3-2.5 2 1.3 1.4-.6z M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',19)
+ themePicker.title='사이트 설정 · '+modes[mode]+(mode==='system'?' ('+(dark?'다크':'라이트')+')':'')
  themePicker.setAttribute('aria-label',themePicker.title)
- for(const item of themeOptions.children)item.setAttribute('aria-checked',item.dataset.mode===mode)
+ for(const item of themeOptions.querySelectorAll('[data-mode]'))item.setAttribute('aria-checked',item.dataset.mode===mode)
 }
 function restoreTheme(){
  let value
@@ -1119,6 +1137,11 @@ function showThemes(open,focus=false){
 }
 themePicker.onclick=()=>showThemes(themeOptions.hidden)
 themeOptions.onclick=e=>{
+ if(samsungSetting.contains(e.target)){
+  try{localStorage.setItem('showSamsung',String(!showSamsung))}catch{}
+  setSamsung(!showSamsung)
+  return
+ }
  const item=e.target.closest('[data-mode]')
  if(!item)return
  mode=item.dataset.mode
@@ -1138,7 +1161,7 @@ themeOptions.onkeydown=e=>{
 document.addEventListener('pointerdown',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
 document.addEventListener('focusin',e=>{if(!themeOptions.hidden&&!e.target.closest('.themePicker'))showThemes(false)})
 systemDark.addEventListener('change',applyTheme)
-window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme()})
+window.addEventListener('storage',e=>{if(e.key==='dark'||e.key===null)restoreTheme();if(e.key==='showSamsung'||e.key===null)setSamsung(e.newValue!=='false')})
 restoreTheme()
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[data-page]')
