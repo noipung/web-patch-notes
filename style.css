@@ -421,7 +421,8 @@ header{padding-block:10px}
 .interest small{flex-basis:100%;font-size:11px}
 .quickTitle h2 a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 
-.version.Samsung{--brand:#855ae6}
+.engine.Samsung,.version.Samsung{--brand:#855ae6}
 .quickSupport .Samsung{border-left:1px solid var(--line);padding-left:8px}
-.quickHistory .jump:disabled{opacity:1}
-.jump:disabled:hover time{text-decoration:none}
+.gauge .Samsung{margin-left:4px}
+.engine .estimate{background:repeating-linear-gradient(115deg,var(--brand) 0 2px,transparent 2px 3px)}
+.supportKey .estimate{border-radius:2px;width:12px}

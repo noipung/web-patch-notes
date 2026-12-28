@@ -40,7 +40,7 @@ function news(id,[d,msg,url,t,node,body]){
  const group=t==='low'||t==='high'?'baseline':t==='dev'?'browser':t
  return {id,d,msg,url,t,group,body,node:node??(t==='low'?1:2)}
 }
-const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)))
+const all=ids.flatMap(id=>[...data[id].history,...data[id].events].map(row=>news(id,row)).concat(samsungEvent(id)||[]))
  .filter(e=>e.d&&e.d<=date).sort((a,b)=>b.d.localeCompare(a.d))
 const histories=new Map()
 all.forEach((e,index)=>{
@@ -93,17 +93,25 @@ function progress(id,d){
   const phone=mobile?status(mobile,name+' '+os):pc
   return {name,os,pc,phone}
  })
- return {left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
+ const record=snapshot.samsung[id]
+ const at=record?.date
+ const supported=at&&at<=d
+ const state=supported?(at.slice(0,7)===d.slice(0,7)?'added':'existing'):at||record?.status==='noFullSupport'?'pending':'unknown'
+ const estimate=supported&&record.source!=='explicit'
+ const title='삼성 인터넷 · '+supportStates[state][1]+(supported?' '+record.version+(estimate?' (추정)':''):'')
+ notes.push(title)
+ const complete=!!supported&&!left&&!uncertain
+ return {samsung:{state,estimate,title},complete,left,uncertain,reached:f.low&&f.low<=d,cells,info:d+' 기준 · '+notes.join(' / ')}
 }
-function bars({cells,info}){
+function bars({cells,info,samsung}){
  const html=cells.map(({name,os,pc,phone})=>{
   const bar=(state,label)=>`<i class="${state}" title="${name} ${label} · ${supportStates[state][1]}">${state==='unknown'?'?':''}</i>`
   return `<span class="engine ${name}">${bar(pc,'데스크톱')}${os?bar(phone,os):''}</span>`
  }).join('')
- return `<span class="gauge" role="img" aria-label="${info}">${html}</span>`
+ return `<span class="gauge" role="img" aria-label="${info}">${html}<span class="engine Samsung"><i class="${samsung.state}${samsung.estimate?' estimate':''}" title="${samsung.title}">${samsung.state==='unknown'?'?':''}</i></span></span>`
 }
 function legend(){
- return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}</div>`
+ return `<div class="supportKey">${environments.map(([name,,,os])=>`<span class="engine ${name}"><i></i>${name}${os?' · '+os:''}</span>`).join('')}<span class="engine Samsung"><i></i>삼성 인터넷</span><span class="engine Samsung"><i class="estimate"></i>추정</span></div>`
 }
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
@@ -124,7 +132,9 @@ function monthlyRows(period=month){
  for(const e of all){
   if(!e.d.startsWith(period)||selected.size&&!techIndex.get(e.id).some(k=>selected.has(k)))continue
   const priority=e.group==='baseline'?0:e.group==='browser'?4-e.node:e.group==='spec'?5:6
-  const key=priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
+  // Keep a later Samsung release visible even in the month of Newly or Widely.
+  const separate=e.t==='samsung'&&((data[e.id].low?.startsWith(period)&&data[e.id].low<e.d)||data[e.id].high?.startsWith(period))
+  const key=separate?e.id+':samsung':priority>=4?[priority,e.id,e.d,e.node,e.body].join(':'):e.id+':'+(priority<2?'support':priority+':'+e.node)
   if(!merged.has(key))merged.set(key,{id:e.id,priority,main:e,events:[]})
   const row=merged.get(key)
   if(priority<row.priority){row.priority=priority;row.main=e}
@@ -133,7 +143,7 @@ function monthlyRows(period=month){
  const rows=[...merged.values()]
  for(const row of rows){
   if(row.priority===1)row.progress=progress(row.id,row.main.d)
-  row.order=row.priority===0?row.main.node:row.progress?row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
+  row.order=row.priority===0?row.main.node:row.progress?row.progress.complete?-1:row.progress.uncertain||!row.progress.left&&!row.progress.reached?8:row.progress.left:0
  }
  return rows.sort((a,b)=>a.priority-b.priority||a.order-b.order||b.main.d.localeCompare(a.main.d)||data[a.id].name.localeCompare(data[b.id].name))
 }
@@ -146,6 +156,11 @@ const browserVersion=/^(?:(Android|iOS) )?(Chrome|Edge|Firefox|Safari) ([^에 ·
 function releaseChips(events){
  const chips=new Map()
  for(const e of events){
+  if(e.t==='samsung'){
+   const {version,source}=snapshot.samsung[e.id]
+   chips.set('Samsung',{d:e.d,name:'Samsung',desktop:(source==='explicit'?'':'≈')+version})
+   continue
+  }
   if(e.t!=='browser')continue
   const match=e.msg.match(browserVersion)
   if(!match)continue
@@ -159,7 +174,7 @@ function releaseChips(events){
  return [...chips.values()].sort((a,b)=>a.d.localeCompare(b.d)||a.name.localeCompare(b.name))
 }
 function versionIcon({name,desktop,os,mobile}){
- const label=[desktop&&name+' 데스크톱 '+desktop,mobile&&name+' '+os+' '+mobile].filter(Boolean).join(' · ')
+ const label=[desktop&&(name==='Samsung'?'삼성 인터넷 Android ':name+' 데스크톱 ')+desktop,mobile&&name+' '+os+' '+mobile].filter(Boolean).join(' · ')
  const extra=mobile&&mobile!==desktop?`<small>${os} ${mobile}</small>`:''
  return `<span class="version ${name}" title="${label}" aria-label="${label}" role="img">${browserIcon(name,15)}${desktop||''}${extra}</span>`
 }
@@ -171,7 +186,7 @@ function bundles(rows){
  for(const row of rows){
   const {main:e,events}=row
   const chips=releaseChips(events)
-  const key=JSON.stringify([e.d,e.group,e.node,chips])
+  const key=JSON.stringify([e.d,e.group,e.node,chips,row.progress?.complete])
   if(!groups.has(key))groups.set(key,{e,chips,items:[]})
   groups.get(key).items.push(row)
  }
@@ -208,7 +223,7 @@ function feedLink(main,body,cls='eventName',group){
 function featureList(items){
  const votes=id=>data[id].signals?.upvotes??-1
  const byInterest=(a,b)=>votes(b.id)-votes(a.id)||data[a.id].name.localeCompare(data[b.id].name)
- const links=(rows,group)=>'<div class="featureLinks">'+rows.sort(byInterest).map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):''),'update',group)).join('')+'</div>'
+ const links=(rows,group)=>'<div class="featureLinks">'+rows.sort(byInterest).map(({id,progress,main})=>feedLink(main,'<b>'+featureName(id,main.d)+'</b>'+(progress?bars(progress):newlySamsung(main)),'update',group)).join('')+'</div>'
  const order=Object.keys(technologies)
  const rank=k=>order.indexOf(filterKey(k))+(selected.size&&!selected.has(filterKey(k))?order.length:0)
  const groups=new Map()
@@ -338,6 +353,7 @@ function restorePage(){
  }else{render(page,true);scrollTo(0,0);markSection()}
 }
 function eventKey(e){
+ if(e.t==='samsung')return e.d+'-samsung'
  return [e.d,e.t,e.node,e.body].filter(x=>x!=null).join('-')
 }
 function previewUrl(id,event){
@@ -357,7 +373,7 @@ function openFeature(id,query,term=''){
  render('patchnotes',!!query)
  const row=e&&monthlyRows().find(r=>r.events.includes(e))
  const el=row?$(`[data-event="${row.main.index}"]`):$('#search')
- const step=[...events,samsungEvent(id)].find(r=>r&&eventKey(r)===query?.get('step'))
+ const step=events.find(r=>eventKey(r)===query?.get('step'))
  const center=()=>{
   if(el===anchor&&row){
    el.scrollIntoView({block:'center'})
@@ -406,16 +422,20 @@ function positionPreview(){
 }
 function samsungEvent(id){
  const record=snapshot.samsung[id]
- return record?.date?{d:record.date,t:'samsung',id}:null
+ return record?.date?{d:record.date,t:'samsung',id,group:'browser',node:3,msg:'삼성 인터넷 '+record.version}:null
 }
-function samsungVersion(id){
+function newlySamsung(e){
+ const record=snapshot.samsung[e.id]
+ return e.t==='low'&&record?.date&&record.date<=e.d?samsungVersion(e.id,true):''
+}
+function samsungVersion(id,compact=false){
  const {version,date,source,status}=snapshot.samsung[id]||{}
  const estimated=source==='mirror'||source==='mixed'
  const text=version?(estimated?'≈':'')+version:status==='noFullSupport'?'—':'?'
  const detail=!version?(text==='—'?'정식 지원 버전 미확인':'자료 없음'):
   source==='mirror'?'Chromium 기반 추정':source==='mixed'?'삼성 개별 기록과 Chromium 추정 혼합':'삼성 개별 기록'
  const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
- return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',17)}<b>${text}</b></span>`
+ return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',compact?15:17)}${compact?'':'<b>'+text+'</b>'}</span>`
 }
 function historySteps(id){
  const groups=new Map()
@@ -428,8 +448,6 @@ function historySteps(id){
   step.events.push(e)
   if(e.t==='low')step.main=e
  }
- const samsung=samsungEvent(id)
- if(samsung)groups.set("samsung",{main:samsung,events:[samsung]})
  return [...groups.values()].sort((a,b)=>a.main.d.localeCompare(b.main.d))
 }
 function previewTitle(id){
@@ -453,7 +471,7 @@ function setupHistory(id,initialEvent){
  const steps=historySteps(id)
  const box=preview.querySelector('.quickHistory')
  if(!steps.length){box.remove();previewUrl(id);return}
- let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)||s.main.t==="samsung"&&initialEvent.t==="samsung"):steps.length-1
+ let pos=initialEvent?steps.findIndex(s=>s.events.includes(initialEvent)):steps.length-1
  const [prev,jump,next]=box.querySelectorAll('button')
  const track=box.querySelector('.positions')
  const dots=steps.map(()=>track.appendChild(document.createElement('i')))
@@ -468,7 +486,6 @@ function setupHistory(id,initialEvent){
   next.disabled=pos===steps.length-1
   const label=samsung?samsungVersion(id):(e.group==='browser'&&e.node===3?'':stageTag(e))+chips.map(versionIcon).join('')
   jump.innerHTML=`<time datetime="${e.d}">${e.d.replaceAll('-','.')}</time>${label}`
-  jump.disabled=samsung
   jump.title=samsung?jump.querySelector('.Samsung').title:'해당 월 패치노트로 이동 · '+e.msg
   const start=Math.max(0,Math.min(pos-3,dots.length-visible))
   dots.forEach((dot,i)=>{
@@ -491,7 +508,6 @@ function setupHistory(id,initialEvent){
  next.onclick=()=>move(1)
  jump.onclick=()=>{
   const e=steps[pos].main
-  if(e.t==="samsung")return
   month=e.d.slice(0,7)
   if(selected.size&&!techIndex.get(id).some(k=>selected.has(k)))selected.clear()
   const row=monthlyRows().find(r=>r.events.includes(e))
