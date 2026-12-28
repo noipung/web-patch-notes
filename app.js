@@ -414,7 +414,7 @@ function samsungVersion(id){
  const text=version?(estimated?'≈':'')+version:status==='noFullSupport'?'—':'?'
  const detail=!version?(text==='—'?'정식 지원 버전 미확인':'자료 없음'):
   source==='mirror'?'Chromium 기반 추정':source==='mixed'?'삼성 개별 기록과 Chromium 추정 혼합':'삼성 개별 기록'
- const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD 8.1.14'
+ const label='삼성 인터넷 (Android) '+text+' · '+detail+(date?' · '+date:'')+' · MDN BCD '+snapshot.samsungBCD
  return `<span class="version Samsung" role="img" aria-label="${label}" title="${label}">${browserIcon('Samsung',17)}<b>${text}</b></span>`
 }
 function historySteps(id){

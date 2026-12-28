@@ -33,6 +33,18 @@ try{
   if(url.endsWith('/web-features-3.tgz'))return new Response(archive({groups:{css:{name:'CSS'}},features:{demo:{kind:'feature',name:'B',spec:features.demo.spec}}}))
   throw Error('unexpected request '+url)
  }
+ const samsung={versions:['1.0.0','2.0.0'],items:{demo:{version:'9.0',source:'mirror'}}}
+ save('catalog',{...catalog,versions:samsung.versions})
+ save('samsung',samsung)
+ await run('samsung')
+ assert.equal(requests.length,0)
+ for(const versions of [['1.0.1','2.0.0'],['1.0.0','2.0.1']]){
+  save('catalog',{...catalog,versions})
+  await assert.rejects(run('samsung'),/unexpected request/)
+  assert.deepEqual(read('samsung'),samsung)
+ }
+ requests.length=0
+ save('catalog',catalog)
  await run('harvest')
  assert.deepEqual(read('catalog'),catalog)
  assert.equal(requests.length,2)

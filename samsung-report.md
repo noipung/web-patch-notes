@@ -72,3 +72,7 @@ node probe-samsung-core.mjs
 ```
 
 결과 파일은 .collection/samsung-core.csv와 .collection/samsung-core.json이다.
+
+## 일간 자동 갱신
+
+`node collect-all.mjs --daily`는 카탈로그 수집 후 두 npm 버전과 기능 ID를 확인한다. 변경 시 각 패키지의 gitHead에 해당하는 GitHub 소스 아카이브를 임시 폴더에 받고 npm으로 계산 도구를 설치한다. Node.js 22.22 이상과 tar, npm이 필요하다. 기기 실측 여부는 판정하지 않는다. 날짜가 있는 기록이 직전 대비 5% 넘게 줄면 적용을 보류한다. 삼성 인터넷만 확인하려면 `node collect-all.mjs --only samsung`을 실행한다.

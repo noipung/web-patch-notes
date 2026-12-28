@@ -85,8 +85,3 @@ const csv=Object.entries(items).map(([id,row])=>[id,row.method,previous.results[
 writeFileSync('.collection/samsung-core.csv',[fields.join(','),...csv].join('\n')+'\n')
 console.log(summary)
 writeFileSync('.collection/samsung-core.json',JSON.stringify({summary,items}))
-if(process.argv.includes('--publish')){
- const compact=Object.fromEntries(Object.entries(items).map(([id,{version,date,source,status}])=>
-  [id,version?{version,date,source}:{status}]))
- writeFileSync('samsung.json',JSON.stringify(compact,null,2)+'\n')
-}

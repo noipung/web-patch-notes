@@ -94,7 +94,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -u -- catalog.json signals.json chromium.json metrics.json publications.json harvest-log.json \
+          git add -u -- catalog.json samsung.json signals.json chromium.json metrics.json publications.json harvest-log.json \
             standards.json editions.json platform.json current-specs.json proposals.json anchors.json history-bugs.json \
             coverage.json standards-coverage.json web-coverage.md data.js link-queue.json translations/ko.json
           if git diff --cached --quiet; then

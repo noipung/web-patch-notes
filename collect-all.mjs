@@ -9,6 +9,7 @@ const self=fileURLToPath(import.meta.url)
 const root=fileURLToPath(new URL('.',import.meta.url))
 const jobs=[
  ['harvest','웹 기능 · MDN · WebStatus · W3C 목록','catalog metrics publications harvest-log'],
+ ['samsung','삼성 인터넷 지원 기록','samsung'],
  ['signals','Developer Signals · 종료 이슈 포함','signals'],
  ['chromium','ChromeStatus','chromium'],
  ['standards','기관별 명세 · 제안 목록','standards'],
@@ -22,7 +23,7 @@ const jobs=[
 ]
 const historyJobs=['tc39','whatwg','w3c','bcd','bugs'].map((k,i)=>['history-'+k,['TC39 단계','WHATWG 원문','W3C 원문','MDN 변경 기록','Firefox · WebKit 이슈'][i],'history-'+k])
 const schedules={
- daily:['harvest','signals','chromium'],
+ daily:['harvest','samsung','signals','chromium'],
  weekly:['harvest','chromium','standards','editions','platform','current','proposals','match-spec','history-bugs']
 }
 const args=process.argv.slice(2)
@@ -79,7 +80,7 @@ function main(){
  const old=json(join(root,'coverage.json')).summary
  const base=join(root,'.collection')
  mkdirSync(base,{recursive:true})
- const marker=join(base,mode+'.json')
+ const marker=join(base,mode==='samsung'?'samsung-run.json':mode+'.json')
  const stamp=join(base,mode+'-last.json')
  const fingerprint=()=>{
   const h=createHash('sha256')
@@ -140,7 +141,7 @@ function main(){
    }
    if(period&&name==='harvest-log.json'&&JSON.stringify(prev.errors)===JSON.stringify(result.errors))result.time=prev.time
    if(period&&existsSync(join(root,name))&&isDeepStrictEqual(result,prev))copyFileSync(join(root,name),dst)
-   else if(name!=='signals.json')writeFileSync(dst,JSON.stringify(result)+'\n')
+   else if(name!=='signals.json'&&name!=='samsung.json')writeFileSync(dst,JSON.stringify(result)+'\n')
   }
   state.done.push(job)
   save()
