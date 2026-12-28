@@ -483,3 +483,9 @@ header{padding-block:10px}
  .guideExample small:not(.techMark){margin-left:0}
  .barKey{display:grid;grid-template-columns:1fr 1fr}
 }
+
+.samsungGuide{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.samsungGuide h3{font-size:16px;padding:13px 16px 0}
+.samsungGuide p{font-size:15px;padding:0 16px 13px;margin:4px 0 0}
+.samsungGuide dl{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.about dl .badge,.samsungGuide .tag{display:flex;padding:3px 9px;gap:6px;line-height:21px;font-size:13px;font-weight:650;letter-spacing:-.01em}

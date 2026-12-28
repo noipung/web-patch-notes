@@ -451,9 +451,13 @@ function about(){
  <dl>${[
   [badge('limited'),'대상 브라우저 중 일부에서 아직 지원하지 않습니다.'],
   [badge('low'),'모든 대상 브라우저에서 지원하기 시작했습니다.'],
-  ...(showSamsung?[[plusBadge(),'Newly와 Samsung Internet 지원을 모두 충족한 달에 표시하는 사이트 자체 분류입니다. Samsung Internet은 공식 Baseline 판정에 포함되지 않습니다.']]:[]),
   [badge('high'),'공통 지원이 시작된 지 30개월 이상 지났습니다.']
  ].map(([symbol,desc])=>'<div><dt>'+symbol+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
+ <aside class="samsungGuide">
+ <h3>Samsung Internet도 함께 보려면</h3>
+ <p>검색창 옆 톱니바퀴를 눌러 설정을 여세요. <strong>Samsung Internet 표시</strong>를 켜면 패치노트에 아래 배지가 추가됩니다.</p>
+ <dl><div><dt>${plusBadge()}</dt><dd>Newly와 Samsung Internet 지원을 모두 충족한 달에 표시합니다. 이 사이트에서만 쓰는 분류로, 공식 Baseline 판정에는 영향을 주지 않습니다.</dd></div></dl>
+ </aside>
  ${guideExample(all.find(e=>e.id==='subgrid'&&e.t==='low'))}
  <p>Subgrid의 Newly 기록을 눌러 지원 버전과 변경 이력을 확인해 보세요.</p>
  ${guideHeading(1)}
