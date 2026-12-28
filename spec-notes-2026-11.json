@@ -1,0 +1,423 @@
+[
+  {
+    "commits": [
+      "d0c2a611d6d9e244bd910ea655ae834b97abaedb"
+    ],
+    "kind": "추가",
+    "topic": "outline-offset: inset",
+    "title": "테두리 안쪽에 딱 맞는 외곽선",
+    "body": "px 값을 직접 빼는 대신 실제로 그려지는 외곽선 두께만큼 안으로 옮기는 값이 생겼습니다. 사용 두께가 outline-width와 달라도 그 두께를 따라갑니다.",
+    "before": "outline-offset: -2px",
+    "after": "outline-offset: inset"
+  },
+  {
+    "commits": [
+      "9f0e398187ffda304a6bfc70c473ed05da723335"
+    ],
+    "kind": "추가",
+    "topic": "<input type=\"checkbox\" switch>",
+    "title": "체크박스를 스위치로 표시",
+    "body": "체크박스에 switch 속성을 붙여 켜짐과 꺼짐을 나타냅니다. 이 모드에서는 indeterminate를 설정해도 중간 상태로 표시하지 않습니다.",
+    "before": "<input type=\"checkbox\">",
+    "after": "<input type=\"checkbox\" switch>"
+  },
+  {
+    "commits": [
+      "289f9189a5ffa6e2187780fca92e2f2f62a6dd04"
+    ],
+    "kind": "추가",
+    "topic": "streamHTML()",
+    "title": "HTML을 한 번에 모으지 않고 삽입",
+    "body": "Element와 ShadowRoot에서 WritableStream을 받아 HTML 조각을 순서대로 쓸 수 있습니다. 기존 내용을 교체하거나 streamAppendHTML()과 streamPrependHTML()로 뒤나 앞에 붙입니다. Unsafe 계열도 별도로 정의됐습니다."
+  },
+  {
+    "commits": [
+      "b59a950b901c046422d3eca362a325133a82e7bf"
+    ],
+    "kind": "추가",
+    "topic": "prefers-bold-text",
+    "title": "굵은 글씨를 선호하는 사용자를 위한 미디어 쿼리",
+    "body": "시스템에서 더 굵은 글자를 요청했는지 bold와 no-preference로 구분합니다. bold일 때만 본문 글꼴의 굵기를 높이는 식으로 쓸 수 있습니다."
+  },
+  {
+    "commits": [
+      "0dd8e5bd9128c2779631822ed8645c07ad9b2ee4"
+    ],
+    "kind": "추가",
+    "topic": "text-autospace-size",
+    "title": "한자와 영문 사이의 자동 간격 조절",
+    "body": "text-autospace가 문자나 숫자 사이에 넣는 간격을 1ic에 곱할 수로 지정합니다. 초기값 0.125는 기존 1/8 간격을 유지합니다."
+  },
+  {
+    "commits": [
+      "636a76a25e992170038bbdcc032cc8f24519e991"
+    ],
+    "kind": "변경",
+    "topic": "param()",
+    "title": "링크 매개변수의 이름과 값을 콜론으로 구분",
+    "body": "외부 리소스에 값을 전달하는 param()의 문법이 바뀌었습니다. 이전 초안을 따라 작성한 예제에서는 이름 뒤의 쉼표를 콜론으로 바꿔야 합니다.",
+    "before": "param(--color, green)",
+    "after": "param(--color: green)"
+  },
+  {
+    "commits": [
+      "5df2d97275eb118fb96be4f8444a5bddd509e2ab"
+    ],
+    "kind": "추가",
+    "topic": "@private",
+    "title": "비공개 영역 안에 속성 등록 허용",
+    "body": "믹스인 초안에서 @private 블록 안에 @property 규칙을 넣을 수 있도록 허용했습니다."
+  },
+  {
+    "commits": [
+      "909869d6b501d19e4bf632e458848f3c81af425f",
+      "d069cab7faf6cfa8a181203a46fe6ce85563df5b"
+    ],
+    "kind": "변경",
+    "topic": "@function",
+    "title": "빈 인수와 마지막 쉼표의 의미 정리",
+    "body": "인수 양쪽 공백을 잘라내고 빈 값도 인수로 받을 수 있습니다. 마지막 쉼표 하나는 인수를 추가하지 않습니다. 반환 타입을 선언했다면 result도 그 문법을 따릅니다."
+  },
+  {
+    "commits": [
+      "64bbba2b5e28f69d337d84cbd970745910dd414b",
+      "0396208d4a39527042db6f2128c5a68657a6d040",
+      "518522946471180b10f0cf5efea36c308d1b5c1b"
+    ],
+    "kind": "변경",
+    "topic": "line-clamp",
+    "title": "줄 수와 말줄임 표시의 조합을 더 유연하게",
+    "body": "양의 정수, auto, block-ellipsis 값을 순서에 덜 구애받고 조합하도록 단축 속성 문법이 바뀌었습니다. 직렬화 순서도 함께 정리했습니다."
+  },
+  {
+    "commits": [
+      "acde592534ad2f339f220b5046417383ecf54428"
+    ],
+    "kind": "수정",
+    "topic": "-webkit-line-clamp: none",
+    "title": "줄 제한을 해제할 때 말줄임도 해제",
+    "body": "none을 지정하면 block-ellipsis도 no-ellipsis로 설정합니다. 줄 제한이 없는 상태에서 말줄임 표시 설정만 남는 문제를 다룹니다."
+  },
+  {
+    "commits": [
+      "12ab9071206ce8c70860808cec8a7af1f4ee0297"
+    ],
+    "kind": "변경",
+    "topic": "CSS gradients",
+    "title": "그라디언트 중간색도 출력 가능한 색으로 매핑",
+    "body": "두 색을 보간하면서 색역을 벗어난 중간색은 화면에 표시하거나 캔버스에 그릴 때 CSS 색역 매핑을 거치도록 명시했습니다."
+  },
+  {
+    "commits": [
+      "16d99fc592289bc1db2272ad057733afdadc6c35",
+      "1cf991828d3168a30947772fbdfaee0c4b44a96e",
+      "de8437bf9c2300c3ecd4cfdd4f8f0b89c199ea8e"
+    ],
+    "kind": "수정",
+    "topic": "CSS Color 4",
+    "title": "색역 경계의 반올림 오차 처리",
+    "body": "광선 추적 방식의 색역 매핑에서 반올림으로 기준점이 범위를 살짝 벗어나면 경계 안으로 제한합니다. 아주 짧은 방향 벡터의 처리도 보강했습니다."
+  },
+  {
+    "commits": [
+      "f9abe9e14e72e6fc3f3a0253817670520bf61278"
+    ],
+    "kind": "변경",
+    "topic": "gamut-mapping",
+    "title": "색역 매핑 기능 이름에 하이픈 추가",
+    "body": "조건부 규칙 명세에 쓰이는 기능 이름을 다른 이름과 같은 표기로 맞췄습니다.",
+    "before": "gamut mapping",
+    "after": "gamut-mapping"
+  },
+  {
+    "commits": [
+      "bfd05e08ef767df66285fb63b8a7dc7d1dde47f9"
+    ],
+    "kind": "변경",
+    "topic": "@font-feature-values",
+    "title": "글꼴 기능 규칙을 문자열로 돌려주는 절차 정의",
+    "body": "CSSOM에서 기능 이름과 숫자 인덱스 목록을 어떻게 읽고 규칙 문자열로 다시 조립하는지 명시했습니다."
+  },
+  {
+    "commits": [
+      "0a718ceea22e91739dc309b8a2548ee4804110cf"
+    ],
+    "kind": "변경",
+    "topic": "font-kerning",
+    "title": "가로쓰기와 세로쓰기의 커닝 처리 구분",
+    "body": "글자쌍 간격을 조정할 때 글의 방향에 따라 어떤 OpenType 기능을 적용하는지 계산 절차를 나눴습니다."
+  },
+  {
+    "commits": [
+      "f6a994be84d4df01b0c9cb77225ca11f1b131dde"
+    ],
+    "kind": "변경",
+    "topic": "env(color) · env(accent-color)",
+    "title": "연결된 리소스에 색상 전달",
+    "body": "연결한 문서에서 받은 색을 환경 변수로 전달하는 방식을 정의했습니다. 리소스 쪽에서 env()로 색을 참조할 수 있습니다."
+  },
+  {
+    "commits": [
+      "7043197887aebbc55fc967ad6de7f563609ba9c7",
+      "760f28edc52d7c2729d1b78b6f220610fe5443d4",
+      "c94587b0bdafc5610c899bf5b079c50a547cb3a3"
+    ],
+    "kind": "변경",
+    "topic": "Gap decorations",
+    "title": "여러 칸을 가로지르는 항목 주변의 구분선",
+    "body": "간격을 구간으로 나누고 grid lanes에서 여러 칸을 차지하는 항목 주변에 구간의 끝점을 둡니다. 구분선을 표시할 때는 정렬을 마친 위치를 사용합니다."
+  },
+  {
+    "commits": [
+      "f7c312957e3645fea52c3ecf5f5d7bc22d58f916"
+    ],
+    "kind": "변경",
+    "topic": "<shape-box>",
+    "title": "박스 형태를 계산하는 공통 기준 마련",
+    "body": "도형의 기준이 되는 박스 모양을 테두리 윤곽 경로로 정의했습니다. 모서리 형태가 달라져도 같은 기준으로 경계를 계산합니다."
+  },
+  {
+    "commits": [
+      "58da0aa7f9391092d1c2caf0082fa9e9c8cdafe7"
+    ],
+    "kind": "수정",
+    "topic": "::checkmark",
+    "title": "스위치를 일반 체크박스 규칙에서 제외",
+    "body": "체크되지 않은 체크박스에 적용하는 기본 체크 표시 선택자에서 switch 속성이 있는 요소를 제외했습니다."
+  },
+  {
+    "commits": [
+      "21b4e8ca22e482b6bacd4fe4297cac72138f018a"
+    ],
+    "kind": "수정",
+    "topic": "DOMMatrix",
+    "title": "64비트 행렬의 길이 검사 대상 수정",
+    "body": "3D 행렬을 만드는 분기에서 Float64Array 자체의 길이가 16인지 확인하도록 바로잡았습니다."
+  },
+  {
+    "commits": [
+      "2aa1166724f746c6d5cdfaeb05579fef712b85ac"
+    ],
+    "kind": "변경",
+    "topic": "CSSPseudoElement.selectorText",
+    "title": "스크롤 버튼의 방향 인수를 유지",
+    "body": "::scroll-button(left)처럼 인수가 있는 선택자로 얻은 가상 요소는 정규화한 선택자 문자열을 selectorText에 유지합니다."
+  },
+  {
+    "commits": [
+      "6f177f4c13fbc3153474b66e88c25cf58ce5cfdd"
+    ],
+    "kind": "변경",
+    "topic": "CSS namespace",
+    "title": "워커와 워크릿에도 CSS 이름 공간 노출",
+    "body": "Worker, PaintWorklet, LayoutWorklet에 CSS 이름 공간을 노출합니다. CSS.escape()를 비롯한 기존 Window 전용 멤버는 여전히 Window에서만 사용할 수 있도록 구분했습니다."
+  },
+  {
+    "commits": [
+      "519aa5f0413231ba09525f876e9822c517b01993"
+    ],
+    "kind": "추가",
+    "topic": "CSS Spatial 1",
+    "title": "공간 배치를 다루는 편집 초안 도입",
+    "body": "3차원 공간에 요소를 배치하고 사용자가 시점을 조작하는 방식을 다루는 초안이 CSSWG 저장소에 들어왔습니다. 기존 제안 문서에서 옮겨온 기록입니다."
+  },
+  {
+    "commits": [
+      "0c8d7c5621f8b05c03d55e8c7bddbea91c716395",
+      "1995fb2a175fe1e49c67a9baa83c0cd66b2853d0",
+      "328444151a63bf1c31228ec6d7ca354637d83ca0"
+    ],
+    "kind": "변경",
+    "topic": "position-context: anchor",
+    "title": "다른 공간의 앵커에 맞춰 배치",
+    "body": "공간이 다른 앵커를 기준으로 크기와 위치를 정하는 방법을 명시했습니다. 원점을 기준으로 배치할 때 position-try의 넘침 검사는 원래 컨테이닝 블록을 사용합니다."
+  },
+  {
+    "commits": [
+      "4c55c724066ae5761b07fbcf538300bd5b3f43a1",
+      "9c7ee53130057fa90efcc01c80e03478e87a9b9f",
+      "cbb6fd3ce62f1c6a8726fcafc29742efb963683c"
+    ],
+    "kind": "변경",
+    "topic": "@environment-map",
+    "title": "환경 맵을 레이어별로 지정하고 회전",
+    "body": "환경 맵 이름을 규칙 앞부분에 대시로 시작하는 식별자로 씁니다. 레이어별로 맵을 지정하고 environment-rotate에서 Y축 이외의 축으로도 회전할 수 있습니다."
+  },
+  {
+    "commits": [
+      "804b7b0055e80dfaba091e7f32a4bca303e569e3"
+    ],
+    "kind": "추가",
+    "topic": "portal-action: resize",
+    "title": "공간 콘텐츠의 크기 조작 허용",
+    "body": "사용자가 공간 콘텐츠를 확대하거나 축소할 수 있도록 resize 동작을 추가했습니다."
+  },
+  {
+    "commits": [
+      "dce539fbb7eedb2bc8be2e6f06d331504ed6a4d1"
+    ],
+    "kind": "추가",
+    "topic": "Canvas 2D",
+    "title": "캔버스의 톤 매핑 모드 선택",
+    "body": "2D 컨텍스트 생성 옵션에 toneMapping이 추가됐습니다. 기본 모드는 standard이며 더 넓은 밝기 범위를 다루는 extended도 선택할 수 있습니다."
+  },
+  {
+    "commits": [
+      "7b79d79d32f028f6c30953c845d48e111cb8b4ff"
+    ],
+    "kind": "추가",
+    "topic": "customelementregistry",
+    "title": "파싱 중 사용자 정의 요소 등록을 미루기",
+    "body": "이 불리언 속성이 있으면 파서가 해당 요소의 레지스트리를 비워 둡니다. 나중에 하위 트리에 별도 레지스트리를 연결할 수 있습니다."
+  },
+  {
+    "commits": [
+      "5955a33e3629ddf5166bc734958b0f5b40b0a9b7",
+      "5fcc2318395821db61e353705e6368ad9a000af5",
+      "46f1cb24d4f419047967a3654e7e78282a417ca5"
+    ],
+    "kind": "변경",
+    "topic": "srcset · sizes",
+    "title": "반응형 이미지 후보를 고르는 기준 구체화",
+    "body": "화면 배율에 맞는 후보를 우선 고르고 추가 요청 없이 쓸 수 있는 고밀도 이미지도 고려합니다. 크기 정보는 동기적으로 갱신합니다. sizes의 auto를 쓸 수 없으면 다음 항목을 평가하고 적합한 값이 없으면 100vw를 사용합니다."
+  },
+  {
+    "commits": [
+      "7a1d2b8107ef368c4951f15f091d82fb62e59dde",
+      "be85290d8d96fca96746c2f4ff29235cc49af0b4"
+    ],
+    "kind": "변경",
+    "topic": "<selectedcontent>",
+    "title": "선택 항목을 복제할 때 포함할 요소 제한",
+    "body": "선택한 항목을 복제할 때 script, iframe, embed, object 등을 제거합니다. 갱신이 대기 중인지 추적해 같은 작업의 중복 예약도 줄입니다."
+  },
+  {
+    "commits": [
+      "6eac2b50b1af183f30fa2760b0269a0410f58a91"
+    ],
+    "kind": "수정",
+    "topic": "<optgroup>",
+    "title": "선택 상자 밖에서 그룹 이름 숨김",
+    "body": "상위에 select가 없는 optgroup은 그룹 레이블을 그리지 않도록 기본 렌더링 규칙을 정리했습니다."
+  },
+  {
+    "commits": [
+      "546d834701d171e3b164da8463d62878deb1e954"
+    ],
+    "kind": "변경",
+    "topic": "readonly",
+    "title": "입력 유형과 관계없이 제약 검증에서 제외",
+    "body": "readonly 속성이 지정된 input은 해당 유형에서 읽기 전용 동작이 적용되지 않더라도 제약 검증 대상에서 빠집니다. 사용자의 입력 자체를 막는 효과와는 구분됩니다."
+  },
+  {
+    "commits": [
+      "0162cee0c42a82267354d38fbc6a2503ee295b77"
+    ],
+    "kind": "수정",
+    "topic": "blur()",
+    "title": "포커스 가능 상태를 잃은 뒤에도 해제 처리",
+    "body": "기존 포커스 대상이 더 이상 포커스를 받을 수 없다는 이유로 해제 절차를 곧바로 끝내던 조건을 삭제했습니다."
+  },
+  {
+    "commits": [
+      "823898c0c763fb4026c1518208e1b60d7c18315e"
+    ],
+    "kind": "변경",
+    "topic": "Sticky activation",
+    "title": "같은 출처에서 이동해도 이전 사용자 상호작용을 유지",
+    "body": "같은 출처의 페이지 이동, 새로고침, 방문 기록 탐색에 지속적 사용자 활성화 상태를 이어 줍니다. 짧게 유지되는 일시적 활성화와는 별개입니다."
+  },
+  {
+    "commits": [
+      "d5be17224d3d02da91276f21c0dba2a53086afc7"
+    ],
+    "kind": "변경",
+    "topic": "NavigateEvent.sourceElement",
+    "title": "다른 출처에서 시작한 이동의 요소 정보 제한",
+    "body": "탐색을 시작한 요소가 같은 출처 도메인 조건을 만족하지 않으면 sourceElement가 null을 반환합니다."
+  },
+  {
+    "commits": [
+      "bb960a8c9ceca9ccb979a7840e960b34da011341"
+    ],
+    "kind": "수정",
+    "topic": "<a download>",
+    "title": "다운로드 요청에도 링크의 리퍼러 정책 적용",
+    "body": "링크를 따라 이동할 때처럼 다운로드 요청을 만들 때도 링크에 지정된 referrerpolicy를 전달합니다."
+  },
+  {
+    "commits": [
+      "80371bf7267411b13a5ff7cb4e17dbe56b0e7400"
+    ],
+    "kind": "수정",
+    "topic": "PerformanceResourceTiming",
+    "title": "이미지 요청을 img로 구분",
+    "body": "이미지 요청을 생성하는 단계에서 개시 유형을 img로 설정해 리소스 타이밍에서 요청 출처를 식별할 수 있도록 했습니다."
+  },
+  {
+    "commits": [
+      "91052e839c0e652f7fbc56c741f7bac43107ab0e"
+    ],
+    "kind": "수정",
+    "topic": "window.close()",
+    "title": "창 닫기 권한을 검사할 문서 바로잡기",
+    "body": "창을 닫을 수 있는지 판정할 때 호출 측의 incumbent 전역 객체에 연결된 문서에서 샌드박스 제한을 확인합니다."
+  },
+  {
+    "commits": [
+      "a7f6aed507f478eea9517bd47e6628c3b7c99f20"
+    ],
+    "kind": "추가",
+    "topic": "HTMLEmbedElement",
+    "title": "기존 여백 속성을 DOM 인터페이스에 명시",
+    "body": "오래된 hspace와 vspace 속성을 반영하는 DOM 멤버를 명세에 추가했습니다. 레거시 동작을 문서화한 것으로 새 마크업에 권장하는 속성은 아닙니다."
+  },
+  {
+    "commits": [
+      "01f5b54ccafc531f0fb0d9486eeeb4948d10741d"
+    ],
+    "kind": "수정",
+    "topic": "Focus",
+    "title": "탐색 컨텍스트가 없는 대상의 포커스 판정",
+    "body": "대상 노드에 연결된 탐색 컨텍스트가 없으면 포커스 여부 검사에서 false를 반환하도록 예외 처리를 추가했습니다."
+  },
+  {
+    "commits": [
+      "a3865384bc5069c058e1a8f523742af01b24c86f"
+    ],
+    "kind": "수정",
+    "topic": "Navigation API",
+    "title": "탐색 중단 시 해당 호출의 프로미스을 정리",
+    "body": "NavigateEvent 중단 과정에서 진행 중인 API 호출의 추적 객체를 먼저 보관하고 그 호출에 연결된 프로미스를 거부하도록 했습니다."
+  },
+  {
+    "commits": [
+      "a92b7ebb88b7ee3cc936b56da2c4d0d847fe6522"
+    ],
+    "kind": "수정",
+    "topic": "SharedWorker",
+    "title": "문자열로 지정한 워커 이름의 옵션 처리",
+    "body": "생성자의 두 번째 인수로 문자열을 넘긴 경우 SharedWorkerOptions 객체로 변환해 처리하도록 수정했습니다."
+  },
+  {
+    "commits": [
+      "c18a7c56c963e4b86c653b21f634fb49eb8ba44e",
+      "94e4f346fdb450f5088da17ec5fe995e8860cf35"
+    ],
+    "kind": "변경",
+    "topic": "HTML parser",
+    "title": "요소의 자식 파싱이 끝나는 시점 정의",
+    "body": "요소의 자식을 다 읽은 뒤 실행할 절차를 별도로 정의했습니다. XML에서 스스로 닫히는 빈 요소도 삽입 직후 이 절차를 거칩니다."
+  },
+  {
+    "commits": [
+      "985d4435e195a4732ff4a060a51524060a57872e",
+      "6d7788bc56a4b39d955a9a7fdb501c7c7d27999a",
+      "2a4e7866828adc0948cf397e48515fcd3bda8562"
+    ],
+    "kind": "변경",
+    "topic": "Form owner",
+    "title": "DOM 변경에 따라 폼 연결을 다시 계산",
+    "body": "요소가 들어오고 빠질 때 폼 컨트롤이 어느 폼에 속하는지 갱신하는 절차를 정리했습니다. 파서가 삽입한 컨트롤에서는 폼 재설정만 건너뛰고 다른 삽입 처리는 계속합니다."
+  }
+]

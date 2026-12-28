@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>명세 패치노트 · 2026년 11월</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#182138;font:15px/1.65 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:940px;margin:auto;padding:34px 24px 90px}
+header,nav,.meta,.byline,.count{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{font-weight:750;letter-spacing:-.4px}header b{padding:3px 7px;font:700 16px/1.5 monospace;background:#3159e8;color:white;border-radius:8px}header span{color:#69758a;font-size:13px;margin-left:auto}
+h1{margin:36px 0 4px;letter-spacing:-1.5px;font-size:clamp(26px,4vw,36px);line-height:1.3}h2{font-size:19px;margin:28px 0 9px}p{margin:6px 0;color:#48566f}nav{margin:22px 0 12px;gap:6px}button,input{font:inherit;color:inherit;background:white;border:1px solid #dce2ef;border-radius:9px;padding:7px 12px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{color:white;background:#274cca;border-color:#274cca}input{margin-left:auto;min-width:0}a{color:#3055c0;text-decoration:none}a:hover{text-decoration:underline}
+article,details,.report{border:1px solid #dfe5ef;background:white;border-radius:14px;margin-bottom:12px;padding:19px 22px}
+.meta,.byline,.count,summary{font-size:13px;color:#66728a}.count{margin-bottom:14px}.meta code{font-weight:650;color:#273353}code{font-family:Consolas,monospace}time{margin-left:auto;font-variant-numeric:tabular-nums}
+h3{font-size:18px;margin:9px 0 3px;line-height:1.45;letter-spacing:-.45px}
+.byline{margin-top:12px;gap:12px}.tag{border-radius:5px;padding:2px 7px;font-weight:700;font-size:12px;background:#eaf0ff;color:#284cc3}.css{background:#f1edff;color:#6741be}.html{background:#fff0e8;color:#ad420a}.추가{background:#def7ed;color:#006648}.수정{background:#fff3d8;color:#885200}
+.diff{margin-top:12px;padding:10px 14px;background:#f6f8fc;border-radius:8px;font:14px/1.8 Consolas,monospace}.old{color:#ad3838}.new{color:#037254}
+summary{cursor:pointer;font-weight:bold}li{margin:5px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e2e8f2}td:not(:first-child),th:not(:first-child){text-align:right}details h3{margin-top:19px}.report h2:first-child{margin-top:0}small{color:#627088}
+@media(max-width:620px){main{padding:20px 13px}input{width:100%}button{padding:6px 9px}article,details{padding:15px}.meta code{order:3;width:100%}h3{font-size:17px}header span{font-size:12px}}
+</style>
+<main>
+<header><b>&lt;/&gt;</b> Web Patch Notes <span>실험판 · 2026.11</span></header>
+<h1>11월의 웹 명세 변경사항</h1>
+<p>CSSWG 편집 초안과 WHATWG HTML에서 달라진 문법과 동작을 모았습니다.<br>날짜는 저장소에 반영된 날입니다. 브라우저별 지원 여부는 별도로 확인하세요.</p>
+<nav><button data-tab="전체">전체</button><button data-tab="CSS">CSSWG</button><button data-tab="HTML">HTML</button><button data-tab="검토">자동화 실험</button><input type="search" placeholder="기능명이나 설명 검색" aria-label="결과 검색"></nav>
+<div class="count" aria-live="polite"></div><div id="list"></div>
+</main>
+<script>
+const {notes,records}=DATA_HERE
+const $=s=>document.querySelector(s)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const kind=r=>r.repo.startsWith('w3c')?'CSS':'HTML'
+const tag=t=>'<span class="tag '+t.toLowerCase()+'">'+t+'</span>'
+const link=r=>'<a target="_blank" rel="noopener" href="https://github.com/'+r.repo+'/commit/'+r.sha+'">'+r.day.slice(5).replace('-','.')+' · '+r.sha.slice(0,7)+' ↗</a>'
+const byId=new Map(records.map(r=>[r.sha,r]))
+const used=new Set(notes.flatMap(n=>n.commits))
+const newest=(a,b)=>b.day.localeCompare(a.day)
+for(const n of notes){
+ n.rows=n.commits.map(id=>byId.get(id)).sort(newest)
+ n.day=n.rows[0].day
+ n.group=kind(n.rows[0])
+}
+function card(n){
+ return '<article><div class="meta">'+tag(n.group)+tag(n.kind)+'<code>'+esc(n.topic)+'</code><time>'+n.day.replaceAll('-','.')+'</time></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+
+ (n.before?'<div class="diff"><div class="old">− '+esc(n.before)+'</div><div class="new">+ '+esc(n.after)+'</div></div>':'')+
+ '<div class="byline">원문 '+n.rows.map(link).join('')+'</div></article>'
+}
+function audit(r){
+ const signals=[r.tier,...r.signals,used.has(r.sha)?'수록':'미수록']
+ return '<article><div class="meta">'+tag(kind(r))+signals.map(tag).join('')+'</div><h3>'+esc(r.title)+'</h3>'+(r.deltas.length?'<div class="diff">'+r.deltas.map(esc).join('<br>')+'</div>':'')+'<small>명세 본문 +'+r.add+' / −'+r.del+'줄 · 기능 후보 '+(esc(r.candidates.join(', '))||'없음')+'</small><div class="byline">'+link(r)+'</div></article>'
+}
+function report(){
+ const stats=['구조 단서','검토 후보','편집 후보','본문 외'].map(k=>{
+  const a=records.filter(r=>r.tier===k)
+  return '<tr><td>'+k+'</td><td>'+a.length+'</td><td>'+a.filter(r=>used.has(r.sha)).length+'</td></tr>'
+ }).join('')
+ return '<details open><summary>자동 추출과 편집 결과 비교</summary><p>원본 커밋 207건에서 61건을 골라 관련 수정을 묶고 AI가 44개 항목을 한국어로 작성했습니다. 미수록에는 기술적으로 의미 있는 변경도 포함될 수 있습니다.</p><table><tr><th>규칙 분류</th><th>커밋</th><th>수록에 사용</th></tr>'+stats+'</table><p>경로와 제목으로 본문 외·편집 후보를 가르고, 정의 표·IDL·규범 문구가 바뀐 경우를 구조 단서로 표시했습니다. 나머지는 검토 후보입니다.</p><p>CSS 정의와 HTML IDL에서 23건의 변경 후보를 자동 추출했습니다. 줄 이동이나 표기 교정도 포함됩니다. 검색창에 Value 또는 IDL을 입력해 보세요.</p><p>상위 두 범주만 검토하면 120건 중 수록 근거 60건을 찾습니다. 제목에 spelling이 들어간 gamut-mapping 변경은 놓칩니다. 기능 후보는 링크가 아닌 검색 단서입니다.</p><p>UTC 기준 주 브랜치 첫 부모와 비교했습니다. 아래에서는 커밋 제목, 해시, 후보 기능 ID로 검색할 수 있습니다.</p></details>'
+}
+let tab='전체'
+function render(){
+ const q=$('input').value.trim().toLowerCase()
+ const review=tab==='검토'
+ const a=(review?records:notes).filter(r=>(review||tab==='전체'||r.group===tab)&&
+ (review?[r.sha,r.title,r.tier,...r.deltas,...r.candidates]:[r.topic,r.title,r.kind,r.body,r.before,r.after]).join(' ').toLowerCase().includes(q)).sort(newest)
+ $('.count').textContent=review?'원본 커밋 '+a.length+'건':'변경사항 '+a.length+'개 · 최신순 · 여러 커밋은 마지막 반영일 기준'
+ $('#list').innerHTML=(review&&!q?report():'')+(a.map(review?audit:card).join('')||'<p>일치하는 기록이 없습니다.</p>')
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$('input').value='';render()})
+$('input').oninput=render
+render()
+</script></html>
