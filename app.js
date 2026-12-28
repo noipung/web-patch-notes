@@ -609,6 +609,7 @@ sortMenu.onclick=e=>{
  sortKey=option.dataset.sort
  try{localStorage.setItem('featureSort',sortKey)}catch{}
  updateSort()
+ if(searchTimer!==null)return applyFilters()
  if(!groupView.checked)return search()
  for(const list of matches.querySelectorAll('.hitList')){
   list.innerHTML=Array.from(list.children,el=>el.dataset.result).sort(compareFeatures).map(searchHit).join('')
@@ -653,7 +654,7 @@ techBar.onclick=e=>{
  if(key==='all')searchTech.clear()
  else if(searchTech.has(key))searchTech.delete(key)
  else searchTech.add(key)
- input.oninput()
+ applyFilters()
 }
 function syncExpand(){
  const expanded=!matches.querySelector('details:not([open])')
@@ -740,6 +741,7 @@ new ResizeObserver(()=>{
 for(const width of columnWidths)width.onchange=layoutGroups
 document.fonts.ready.then(()=>{if(dlg.open)layoutGroups()})
 expandGroups.onclick=()=>{
+ if(searchTimer!==null)applyFilters()
  const expand=!!matches.querySelector('details:not([open])')
  matches.classList.toggle('balanced',expand)
  for(const group of matches.querySelectorAll('details'))group.open=expand
@@ -807,6 +809,8 @@ function search(){
  syncExpand()
 }
 function selectHit(){
+ if(composing)return
+ if(searchTimer!==null)applyFilters()
  const results=[...matches.querySelectorAll('[data-result]')].filter(el=>el.getClientRects().length)
  const q=qtext(input.value)
  const best=results.find(el=>[el.dataset.result,data[el.dataset.result].name.toLowerCase()].includes(q))||
@@ -818,15 +822,31 @@ $('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentO
 groupView.onchange=()=>{
  try{localStorage.setItem('groupView',String(groupView.checked))}catch{}
  updateSort()
- input.oninput()
+ applyFilters()
 }
-recentOnly.onchange=input.oninput=()=>{
+let searchTimer=null,composing=false
+function cancelSearch(){
+ clearTimeout(searchTimer)
+ searchTimer=null
+}
+function applyFilters(){
+ cancelSearch()
  if(matches.dataset.filtered==='false'){
   wasBalanced=matches.classList.contains('balanced')
   browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
  }
  search()
 }
+function queueSearch(){
+ cancelSearch()
+ if(!input.value)return applyFilters()
+ searchTimer=setTimeout(applyFilters,150)
+}
+recentOnly.onchange=applyFilters
+input.addEventListener('compositionstart',()=>{composing=true;cancelSearch()})
+input.addEventListener('compositionend',()=>{composing=false;queueSearch()})
+input.oninput=e=>{if(!composing&&!e.isComposing)queueSearch()}
+dlg.addEventListener('close',()=>{composing=false;cancelSearch()})
 input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();selectHit()}}
 $('form').onsubmit=e=>{if(e.submitter===null){e.preventDefault();selectHit()}}
 dlg.onclick=e=>{
