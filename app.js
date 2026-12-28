@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><input type="search" placeholder="피처 이름 또는 기능 검색" aria-label="기능 검색" autofocus><button aria-label="닫기">✕</button></form><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,summary,detail,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -554,7 +554,7 @@ $('#explore').onclick=e=>{
   $(`[data-tab="${k}"]`).focus({preventScroll:true})
 }
 $('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
-const dlg=$('dialog'), input=$('dialog input')
+const dlg=$('dialog'), input=$('dialog input[type=search]')
 const groupName=key=>featureGroups[key]?.name??'원본 그룹 없음'
 const children=new Map(),byTopic=new Map([['ungrouped',[]]])
 for(const [key,{parent=''}] of Object.entries(featureGroups)){
@@ -579,7 +579,7 @@ for(const id of ids){
 const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
 const recentFirst=(a,b)=>(data[b].low||'').localeCompare(data[a].low||'')
-const recent=ids.filter(i=>age(i)>=0&&age(i)<3).sort(recentFirst)
+const recentOnly=$('#recentOnly')
 function searchHit(id){
  const f=data[id],monthsOld=age(id)
  const supported=f.low&&f.low<=date
@@ -589,8 +589,7 @@ function searchHit(id){
  const hint=(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
  return '<button data-result="'+id+'">'+techMark(marksFor(id)[0])+'<span class="hitName">'+featureName(id)+'</span><span class="age age-'+state+(supported&&monthsOld<3?' recent':'')+'" title="'+hint+'" aria-label="'+hint+'"><b>'+marker+'</b>'+stamp+'</span></button>'
 }
-const roots=['css','html','javascript']
-roots.push(...children.get('').filter(key=>!roots.includes(key)),'ungrouped')
+const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
  !(children.get(key)||[]).some(child=>byTopic.get(child).includes(id))
 ).sort(recentFirst)]))
@@ -598,20 +597,22 @@ const matches=$('#matches')
 let browsing=[]
 function search(){
  const q=qtext(input.value)
- const hits=new Set(ids.filter(id=>searchable.get(id).includes(q)))
+ const active=!!q||recentOnly.checked
+ const hits=new Set(ids.filter(id=>searchable.get(id).includes(q)&&
+  (!recentOnly.checked||(data[id].low<=date&&age(id)<3))))
  const filtered=list=>list.filter(id=>hits.has(id))
  function branch(key){
   const count=filtered(byTopic.get(key)).length
   if(!count)return ''
   const nested=(children.get(key)||[]).map(branch).join('')
   const rows=filtered(direct.get(key)).map(searchHit).join('')
-  return accordion(key,groupName(key),count,nested+rows,!!q)
+  return accordion(key,groupName(key),count,nested+rows,active)
  }
  function accordion(key,name,count,body,expanded=false){
-  return '<details data-group="'+key+'"'+(expanded||(!q&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
+  return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary>'+name+'<small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
  const note='<div class="ageKey">주요 브라우저 공통 지원 시작 기준 <span>✓ Newly</span> <span>✓✓ Widely</span></div>'
- const shortcuts=q?'':(recent.length?accordion('recent','최근 3개월 Newly',recent.length,recent.map(searchHit).join('')):'')+accordion('*','전체 피처',ids.length,'')
+ const shortcuts=active?'':accordion('*','전체 피처',ids.length,'')
  matches.innerHTML=note+shortcuts+'<h3>그룹별 탐색 <small>'+hits.size+'개</small></h3>'+
  (roots.map(branch).join('')||'<p>일치하는 기능이 없습니다.</p>')
  const all=matches.querySelector('[data-group="*"]')
@@ -632,8 +633,8 @@ function selectHit(){
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';browsing=[];input.placeholder='피처 또는 그룹 검색';search();dlg.showModal()}
-input.oninput=()=>{
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;browsing=[];input.placeholder='피처 또는 그룹 검색';search();dlg.showModal()}
+recentOnly.onchange=input.oninput=()=>{
  if(matches.querySelector('[data-group="*"]'))browsing=[...matches.querySelectorAll('details[open]')].map(el=>el.dataset.group)
  search()
 }

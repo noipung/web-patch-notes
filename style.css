@@ -116,7 +116,9 @@ article label{display:inline-flex;padding:8px 12px;gap:5px}
 #matches summary:hover,#matches details[open]>summary{background:var(--soft);color:var(--blue)}
 #matches details>div{border-left:1px solid var(--line);padding-left:5px;margin:2px 0 4px 12px}
 #matches>details{border-bottom:1px solid var(--line)}
-#matches>details:is([data-group=css],[data-group=html],[data-group=javascript])>summary{font-weight:700}
+.recentFilter{display:inline-flex;align-items:center;gap:6px;margin:12px 5px 0;font-size:13px;cursor:pointer}
+dialog .recentFilter input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
+dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ageKey{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .ageKey{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);margin:0 5px 5px;padding:0 0 10px}
 .ageKey span:first-child{color:var(--blue);margin-left:auto}
