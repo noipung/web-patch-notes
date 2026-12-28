@@ -5,7 +5,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <div class="tools"><button id="search" aria-label="기능 검색"></button><div class="themePicker"><button id="theme" aria-label="사이트 설정" aria-haspopup="menu" aria-controls="themeOptions" aria-expanded="false"></button><div id="themeOptions" role="menu" aria-label="사이트 설정" hidden></div></div></div>
 <button id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation">☰</button>
 <nav id="navigation">
-<a data-page="patchnotes" href="./" class="primary">패치노트</a>
+<a data-page="patchnotes" href="./" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>패치노트로 돌아가기</a>
 <div id="explore"></div>
 <a data-page="about" href="./about">사이트 소개</a>
 <a href="https://github.com/noipung/web-patch-notes" target="_blank" rel="noopener">GitHub ↗</a>
@@ -521,7 +521,11 @@ function restorePage(){
   const y=history.state?.feedY||0
   render(page,true,target)
   if(target)focusAboutSection(target)
-  else{scrollTo(0,y);markSection()}
+  else{
+   scrollTo(0,y)
+   if(y)requestAnimationFrame(()=>{if(history.state?.feedY===y)scrollTo(0,y)})
+   markSection()
+  }
  }
 }
 function eventKey(e){
@@ -781,7 +785,7 @@ $('#explore').onclick=e=>{
  const section=e.target.closest('[data-section]')
  if(section){
   toggleMenu(false)
-  if($('.about'))history.replaceState(null,'',guideUrl(section.dataset.section))
+  if($('.about'))history.replaceState(history.state,'',guideUrl(section.dataset.section))
   const target=document.getElementById(section.dataset.section)
   const top=scrollY+target.getBoundingClientRect().top-parseFloat(getComputedStyle(target).scrollMarginTop)
   const y=Math.max(0,Math.min(top,document.documentElement.scrollHeight-innerHeight))
@@ -1333,9 +1337,15 @@ document.addEventListener('click',e=>{
  if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  toggleMenu(false)
- if($('.period')&&link.dataset.page==='about')history.replaceState({feedY:scrollY},'',location.href)
+ if(link.matches('nav .primary')&&history.state?.fromFeed){
+  history.back()
+  return
+ }
+ const fromFeed=link.dataset.page==='about'&&!!$('.period')
+ if(fromFeed)history.replaceState({feedY:scrollY},'',location.href)
  const target=link.dataset.guide
  render(link.dataset.page,false,target)
+ if(fromFeed)history.replaceState({fromFeed:true},'',location.href)
  if(target)focusAboutSection(target)
  else scrollTo(0,0)
  markSection()

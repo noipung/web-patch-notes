@@ -91,7 +91,7 @@ kbd{margin-left:auto}
 #menu{display:none}
 nav a{display:flex;align-items:center;gap:10px;border-radius:8px;padding:9px 10px;color:var(--muted);font-size:14px;font-weight:500}
 nav a:hover,nav [aria-current]{background:var(--soft);color:var(--blue)}
-nav .primary{font-size:16px;font-weight:650;margin-top:4px}
+nav .primary{font-weight:600;color:var(--blue);margin-bottom:8px}
 nav [aria-current]{font-weight:700}
 .wrap{max-width:1170px;padding:26px 3vw 64px;margin:auto}
 h1{font-size:31px;line-height:1.25;letter-spacing:-.045em}
@@ -239,7 +239,7 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .steps button,.latest{border:1px solid var(--line);width:31px}
 .calendar .latest{width:46px}
 #explore:not(:empty){border-bottom:1px solid var(--line);margin-bottom:8px}
-nav:has(#explore:not(:empty)) .primary{display:none}
+nav .primary[aria-current]{display:none}
 .filters,.outline{padding:12px 4px;border-top:1px solid var(--line)}
 #explore strong{display:block;font-size:12px;color:var(--muted);margin:0 4px 7px}
 .filters .tabs{gap:5px}
