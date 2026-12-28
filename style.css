@@ -122,7 +122,6 @@ dialog form,.searchTools{flex:none}
 #matches summary::-webkit-details-marker{display:none}
 #matches summary::before{content:'';width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
 #matches details[open]>summary::before{transform:rotate(45deg)}
-#matches .continued>summary{flex-wrap:wrap;column-gap:6px;row-gap:0}
 #matches summary small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
 #matches summary:hover,#matches details[open]>summary{background:var(--soft);color:var(--blue)}
 #matches details>div{border-left:1px solid var(--line);padding-left:5px;margin:2px 0 4px 12px}

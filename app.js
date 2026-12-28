@@ -615,79 +615,39 @@ function syncExpand(){
  expandGroups.textContent=expanded&&!expandGroups.disabled?'전체 접기':'전체 펼치기'
 }
 const columnWidths=[720,1120,1500,1900].map(width=>matchMedia('(min-width:'+width+'px)'))
-// Rejoin continued groups before measuring again, without recreating feature buttons.
-function joinColumns(grid){
- for(const part of grid.querySelectorAll('details.continued')){
-  const original=grid.querySelector('details[data-group="'+part.dataset.group+'"]')
-  const body=original.lastElementChild
-  for(const child of [...part.lastElementChild.children]){
-   if(child.matches('details.continued'))continue
-   if(child.matches('.hitList')&&body.lastElementChild?.matches('.hitList')){
-    body.lastElementChild.append(...child.children)
-   }else body.append(child)
-  }
- }
- grid.querySelectorAll('.continued').forEach(el=>el.remove())
-}
+// Keep each root intact and in order. Minimize squared column heights so a
+// large group cannot force all remaining groups into a single short column.
 function balanceColumns(grid,groups,count){
  const first=document.createElement('div')
  first.append(...groups)
  grid.replaceChildren(first)
- // Measure at the final column width. Each candidate starts a group or a full row.
- const base=first.getBoundingClientRect().top
- const height=first.getBoundingClientRect().height
- const target=height/count
- const candidates=[]
- function measure(group,start=group){
-  if(!group.open){
-   candidates.push({start,y:start.getBoundingClientRect().top-base,cost:0})
-   return
-  }
-  const body=group.lastElementChild
-  for(const child of body.children){
-   const head=child===body.firstElementChild?start:child
-   if(child.matches('details'))measure(child,head)
-   else{
-    const tall=child.offsetHeight>target*.45
-    let last=-Infinity
-    for(const button of child.children){
-     const y=button.getBoundingClientRect().top-base
-     if(y-last<16)continue
-     last=y
-     const node=button===child.firstElementChild?head:button
-     const cost=node===button?(tall?30:Math.min(300,target*.3)):node.parentElement===first?0:18
-     candidates.push({start:node,y:node===button?y:node.getBoundingClientRect().top-base,cost})
+ const heights=[0]
+ for(const group of groups)heights.push(heights.at(-1)+group.offsetHeight)
+ const size=groups.length
+ const cost=Array.from({length:count+1},()=>Array(size+1).fill(Infinity))
+ const cuts=cost.map(()=>[])
+ cost[0][0]=0
+ for(let col=1;col<=count;col++){
+  for(let end=col;end<=size;end++){
+   for(let start=col-1;start<end;start++){
+    const score=cost[col-1][start]+(heights[end]-heights[start])**2
+    if(score<cost[col][end]){
+     cost[col][end]=score
+     cuts[col][end]=start
     }
    }
   }
  }
- groups.forEach(g=>measure(g))
- // Cut from the end so earlier positions remain valid. Range clones only the
- // containers crossing the boundary, leaving each feature in exactly one column.
- let end=candidates.length
- for(let i=count-1;i>0;i--){
-  let best=-1,score=Infinity
-  for(let j=i;j<end;j++){
-   const {y,cost}=candidates[j]
-   const distance=Math.abs(y-target*i)+cost
-   if(distance<score){best=j;score=distance}
-  }
-  if(best<0)continue
-  end=best
-  const range=document.createRange()
-  range.setStartBefore(candidates[best].start)
-  range.setEnd(first,first.childNodes.length)
+ let end=size
+ const columns=[]
+ for(let col=count;col>0;col--){
+  const start=cuts[col][end]
   const column=document.createElement('div')
-  column.append(range.extractContents())
-  for(const part of column.querySelectorAll('details:not(:has(>summary))')){
-   const original=first.querySelector('details[data-group="'+part.dataset.group+'"]')
-   const title=original.firstElementChild.cloneNode(true)
-   title.querySelector('small').before(' (계속)')
-   part.classList.add('continued')
-   part.prepend(title)
-  }
-  first.after(column)
+  column.append(...groups.slice(start,end))
+  columns.unshift(column)
+  end=start
  }
+ grid.replaceChildren(...columns)
 }
 // Wrapped titles and mobile rows change the height of the sticky stack.
 function updateGroupOffsets(){
@@ -710,7 +670,6 @@ function layoutGroups(){
  scheduleOffsets()
  const grid=matches.querySelector('.groupColumns')
  if(!grid)return
- joinColumns(grid)
  const groups=[...grid.querySelectorAll('details')].filter(el=>!el.parentElement.closest('details'))
  const count=Math.min(groups.length,1+columnWidths.filter(m=>m.matches).length)
  grid.style.setProperty('--columns',count)
@@ -737,11 +696,8 @@ expandGroups.onclick=()=>{
  matches.scrollTop=0
  syncExpand()
 }
-matches.addEventListener('toggle',({target})=>{
+matches.addEventListener('toggle',()=>{
  scheduleOffsets()
- for(const part of matches.querySelectorAll('details[data-group="'+target.dataset.group+'"]')){
-  if(part.open!==target.open)part.open=target.open
- }
  syncExpand()
 },true)
 const help=$('.ageHelp button')
