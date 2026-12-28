@@ -18,8 +18,8 @@
  }
 }
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 "Pretendard","Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
-a,button,select,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
-button,select{border:0;background:none;cursor:pointer;padding:0}
+a,button,input{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0}
 .brand,.tools,.tabs,.badge,label,form,#matches button,#search{display:flex;align-items:center}
 .brand{gap:10px;font-size:21px;letter-spacing:-.05em;font-weight:750;white-space:nowrap}
 nav a:hover,article a,button:hover,.empty button{color:var(--blue)}
@@ -27,12 +27,12 @@ nav a:hover,article a,button:hover,.empty button{color:var(--blue)}
 .themePicker{position:relative;flex:none}
 #theme{display:grid;place-items:center;width:34px;height:36px;border-radius:8px}
 #theme:hover,#theme[aria-expanded=true]{background:var(--soft);color:var(--blue)}
-:is(#themeOptions,#sortOptions){position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:170px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 28px #0b142321}
-:is(#themeOptions,#sortOptions) button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:550}
-:is(#themeOptions,#sortOptions) button[aria-checked=true]{background:var(--soft);color:var(--blue)}
-:is(#themeOptions,#sortOptions) button:is(:hover,:focus-visible){background:var(--bg);color:var(--blue)}
-:is(#themeOptions,#sortOptions) svg:last-child{margin-left:auto;visibility:hidden}
-:is(#themeOptions,#sortOptions) [aria-checked=true] svg:last-child{visibility:visible}
+:is(#themeOptions,#sortOptions,#scopeOptions){position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:170px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 28px #0b142321}
+:is(#themeOptions,#sortOptions,#scopeOptions) button{display:flex;width:100%;align-items:center;gap:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:550}
+:is(#themeOptions,#sortOptions,#scopeOptions) button[aria-checked=true]{background:var(--soft);color:var(--blue)}
+:is(#themeOptions,#sortOptions,#scopeOptions) button:is(:hover,:focus-visible){background:var(--bg);color:var(--blue)}
+:is(#themeOptions,#sortOptions,#scopeOptions) svg:last-child{margin-left:auto;visibility:hidden}
+:is(#themeOptions,#sortOptions,#scopeOptions) [aria-checked=true] svg:last-child{visibility:visible}
 kbd{border:1px solid var(--line);background:var(--paper);border-radius:4px;font:13px monospace;padding:2px 6px;margin-left:27px}
 h1,h2,h3,p,ol{margin:0}
 p,small,time{color:var(--muted)}
@@ -42,7 +42,6 @@ label:hover{border-color:var(--blue);color:var(--blue)}
 label{position:relative;border-radius:9px;gap:9px;color:var(--ink);padding:0}
 label svg{position:absolute;pointer-events:none;left:12px}
 label svg:last-child{right:11px;left:auto}
-select{appearance:none;padding:8px 34px 8px 38px;width:139px}
 option{background:var(--paper)}
 dialog{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 7px #1b346006}
 time,small{font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -65,6 +64,12 @@ article h2{margin:34px 0 14px}
 dialog{color:var(--ink);width:min(1920px,94%);max-height:80dvh;padding:14px 16px}
 dialog::backdrop{background:#0a133558;backdrop-filter:blur(3px)}
 form{border-bottom:1px solid var(--line);padding-bottom:10px;gap:6px}
+.scopePicker{position:relative;flex:none}
+#scopeButton,#yearButton{display:flex;align-items:center;justify-content:space-between;gap:6px;width:auto;height:32px;padding:0 9px;color:var(--ink);font-weight:600}
+#scopeButton{font-size:14px;background:var(--bg)}
+#scopeOptions{left:0;right:auto}
+#scopeOptions button{height:auto;color:var(--ink)}
+#scopeButton[aria-expanded=true],#yearButton[aria-expanded=true]{background:var(--soft);color:var(--blue)}
 dialog form:focus-within{border-color:var(--blue)}
 dialog input:focus{outline:none}
 dialog form button{width:30px;height:30px;border-radius:8px;color:var(--muted)}
@@ -105,7 +110,7 @@ h1{font-size:25px}
 #search span,kbd{display:none}
 #search{border:none;background:none;padding:5px}
 .tabs{gap:6px}
-.tabs button,select{font-size:13px}
+.tabs button{font-size:13px}
 .tabs button{padding:7px 12px}
 }
 @media(max-width:600px){
@@ -187,6 +192,11 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 @media(max-width:760px){
  #searchTech{flex-basis:calc(100% - 30px)}
 }
+@media(max-width:440px){
+ dialog form{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ dialog form .recentFilter{grid-row:2;grid-column:1/-1;justify-self:end}
+ dialog form input[type=search]{width:100%}
+}
 @media(max-width:540px){
  dialog{padding:10px;width:96%}
  .searchTools button{font-size:12px;padding-inline:5px}
@@ -194,6 +204,8 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
  .ageHelp button{padding:0;font-size:14px}
  .ageHelp{align-self:flex-start;margin-top:1px}
  dialog form{gap:3px}
+ #scopeButton{font-size:12px;padding:0 5px;gap:2px}
+ dialog form .recentFilter{font-size:11px;padding-inline:4px;gap:2px;margin:0}
  dialog input[type=search]{font-size:16px;padding:3px}
  .recentFilter{font-size:12px;gap:4px;padding-inline:7px}
  #matches summary{min-height:36px}
@@ -204,10 +216,11 @@ dialog .recentFilter input:focus-visible{outline:2px solid var(--blue);outline-o
 .calendar,.steps{display:flex;align-items:center;gap:4px}
 .calendar{flex-wrap:wrap;margin:0 2px 12px}
 .steps{margin-left:auto}
-.calendar label{border:0;padding:0}
-.calendar select{width:102px;padding:6px 25px 6px 9px;font-size:16px;font-weight:700}
-.calendar label svg{left:auto;right:6px}
 .calendar button{display:grid;place-items:center;height:34px;font-size:14px;border-radius:8px;font-weight:600}
+#yearButton{font-size:16px}
+#yearOptions:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px;order:4;width:100%;max-height:min(310px,42dvh);overflow:auto;overscroll-behavior:contain;padding:4px;border:1px solid var(--line);border-radius:11px;margin-top:4px}
+#yearOptions:not([hidden])~.months{display:none}
+#yearOptions button[aria-checked=true]{color:var(--paper);background:var(--blue)}
 .calendar button:disabled{color:var(--muted);opacity:.38;cursor:default}
 .calendar button:enabled:hover{background:var(--soft);color:var(--blue)}
 .months{display:grid;grid-template-columns:repeat(3,1fr);order:4;width:100%;gap:4px;margin-top:4px}

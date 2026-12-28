@@ -13,7 +13,7 @@ document.body.insertAdjacentHTML('afterbegin',`<header>
 <main class="wrap"></main>
 
 <aside id="preview" class="quick" role="dialog" aria-labelledby="previewName" hidden></aside>
-<dialog><form method="dialog"><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><label class="recentFilter groupFilter"><input id="groupView" type="checkbox" checked>그룹별 보기</label><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
+<dialog><form method="dialog"><div class="scopePicker"><button id="scopeButton" type="button" aria-haspopup="menu" aria-controls="scopeOptions" aria-expanded="false"></button><div class="choiceMenu" id="scopeOptions" role="menu" aria-label="검색 범위" hidden></div></div><input type="search" placeholder="기능 또는 그룹 검색" aria-label="기능 검색" autofocus><label class="recentFilter"><input type="checkbox" id="recentOnly">최근 3개월 Newly</label><button aria-label="닫기">✕</button></form><div class="searchTools"><div class="ageHelp"><button type="button" aria-label="기능 표시 안내" aria-controls="ageGuide" aria-expanded="false">?</button><div id="ageGuide" hidden></div></div><div id="searchTech" role="group" aria-label="기술 필터, 복수 선택 가능"></div><label class="recentFilter groupFilter"><input id="groupView" type="checkbox" checked>그룹별 보기</label><div class="sortPicker"><button id="featureSort" aria-haspopup="menu" aria-controls="sortOptions" aria-expanded="false"></button><div id="sortOptions" role="menu" aria-label="그룹 내 정렬" hidden></div></div><button id="expandGroups" aria-controls="matches">전체 펼치기</button></div><div id="matches"></div></dialog>`)
 const $=s=>document.querySelector(s)
 const {data,date,paths,groups:featureGroups}=JSON.parse(JSON.stringify(snapshot).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'))
 const ids=Object.keys(data).sort((a,b)=>data[a].name.localeCompare(data[b].name))
@@ -108,13 +108,13 @@ function legend(){
 function calendar(){
  const year=month.slice(0,4),pos=months.indexOf(month)
  const step=(target,label,path)=>`<button aria-label="${label}" data-month="${target||''}" ${target?'':'disabled'}>${icon(path,17)}</button>`
- const options=years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}년</option>`).join('')
+ const options=years.map(y=>`<button role="menuitemradio" tabindex="-1" data-choice="${y}" aria-checked="${y===year}">${y}년</button>`).join('')
  const cells=Array.from({length:12},(_,i)=>{
   const key=year+'-'+String(i+1).padStart(2,'0')
   const count=months.includes(key)?monthlyRows(key).length:null
   return `<button data-month="${key}" aria-pressed="${key===month}" ${months.includes(key)?'':'disabled'}>${i+1}월<small>${count??""}</small></button>`
  }).join('')
- return `<div class="calendar"><label><select aria-label="연도 선택">${options}</select>${icon('m6 9 6 6 6-6',15)}</label>
+ return `<div class="calendar"><button id="yearButton" aria-label="연도 선택 · ${year}년" aria-haspopup="menu" aria-expanded="false" aria-controls="yearOptions">${year}년${icon('m6 9 6 6 6-6',15)}</button><div id="yearOptions" class="choiceMenu" role="menu" aria-label="연도 선택" hidden>${options}</div>
  <div class="months">${cells}</div><div class="steps">${step(months[pos+1],'이전 기록 월','m15 6-6 6 6 6')}${step(months[pos-1],'다음 기록 월','m9 6 6 6-6 6')}</div>
  <button data-month="${months[0]}" class="latest" ${pos?'':'disabled'}>최신</button></div>`
 }
@@ -380,6 +380,7 @@ function render(page='patchnotes',replace=false){
  $('main').innerHTML=page==='about'?about():feed()
  for(const link of document.querySelectorAll('a[data-page]'))link.href=pageUrl(link.dataset.page)
  $('#explore').innerHTML=$('.period')?sidebar():''
+ bindYear()
  markSection()
  if(page==='about')$('.findFeature').onclick=()=>$('#search').click()
  document.title=$('h1').textContent+' | Web Patch Notes'
@@ -557,8 +558,73 @@ $('#explore').onclick=e=>{
   refreshFeed()
   $(`[data-tab="${k}"]`).focus({preventScroll:true})
 }
-$('#explore').onchange=e=>{if(e.target.tagName==='SELECT'){const options=months.filter(m=>m.startsWith(e.target.value));month=options.find(m=>m.slice(5)===month.slice(5))||options[0];refreshFeed()}}
+function bindChoice(button,menu,choose,columns=1){
+ function show(open,focus=false){
+  button.setAttribute('aria-expanded',open)
+  menu.hidden=!open
+  if(open){
+   const current=menu.querySelector('[aria-checked=true]')
+   current.focus({preventScroll:true})
+   current.scrollIntoView({block:'nearest'})
+  }else if(focus)button.focus({preventScroll:true})
+ }
+ button.onclick=()=>show(menu.hidden)
+ button.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();show(true)}
+ }
+ menu.onclick=e=>{
+  const option=e.target.closest('[data-choice]')
+  if(!option)return
+  show(false,true)
+  choose(option.dataset.choice)
+ }
+ menu.onkeydown=e=>{
+  const buttons=[...menu.children],i=buttons.indexOf(document.activeElement)
+  const move={ArrowDown:i+columns,ArrowUp:i-columns,ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:buttons.length-1}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false,true)}
+  else if(Object.hasOwn(move,e.key)){
+   e.preventDefault()
+   buttons[Math.max(0,Math.min(buttons.length-1,move[e.key]))].focus()
+  }
+ }
+}
+function bindYear(){
+ const button=$('#yearButton')
+ if(!button)return
+ bindChoice(button,$('#yearOptions'),year=>{
+  if(year===month.slice(0,4))return
+  const options=months.filter(m=>m.startsWith(year+'-'))
+  month=options.find(m=>m.slice(5)===month.slice(5))||options[0]
+  refreshFeed()
+  $('#yearButton').focus({preventScroll:true})
+ },3)
+}
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+ for(const menu of document.querySelectorAll('.choiceMenu:not([hidden])')){
+  const button=$('[aria-controls="'+menu.id+'"]')
+  if(!menu.contains(e.target)&&!button.contains(e.target)){
+   menu.hidden=true
+   button.setAttribute('aria-expanded','false')
+  }
+ }
+})
 const dlg=$('dialog'), input=$('dialog input[type=search]')
+const scopeLabels={name:'기능명',description:'기능명 + 설명',group:'그룹명',all:'전체'}
+const scopeButton=$('#scopeButton'),scopeMenu=$('#scopeOptions')
+let scope='name'
+function updateScope(){
+ scopeButton.innerHTML=scopeLabels[scope]+icon('M6 9l6 6 6-6',14)
+ scopeButton.setAttribute('aria-label','검색 범위 · '+scopeLabels[scope])
+ scopeMenu.innerHTML=Object.entries(scopeLabels).map(([key,label])=>
+  '<button type="button" role="menuitemradio" tabindex="-1" data-choice="'+key+'" aria-checked="'+(scope===key)+'">'+label+icon('M5 12l4 4L19 6',16)+'</button>').join('')
+ input.placeholder=matchMedia('(max-width:540px)').matches?'검색':scopeLabels[scope]+' 검색'
+}
+bindChoice(scopeButton,scopeMenu,key=>{
+ scope=key
+ updateScope()
+ applyFilters()
+ input.focus()
+})
 const groupName=key=>snapshot.groups[key]?.name??'원본 그룹 없음'
 const children=new Map(),byTopic=new Map([['ungrouped',[]]])
 for(const [key,{parent=''}] of Object.entries(featureGroups)){
@@ -578,7 +644,11 @@ for(const id of ids){
  }
  if(!parents.size)parents.add('ungrouped')
  for(const key of parents)byTopic.get(key).push(id)
- searchable.set(id,[id,f.name,...parents,...Array.from(parents,groupName),f.description,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase())
+ const name=[id,f.name].join(' ').toLowerCase()
+ const description=name+' '+(f.description||'').toLowerCase()
+ const group=[...parents,...Array.from(parents,groupName)].join(' ').toLowerCase()
+ const all=[description,group,...f.technologies.map(k=>techNames[k]||k),...f.technologies,...f.compat].join(' ').toLowerCase()
+ searchable.set(id,{name,description,group,all})
 }
 const monthIndex=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7))
 const age=id=>data[id].low?monthIndex(date)-monthIndex(data[id].low):Infinity
@@ -649,7 +719,7 @@ function searchHit(id){
  const opacity=supported?1-.48*Math.min(monthsOld/30,1):.76
  const hint=(techNames[key]||key)+' · '+(labels[state]||'')+(supported?' · Newly '+f.low:'')+(f.high&&f.high<=date?' · Widely '+f.high:'')
  const votes=sortKey==='votes'&&votesFor(id)>=0?'<small class="voteCount">'+votesFor(id).toLocaleString('ko-KR')+'표</small>':''
- return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+flame(id)+highlighted(snapshot.data[id].name)+'</span>'+votes+'</button>'
+ return '<button data-result="'+id+'" class="tech-'+key+'" title="'+hint+'"><span class="hitStatus" role="img" aria-label="'+hint+'">'+symbol+'</span><span class="hitName" style="--opacity:'+opacity.toFixed(2)+'">'+flame(id)+(scope==='group'?data[id].name:highlighted(snapshot.data[id].name))+'</span>'+votes+'</button>'
 }
 const roots=[...children.get(''),'ungrouped']
 const direct=new Map([...byTopic].map(([key,list])=>[key,list.filter(id=>
@@ -789,7 +859,7 @@ function search(){
   button.setAttribute('aria-pressed',key==='all'?!searchTech.size:searchTech.has(key))
  }
  const active=!!q||recentOnly.checked||searchTech.size>0
- const hits=new Set(ids.filter(id=>searchable.get(id).includes(q)&&
+ const hits=new Set(ids.filter(id=>searchable.get(id)[scope].includes(q)&&
   (!searchTech.size||techIndex.get(id).some(k=>searchTech.has(k)))&&
   (!recentOnly.checked||(data[id].low<=date&&age(id)<3))))
  const filtered=list=>list.filter(id=>hits.has(id))
@@ -801,7 +871,7 @@ function search(){
   return accordion(key,groupName(key),count,nested+(rows?'<div class="hitList">'+rows+'</div>':''),active)
  }
  function accordion(key,name,count,body,expanded=false){
-  return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary><span>'+highlighted(name)+'</span><small>'+count+'</small></summary><div>'+body+'</div></details>'
+  return '<details data-group="'+key+'"'+(expanded||(!active&&browsing.includes(key))?' open':'')+'><summary><span>'+(scope==='group'||scope==='all'?highlighted(name):escapeText(name))+'</span><small>'+count+'</small></summary><div>'+body+'</div></details>'
  }
  expandGroups.hidden=!groupView.checked
  if(!groupView.checked){
@@ -832,7 +902,7 @@ function selectHit(){
  best?.click()
 }
 $('#search').innerHTML=icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6')+'<span>검색</span><kbd>/</kbd>'
-$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;input.placeholder=matchMedia('(max-width: 400px)').matches?'검색':'기능 또는 그룹 검색';search();dlg.showModal()}
+$('#search').onclick=()=>{hidePreview();toggleMenu(false);input.value='';recentOnly.checked=false;searchTech.clear();showGuide(false);browsing=[];wasBalanced=false;updateScope();search();dlg.showModal()}
 groupView.onchange=()=>{
  try{localStorage.setItem('groupView',String(groupView.checked))}catch{}
  updateSort()
