@@ -459,7 +459,7 @@
   },
   "customizable-select": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/278",
-    "upvotes": 277,
+    "upvotes": 278,
     "closed": false,
     "threshold": "2025-12-15T13:32:12Z"
   },
@@ -793,7 +793,7 @@
   },
   "gamut-mapping": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/945",
-    "upvotes": 6,
+    "upvotes": 7,
     "closed": false
   },
   "gap-decorations": {
@@ -1198,7 +1198,7 @@
   },
   "measure-memory": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/138",
-    "upvotes": 2,
+    "upvotes": 3,
     "closed": false
   },
   "media-pseudos": {
@@ -1243,7 +1243,7 @@
   },
   "move-before": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/273",
-    "upvotes": 44,
+    "upvotes": 45,
     "closed": false
   },
   "navigation": {
@@ -2045,7 +2045,7 @@
   },
   "view-transitions-element-scoped": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/496",
-    "upvotes": 28,
+    "upvotes": 29,
     "closed": false
   },
   "viewport-segments": {
@@ -2110,7 +2110,7 @@
   },
   "web-midi": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/50",
-    "upvotes": 22,
+    "upvotes": 23,
     "closed": false
   },
   "web-otp": {
