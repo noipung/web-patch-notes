@@ -459,7 +459,7 @@
   },
   "customizable-select": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/278",
-    "upvotes": 278,
+    "upvotes": 280,
     "closed": false,
     "threshold": "2025-12-15T13:32:12Z"
   },
@@ -772,7 +772,7 @@
   },
   "function": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/300",
-    "upvotes": 131,
+    "upvotes": 133,
     "closed": false,
     "threshold": "2026-02-25T16:22:03Z"
   },
@@ -829,7 +829,7 @@
   },
   "grid-lanes": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/308",
-    "upvotes": 140,
+    "upvotes": 141,
     "closed": false,
     "threshold": "2026-02-01T09:29:22Z"
   },
@@ -1034,7 +1034,7 @@
   },
   "jpegxl": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/215",
-    "upvotes": 540,
+    "upvotes": 541,
     "closed": false,
     "threshold": "2025-12-03T06:52:19Z"
   },
@@ -2190,7 +2190,7 @@
   },
   "webgpu": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/202",
-    "upvotes": 78,
+    "upvotes": 79,
     "closed": false,
     "threshold": "2026-06-13T13:13:45Z"
   },
