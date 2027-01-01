@@ -315,7 +315,7 @@
   },
   "column-wrap": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/960",
-    "upvotes": 12,
+    "upvotes": 13,
     "closed": false
   },
   "composed-ranges": {
@@ -2190,7 +2190,7 @@
   },
   "webgpu": {
     "link": "https://github.com/web-platform-dx/developer-signals/issues/202",
-    "upvotes": 79,
+    "upvotes": 80,
     "closed": false,
     "threshold": "2026-06-13T13:13:45Z"
   },
